@@ -6,7 +6,7 @@
   "periods": {
     "usual": { "business_days": 7, "basis": "SGAA 1992 s 6(1) 'usual period': starts on the QE day and ends on the seventh business day after it." },
     "item_1": { "business_days": 20, "basis": "SGAA 1992 s 18C(2) item 1 and s 6(1) 'extended usual period': the first eligible contribution to a fund or RSA after the employee commenced or recommenced, or after the employer ceased contributing to another fund or RSA; ends on the 20th business day after the QE day." },
-    "item_2": { "business_days": 7, "basis": "SGAA 1992 s 18C(2) item 2 and LI 2026/20 (F2026L00784) s 5: out-of-cycle qualifying earnings; the usual period of the first standard QE day after the current QE day." },
+    "item_2": { "business_days": 7, "basis": "SGAA 1992 s 18C(2) item 2 and LI 2026/20 (F2026L00784) s 5. Use the usual period for the next scheduled payday only if regular qualifying earnings were actually paid to or for the same employee that day." },
     "item_3": { "business_days": 20, "basis": "SGAA 1992 s 18C(2) item 3 and s 18C(4): a determination for exceptional circumstances; the later of the extended usual period and 20 business days starting on the day after the determination is made." },
     "item_4": { "basis": "SGAA 1992 s 18C(2) item 4: the latest due day of an earlier eligible contribution made and applied for an earlier QE day." }
   },
