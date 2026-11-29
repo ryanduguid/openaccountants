@@ -2,7 +2,7 @@
 
 > Open-source Tax Guides ("skills") for AI agents across more than 240 jurisdictions, with accountant-reviewed versions signed off by named licensed practitioners (CPAs/CAs/EAs). Exact counts are in `index.json` (`counts`). This is `ryanduguid/openaccountants`, a maintained fork of `openaccountants/openaccountants`; the hosted platform, bundle API and MCP endpoint referenced below are the upstream project's and are not operated from this fork.
 
-**2,225 Guides** across **305 jurisdictions** · **164 accountant-reviewed** · **22 named accountants**
+**2,227 Guides** across **305 jurisdictions** · **164 accountant-reviewed** · **22 named accountants**
 
 ## What this repo is
 
@@ -123,7 +123,7 @@ Licensed practitioners can review guides for their jurisdiction and put their na
 
 ========================================================================
 
-## Guide inventory (2225 guides, 305 jurisdictions, 164 accountant-reviewed)
+## Guide inventory (2227 guides, 305 jurisdictions, 164 accountant-reviewed)
 
 - cbam-carbon-border-adjustment | EU-27 | tier 2 | reviewed_by -
 - cross-border-invoicing-compliance | INTL | tier 2 | reviewed_by -
@@ -1432,6 +1432,7 @@ Licensed practitioners can review guides for their jurisdiction and put their na
 - mozambique-income-tax | MZ | tier 2 | reviewed_by -
 - mozambique-payroll | MZ | tier 2 | reviewed_by -
 - mozambique-social-contributions | MZ | tier 2 | reviewed_by -
+- mozambique-tax-overview | MZ | tier 2 | reviewed_by -
 - mozambique-vat | MZ | tier 2 | reviewed_by -
 - mm-company-formation | MM | tier 2 | reviewed_by -
 - mm-income-tax | MM | tier 2 | reviewed_by -
@@ -1917,6 +1918,7 @@ Licensed practitioners can review guides for their jurisdiction and put their na
 - tanzania-tax-optimization | TZ | tier 1 | reviewed_by Baraka Cassian
 - tanzania-vat | TZ | tier 1 | reviewed_by Baraka Cassian
 - tanzania-withholding-tax | TZ | tier 1 | reviewed_by Baraka Cassian
+- tz-tax-overview | TZ | tier 2 | reviewed_by -
 - thailand-references | TH | tier 2 | reviewed_by -
 - th-company-formation | TH | tier 2 | reviewed_by -
 - th-corporate-income-tax | TH | tier 2 | reviewed_by -
@@ -2425,7 +2427,7 @@ work. Within-guide rule confidence is separate from the overall quality tier.
 
 ## Current inventory
 
-**2,225 Guides** across **305 jurisdictions** · **164 accountant-reviewed** · **22 named accountants**
+**2,227 Guides** across **305 jurisdictions** · **164 accountant-reviewed** · **22 named accountants**
 
 Derived from `index.json` with the one counting rule in `scripts/oa_tools/roster.py`: a guide is accountant-reviewed when it carries `tier: 1` and a reviewer's name, and a named accountant is such a reviewer who did not ask to be anonymous. `scripts/check-coverage-claims.py` fails CI when this line drifts from the tree; [COVERAGE.md](COVERAGE.md) carries the full derived table.
 
@@ -2443,7 +2445,7 @@ The list is derived from each skill's explicit `tier: 1` plus its reviewer name 
 
 ### Source-cited drafts (Tier 2)
 
-There are 2,061 Tier 2 guides among the 2,225 indexed guides. These inventory
+There are 2,063 Tier 2 guides among the 2,227 indexed guides. These inventory
 counts do not establish comprehensive country coverage or a completed source
 chain for every draft. Read each guide's date, cited sources, scope and open
 conditions. See [COVERAGE.md](COVERAGE.md) for the derived inventory and
@@ -2568,7 +2570,7 @@ Quality tiers describe the review status of a skill, not a guarantee that any sp
 
 Every row is derived from the guides' frontmatter with one rule: a guide is accountant-reviewed when it carries `tier: 1` and a reviewer's name in `reviewed_by` (or the legacy `verified_by`), and a reviewer is on this roster when at least one guide names them that way. A name on a `tier: 2` guide is attribution, not review, and does not count. The rule is `reviewer_of` in `scripts/oa_tools/roster.py`; `index.json`, the README headline and the coverage gate use the same one, so these figures agree with them by construction.
 
-**164 accountant-reviewed guides · 23 reviewers (22 named) · 24 of 305 jurisdictions · 48 reviewed guides edited since their review.**
+**164 accountant-reviewed guides · 23 reviewers (22 named) · 24 of 305 jurisdictions · 50 reviewed guides edited since their review.**
 
 ## Reviewers
 
@@ -2585,7 +2587,7 @@ Every row is derived from the guides' frontmatter with one rule: a guide is acco
 | Lal kumarasiri | LK | 8 | — | 2026-11-10 | — |
 | Mário Jorge da costa Vale | PT | 8 | 1 | 2026-11-10 | [profile](https://www.openaccountants.com/network/a26a63b7-343c-451b-8266-bb9d28bd7089) |
 | RILIA PUTRI | ID | 8 | 1 | 2026-11-10 | [profile](https://www.openaccountants.com/network/ec70d43e-18c0-4b4e-b92c-4f8a22e10152) |
-| Baraka Cassian | TZ | 6 | 3 | 2026-11-10 | — |
+| Baraka Cassian | TZ | 6 | 5 | 2026-11-28 | — |
 | Ashish Bista | NP | 5 | 2 | 2026-11-10 | [profile](https://www.openaccountants.com/network/78ab67db-8f29-4746-8102-7b52d17309aa) |
 | Christos Thoma | CY | 5 | 3 | 2026-11-10 | — |
 | Jose Padilla | VE | 5 | 4 | 2026-11-10 | — |

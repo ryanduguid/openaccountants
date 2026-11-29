@@ -1,10 +1,10 @@
 ---
 name: mozambique-income-tax
 description: Use this skill whenever asked about Mozambique personal income tax (IRPS) for employees, self-employed individuals, and small businesses. Trigger on phrases like "how much IRPS do I pay", "Modelo 10", "income tax return Mozambique", "IRPS rates", "PAYE Mozambique", "INSS contributions", "ISPC simplified regime", "first category income", "second category income", "imposto sobre o rendimento", "rendimento colectável", "self-employed tax Mozambique", "pagamentos por conta", or any question about filing or computing IRPS for a resident or non-resident individual. Also trigger when preparing or reviewing a Modelo 10 return, computing INSS payroll deductions, applying the progressive IRPS scale, or advising on the 2026 Law 11/2025 reform. This skill covers IRPS rate brackets, income categories, personal/dependent deductions, INSS social security, ISPC, sector minimum wages, filing deadlines, penalties, and the Law 11/2025 reform. ALWAYS read this skill before touching any Mozambique income tax or payroll work.
-version: 0.4
+version: 0.5
 jurisdiction: MZ
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 review_status: pending_review
 depends_on:
   - income-tax-workflow-base
@@ -30,12 +30,12 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Social security | Instituto Nacional de Segurança Social (INSS) -- inss.gov.mz |
 | Annual return form | Modelo 10 (declaração anual de rendimentos) |
 | Filing portal | eDeclaração -- edeclaracao.at.gov.mz |
-| Filing deadline | 31 March (employment-only) / 30 April (all other cases) of following year |
+| Filing deadline | Check the income year and category. See the 2025 rules in Section 7 and the 2026–27 transition in Section 11. |
 | Validated by | Pending -- requires sign-off by a Mozambican tax professional |
 | Validation date | Pending |
-| Skill version | 0.4 |
+| Skill version | 0.5 |
 
-Regime note. The 2025 tax year and earlier follow the long-standing CIRPS. Law No. 11/2025 (29 Dec 2025) enters into force 1 January 2026: it does not change the rate brackets but redefines residency, abolishes simplified/exemption regimes, ends the employee filing waiver, and adds digital-service withholding. See Section 11. Source: DLA Piper Africa / SAL & Caldeira — https://www.dlapiperafrica.com/en/mozambique/insights/2026/Changes-to-the-Personal-Income-Tax-Code
+**Effective periods.** Law 11/2025 took effect on 1 January 2026. It changes residence, moves affected second-category taxpayers into organised accounting and removes the employment-only annual filing waiver. See Section 11 for the regulation commencing in January 2027. [Law 11/2025, arts 1 and 3–6](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
 
 ### IRPS Rate Brackets (Resident -- 2025, continuing under 2026 reform)
 
@@ -85,7 +85,7 @@ Arithmetic check: employee 3% + employer 4% = total 7%. ✓
 | Unknown income category (1st vs 2nd) | STOP -- ask before classifying |
 | Unknown whether item is "regular income" for INSS | Treat as INSIDE the INSS base (only meal subsidy is confirmed excluded) |
 | Unknown number of dependents | 0 dependents (no dependent deduction) |
-| Unknown ISPC vs organized accounting | Organized accounting (ISPC abolished from 2026 — see Section 5) |
+| Unknown ISPC vs organised accounting | Confirm separate ISPC eligibility under Law 9/2025 before selecting a regime. See Sections 6.5 and 11. |
 | Unknown expense business-use % (2nd category) | 0% deduction |
 | Unknown INSS payment deadline | Use the earlier INSS-site date (10th of following month) — see Section 6 |
 
@@ -109,7 +109,7 @@ Refusal if minimum is missing -- SOFT WARN. No income evidence at all = hard sto
 - **R-MZ-4 -- Capital gains** — Capital gains under the new autonomous regime (Art. 54-A, from 2026) require specialised analysis. Escalate to a Mozambican tax professional.
 - **R-MZ-5 -- Arrears / enforcement** — Client has outstanding tax arrears or is subject to AT enforcement. Default interest (juros de mora) accrues immediately and statutory fines apply. Do not advise. Escalate immediately.
 - **R-MZ-6 -- VAT (IVA) requested** — This skill covers IRPS only. Mozambique VAT (IVA) is a separate skill.
-- **R-MZ-7 -- 2026 mechanics not yet regulated** — Law 11/2025 grants the government 180 days to issue implementing regulations. Some 2026 mechanics (e.g. survival of personal/dependent deductions) are pending. Flag and escalate for any 2026 computation that depends on unregulated detail.
+- **R-MZ-7 -- 2026 implementation details held** — The republished regulation begins on 11 January 2027. Section 11 identifies the condition on first-category-only filing. Confirm deductions, final payment and transition with AT before using a computation that depends on them.
 
 ## Section 3 -- Transaction Pattern Library
 
@@ -266,11 +266,11 @@ Classification: EXCLUDE.
 
 ### 5.1 Residency Determines the Regime
 
-- **Residency determines the regime** — Resident: progressive 10%–32% scale on worldwide income; personal/dependent deductions apply. Non-resident: flat 20% withholding on Mozambique-source income; no progressive scale, no personal deductions. From 2026 (Law 11/2025) residency no longer hinges on the >180-day test — see Section 11.  _(secondary practitioner summary, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
+- **Residence and source.** Residents generally include worldwide income. Non-residents generally include Mozambique-source income. Determine the income type and any treaty before selecting a withholding rate. The 2026 residence tests are in Section 11. [Republished IRPS Code, arts 20–22 and 57](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf) · [Law 11/2025, amended arts 21, 22 and 57](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
 
 ### 5.2 The Progressive Scale (resident)
 
-- **Progressive scale computation** — Annual tax = annual taxable income × bracket rate − parcela a abater (Section 1 table). For monthly PAYE, annualise the salary, compute annual tax, then divide as withholding (employer remits by the 20th of the following month — Section 7).  _(secondary summary; AT IRPS process page — https://www.at.gov.mz/por/Processos-Fiscais/Imposto-sobre-o-Rendimento-de-Pessoas-Singulares-IRPS)_
+- **Annual scale and monthly payroll.** Apply the annual scale and separate statutory minimum under arts 54 and 56. For employment withholding, use the monthly art 65-A table and its coefficients. Verify any deduction or exception for the relevant period before using a worked example. [Republished IRPS Code, arts 54, 56 and 65-A](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf) · [Law 11/2025, amended art 65-A](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
 
 ### 5.3 Income Categories
 
@@ -336,9 +336,9 @@ Classification: EXCLUDE.
 
 [RESEARCH GAP — reviewer to confirm] The INSS official site states the remittance window runs from the 20th of the current month to the 10th of the following month; the secondary summary states contributions are due by the 15th of the following month. The INSS site is the primary authority — default to the 10th and flag for the reviewer to resolve against INSS legislation. Sources: INSS — https://www.inss.gov.mz/duvidas/
 
-### 6.5 ISPC vs Organized Accounting (2026 transition)
+### 6.5 ISPC and organised accounting from 2026
 
-- **ISPC vs organized accounting** — ISPC (simplified) and exemption regimes are abolished for IRPS from 2026 (Law 11/2025). Affected taxpayers move to organized accounting. Flag for reviewer: confirm the taxpayer's current regime status against AT before applying ISPC for any 2026 period.
+From 1 January 2026, the affected second-category IRPS taxpayers move from the former simplified or exemption regimes to organised accounting. The separate ISPC continues under Law 9/2025. Confirm the taxpayer's eligibility with AT. [Law 11/2025, art 4 and Law 9/2025](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf).
 
 ### 6.6 Residency Reclassification (2026)
 
@@ -489,9 +489,9 @@ ONBOARDING QUESTIONS -- MOZAMBIQUE IRPS
 | --- | --- | --- |
 | Tax year | Calendar year | secondary summary |
 | Annual return | Modelo 10 (declaração anual de rendimentos) | AT IRPS process page |
-| Filing — employment only | 1 Jan → **31 March** of following year | AT IRPS FAQ — https://www.at.gov.mz/por/Perguntas-Frequentes2/IRPS |
-| Filing — all other cases | 1 Jan → **30 April** of following year | AT IRPS FAQ |
-| IRPS payment | **31 May** of following year | AT IRPS FAQ |
+| Filing — employment only in 2025 | Annual filing waiver where the only income was employment subject to art 65-A. | [IRPS Code, former art 52(2)(b)](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf) |
+| Ordinary required 2025 filing | By 30 April of the following year. Check the final-withholding exemption. | [Decree 51/2018, art 10](https://archive.gazettes.africa/archive/mz/2018/mz-government-gazette-series-i-dated-2018-08-31-no-172.pdf) |
+| 2025 IRPS payment | 31 May for the art 24(1)(a) route. Check the separate assessment and payment routes in arts 21 and 24. | [Decree 51/2018, arts 21 and 24](https://archive.gazettes.africa/archive/mz/2018/mz-government-gazette-series-i-dated-2018-08-31-no-172.pdf) |
 | Self-employed advance payments | 3 equal instalments: **20 June, 20 September, 20 November** | AT IRPS process page |
 | Employer PAYE remittance | By the **20th** of the following month | secondary summary |
 | Online platform | eDeclaração — https://edeclaracao.at.gov.mz/ | AT |
@@ -571,11 +571,11 @@ Expected: INSS base = 30,000 (meal subsidy excluded). Employee 3% = 900; employe
 
 ## Section 11 -- Law No. 11/2025 (IRPS reform, in force 1 January 2026)
 
-Key changes (verify final regulations, due within 180 days of the law):
+The Code changes apply from 1 January 2026. The new regulation has a separate commencement date.
 
-1. Residency redefined. The >180-day physical-presence test is removed. Residency now turns on having one's main residence, main professional activity, or centre of economic interests in Mozambique; ship/aircraft crew of MZ entities; and MZ nationals on foreign assignment not fully taxed abroad. Effect: many foreign workers become resident regardless of days present.
-2. Simplified & exemption regimes abolished for IRPS → affected taxpayers move to organized accounting (see ISPC, Section 5/Section 6).
-3. Filing waiver removed for employees with PAYE-only income — from 2026 such employees must also file the Modelo 10.
+1. Residence turns on primary residence, professional activity in Mozambique unless shown to be secondary, centre of economic interests or the specified crew rule. Check the family and official posting provisions and notify the tax authority of residence. [Law 11/2025, amended art 21](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
+2. Second-category taxpayers previously in the simplified bookkeeping or assessment regimes move to organised accounting. The separate ISPC continues under Law 9/2025. [Law 11/2025, art 4 and Law 9/2025](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
+3. Law 11/2025 removes the employment-only annual filing exemption from 1 January 2026. The exemption for taxpayers with only art 57 final-rate income remains. Effective 11 January 2027, the regulation sets June filing for first-category-only income, May where second-category income is included, and April for other ordinary cases. Article 4(1) of Decree 73/2026 defers first-category-only filing until the relevant form is approved. Confirm form approval, the payment date and operational transition for the 2026 return with AT. [Law 11/2025, art 3](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf) · [Decree 73/2026, arts 4(1) and 6 and arts 9–10 and 24 of the republished regulation](https://mooremz.co.mz/wp-content/uploads/2026/11/Regulamento-do-IRPS-Moore_2026.pdf)
 4. Digital services / e-money agent commissions: 10% final (liberatory) withholding on income from digital services and electronic-money agent commissions (including by non-residents); broadened taxable base for digital services performed/used in Mozambique.
 5. Capital gains: new autonomous regime (Art. 54-A) taxed on the 10%–32% scale.
 6. Second-category taxpayers: must keep organized accounting.
@@ -586,7 +586,7 @@ Sources: DLA Piper Africa / SAL & Caldeira — https://www.dlapiperafrica.com/en
 
 [RESEARCH GAP — reviewer to confirm] each of the following before publishing a number:
 
-1. ISPC threshold (MZN 2,500,000 turnover), 3% rate, and fixed amount (MZN 75,000) — commonly published but not reconfirmed from a fetched AT page this session (AT TLS error). Verify on the AT ISPC page — https://www.at.gov.mz/por/Processos-Fiscais/Imposto-Simplificado-para-Pequenos-Contribuintes-ISPC . Note ISPC is abolished for IRPS from 2026.
+1. Check ISPC eligibility and obligations against Law 9/2025 for income from 1 January 2026, and the applicable regulations. Legacy limits and examples in this guide remain dated. [Law 9/2025](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
 2. AT official IRPS rate/process pages could not be fetched directly (certificate error); bracket data corroborated by the secondary summary — confirm against AT when accessible.
 3. Exact IRPS penalty/interest rates (juros de mora %, fixed fines under RGIT) — not obtained; verify before publishing numbers.
 4. INSS payment deadline conflict — INSS site says by the 10th of the following month; the secondary summary says by the 15th. Resolve against INSS legislation.
@@ -600,7 +600,7 @@ Sources: DLA Piper Africa / SAL & Caldeira — https://www.dlapiperafrica.com/en
 - NEVER include the meal subsidy in the INSS contribution base
 - NEVER state a total INSS rate other than 7% (3% employee + 4% employer)
 - NEVER include IRPS itself, fines, drawings, or personal expenses as deductions
-- NEVER apply the ISPC simplified regime to a 2026 period without confirming it survived Law 11/2025 (it is abolished)
+- Confirm eligibility under Law 9/2025 before applying the separate ISPC. Use Law 11/2025 for the 2026 IRPS regime transition.
 - NEVER invent juros de mora / RGIT penalty rates — they are a RESEARCH GAP
 - NEVER assume the >180-day residency test for 2026 — Law 11/2025 replaced it
 - NEVER present tax calculations as definitive — always label as estimated and pending reviewer sign-off

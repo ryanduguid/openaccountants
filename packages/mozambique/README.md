@@ -9,7 +9,8 @@
 2. `mozambique-income-tax.md`
 3. `mozambique-payroll.md`
 4. `mozambique-social-contributions.md`
-5. `mozambique-vat.md`
+5. `mozambique-tax-overview.md`
+6. `mozambique-vat.md`
 
 ## Shared files this package needs
 

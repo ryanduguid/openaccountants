@@ -173,7 +173,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | MW | Malawi | 6 | 0 |
 | MX | Mexico | 12 | 0 |
 | MY | Malaysia | 9 | 0 |
-| MZ | Mozambique | 4 | 0 |
+| MZ | Mozambique | 5 | 0 |
 | NA | Namibia | 6 | 0 |
 | NC | New Caledonia | 2 | 0 |
 | NE | Niger | 5 | 0 |
@@ -243,7 +243,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | TT | Trinidad and Tobago | 6 | 0 |
 | TV | Tuvalu | 1 | 0 |
 | TW | Taiwan | 6 | 0 |
-| TZ | United Republic of Tanzania | 6 | 6 |
+| TZ | United Republic of Tanzania | 7 | 6 |
 | UA | Ukraine | 16 | 0 |
 | UG | Uganda | 6 | 0 |
 | UM | United States Minor Outlying Islands | 1 | 0 |
