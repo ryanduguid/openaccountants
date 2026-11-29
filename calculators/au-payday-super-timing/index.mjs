@@ -41,8 +41,9 @@ function businessDaysAfter(day, count) {
  * @param {object} input
  * @param {string} input.qeDay Day the qualifying earnings were paid, "YYYY-MM-DD".
  * @param {boolean} [input.firstContributionToFund] s 18C(2) item 1, caller-attested.
- * @param {string} [input.outOfCycleNextStandardQeDay] s 18C(2) item 2: the first standard QE day
- *   after an out-of-cycle QE day under LI 2026/20, caller-attested.
+ * @param {string} [input.outOfCycleNextStandardQeDay] s 18C(2) item 2: the next regular payday
+ *   on which the employer actually paid the same employee's regular qualifying earnings,
+ *   after an out-of-cycle payment under LI 2026/20. The caller verifies the payment.
  * @param {string} [input.exceptionalCircumstancesDeterminationDay] s 18C(2) item 3: the day a
  *   determination covering the employer and this QE day was made, caller-attested.
  * @param {string} [input.earlierContributionLatestDueDay] s 18C(2) item 4: the latest due day of an

@@ -33,7 +33,7 @@ the caller's attestation, which the calculator does not verify.
 | --- | --- |
 | `qeDay` | Day the qualifying earnings were paid to or for the employee, from 1 July 2026 |
 | `firstContributionToFund` | Optional `true` or `false`. `true` only for the first eligible contribution to a fund or RSA after the employee commenced or recommenced, or after the employer stopped contributing to another fund or RSA (item 1). Opening another fund alone does not establish it |
-| `outOfCycleNextStandardQeDay` | Optional. Only when this QE day's earnings are out-of-cycle under LI 2026/20 s 5: the first later QE day that is not out-of-cycle and falls on the next day consistent with the employee's established pay schedule (item 2). Omit it for a final payment with no later standard QE day |
+| `outOfCycleNextStandardQeDay` | Optional. Supply the next regular payday only if the employer actually paid regular qualifying earnings to or for the same employee on that day and the earlier payment satisfies [LI 2026/20 s 5](https://www.legislation.gov.au/F2026L00784/asmade/text) (item 2). Omit the date if the regular payment did not occur |
 | `exceptionalCircumstancesDeterminationDay` | Optional. The day the Commissioner made a s 18C(4) determination covering this employer and QE day (item 3) |
 | `earlierContributionLatestDueDay` | Optional. The latest due day of an earlier eligible contribution the employer made and applied for an earlier QE day for this employee (item 4, the ATO's 'bunching rule') |
 
