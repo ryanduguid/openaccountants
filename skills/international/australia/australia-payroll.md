@@ -84,7 +84,7 @@ PAYG withholding is calculated per pay period using ATO tax tables (Schedule 1 -
 | --- | --- |
 | Standard rate | 2% of taxable income |
 | Low-income threshold (single, 2025-26 and 2026-27) | The general threshold is $28,011 and the phase-in limit is $35,013. For a person entitled to the seniors and pensioners tax offset under ITAA 1936 s 160AAAA, use $44,268 and $55,335. |
-| Low-income threshold (family, 2025-26 and 2026-27) | Base threshold $47,238 plus $4,338 for each qualifying child. Above the threshold, calculate the family reduction under s 8. For a person entitled to the offset under ITAA 1936 s 160AAAA, use a $61,623 base plus the same amount per child. |
+| Low-income threshold (family, 2025-26 and 2026-27) | Base threshold $47,238 plus $4,338 for each qualifying child. Use a $61,623 base for a taxpayer entitled to SAPTO under ITAA 1936 s 160AAAA. Check each spouse's entitlement separately under s 8(7). Above the applicable threshold, calculate the family reduction under s 8. |
 
 These are income tax assessment thresholds. For each pay, use the applicable PAYG withholding schedule and the payee's declarations. [Medicare Levy Act 1986 ss 3 and 6–8](https://www.legislation.gov.au/C2004A03351/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html).
 | Medicare Levy Surcharge | 1.0%--1.5% additional for high earners without private hospital cover |
