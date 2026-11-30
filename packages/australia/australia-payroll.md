@@ -13,7 +13,7 @@ description: >
   "Schedule 9", "seniors and pensioners", "underpayment", or any question about
   running payroll in Australia.
   ALWAYS read this skill before processing any Australian payroll work.
-version: 2.12
+version: 2.13
 jurisdiction: AU
 tax_year: 2026
 tax_year_notes: "2026-27"
@@ -24,7 +24,7 @@ tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Australia -- Payroll Skill v2.12
+# Australia -- Payroll Skill v2.13
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -83,8 +83,8 @@ PAYG withholding is calculated per pay period using ATO tax tables (Schedule 1 -
 | Item | Detail |
 | --- | --- |
 | Standard rate | 2% of taxable income |
-| Low-income threshold (single, 2025-26 and 2026-27) | No levy up to $28,011; phase-in limit $35,013. |
-| Low-income threshold (family, 2025-26 and 2026-27) | Base threshold $47,238 plus $4,338 for each qualifying child. Above the threshold, calculate the family reduction under s 8. Families eligible for the seniors and pensioners tax offset use a $61,623 base plus the same amount per child. |
+| Low-income threshold (single, 2025-26 and 2026-27) | The general threshold is $28,011 and the phase-in limit is $35,013. For a person entitled to the seniors and pensioners tax offset under ITAA 1936 s 160AAAA, use $44,268 and $55,335. |
+| Low-income threshold (family, 2025-26 and 2026-27) | Base threshold $47,238 plus $4,338 for each qualifying child. Above the threshold, calculate the family reduction under s 8. For a person entitled to the offset under ITAA 1936 s 160AAAA, use a $61,623 base plus the same amount per child. |
 
 These are income tax assessment thresholds. For each pay, use the applicable PAYG withholding schedule and the payee's declarations. [Medicare Levy Act 1986 ss 3 and 6–8](https://www.legislation.gov.au/C2004A03351/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html).
 | Medicare Levy Surcharge | 1.0%--1.5% additional for high earners without private hospital cover |
