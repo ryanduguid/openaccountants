@@ -96,14 +96,14 @@ class FixedAustralianFactsTest(unittest.TestCase):
     def test_sgc_clean_history_lookback(self) -> None:
         # Superannuation Guarantee (Administration) Regulations 2018 reg 13C(1) and (3),
         # compilation of 1 July 2026.
-        for path, marker in (
-            (AU / "au-super-guarantee.md", "**Redesigned SGC (QE days from 1 July 2026)**"),
-            (AU / "australia-payroll.md", "**SGC redesign components**"),
-        ):
-            with self.subTest(guide=path.name):
-                line = marked_line(self, path, marker)
-                assert_sentence(self, line, r"clean 24-month", r"1 July 2026 to 30 June 2028", r"reg 13C\(3\)")
-                self.assertNotRegex(line, r"clean 2-year")
+        line = marked_line(self, AU / "au-super-guarantee.md", "**Administrative uplift.**")
+        assert_sentence(self, line, r"24-month lookback ends on the QE day")
+        assert_sentence(self, line, r"QE days from 1 July 2026 to 30 June 2028", r"starts on 1 July 2026")
+        self.assertIn("SGAR regs 13C and 13D", line)
+        self.assertNotRegex(line, r"clean 2-year")
+
+        payroll = marked_line(self, AU / "australia-payroll.md", "**SGC redesign components.**")
+        assert_sentence(self, payroll, r"Rule 11", r"\]\(au-super-guarantee\.md\)", r"history")
 
     def test_g15_includes_non_deductible_purchases(self) -> None:
         # ATO, Step 4: calculating purchases using the calculation worksheet, G15.
