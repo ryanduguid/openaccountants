@@ -4,8 +4,8 @@ description: "Source-cited draft: corporate income tax for Zimbabwe (tax year 20
 jurisdiction: ZW
 category: international
 tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+last_updated: 2026-11-28
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -33,8 +33,8 @@ Companies are taxed on Zimbabwe-source income at a standard rate of 25% from 1 J
 - **Withholding tax on tenders and on contracts without a tax clearance** — Zimbabwe withholds where the payee cannot produce a valid **tax clearance certificate (ITF263)**, and the sources consulted do not agree on the rate: one gives **30%** on payments above US$1,000 a year under a contract, another **10%** of the contract value for each payment of $250 or more to a supplier without a clearance. Both may be live rules covering different payers. Until ZIMRA settles it, withhold at the **higher** figure where no ITF263 is produced — an under-deduction is the payer's own liability, an over-deduction is the payee's to reclaim — and ask for the clearance first, which removes the question entirely  _(Income Tax Act (Chapter 23:06), Seventeenth Schedule; ZIMRA REV 5)_
 - **Other heads on ZIMRA's own remittance return** — REV 5, the return a payer files to remit withholding taxes, enumerates fourteen heads. Besides those above it lists **resident shareholders' tax**, **resident tax on interest**, **capital gains withholding tax** on immovable property and on marketable securities separately, **value added withholding tax**, the **automated financial transaction tax**, tax on the exercise of share options granted before 1 February 2009, and the **tobacco levy**. A payment that fits none of the rates in this guide may still fit one of those; check the return before concluding nothing is withheld  _(ZIMRA REV 5 return for the remittance of withholding taxes)_
 - **Double tax treaty relief** — Reduced WHT rates (often 10% or less) under Zimbabwe's DTAs; relief must be claimed, it is not automatic  _(Income Tax Act (Chapter 23:06))_
-- **Annual return filing** — Self-assessment return (ITF12C) due 30 April after year-end (approx — confirm filing date)  _(Income Tax Act (Chapter 23:06))_
-- **Provisional tax (QPDs)** — Quarterly Payment Dates: 25 March (10%), 25 June (25%), 25 September (30%), 20 December (35%) (approx — confirm QPD percentages/dates)  _(Income Tax Act (Chapter 23:06))_
+- **Annual return and payment.** Specified taxpayers ordinarily submit ITF12C within 4 months after year-end, with proof of payment of any self-assessed shortfall. For 2025, ZIMRA extended the 30 April 2026 filing deadline to 30 May 2026. Check notices for the relevant assessment period. [ZIMRA self-assessment instructions](https://www.zimra.co.zw/domestic-taxes/corporate/self-assessment-return-notes) · [ZIMRA Notice 26 of 2026](https://www.zimra.co.zw/public-notices?download=4494%3Apublic-notice-26-of-2026-extension-for-submission-of-income-tax-returns-itf12c-for-tax-year-ended-31-december-2025)
+- **Provisional tax.** For an ordinary calendar year the instalments are 10% by 25 March, 25% by 25 June, 30% by 25 September and 35% by 20 December. Check any different approved accounting period or dated notice. [ZIMRA payment calendar](https://www.zimra.co.zw/domestic-taxes/tax-payment-dates)
 
 <!-- openaccountants-cta-block -->
 
