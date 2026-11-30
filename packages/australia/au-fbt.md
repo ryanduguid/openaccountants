@@ -6,7 +6,7 @@ version: 1.9
 jurisdiction: AU
 tax_year: 2026
 tax_year_notes: "FBT year ending 31 March 2027 (1 April 2026 - 31 March 2027)"
-last_updated: 2026-11-30
+last_updated: 2026-12-01
 review_status: pending_review
 category: international
 tier: 2
@@ -947,7 +947,7 @@ This guide is maintained in the [ryanduguid/openaccountants fork](https://github
 
 The 18 November 2026 source check covers the benefit valuations in Rules 11 and 13 to 17, read in FBTAA compilation 97, the ATO rates page and the employer guide chapters listed in Sources. Examples 8 to 14 recompute stated inputs; they do not establish eligibility, elections, representativeness or market values from client evidence.
 
-Not yet confirmed: The 2 November 2026 source check covers ordinary-employer annual aggregation, GST-creditability classification, rounding and instalment credit only. The 2 oa-check cases of Examples 1 and 7 recompute the stated numeric inputs; they do not establish benefit valuations, GST entitlements or legal eligibility from client evidence. A complete page-level source/read-date audit, the approved 2027 form/software and independent qualified legal review remain outstanding. Other retained dates, source claims and qualifications keep their original scope. If taxable values or contributions contain cents, confirm the approved return/software input precision and reconcile the workpaper before filling whole-dollar fields. These cases use whole-dollar inputs and do not settle that policy; return **Needs Input** if it is unconfirmed.
+The 2 November 2026 source check covers ordinary-employer annual aggregation, GST-creditability classification, rounding and instalment credit only. The 2 oa-check cases of Examples 1 and 7 recompute the stated numeric inputs; they do not establish benefit valuations, GST entitlements or legal eligibility from client evidence. A complete page-level source/read-date audit, the approved 2027 form/software and independent qualified legal review remain outstanding. Other retained dates, source claims and qualifications keep their original scope. If taxable values or contributions contain cents, confirm the approved return/software input precision and reconcile the workpaper before filling whole-dollar fields. These cases use whole-dollar inputs and do not settle that policy; return **Needs Input** if it is unconfirmed.
 
 <!-- openaccountants-cta-block -->
 

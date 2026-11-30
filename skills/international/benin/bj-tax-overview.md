@@ -1,11 +1,11 @@
 ---
 name: bj-tax-overview
-description: "Source-cited draft: tax overview for Benin (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Benin tax overview for 2026 covering ordinary company, business, salary and VAT rules, dates and evidence holds."
 jurisdiction: BJ
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+tax_year: 2026
+last_updated: 2026-11-29
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,50 +13,30 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Benin Tax Overview
 
-## The Benin tax system at a glance
+This guide covers the ordinary 2026 tax rules and returns for periods ending 31 December 2025. Law No. 2025-22 of 8 December 2025 generally applies its income tax measures to that closing period unless a provision specifies otherwise. Law No. 2026-10 of 24 June 2026 revises selected rules, including distributions, gains on securities, platform VAT and tax administration. The Direction Générale des Impôts (DGI) administers tax in West African CFA francs (XOF). [2026 CGI, Legislative history and arts 1, 8 and 49][cgi] · [Finance Law 2026, art 1][lf] · [Rectifying Finance Law 2026, arts 1 and 3–19][lfr]
 
-Benin levies tax under the Code Général des Impôts (CGI), administered by the Direction Générale des Impôts (DGI). The headline taxes are corporate income tax (IS), personal income tax (IRPP), and VAT (TVA).
+## Companies
 
-**On the sources.** Figures citing a CGI article below were read from the
-consolidated code the DGI itself publishes, at
-[impots.finances.gouv.bj](https://www.impots.finances.gouv.bj/code-general-des-impots/).
-That consolidation is the **2021** edition, and Benin amends the CGI by an annual
-Loi de Finances, so an article cited here is the law as consolidated in 2021 and
-a reviewer should confirm it against the Lois de Finances for 2022 onwards, which
-the DGI publishes on the same site. Where a figure is still sourced to a summary
-rather than to an article, it has not been checked against the code and says so.
-Bullets marked "(approx — confirm)" remain unverified.
+Company income tax (IS) generally charges profits of enterprises operated in Benin and profits allocated to Benin by a treaty. A company's registered office or place of effective management determines Beninese residence under article 5. A non-resident's Beninese permanent establishment and certain comparable local sales or activities can bring profit into the charge. The ordinary rate is 30%. Private educational institutions within article 46 and companies with an industrial activity outside extraction use 25%. Check special conventions and relief for mining, petroleum and other specific activities. Generally compare the profit-based result with the minimum calculated on receivable proceeds, including the XOF 250,000 floor. [2026 CGI, arts 3–9 and 46–48][cgi]
 
-An earlier version of this guide cited the tax year to a PDF on `finances.bj`.
-That was the Ministry of Finance's domain — the DGI still gives `cdgi@finances.bj`
-as its own contact address — but it has since been lost, and it now answers with
-an online-casino page rather than the CGI. Citations here point at the DGI's
-current host instead.
+For ordinary calendar-year cases, file the annual result and supporting documents by 30 April following close and pay the balance on filing. The normal instalment dates are 10 March, 10 June, 10 September and 10 December. Confirm the first-instalment adjustment, exceptions and actual filing route. [2026 CGI, arts 8 and 49–53][cgi] · [Company income tax guide](bj-corporate-income-tax.md)
 
-> **The DGI's own site is compromised, and this guide sends you there 39 times.**
-> `www.impots.finances.gouv.bj` is the correct authority and the citations below
-> are correct citations — but the site is serving injected search-engine spam for
-> online casinos ("Melbet Jordan", "Mol Casino", "ronybet", "Tomi Club"), the
-> signature of a compromised WordPress install. The tax content is still there
-> and is what was read for this guide; the spam sits alongside it.
->
-> This is the DGI's to fix and nothing in this repository can fix it. It is
-> flagged because a reader following a government citation should not be
-> surprised by what loads, and because the alternative — citing a summary
-> instead — would be worse.
+## Individuals and employment
 
-- **Tax year** — Calendar year: tax is assessed each year on the previous year's profits, and taxpayers must close their accounts at 31 December, except on transfer or cessation of business during the year  _(Code Général des Impôts (Bénin) 2021, art. 20 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **First accounting period of a new company** — A company formed **before 30 June** must close its first accounting period at 31 December of the same year. One formed **after 30 June** may run its first period to 31 December of the *following* year — an opening period of up to 18 months — and is taxed on the profits of that whole period  _(Code Général des Impôts (Bénin) 2021, art. 20 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Currency** — West African CFA franc (XOF / FCFA)  _(WAEMU (UEMOA) monetary union framework)_
-- **Tax authority** — Direction Générale des Impôts (DGI), Ministère de l'Économie et des Finances  _(Direction Générale des Impôts — https://www.impots.finances.gouv.bj/)_
-- **Residence / taxation basis** — Residents are taxed on worldwide income; non-residents are taxed on Benin-source income. Companies are taxed on a territorial (Benin-source profit) basis. (approx — confirm)  _(Code Général des Impôts (Bénin))_
-- **Top personal income tax (IRPP) rate** — 30 percent **on salary income**; 40 percent on business and professional income (Benin runs two scales. Salaries: 0/10/15/20/30% in monthly slices, topping at 30% above XOF 530,000 a month, art. 142. Industrial, commercial, non-commercial, artisanal and agricultural income: 30/35/40% in annual slices, topping at **40%** above XOF 20,000,000, art. 136. An unqualified "top IRPP rate of 30%" is only half of it)  _(Code Général des Impôts (Bénin) 2021, arts. 136 and 142 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Standard corporate income tax (IS) rate** — 30 percent for legal persons other than industries; 25 percent for industrial companies and for mining companies on profits from working a deposit; 35–45 percent for hydrocarbons under the terms of the petroleum convention  _(Code Général des Impôts (Bénin) 2021, art. 156 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **VAT / GST standard rate** — 18 percent (VAT (Taxe sur la Valeur Ajoutée, TVA) standard rate)  _(Code Général des Impôts (Bénin) 2021, art. 232 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Corporate income tax (IS) annual return deadline** — Before 1 May of the year following the financial year (i.e. by 30 April)  _(Code Général des Impôts (Bénin) 2021, art. 159(1) — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **VAT filing frequency** — Monthly — return due at the latest on the 10th of each month for the preceding month, showing taxable and non-taxable turnover, gross tax, deductions claimed and the tax due or credit  _(Code Général des Impôts (Bénin) 2021, art. 252 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Payroll tax (IRPP) remittance** — Employer withholds IRPP monthly and remits within the first ten days of the following month; the withholding is final (libératoire) under art. 181(3)  _(Code Général des Impôts (Bénin) 2021, arts. 181–182 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Regional tax framework** — Benin is a member of WAEMU/UEMOA and ECOWAS, which set common directives for VAT and excise (droits d'accise)  _(WAEMU (UEMOA) tax directives)_
+Identify the income category before calculating. Salary tax (ITS) uses monthly marginal rates of 0%, 10%, 15%, 19% and 30%, with the top rate above XOF 500,000. Salary domicile tests include a permanent home, centre of vital interests and, where the fallback applies, at least 183 days in 12 months. Tax on foreign-paid salary may require monthly self-declaration. Employers normally remit salary withholding by the 10th of the next month. [2026 CGI, arts 119–129][cgi]
+
+Ordinary individual business and professional profits use IBA at 30%, subject to the minimum and exceptions. Article 14 of the Finance Law reduces the ordinary statutory IBA floor to XOF 250,000 for the period governed by that measure. Eligible small businesses can fall within the TPS turnover regime instead. Investments, property and capital transactions have separate tests. [2026 CGI, arts 54–67, 68–118 and 178–185][cgi] · [Finance Law 2026, arts 1 and 14][lf] · [Individual income guide](bj-income-tax.md) · [Payroll guide](bj-payroll-social.md)
+
+## VAT and imports
+
+VAT (TVA) is ordinarily 18%. A ministerial order uses a XOF 50 million turnover threshold. Check taxable versus exempt operations, voluntary registration, the exact threshold edge and the transition rules for a turnover change. Monthly filers ordinarily declare by the 10th for the preceding month and pay with the return. Imports follow separate customs procedures. The June amending law adds place-of-tax rules for specified platform services, commissions and real estate services. [2026 CGI, arts 224–241 and 258–262][cgi] · [DGI turnover guidance][threshold] · [Rectifying Finance Law 2026, art 14][lfr] · [VAT and imports guide](bj-vat-gst.md)
+
+Confirm taxpayer-specific extensions, residence and treaty facts, industry treatment, the threshold boundary and the June law's application to actual dates. Use the [DGI filing services](https://e-services.impots.bj/) and [financial statement service](https://ebilan.impots.bj/) to check the route. Specialist topics and local accountant review remain open.
+
+[cgi]: https://apisiteweb.impots.bj/media/6adcbd46ab83b_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+[lf]: https://budgetbenin.bj/storage/2025/12/Loi-des-finances-2026.pdf
+[lfr]: https://apisiteweb.impots.bj/media/6adcb8249c4ab_B%C3%A9nin-Loi%20de%20finances%20rectificative%202026.pdf
+[threshold]: https://rescrits.impots.bj/questionreponse.php?categorie=Taxe+Professionnelle+Synthetique+%28TPS%29&nature=IMPOTS+SUR+LE+REVENU&rescrit=Crite%CC%80res+de+reclassement+des+entreprises+de+la+TPS
 
 <!-- openaccountants-cta-block -->
 

@@ -4,7 +4,7 @@ description: Use this skill whenever asked to assemble, finalize, or package an 
 jurisdiction: IE
 category: orchestrator
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-12-01
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -53,7 +53,7 @@ The output is a reviewer-ready package: line-by-line working paper, cross-skill 
 | Currency | EUR (€) |
 | Tax year — individuals | Calendar year (1 January – 31 December) |
 | Tax year — companies | Accounting period as defined by the company (max 12 months) |
-| Current tax year | 2025 (Form 11 filing window 1 January – 31 October 2026; ROS pay & file extended date mid-November 2026, announced by Revenue) |
+| Tax year covered | 2025. The ordinary Form 11 deadline was 31 October 2026, extended to 18 November 2026 for taxpayers who both paid and filed through ROS. [Revenue eBrief 034/26][ros-pay-and-file-2026] |
 | Individual self-assessment return | Form 11 / Form 11S (short form for simpler cases) |
 | PAYE return (non-chargeable persons) | Form 12 (via myAccount) |
 | Corporate return | CT1 |
@@ -76,7 +76,7 @@ The assembly skill does not recompute anything. It expects structured outputs fr
 | Upstream skill | Output consumed | Where it lands on the return |
 | --- | --- | --- |
 | `ie-income-tax-form11` | Schedule D Case I/II trading profit; case III foreign income; case IV miscellaneous; case V rental; standard rate cut-off point; tax credits | Form 11 Panel Self-Employed Income; Panel PAYE/BIK; Panel Foreign Income; Panel Rental |
-| `ie-preliminary-tax` | Preliminary tax 2026 (100% prior-year / 90% current-year / 105% pre-preceding safe harbours under s959AN TCA 1997) | Form 11 Preliminary Tax Panel; payment instruction by 31 October 2026 |
+| `ie-preliminary-tax` | Preliminary tax 2026 (100% prior-year / 90% current-year / 105% pre-preceding safe harbours under s959AN TCA 1997) | Form 11 Preliminary Tax Panel. Use the applicable deadline in section 6.2. |
 | `ie-prsi-class-s` | PRSI Class S liability at 4.1% (rising to 4.2% from 1 October 2025) on relevant income; minimum €650 (2025) annual payment | Form 11 PRSI Panel |
 | `ie-usc` | Universal Social Charge bands and rates; surcharge on non-PAYE income > €100,000 (3% additional USC under s531AN TCA 1997) | Form 11 USC Panel |
 | `ireland-vat-return` | If VAT-registered: bi-monthly VAT3 history; RTD; cross-check turnover | Cross-check; nothing flows to Form 11 directly |
@@ -260,7 +260,7 @@ The working paper is built around the ROS Form 11 panel structure. Form 11S (sho
 | CGT computation | Disposal-by-disposal | If chargeable gains |
 | Foreign income & DTR | Foreign source detail | If non-Irish income |
 | EII / SCI / FII relief claim | Investment relief panels | If subscriptions made |
-| Pension contributions panel | Age-related percentage cap (15% < 30 to 40% ≥ 60), €115,000 earnings cap | If pension paid for the year (deadline 31 Oct / mid-Nov for current-year relief) |
+| Pension contributions panel | Age-related percentage cap (15% < 30 to 40% ≥ 60), €115,000 earnings cap | For eligible contributions with the election for 2025 relief. See section 10.2. |
 
 ### 4.3 PAYE-vs-chargeable-person decision
 
@@ -328,8 +328,8 @@ Under Revenue's electronic-filing mandate, payments are settled via the Revenue 
 
 | Payment | Due date | Reference |
 | --- | --- | --- |
-| 2025 balance of income tax / USC / PRSI | **31 October 2026** paper / **mid-November 2026** via ROS pay & file (extended date announced each year — TBC; verify on revenue.ie before filing) | s959AN TCA 1997 |
-| 2026 preliminary tax (income tax / USC / PRSI) | **31 October 2026** / mid-November 2026 via ROS | s959AN TCA 1997 |
+| 2025 balance of income tax / USC / PRSI | 31 October 2026, or 18 November 2026 if both the return and payment went through ROS | s959AN TCA 1997 · [Revenue eBrief 034/26][ros-pay-and-file-2026] |
+| 2026 preliminary tax (income tax / USC / PRSI) | 31 October 2026, or 18 November 2026 if both the return and payment went through ROS | s959AN TCA 1997 · [Revenue eBrief 034/26][ros-pay-and-file-2026] |
 | 2025 CGT — December disposals | **31 January 2026** | s959AN |
 | 2025 CGT — January–November disposals | Paid by **15 December 2025** as "initial period" CGT | s959AN |
 
@@ -396,14 +396,14 @@ Under Revenue's electronic-filing mandate, payments are settled via the Revenue 
 
 **Deadlines table**
 
-| Filer | Form | Paper deadline | ROS pay & file extended date (TBC for 2026) |
+| Filer | Form | Ordinary filing deadline | Electronic filing and payment |
 | --- | --- | --- | --- |
-| Individual (chargeable person) | Form 11 / 11S | **31 October 2026** | Mid-November 2026 (Revenue announces each year — TBC; verify on revenue.ie) |
+| Individual (chargeable person), 2025 return | Form 11 / 11S | 31 October 2026 | 18 November 2026 for Form 11 with both filing and payment through ROS. [Revenue eBrief 034/26][ros-pay-and-file-2026] |
 | Individual (PAYE non-chargeable) | Form 12 / Statement of Liability | No statutory deadline but 4-year window for refund claims | n/a |
 | Company | CT1 | **9 months after period-end**, no later than **23rd of 9th month** | Same — ROS-only filing |
 | VAT-registered trader | VAT3 (bi-monthly) | 19th of month following period | 23rd of month following |
 | VAT-registered trader | RTD (annual) | With final VAT3 of year | Same |
-| Capital gains | CG1 (or Form 11 CGT panel) | 31 October following year | Mid-Nov via ROS |
+| Capital gains | CG1 (or Form 11 CGT panel) | 31 October following year | Use the deadline for the applicable return. [Revenue CGT filing guidance][cgt-filing] |
 | Capital acquisitions | IT38 | 31 October following valuation date | Mid-Nov via ROS |
 
 ### 7.5 Late filing surcharge (s1084 TCA 1997)
@@ -434,7 +434,7 @@ The reviewer brief is a single markdown file the credentialed reviewer (CAI / AC
 - Preliminary tax 2026 (individuals) / current-period preliminary CT (companies): €X
 - Total credits: €X
 - Balance due / refund: €X
-- Filing deadline: [31 October 2026 / 23 [Month] 2026 / mid-November 2026 via ROS]
+- Filing deadline: [Use the applicable date in the deadlines table in section 7]
 
 ## Income Tax / Corporation Tax Computation
 [From ie-income-tax-form11 or ie-corporation-tax]
@@ -494,7 +494,7 @@ The reviewer brief is a single markdown file the credentialed reviewer (CAI / AC
 - Items requiring CAI / ACCA-IE / CTA judgement
 - Mixed-use expenses; client entertainment (non-deductible — s840A)
 - Related-party transactions (transfer pricing per s835D-G if in scope)
-- Pension contributions on / before 31 October for current-year relief
+- Check the contribution and election dates for relief in the earlier tax year under section 10.2
 - R&D claim documentation (35% credit and €87,500 first-instalment threshold for periods with a specified return date on or after 23 September 2027; see Section 10.4)
 - EII / SCI subscription certificates (Form RICT)
 - Close company surcharge exposure
@@ -525,14 +525,17 @@ The reviewer brief is a single markdown file the credentialed reviewer (CAI / AC
 
 ## Immediate (before pay & file deadline)
 
-### For individuals (Form 11) — deadline 31 October 2026 paper / mid-November 2026 ROS (TBC):
+### For individuals filing the 2025 Form 11
+
+The ordinary 2026 deadline was 31 October. Taxpayers who both paid and filed through ROS had until 18 November 2026. [Revenue eBrief 034/26][ros-pay-and-file-2026]
+
 1. Confirm ROS Digital Certificate is current (renew every 2 years)
 2. Confirm bank mandate is in place for SDD / EFT
 3. Review the working paper against your records — especially trading account, capital allowances, pension
-4. **By 31 October 2026:** Make any current-year pension contribution to obtain 2025 relief (s787 TCA 1997 deadline tied to pay & file)
-5. **By 31 October 2026 / mid-Nov 2026:** Pay 2025 balance + 2026 preliminary tax via ROS
+4. Check whether the pension contribution and election qualify for 2025 relief under section 10.2.
+5. Pay the 2025 balance and 2026 preliminary tax by the applicable date in section 6.2.
 6. Submit Form 11 via ROS → save Notice of Acknowledgement (Receipt Number)
-7. If filing CG1 separately for CGT, do so by the same date
+7. Apply the separate CGT filing deadline if using Form CG1. [Revenue CGT filing guidance][cgt-filing]
 8. If filing IT38 (CAT), do so by 31 October following valuation date
 
 ### For companies (CT1) — deadline 23rd of 9th month after year-end:
@@ -589,11 +592,11 @@ The capstone produces a forward-looking section so the taxpayer arrives at next 
 
 ### 10.1 Preliminary tax for 2026 (individuals)
 
-- **Preliminary tax rules** — Computed in the upstream skill (`ie-preliminary-tax`). Rule: - **Default: 100% of 2025 liability** paid by 31 October 2026 (mid-Nov via ROS) - **90% of 2026 estimated liability** — useful if 2026 income lower; risky if estimate too low (interest under s1080 if shortfall) - **105% of 2024 ("pre-preceding") liability** — only available if paid monthly by SEPA Direct Debit; set up RDI mandate in ROS by January  _(s1080 TCA 1997)_
+- **Preliminary tax rules** — Computed in the upstream skill (`ie-preliminary-tax`). Rule: - **Default: 100% of 2025 liability** paid by the applicable date in section 6.2 - **90% of 2026 estimated liability** — useful if 2026 income lower; risky if estimate too low (interest under s1080 if shortfall) - **105% of 2024 ("pre-preceding") liability** — only available if paid monthly by SEPA Direct Debit; set up RDI mandate in ROS by January  _(s1080 TCA 1997)_
 
 ### 10.2 Pension contributions
 
-- **Pension contribution rules** — - Pay before **31 October 2026** (paper) / mid-November 2026 (ROS pay & file) to claim 2025-year relief - Age-related % cap: <30: 15%; 30-39: 20%; 40-49: 25%; 50-54: 30%; 55-59: 35%; 60+: 40% — applied to net relevant earnings - Earnings cap: **€115,000** for relief purposes (s790A TCA 1997; verify current Finance Act for any change) - Standard Fund Threshold (€2m, with phased increase to €2.8m from 2026-2029 per Finance Act 2024 — TBC; verify current published schedule)  _(s790A TCA 1997)_
+- **Pension contribution rules** — - For an eligible election for 2025 relief, make the contribution and election by 31 October 2026 or the applicable online extension. Use 18 November 2026 for taxpayers who qualified for the 2025 Form 11 ROS extension. [Revenue Pensions Manual, Appendix III][pension-election] · [Revenue eBrief 034/26][ros-pay-and-file-2026] - Age-related % cap: <30: 15%; 30-39: 20%; 40-49: 25%; 50-54: 30%; 55-59: 35%; 60+: 40% — applied to net relevant earnings - Earnings cap: **€115,000** for relief purposes (s790A TCA 1997; verify current Finance Act for any change) - Standard Fund Threshold (€2m, with phased increase to €2.8m from 2026-2029 per Finance Act 2024 — TBC; verify current published schedule)  _(s790A TCA 1997)_
 
 ### 10.3 VAT planning
 
@@ -663,8 +666,8 @@ The capstone produces a forward-looking section so the taxpayer arrives at next 
 - **Check IE-ASM-6** — PMOD monthly P30 returns reconcile to annual Employment Detail Summary per employee.
 - **Check IE-ASM-7** — For corporates: close company status confirmed; s440 / s441 surcharges considered.  _(s440 / s441 TCA 1997)_
 - **Check IE-ASM-8** — For corporates: R&D claim (if any) has narrative + financial schedule referenced.
-- **Check IE-ASM-9** — Pension contributions claimed: certificates / scheme references attached; deadline 31 Oct (paper) / mid-Nov (ROS) for current-year relief noted.
-- **Check IE-ASM-10** — Filing deadline (31 October 2026 individuals / 23rd of 9th month after period-end for companies) explicitly stated in the action list with the correct date.
+- **Check IE-ASM-9** — Pension contributions claimed: certificates / scheme references attached; applicable contribution and election dates under section 10.2 noted.
+- **Check IE-ASM-10** — The action list states the applicable filing deadline in the section 7 table.
 - **Check IE-ASM-11** — Record retention period (6 years per s886 TCA 1997) is stated.  _(s886 TCA 1997)_
 - **Check IE-ASM-12** — Reviewer brief contains legislation citations (TCA 1997, VATCA 2010, CATCA 2003, Finance Acts) for every position taken.
 - **Check IE-ASM-13** — ROS Notice of Acknowledgement (Receipt Number) retention is included in the action list.
@@ -694,7 +697,7 @@ If execution runs out of context mid-build, complete the computation work first 
 5. SARP, FED, remittance basis, and split-year residency are out of scope (Section 12).
 6. Pillar Two QDMTT / IIR / UTPR detailed computation is out of scope (Section 12, R-IE-ASM-7).
 7. Stamp duty, customs, VRT, LPT, DWT reclaim, MAP/APA all out of scope.
-8. Some Finance Act 2024 / Finance Act 2025 figures (Standard Fund Threshold schedule, ROS pay & file extended date) are marked TBC — confirm against the latest published Finance Act and Revenue eBrief at filing time.
+8. Confirm the Standard Fund Threshold schedule against the applicable Finance Act at filing time. Use Revenue's announcement for the ROS deadline for each later filing cycle.
 9. CRO annual return (Form B1) is referenced but is a CRO filing, not a Revenue filing — handled separately.
 
 ### Change log
@@ -741,6 +744,10 @@ If execution runs out of context mid-build, complete the computation work first 
 ## Section 2 — Required inputs from upstream skills
 
 0. **Invoke ie-income-tax-form11** — Consume Schedule D Case I/II/III/IV/V income, standard rate cut-off, tax credits
+
+[ros-pay-and-file-2026]: https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0342026.aspx
+[pension-election]: https://www.revenue.ie/en/tax-professionals/tdm/pensions/d-appendix3.pdf#page=2
+[cgt-filing]: https://www.revenue.ie/en/gains-gifts-and-inheritance/transfering-an-asset/when-and-how-do-you-pay-and-file-cgt.aspx
 
 <!-- openaccountants-cta-block -->
 

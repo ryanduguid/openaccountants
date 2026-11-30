@@ -1,11 +1,11 @@
 ---
 name: bj-corporate-income-tax
-description: "Source-cited draft: corporate income tax for Benin (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Benin corporate income tax in 2026, including taxable presence, rates, the minimum, annual returns and instalments."
 jurisdiction: BJ
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+tax_year: 2026
+last_updated: 2026-11-29
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,27 +13,30 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Benin Corporate Income Tax
 
-## Corporate income tax (Impôt sur les Sociétés)
+## Scope and rates
 
-- **Standard IS rate** — 30% (art. 156 charges 30% on "les personnes morales autres que les industries" — i.e. 30% is the residual rate, not a rate that applies to industrial companies)  _(Code Général des Impôts (Bénin) 2021, art. 156 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Reduced IS rate — industrial / manufacturing / mining companies** — 25% (industrial companies; and mining companies on profits arising exclusively from working a mineral deposit)  _(Code Général des Impôts (Bénin) 2021, art. 156 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Hydrocarbon (oil & gas) sector IS rate** — Between 35% and 45% depending on contractual clauses (research, working, production and sale of natural hydrocarbons, including incidental transport in Benin. Where the petroleum title convention sets its own assessment and collection rules, the Code applies only so far as the convention leaves it unmodified)  _(Code Général des Impôts (Bénin) 2021, art. 156, 2° — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Minimum tax (Impôt Minimum) rate** — 0.75% of receipts (produits encaissables) for industrial companies; **1%** for mining companies and for all legal persons other than industries (**AUDIT FLASH POINT** — the 0.75% rate is often quoted as if it were the single minimum-tax rate. It is the industrial rate. A non-industrial company applying 0.75% underpays by a quarter of the charge)  _(Code Général des Impôts (Bénin) 2021, art. 156, 1° — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Minimum tax floor** — Not less than XOF 250,000 (art. 156 states the XOF 250,000 floor for the general minimum and again for the service-station minimum, and art. 137 sets the same floor for individuals' business income)  _(Code Général des Impôts (Bénin) 2021, art. 156, 1° and 3° — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Minimum tax — service stations** — Notwithstanding the general minimum, a single rate of XOF 0.60 per litre of petroleum product sold, again subject to the XOF 250,000 floor. The same treatment applies to non-importing distributors supplying from approved importers at regulated prices  _(Code Général des Impôts (Bénin) 2021, art. 156, 3° — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **New-company IS reduction** — IS on newly and regularly incorporated companies is reduced by 25% in the first year of activity, 25% in the second and 50% in the third  _(Code Général des Impôts (Bénin) 2021, art. 156 bis — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Rounding** — Any fraction of taxable profit below XOF 1,000 is disregarded in computing the tax  _(Code Général des Impôts (Bénin) 2021, art. 156 — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Tax base** — Net accounting profit (per SYSCOHADA accounts) adjusted for tax add-backs and deductions  _(Code Général des Impôts (Bénin) — détermination du bénéfice imposable)_
-- **Territorial basis** — IS applies to profits realised in Benin (territoriality); foreign-branch profits generally outside scope (approx — confirm)  _(Code Général des Impôts (Bénin) — territorialité de l'IS)_
-- **WHT on dividends (standard)** — 15% (10% for regularly distributed dividends)  _(Code Général des Impôts (Bénin) — IRCM / retenue sur dividendes (https://www.lloydsbanktrade.com/en/market-potential/benin/taxes))_
-- **WHT on dividends — WAEMU-listed company** — 7% for dividends distributed by companies listed on an approved WAEMU stock exchange  _(Code Général des Impôts (Bénin) — IRCM (https://orbitax.com/taxhub/withholdingtaxrates/TG/BJ/Togo/Benin))_
-- **WHT on interest** — 15% (approx — some guides cite 10% to non-residents; confirm)  _(Code Général des Impôts (Bénin) — IRCM / retenue sur intérêts (https://www.lloydsbanktrade.com/en/market-potential/benin/taxes))_
-- **WHT on royalties (paid abroad)** — 10% to foreign individuals; 12% to foreign companies  _(Code Général des Impôts (Bénin) — retenue sur redevances (https://www.lloydsbanktrade.com/en/market-potential/benin/taxes))_
-- **Treaty relief** — Benin's double tax treaties (incl. WAEMU/UEMOA multilateral convention) may reduce WHT rates on dividends, interest and royalties  _(Conventions fiscales / WAEMU multilateral tax convention (https://orbitax.com/taxhub/countrychapters/BJ/Benin/f422ca9b24bb422f820ed2741b8b2b00/Withholding-Taxes-594))_
-- **IS annual return deadline** — Before 1 May of each year (i.e. by 30 April), declaring the profit of the preceding year or accounting period, filed with the tax inspector for the place of the registered office or principal establishment in Benin  _(Code Général des Impôts (Bénin) 2021, art. 159(1) — https://www.impots.finances.gouv.bj/code-general-des-impots/)_
-- **Advance payments (acomptes)** — IS is paid by advance installments (acomptes) during the year, with the balance settled on filing (approx — confirm number/dates of installments)  _(Code Général des Impôts (Bénin) — acomptes IS)_
+For ordinary 2026 administration, with 2025 calendar-year results ordinarily filed in 2026, company income tax (IS) applies to the legal persons in article 3 subject to exemptions in article 4. Articles 5–6 cover profits of enterprises operated in Benin and treaty allocations. Check the local registered office or place of effective management. A non-resident can be taxable through a permanent establishment, including specified comparable local sales or activities under article 5(3). Adjust accounting results under the statutory profit rules. [2026 CGI, arts 2–9 and 10–45][cgi] · [Finance Law 2026, art 1][lf]
 
-Companies in Benin pay the Impôt sur les Sociétés (IS) on net taxable profit. A minimum tax (Impôt Minimum, IM/IMF) applies where the IS computed on profit is low. Withholding taxes apply to dividends, interest, and royalties.
+The ordinary rate is 30% of taxable profits. Qualifying private education and industrial activities outside extraction use 25%. Mining or petroleum conventions set the rate for eligible companies, subject to the statutory floor in article 46(2). Check accounting adjustments, exemptions, sector classification and the terms of the actual convention. [2026 CGI, arts 46 and 146–147][cgi]
+
+Compare the profit-based tax against the statutory minimum. Article 47 generally applies 1% of receivable proceeds, 3% for construction and public works and 10% for qualifying property-rich companies, with an XOF 250,000 floor. Receivable proceeds include cash and potential monetary flows, with the statutory exclusions. Station operators and specified used-vehicle trade have separate rules. Include the applicable XOF 4,000 broadcasting levy with the March instalment. [2026 CGI, arts 47 and 101][cgi]
+
+For example, an ordinary company with XOF 20 million of qualifying receivable proceeds and taxable profit of XOF 500,000 has XOF 150,000 of profit-based tax and a XOF 200,000 percentage minimum. The statutory floor gives XOF 250,000 before the broadcasting levy, instalments or credits. This example assumes the ordinary rate and applies no special relief. [2026 CGI, arts 46–47][cgi]
+
+## Period, filing and payment
+
+The ordinary close is 31 December. Education can use the separate 31 August provision subject to its implementing rules. A business formed after 30 June may request a first close of 31 December of the following year by applying by the following 31 January. This has a separate minimum-tax rule for the opening calendar period. Check any cessation or transfer and the 2026 rectifying law's prior notice rule. [2026 CGI, arts 8 and 53][cgi] · [Rectifying Finance Law 2026, art 9][lfr]
+
+The usual annual declaration is due 30 April, together with the applicable financial statements and supporting documents. Pay the balance on filing. Ordinary instalments are due by 10 March, 10 June, 10 September and 10 December, each usually one-quarter of prior-year tax. If the prior-year return is still outstanding for March, use the year before it provisionally and adjust with the June instalment. Check any permitted reduction or overpayment credit. [2026 CGI, arts 49–52][cgi] · [DGI ruling on filing by an exempt company][exempt]
+
+## Related taxes and relief
+
+Eligible new businesses may qualify for a 25%, 25% and 50% reduction over their first 3 periods, subject to the exclusions in article 146. The rectifying law also changes company distributions and certain withholding deadlines. Confirm the effective dates and calculation separately for retained profits, deemed distributions, source, treaties and non-resident payments. Use the [tax overview](bj-tax-overview.md) for the broader system. [2026 CGI, arts 68–98, 141–147][cgi] · [Rectifying Finance Law 2026, arts 1 and 3–7][lfr]
+
+[cgi]: https://apisiteweb.impots.bj/media/6adcbd46ab83b_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+[lf]: https://budgetbenin.bj/storage/2025/12/Loi-des-finances-2026.pdf
+[lfr]: https://apisiteweb.impots.bj/media/6adcb8249c4ab_B%C3%A9nin-Loi%20de%20finances%20rectificative%202026.pdf
+[exempt]: https://rescrits.impots.bj/questionreponse.php?categorie=OBLIGATIONS+DES+CONTRIBUABLES&nature=OBLIGATIONS+DES+CONTRIBUABLES&rescrit=Obligations+d%C3%A9claratives+d%E2%80%99une+soci%C3%A9t%C3%A9+exon%C3%A9r%C3%A9e+d%E2%80%99imp%C3%B4ts+sur+les+soci%C3%A9t%C3%A9s
 
 <!-- openaccountants-cta-block -->
 
