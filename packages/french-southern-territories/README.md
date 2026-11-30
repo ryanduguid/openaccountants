@@ -7,6 +7,7 @@
 
 1. `intake.md`
 2. `tf-kerguelen-crozet-fishing-duty-reference.md`
+3. `tf-tax-overview.md`
 
 ## Shared files this package needs
 

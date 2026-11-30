@@ -2495,6 +2495,7 @@
    "files": [
     "intake.md",
     "tf-kerguelen-crozet-fishing-duty-reference.md",
+    "tf-tax-overview.md",
     "README.md"
    ],
    "shared": [
@@ -3201,6 +3202,7 @@
    "name": "Ivory Coast",
    "files": [
     "intake.md",
+    "ci-tax-overview.md",
     "ivory-coast-income-tax.md",
     "ivory-coast-payroll.md",
     "ivory-coast-social-contributions.md",

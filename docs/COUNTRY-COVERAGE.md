@@ -59,7 +59,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | CF | Central African Republic | 6 | 0 |
 | CG | Congo | 6 | 0 |
 | CH | Switzerland | 10 | 0 |
-| CI | Côte d’Ivoire | 4 | 0 |
+| CI | Côte d’Ivoire | 5 | 0 |
 | CK | Cook Islands | 5 | 0 |
 | CL | Chile | 7 | 0 |
 | CM | Cameroon | 5 | 0 |
@@ -230,7 +230,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | SZ | Eswatini | 6 | 0 |
 | TC | Turks and Caicos Islands | 13 | 0 |
 | TD | Chad | 6 | 0 |
-| TF | French Southern Territories | 1 | 0 |
+| TF | French Southern Territories | 2 | 0 |
 | TG | Togo | 6 | 0 |
 | TH | Thailand | 8 | 0 |
 | TJ | Tajikistan | 7 | 0 |
