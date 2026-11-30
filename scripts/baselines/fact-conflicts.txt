@@ -121,6 +121,5 @@ skills/international/uruguay::employee fonasa
 skills/international/uruguay::fonasa
 skills/international/uzbekistan::turnover tax
 skills/international/venezuela::paro forzoso
-skills/international/zimbabwe::standard corporate income tax
 skills/us-states/mi::detroit
 skills/us-states/pa::resident
