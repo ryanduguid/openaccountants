@@ -1,24 +1,24 @@
 ---
 name: au-medicare-levy
 description: Use this skill whenever asked about the Australian Medicare Levy, Medicare Levy Surcharge (MLS), low-income reduction thresholds, family thresholds, surcharge tiers, private health insurance (PHI) rebate interaction, or Medicare levy exemptions. Trigger on phrases like "Medicare levy", "Medicare surcharge", "MLS", "do I pay Medicare levy", "low income Medicare", "Medicare levy reduction", "Medicare levy exemption", "private health insurance rebate", "PHI rebate", "M1", "M2", or any question about Medicare-related levies on an Australian tax return. ALWAYS read this skill before touching any Medicare levy work.
-version: 2.7
+version: 2.8
 jurisdiction: AU
 tax_year: 2026
 tax_year_notes: "2025-26 and 2026-27 low-income thresholds; MLS and PHI tiers by year"
-last_updated: 2026-11-21
+last_updated: 2026-11-30
 review_status: pending_review
 category: international
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# AU Medicare Levy v2.7
+# AU Medicare Levy v2.8
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
 ## Scope
 
-### Australia Medicare Levy and Medicare Levy Surcharge Skill v2.7
+### Australia Medicare Levy and Medicare Levy Surcharge Skill v2.8
 
 ## Ask the client first
 
@@ -203,9 +203,9 @@ This is the deterministic pre-classifier for bank statement entries related to M
 
 - **Who can use the family route** — A person who was married (including de facto) on the last day of the income year, is entitled to the invalid or invalid carer tax offset for their child (Subdiv 61-A), or is entitled to a notional tax offset under Subdiv 961-B. The ATO's list refers to sole care of a dependent child, and also to a spouse who died during the year with no new spouse by year end. A sole parent's threshold rises for a child only if family tax benefit was payable to them for that child.  _([Medicare Levy Act 1986 s 8(1), (2), (6)](https://www.legislation.gov.au/C2004A03351/latest/text); [ATO, Family income](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income); [ATO, M1 2026](https://www.ato.gov.au/forms-and-instructions/individual-tax-return-2026-instructions/medicare-levy-questions-m1-m2-individual-tax-return-2026/m1-medicare-levy-reduction-or-exemption-2026))_
 - **Family threshold formula** — Family threshold = $47,238 + ($4,338 x number_of_dependent_children)  _(Medicare Levy Act 1986 s 8)_
-- **SAPTO family threshold formula** — For SAPTO-entitled families: Family threshold = $61,623 + ($4,338 x number_of_dependent_children). If SAPTO entitlement reduces to nil before the upper limit, use the non-SAPTO thresholds. Being eligible for SAPTO without receiving the offset does not give the higher thresholds.  _(Medicare Levy Act 1986 s 8(7); [ATO, Family income](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income))_
+- **SAPTO family threshold formula** — For each taxpayer entitled to SAPTO for the income year, use $61,623 + ($4,338 x number_of_dependent_children). Determine each spouse's threshold from their own entitlement. Use the general threshold for a taxpayer without the offset.  _(Medicare Levy Act 1986 s 8(7); [ATO, Family income](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income))_
 - **Family upper figures and the calculation**: The ATO publishes $59,047 plus $5,423 per dependent child, or $77,028 plus $5,423 when SAPTO entitled. These are guide figures. For a calculation, use the section 8(2) formula below with the unrounded family threshold. The reduction reaches zero at exactly 1.25 times that threshold; adding separately rounded upper figures can change the cut-off, especially with multiple children. Once the reduction is nil, each person's levy is the amount under ss 6 and 7. _([Medicare Levy Act 1986 s 8](https://www.legislation.gov.au/C2026C00295/latest/text); [ATO, Family income](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income))_
-- **Family threshold effect** — Family income at or below the family threshold: no Medicare levy payable by either spouse (s 8(1)). Family income above the family threshold: apply the family reduction below.  _([Medicare Levy Act 1986 s 8](https://www.legislation.gov.au/C2004A03351/latest/text))_
+- **Family threshold effect** — A qualifying taxpayer pays no levy under s 8(1) if family income is at or below their applicable threshold. If family income exceeds that threshold, apply the family reduction below.  _([Medicare Levy Act 1986 s 8](https://www.legislation.gov.au/C2004A03351/latest/text))_
 - **Family reduction formula** — Family reduction = (2% x family threshold) - 0.08 x (family income - family threshold), and nil if the result is not positive. It reaches nil at exactly 1.25 times the family threshold. Do not use separately rounded ATO upper figures to replace this formula. Subtract it from the levy otherwise payable under ss 6 and 7, so work out any single low-income shade-in first.  _([Medicare Levy Act 1986 s 8(2)](https://www.legislation.gov.au/C2004A03351/latest/text))_
 - **Sharing between spouses** — If the spouse would also be liable for levy apart from ss 8 and 9, the person's reduction is the family reduction x (own taxable income / family income). If the spouse would not be liable, the person takes the whole reduction. Where a person's reduction exceeds their levy, the excess reduces the spouse's levy.  _([Medicare Levy Act 1986 s 8(3), (4)](https://www.legislation.gov.au/C2004A03351/latest/text))_
 - **The ATO's individual income condition** — The ATO's family income page lists individual taxable income above $35,013 ($55,335 with SAPTO) as an eligibility condition. Section 8 has no such condition, and the same page's example gives a person with $49,700 and SAPTO a family reduction. Compute under s 8, and flag any case below those amounts for the reviewer. The ATO works out the reduction from the spouse details and the number of dependent children at M1 Y.  _([ATO, Family income](https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-family-income); [ATO, M1 2026](https://www.ato.gov.au/forms-and-instructions/individual-tax-return-2026-instructions/medicare-levy-questions-m1-m2-individual-tax-return-2026/m1-medicare-levy-reduction-or-exemption-2026))_
@@ -298,6 +298,26 @@ Resolution: Family reduction = $944.76 - 0.08 x ($58,000 - $47,238) = $944.76 - 
 
 Situation: 2025-26. The ATO's Ashton example: taxable income $49,700, spouse $21,700, no dependent children, SAPTO entitled. Family income is $71,400.
 Resolution: Family reduction = (2% x $61,623) - 0.08 x ($71,400 - $61,623) = $1,232.46 - $782.16 = $450.30. The s 7 levy is ($49,700 - $44,268) x 10% = $543.20. The spouse has no levy, so the whole reduction applies: $543.20 - $450.30 = $92.90, the ATO's result.
+
+#### EC6D -- SAPTO entitlement differs between spouses (Tier 2)
+
+In 2026-27, spouses have taxable incomes of $40,000 and $15,000, no dependent children and no exemptions. Only the lower-income spouse is entitled to SAPTO. Family income is $55,000. The lower-income spouse has no levy under s 7 and is also below their $61,623 family threshold. The other spouse uses $47,238. Their s 8 reduction is $323.80 and their levy is $476.20. [Medicare Levy Act 1986 ss 7 and 8](https://www.legislation.gov.au/C2004A03351/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html)
+
+```oa-check
+name: AU Medicare levy when only the lower-income spouse has SAPTO
+inputs:
+  higher_income: 40000
+  lower_income: 15000
+  general_family_threshold: 47238
+steps:
+  - family_income: higher_income + lower_income
+  - family_reduction: pct(general_family_threshold, 2) - pct(family_income - general_family_threshold, 8)
+  - levy: pct(higher_income, 2) - family_reduction
+expected:
+  family_income: 55000
+  family_reduction: 323.8
+  levy: 476.2
+```
 
 #### EC7 -- MLS with private hospital cover held for part of year (Tier 2)
 

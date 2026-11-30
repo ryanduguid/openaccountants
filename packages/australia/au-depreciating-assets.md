@@ -14,8 +14,8 @@ category: international
 tax_year: 2026
 tax_year_notes: "2026-27 (law and car limits read 18 November 2026; car limits from 2020-21 kept for cars first used in those years)"
 tier: 2
-last_updated: 2026-11-21
-version: 0.2
+last_updated: 2026-11-30
+version: 0.3
 review_status: pending_review
 verified_by: pending
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -23,7 +23,7 @@ depends_on:
   - workflow-base
 ---
 
-# Australian Depreciating Assets: Balancing Adjustments, Trade-ins, Business Capital Costs and Hire Purchase v0.2
+# Australian Depreciating Assets: Balancing Adjustments, Trade-ins, Business Capital Costs and Hire Purchase v0.3
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -171,9 +171,9 @@ Collect these before any figure is worked. Missing items become Needs Input, not
 
 ### Step 10: Chattel mortgage interest
 
-Confirm who owns the goods at the start. In an ordinary chattel mortgage the buyer acquires the goods from the supplier and grants the lender security over them. Use the actual loan and the buyer's Division 40 asset records. If the agreement instead grants hire and a right or obligation to acquire the goods, test the hire purchase definition and Division 240. [*Income Tax Assessment Act 1997* (Cth) ss 240-10, 995-1](https://www.legislation.gov.au/C2004A05138/latest/text) [ATO, GST financial services issues register, issue 1.14](https://www.ato.gov.au/law/view/print?DocID=GIR%2FFinancial-services-ch1&PiT=99991231235958)
+Confirm who owns the goods at the start. In an ordinary chattel mortgage the buyer acquires the goods from the supplier and grants the lender security over them. Use the actual loan and the buyer's Division 40 asset records. If the agreement instead grants hire and a right or obligation to acquire the goods, test the hire purchase definition and Division 240. [*Income Tax Assessment Act 1997* (Cth) ss 240-10, 995-1](https://www.legislation.gov.au/C2004A05138/latest/text) [ATO, GST financial services issues register, issues 1.19 and 1.20](https://www.ato.gov.au/law/view/print?DocID=GIR%2FFinancial-services-ch1&PiT=99991231235958)
 
-Separate interest, principal and fees. Use the lender's interest amounts where known or reasonably ascertainable. For a fixed-term loan where they cannot reasonably be obtained, the actuarial method is one accepted way to estimate interest. Multiply the balance exposed to interest by the rate for that period, then reconcile interest, principal, instalments and any balloon to the loan balance. Use the terms to establish payment timing and the rate for that period. Apply s 8-1 only to interest incurred to the extent the borrowed funds serve an income-producing or business purpose. Confirm any period spanning year-end before assigning an amount to an income year. Refer loans with redraws, changing private use or an uncertain fee classification. [ITAA 1997 s 8-1](https://www.legislation.gov.au/C2004A05138/latest/text) [ATO, TR 93/16 [2]–[3], [28]–[31]](https://www.ato.gov.au/law/view/document?DocID=TXR/TR9316/NAT/ATO/00001)
+Separate interest, principal and fees. Use the lender's interest amounts where known or reasonably ascertainable. If the lender does not provide those amounts, use its method of apportionment if known. Otherwise use an appropriate estimate consistently, such as the actuarial method for a fixed-term loan. Under that method, multiply the balance exposed to interest by the rate for the period, then reconcile interest, principal, instalments and any balloon to the loan balance. Use the terms to establish payment timing and the rate for that period. Apply s 8-1 only to interest incurred to the extent the borrowed funds serve an income-producing or business purpose. Confirm any period spanning year-end before assigning an amount to an income year. Refer loans with redraws, changing private use or an uncertain fee classification. [ITAA 1997 s 8-1](https://www.legislation.gov.au/C2004A05138/latest/text) [ATO, TR 93/16 [2]–[7], [28]–[31]](https://www.ato.gov.au/law/view/document?DocID=TXR/TR9316/NAT/ATO/00001)
 
 ### Conservative defaults
 

@@ -10,11 +10,11 @@ description: >
   "franking credits refund", "substantiation", "do I need a receipt", "capital or revenue",
   "apportion private use", "small business concessions", "lump sum in arrears", "travel
   allowance". It routes to the specialist guides rather than restating their rules.
-version: 1.2
+version: 1.3
 jurisdiction: AU
 tax_year: 2026
 tax_year_notes: "Primarily 2026-27; prepayment cases follow deductions into 2027-28 and 2028-29; lump sum in arrears cases use the 2022-23 to 2026-27 rates and one ATO 2025-26 example"
-last_updated: 2026-11-21
+last_updated: 2026-11-30
 review_status: pending_review
 depends_on:
   - au-individual-return
@@ -23,7 +23,7 @@ tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Australia Deductions, Offsets and Concessions v1.2
+# Australia Deductions, Offsets and Concessions v1.3
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -301,7 +301,7 @@ end date. The acquisition date alone does not decide the year: test first use or
 
 #### Seniors and pensioners tax offset calculation
 
-Confirm eligibility for a qualifying Australian Government pension or allowance and the income test for each person. For a taxpayer with a spouse, apply the income test using half of their combined rebate incomes. For a single taxpayer, use their own rebate income. The test uses the cut-out threshold before any spouse transfer. Calculate the amount independently from the eligible taxpayer's own rebate income. [*Income Tax Assessment Act 1936* (Cth) s 160AAAA](https://www.legislation.gov.au/C1936A00027/latest/text) [*Income Tax Assessment (1936 Act) Regulations 2025* (Cth) ss 9–11](https://www.legislation.gov.au/F2025L01060/asmade/2025-09-09/text/original/epub/OEBPS/document_1/document_1.html) [ATO, SAPTO eligibility and calculator](https://www.ato.gov.au/calculators-and-tools/tax-offsets-beneficiaries-and-seniors-and-pensioners-calculator)
+Confirm eligibility for a qualifying Australian Government pension or allowance and the income test for each person. For a taxpayer with a spouse, add the taxpayer's rebate income and the spouse's rebate income. Remove income included in the spouse's assessable income under s 100 and add amounts on which a trustee is liable to be assessed and pay tax under s 98 in respect of the spouse. Use half the adjusted total for the eligibility test under s 160AAAA(4). For a single taxpayer, use their own rebate income. The test uses the cut-out threshold before any spouse transfer. Calculate the amount independently from the eligible taxpayer's own rebate income. [*Income Tax Assessment Act 1936* (Cth) s 160AAAA](https://www.legislation.gov.au/C1936A00027/latest/text) [*Income Tax Assessment (1936 Act) Regulations 2025* (Cth) ss 9–11](https://www.legislation.gov.au/F2025L01060/asmade/2025-09-09/text/original/epub/OEBPS/document_1/document_1.html) [ATO, SAPTO eligibility and calculator](https://www.ato.gov.au/calculators-and-tools/tax-offsets-beneficiaries-and-seniors-and-pensioners-calculator)
 
 | Status in 2026-27 | Base rebate | Shading-out threshold | Cut-out threshold |
 | --- | ---: | ---: | ---: |

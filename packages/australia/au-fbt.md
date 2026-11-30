@@ -2,18 +2,18 @@
 name: au-fbt
 description: >
   Use this skill whenever asked about Australian Fringe Benefits Tax -- identifying fringe benefits in a general ledger, car fringe benefits (statutory formula or operating cost), the electric vehicle exemption, meal entertainment, minor benefits, expense payments and the otherwise-deductible rule, LAFHA, loan benefits, the taxable value of car parking, loan, debt waiver, property, residual, housing, LAFHA and board benefits, employee contributions, reportable fringe benefits amounts (RFBA), FBT gross-up and return preparation. Trigger on phrases like "FBT", "fringe benefits tax", "car fringe benefit", "novated lease FBT", "EV FBT exemption", "entertainment FBT", "minor benefit", "50/50 method", "LAFHA", "living away from home", "gross-up", "Type 1 Type 2", "RFBA", "reportable fringe benefits", or when sweeping a GL for FBT exposure. The FBT year runs 1 April to 31 March. ALWAYS read this skill before touching any FBT work.
-version: 1.8
+version: 1.9
 jurisdiction: AU
 tax_year: 2026
 tax_year_notes: "FBT year ending 31 March 2027 (1 April 2026 - 31 March 2027)"
-last_updated: 2026-11-21
+last_updated: 2026-11-30
 review_status: pending_review
 category: international
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Australia Fringe Benefits Tax (FBT) -- Employer Skill v1.8
+# Australia Fringe Benefits Tax (FBT) -- Employer Skill v1.9
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -165,11 +165,12 @@ Sources: [FBTAA ss 5B, 5C](https://www.legislation.gov.au/C2004A03280/2026-07-01
 
 #### Rule 7 -- Minor benefits (s 58P)
 
-- **Minor benefits** — Notional taxable value < $300 (not indexed; per benefit, per occasion) AND unreasonable to treat as a fringe benefit having regard to infrequency/irregularity and the other s 58P(1)(f) criteria (TR 2007/12: no fixed number of occasions). Assess all s 58P factors for the actual benefits and associated benefits. Frequency is a screening input, not a quarterly safe harbour; document the conclusion under TR 2007/12. Exempt entertainment gets no deduction and no GST credit.  _(s 58P FBTAA; TR 2007/12)_
+- **Minor benefits** — Notional taxable value < $300 (not indexed; per benefit, per occasion) AND unreasonable to treat as a fringe benefit having regard to infrequency/irregularity and the other s 58P(1)(f) criteria (TR 2007/12: no fixed number of occasions). The ATO excludes benefits under an effective salary sacrifice arrangement. Assess all s 58P factors for the actual benefits and associated benefits. Frequency is a screening input, not a quarterly safe harbour; document the conclusion under TR 2007/12. Check any related entertainment deduction and GST credit under Rule 8. [ATO, minor benefits exemption](https://www.ato.gov.au/businesses-and-organisations/hiring-and-paying-your-workers/fringe-benefits-tax/exemptions-concessions-and-other-ways-to-reduce-fbt/minor-benefits-exemption)
 
 #### Rule 8 -- Meal entertainment methods
 
-- **Meal entertainment methods** — 1. **Actual** (default; MANDATORY for salary-packaged meal entertainment): taxable value = amounts for employees/associates; client share not subject to FBT (and not deductible). 2. **50/50 split** (Division 9A election): 50% of ALL meal entertainment is the taxable value, regardless of attendees; only 50% deductible/GST-creditable (s 51AEA). 3. **12-week register**: register percentage applied to the year's spend. The minor benefits exemption is unavailable under the 50/50 method. Under the register method it can reduce the register numerator. Entertainment is income-tax deductible and GST-creditable ONLY to the extent it is a fringe benefit subject to FBT.  _(Division 9A FBTAA; s 51AEA)_
+- **Actual method**. Determine taxable value for employees and associates under the relevant benefit category. Use this method for salary-packaged meal entertainment. Check deductions under ITAA 1997 Division 32. Items 1.6 and 1.7 in s 32-30 can preserve deductions for specified food, drink and meal benefits despite the minor benefits exemption. Check GST credits separately under GST Act s 69-5.
+- **50/50 split and 12-week register**. Apply the chosen percentage to eligible meal entertainment expenditure, including client costs. Section 37AB excludes employee and associate contributions that the employer does not reimburse. Apply that exclusion to register values, annual expenditure and the s 37CD spending test. Minor benefits remain in the 50/50 base and can reduce the register numerator. Check the corresponding deductions under ITAA 1936 s 51AEA or s 51AEB and GST credits under GST Act s 69-5(3A). [FBTAA Div 9A](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) [ITAA 1997 Div 32](https://www.legislation.gov.au/C2004A05138/latest/text) [ITAA 1936 ss 51AEA, 51AEB](https://www.legislation.gov.au/C1936A00027/latest/text) [GST Act s 69-5](https://www.legislation.gov.au/C2004A00446/latest/text)
 
 ##### Records for the 12-week meal entertainment method
 
@@ -181,7 +182,7 @@ Divide the value of the meal entertainment fringe benefits in the register by th
 
 #### Rule 9 -- Employee contributions and RFBA
 
-- **Employee contributions and RFBA** — Contributions: after-tax only, reduce the taxable value of THAT benefit only (no cross-application; not for tax-exempt body entertainment), are assessable income to the employer, and carry GST consequences. RFBA: computed on the employee's INDIVIDUAL fringe benefits amount, which EXCLUDES car parking benefits, meal entertainment not provided under a salary packaging arrangement (50/50 and register amounts are never allocable to employees), pooled/shared cars, and remote-area concessions -- and INCLUDES the notional value of exempt electric car benefits (the exception running the other way). Where that amount exceeds $2,000 for the FBT year, report it x 1.8868 (always the Type 2 factor, in whole dollars) through STP finalisation. RFBA affects the employee's income tests, not their taxable income.
+- **Employee contributions and RFBA** — Contributions: after-tax only, apply only to the benefit to which they relate, and may be assessable income to the employer with GST consequences. Apply the contribution rules for the specific benefit category. Use Rule 8 for Division 9A and Rule 10 for expense payments. The actual-value tax-exempt body entertainment calculation allows no contribution reduction. RFBA: computed on the employee's INDIVIDUAL fringe benefits amount, which EXCLUDES car parking benefits, meal entertainment not provided under a salary packaging arrangement (50/50 and register amounts are never allocable to employees), pooled/shared cars, and remote-area concessions -- and INCLUDES the notional value of exempt electric car benefits (the exception running the other way). Where that amount exceeds $2,000 for the FBT year, report it x 1.8868 (always the Type 2 factor, in whole dollars) through STP finalisation. RFBA affects the employee's income tests, not their taxable income.
 
 #### Rule 10 -- Otherwise-deductible rule and declarations
 
@@ -189,9 +190,9 @@ Divide the value of the meal entertainment fringe benefits in the register by th
 
 ##### Expense payment benefits
 
-Confirm that the employer paid an obligation the recipient incurred or reimbursed their expense. Classify an ordinary external expense payment under Division 5. Under s 23, start with the amount paid or reimbursed and subtract the recipient's contribution. Reduce the resulting amount under s 24 only for the supported otherwise-deductible amount. Establish any deduction already available for the recipient's own expenditure or contribution so the same deduction is not counted twice. Keep the declaration or approved alternative records described in Rule 10. Apply the restriction on salary-packaged standard-deduction work expenses from 1 April 2027. [FBTAA ss 20, 23, 24](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) [*Treasury Laws Amendment (Tax Reform No 1) Act 2026* (Cth) sch 4 pt 2](https://www.legislation.gov.au/C2026A00049/asmade)
+Confirm that the employer paid an obligation the recipient incurred or reimbursed their expense. For an external expense payment, s 23 takes the s 20(a) direct payment less the recipient's contribution, or the full s 20(b) reimbursement. Apply the conditions and valuation in s 24 separately for any otherwise-deductible reduction. Establish any deduction already available for the recipient's own expenditure or contribution so the same deduction is not counted twice. Keep the declaration or approved alternative records described in Rule 10. Apply the restriction on salary-packaged standard-deduction work expenses from 1 April 2027. [FBTAA ss 20, 23, 24](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) [*Treasury Laws Amendment (Tax Reform No 1) Act 2026* (Cth) sch 4 pt 2](https://www.legislation.gov.au/C2026A00049/asmade)
 
-For an in-house expense payment, s 22A first values the hypothetical property benefit under s 42 or residual benefit under s 48 or s 49. For a period residual benefit test the recipient's overall benefit and the period rules in s 22A(3). Establish the reimbursement amount to apply the statutory valuation proportion, and check the separate s 62 reduction with the annual employee balance. Refer any claim for a further reduction under s 24(1)(b)(i) for the in-house benefit's specific rules. [FBTAA ss 22A, 24, 42, 48, 49, 62](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html)
+For an in-house expense payment, s 22A first values the hypothetical property benefit under s 42 or residual benefit under s 48 or s 49. The notional recipient contribution is their expenditure less the applicable s 20(a) direct payment net of the actual contribution, or less the s 20(b) reimbursement. Where s 22A(2) requires the statutory valuation proportion, use that same applicable net payment or reimbursement. For a period residual benefit test the recipient's overall benefit and the period rules in s 22A(3). Check the separate s 62 reduction with the annual employee balance. Refer any claim for a further reduction under s 24(1)(b)(i) for the in-house benefit's specific rules. [FBTAA ss 22A, 24, 42, 48, 49, 62](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html)
 
 #### Rule 11 -- LAFHA (standard cases only)
 
@@ -426,7 +427,7 @@ REVIEWER FLAGS
 
 ### Tax-exempt body entertainment at actual value
 
-For an income tax-exempt body within s 38, establish the expenditure that would have been non-deductible entertainment expenditure if the body had been taxable. Under s 39 take the part attributable to entertaining employees and their associates. Use actual expenditure where it can be established. If it cannot easily be worked out, the ATO accepts allocation by the proportion of attendees who are employees or associates. Check the limited minor benefits exemption at classification. For a taxable benefit that remains, carry the attributable amount without a recipient's contribution or other reduction to the tax-exempt body entertainment category in item 23. An applicable Division 9A meal entertainment election uses its own valuation. [FBTAA ss 38, 39, 58P](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html) [ATO, FBT employer guide, 15.9](https://www.ato.gov.au/law/view/document?DocID=SAV/FBTGEMP/00016) [ATO, FBT return item 23](https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/item-23-fringe-benefit-categories-for-fbt-return-2026)
+For s 38, identify entertainment expenditure outside the production of assessable income that would be non-deductible if incurred in producing assessable income. This can include expenditure of a wholly exempt provider or of a provider that also earns assessable income. Under s 39 take the part attributable to entertaining employees and their associates. Use actual attributable expenditure where available. The ATO's per-head allocation in its employer guide covers food, drink and associated accommodation or travel where actual attributable costs are difficult to identify. Use attributable activity costs for recreation. For the minor benefits exemption, s 58P(1)(d) requires entertainment incidental to entertaining outsiders with no meal apart from light refreshments or entertainment solely recognising a special employment achievement on the employer's eligible premises as defined in s 136. The other s 58P conditions still apply. Carry the remaining taxable amount to the tax-exempt body entertainment category in item 23 without subtracting a recipient contribution. An applicable Division 9A meal entertainment election uses its own valuation. [FBTAA ss 38, 39, 58P, 136](https://www.legislation.gov.au/C2004A03280/latest/text) [ATO, FBT employer guide, 15.9 and 15.14](https://www.ato.gov.au/law/view/document?DocID=SAV/FBTGEMP/00016) [ATO, 2026 FBT return item 23](https://www.ato.gov.au/forms-and-instructions/fringe-benefits-tax-return-2026-instructions/item-23-fringe-benefit-categories-for-fbt-return-2026)
 
 ## Worked cases
 
@@ -794,6 +795,24 @@ expected:
   numerator: 6000
   percentage: 60
   taxable: 54000
+```
+
+### External expense payments before any otherwise-deductible reduction
+
+In one case an employer pays an external $800 expense directly and the recipient contributes $200. The s 23 value is $600. In a separate case an employer reimburses $800 of the recipient's expense. The s 23 value is $800. Determine any s 24 reduction separately. [FBTAA ss 20, 23, 24](https://www.legislation.gov.au/C2004A03280/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html)
+
+```oa-check
+name: AU FBT external direct payment and reimbursement before s 24
+inputs:
+  direct_payment: 800
+  recipient_contribution: 200
+  reimbursement: 800
+steps:
+  - direct_value: direct_payment - recipient_contribution
+  - reimbursement_value: reimbursement
+expected:
+  direct_value: 600
+  reimbursement_value: 800
 ```
 
 ## When to refuse or refer
