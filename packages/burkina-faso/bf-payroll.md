@@ -1,100 +1,53 @@
 ---
 name: bf-payroll
-description: Burkina Faso Payroll (IUTS & TPA) Skill v1.0
+description: "Ordinary salary withholding and employer apprenticeship tax under Burkina Faso’s initial 2026 tax framework."
 jurisdiction: BF
 category: payroll
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+tax_year_notes: "Statutory rules under the initial 2026 Finance Law. Check later enactments and dated extensions before applying to a particular period."
+last_updated: 2026-11-28
+version: 1.1
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Burkina Faso Payroll (IUTS & TPA)
+# Burkina Faso payroll (IUTS and TPA)
 
-## Burkina Faso Payroll (IUTS & TPA) Skill v1.0
+This guide covers ordinary salary withholding and the separate employer apprenticeship tax under the General Tax Code as consolidated with the initial 2026 Finance Law. Check actual payment procedures and later enactments, including Law 039-2026/ALP, before applying employer relief. [General Tax Code, 2026 edition][code] · [Gazette, 30 September 2026, Law 039-2026/ALP listing][supplement]
 
-> AI-drafted from official sources (DGI Burkina Faso CGI — Loi 058-2017/AN, Art. 105–119 IUTS, Art. 227–230 TPA, Art. 760–769 penalties, OCR-verified from the official 2018 edition; SMIG 2024 decree). Pending accountant verification. The pre-2017 IUTS scale (2%–30%) is OUTDATED — use the Art. 110 scale below.
+## Monthly salary withholding (IUTS)
 
-## Section 1 -- Quick reference
+Determine which salary, benefits, bonuses and allowances are taxable under articles 105–110. Where article 106 permits an exemption, the housing allowance is capped at 20% of gross salary and XOF 75,000 per month. The qualifying function allowance is capped at 5% and XOF 50,000 per month, and qualifying transport or travel allowance at 5% and XOF 30,000 per month. Use the article 106 definition of gross salary, and apply a shared cap when both an allowance and a benefit in kind cover the same item. [General Tax Code, arts 105–110][code]
 
-**Quick reference**  _(CGI Art. 105-119, 227-230, 760-769)_
+Article 111 allows eligible pension deductions within 8% of base salary and a professional expense allowance of 25% of base salary, reduced to 20% in the specified senior categories. Base salary is the contractual grade salary excluding allowances. Apply the following monthly bands to net taxable pay under article 112. [General Tax Code, arts 109–112][code]
 
-| Field | Value |
-| --- | --- |
-| Country | Burkina Faso |
-| Currency | FCFA (XOF) |
-| Salary tax | IUTS — Impôt Unique sur les Traitements et Salaires |
-| IUTS basis | Monthly taxable salary (after abatement), progressive (CGI Art. 110) |
-| Professional-expenses abatement | 25% of base salary (20% for senior categories) (CGI Art. 111) |
-| Pension/retirement deduction | Deductible within 8% of base salary (CGI Art. 111) |
-| Family-charge reductions | 1 charge 8%, 2 charges 10%, 3 charges 12%, 4 charges 14% of computed tax; max 4 charges (CGI Art. 113) |
-| Employer obligation | Withhold IUTS monthly for the Treasury (retenue à la source) (CGI Art. 112, 115) |
-| IUTS payment deadline | First 10 days of the following month (CGI Art. 116) |
-| Annual employer return | État nominatif of remunerations, before 30 April (CGI Art. 117) |
-| TPA (employer payroll tax) | 3% of taxable remuneration incl. benefits in kind (CGI Art. 229) |
-| TPA payment deadline | By the 10th of the following month (CGI Art. 230) |
-| SMIG (minimum wage) | 45,000 FCFA/month (decree of 21 Jan 2024) |
-| IUTS late/no withholding penalty | 50% of un-withheld amounts + 1% per month (CGI Art. 760) |
-| Authority | Direction Générale des Impôts (DGI) |
-| Primary legislation | CGI (Loi 058-2017/AN) Art. 105–119, 227–230, 760–769 |
-| Contributor | Open Accounting Skills Registry |
-| Validated by | Pending |
-| Last research update | June 2026 |
+| Monthly band in the code (XOF) | Marginal rate |
+| --- | ---: |
+| 0–30,000 | 0% |
+| 30,100–50,000 | 12.10% |
+| 50,100–80,000 | 13.90% |
+| 80,100–120,000 | 15.70% |
+| 120,100–170,000 | 18.40% |
+| 170,100–250,000 | 21.70% |
+| 250,100 and above | 25% |
 
-## Section 2 -- IUTS progressive scale (monthly taxable income)
+The table reproduces the statutory endpoints. Confirm the payroll treatment of amounts between the stated endpoints with DGI. Apply the family-charge reduction to calculated IUTS under article 113. The reductions are 8%, 10%, 12% and 14% for 1 to 4 eligible charges. Check the spouse, child and supported orphan conditions and which employee claims each charge. [General Tax Code, arts 112–113][code]
 
-**IUTS progressive scale (monthly taxable income)**  _(CGI Art. 110)_
+## Employer and employee returns
 
-| Monthly taxable income (FCFA) | Rate |
-| --- | --- |
-| 0 to 30,000 | 0% |
-| 30,001 to 50,000 | 12.10% |
-| 50,001 to 80,000 | 13.90% |
-| 80,001 to 120,000 | 15.70% |
-| 120,001 to 170,000 | 18.40% |
-| 170,001 to 250,000 | 21.70% |
-| 250,001 and above | 25% |
+The employer normally declares and pays IUTS withheld within the first 10 days of the following month and sends the preceding year's remuneration statement before 30 April. When total monthly withholding is at most XOF 5,000, article 116 permits payment in the first 10 days of July or January for the previous half-year. If any month exceeds that ceiling, pay all withholding since the start of the half-year within the first 10 days of the next month. Article 116 provides shorter deadlines for certain changes or cessation. [General Tax Code, arts 115–117][code]
 
-Per CGI Art. 110 (current scale; the older 2%–30% scale is repealed):
+An employee fiscally domiciled in Burkina Faso can be taxable on foreign salary. Read articles 107–108 for the domicile, non-resident and treaty conditions. Check a recipient's self-remittance duties under article 114 and reporting under article 118, including where a foreign employer, diplomatic mission or international organisation pays the salary. Article 119 provides for year-end reconciliation and an overpayment claim before 1 May of the following year. [General Tax Code, arts 107–108 and 114–119][code]
 
-> **[RESEARCH GAP — reviewer to confirm the year.]** Secondary sources publish a different IUTS scale for **2026**: six bands computed on **annual** income (0 / 8.25% / 13.75% / 16.5% / 22% / 27.5%, top band above FCFA 3,000,000), rather than the seven monthly bands topping at 25% above. This skill is `tax_year: 2025` and the scale above is the Art. 110 monthly scale, but a 2026 engagement must be checked against the Loi de finances 2026 and DGI instructions before use — the two scales are not a monthly/annual restatement of each other (30,000/month is 360,000/year, not 300,000).
+## Employer apprenticeship tax and other payroll obligations
 
-## Section 3 -- From gross to taxable, then to tax
+The taxe patronale et d'apprentissage (TPA) is generally 3% of cash remuneration plus the value of benefits in kind. Check article 227 exemptions and the 20% base reduction for eligible approved-management-centre members. Declare and pay by the 10th of the following month. Article 230 permits half-yearly payment for monthly tax of at most XOF 5,000, subject to the catch-up rule when a month's tax exceeds the ceiling. File the annual statement by 30 April under article 233. [General Tax Code, arts 227–233][code]
 
-- **Step 1 - Start point** — Start from gross salary including taxable allowances and benefits in kind.
-- **Exempt-allowance caps** — Housing 20% of taxable salary, max 50,000 FCFA/mo; function 5%, max 30,000; transport 5%, max 20,000 FCFA  _(CGI Art. 106)_
-- **Professional-expenses abatement and pension deduction** — Deduct the 25% professional-expenses abatement (20% for senior categories) and pension contributions within 8% of base salary.  _(CGI Art. 111)_
-- **Apply Art. 110 scale** — Apply the Art. 110 scale to the monthly taxable income.  _(CGI Art. 110)_
-- **Family-charge reduction** — Reduce the computed tax by the family-charge reduction (8/10/12/14% for 1–4 charges; max 4). Eligible charges: minor/infirm children or under-25 in study; supported orphans; a non-salaried spouse.  _(CGI Art. 113)_
+Check mandatory social contributions separately. Decree 2024-0027 imposes a separate 1% withholding on net salary, after IUTS and mandatory social contributions, during the statutory general mobilisation period. It took effect on 1 January 2024. Confirm the period and applicable employer remittance route before applying it. [General Tax Code, FSP Decree 2024-0027, arts 1–6 and 11][code] · [Social contributions](bf-social-contributions.md)
 
-## Section 4 -- TPA (Taxe Patronale d'Apprentissage)
-
-- **TPA rate** — 3% % of total cash remuneration plus benefits in kind  _(CGI Art. 229)_
-- **TPA base estimation** — Estimated as for IUTS.  _(CGI Art. 228)_
-- **TPA payment deadline and semi-annual option** — Declared and paid by the 10th of the following month; semi-annual option if monthly TPA <= 2,500 FCFA.  _(CGI Art. 230)_
-- **CGA member abatement** — CGA members get a 20% abatement on the base.  _(CGI Art. 228-2)_
-- **TPA exemptions** — Exemptions: State and local authorities, diplomatic missions, private education/health, non-profits.  _(CGI Art. 227-2)_
-
-## Section 5 -- Filing and penalties
-
-- **IUTS and TPA filing deadline and semi-annual option** — IUTS and TPA declared and paid in the first 10 days of the following month. Small-amount semi-annual option: IUTS <= 5,000 FCFA/mo; TPA <= 2,500 FCFA/mo.  _(Art. 116, 230)_
-- **IUTS penalties** — No/insufficient withholding 50% + 1%/month; withheld but paid late (<=60 days) 25%/month; >60 days late 100% + 1%/month; withheld but never paid 200% + 1%/month; employer-obligation breaches 25%, min 25,000 FCFA.  _(Art. 760-762)_
-- **TPA late filing penalty** — 25% of duties due.  _(Art. 769)_
-
-## Section 6 -- Prohibitions
-
-- **Prohibition - outdated scale** — NEVER use the pre-2017 IUTS scale (2%–30%) — use the Art. 110 scale above.
-- **Prohibition - family charges cap** — NEVER allow more than 4 family charges.
-- **Prohibition - omit TPA or CNSS** — NEVER omit TPA (3%) or CNSS employer contributions (see bf-social-contributions).
-- **Prohibition - compute numbers** — NEVER compute numbers — the engine handles arithmetic.
-- **Confirm current sources** — Confirm the SMIG and every article number against current sources before filing.
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com).
+[code]: https://dgi.bf/wp-content/uploads/2026/10/CGI-2026-v2.pdf
+[supplement]: https://jobf.gov.bf/newspapers/2026/special/34
 
 <!-- openaccountants-cta-block -->
 

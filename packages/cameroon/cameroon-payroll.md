@@ -1,10 +1,10 @@
 ---
 name: cameroon-payroll
 description: Use this skill whenever asked about Cameroon payroll processing for employed persons. Trigger on phrases like "Cameroon payroll", "IRPP withholding", "PAYE Cameroon", "CNPS contribution", "CFC housing fund", "FNE employment fund", "CAC surcharge", "centimes additionnels", "DIPE", "payslip Cameroon", "bulletin de paie", "net salary Cameroon", "salaire net", "tax withholding Cameroon", "employer social security Cameroon", "SMIG Cameroon", "minimum wage Cameroon", "gross to net Cameroon", "XAF salary calculation", or any question about computing employee pay, withholding tax (IRPP/PAYE), or social security (CNPS) for Cameroon-based employees. This skill covers IRPP progressive withholding with the 10% Additional Council Tax (CAC), CNPS pension/family-allowance/accident contributions, the CFC housing fund and FNE employment fund payroll levies, council tax and audiovisual royalty, minimum wage (SMIG), monthly DIPE filing, and remittance deadlines. ALWAYS read this skill before processing any Cameroon payroll.
-version: 0.4
+version: 0.5
 jurisdiction: CM
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 reviewed_by: Nkinyam Courage Ndasi
 review_status: pending_review
 depends_on:
@@ -16,7 +16,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Cameroon Payroll
 
-## Cameroon Payroll Skill v0.4
+## Cameroon Payroll Skill v0.5
 
 **Tier 2 — Research-verified.** Figures are sourced from a secondary practitioner summary (Cameroon) and the CNPS official site, corroborated by Employer-of-Record guides. This skill has **not** yet been section-by-section verified by a licensed Cameroon accountant (`verified_by: pending`). Treat all outputs as estimates pending professional sign-off. Where a figure could not be sourced to a primary authority it is flagged **[RESEARCH GAP — reviewer to confirm]**.
 
@@ -40,7 +40,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | CNPS contribution ceiling | XAF 750,000/month (XAF 9,000,000/year) [secondary summary, Other taxes; CNPS] |
 | Personal income tax | **Yes** — Cameroon levies IRPP (progressive 11%–38.5% incl. CAC) |
 | Validated by | Verified by Nkinyam Courage Ndasi (3472800) on 2026-06-21 |
-| Skill version | 0.4 |
+| Skill version | 0.5 |
 
 **No-PIT note:** This is **not** a no-PIT jurisdiction. Cameroon levies a progressive personal income tax (IRPP) on employment income, withheld monthly. Treat IRPP as a core employer withholding obligation.
 
@@ -441,16 +441,18 @@ Cameroon is bilingual (French / English); statements are usually in French.
 | --- | --- | --- |
 | Monthly DIPE return + PAYE/IRPP + salary levies remittance | **15th of the following month** | secondary summary, Tax administration |
 | CNPS monthly contributions | Monthly, by the 15th of the following month (aligned with payroll) | secondary summary, Other taxes / CNPS |
-| Annual individual tax return | **15 March** following year-end (fiscal year = calendar year) | secondary summary, Tax administration |
+| Annual professional results return subject to IRPP | **15 March** for the ordinary route | [2026 General Tax Code art 74](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
 | Annual payroll-tax adjustment (DIPE recapitulative) — DGE | **15 March** | secondary summary, Tax administration |
 | — Medium & Specialized Tax Centres (CIME/CSI) | **15 April** | secondary summary, Tax administration |
 | — Divisional Tax Centres (CDI) | **15 May** | secondary summary, Tax administration |
-| Annual recapitulative (employees) — senior citizens / public & semi-public | **31 July** (revised by 2025 Finance Act) | secondary summary, Tax administration |
-| — private-sector under DGE / Medium / Specialized | **30 September** | secondary summary, Tax administration |
-| — other individual taxpayers | **31 October** | secondary summary, Tax administration |
+| Annual recapitulative for specified senior public figures and public or parapublic employees | **31 July** ordinarily | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+| Employees of private taxpayers under the large, medium and specialised units | **30 September** | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+| Other individuals | **31 October** | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
 | Record retention | **10 years** | secondary summary, Tax administration |
 
-Source (all deadlines):
+For the 2025 return, the Ministry of Finance moved the 31 July 2026 deadline for that cohort to 31 August 2026. The extension covered IRPP and property tax (TPF). Check the applicable DGI notices and non-working-day rules for other cases. [DGI 2026 extension notice](https://www.impots.cm/fr/actualites/prorogation-darpp).
+
+Other filing and contribution references:
 
 ### 16.2 Penalties
 

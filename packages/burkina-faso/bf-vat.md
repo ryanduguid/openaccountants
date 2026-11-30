@@ -1,10 +1,12 @@
 ---
 name: bf-vat
-description: Burkina Faso VAT (TVA) Return Skill v1.0
+description: "VAT rates, taxable status, filing, payment, withholding and ordinary deduction rules under Burkina Faso’s initial 2026 tax framework."
 jurisdiction: BF
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+tax_year_notes: "Statutory rules under the initial 2026 Finance Law. Check later enactments and dated extensions before applying to a particular period."
+last_updated: 2026-11-28
+version: 1.1
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -12,86 +14,30 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Burkina Faso VAT (TVA)
 
-## Burkina Faso VAT (TVA) Return Skill v1.0
+VAT (taxe sur la valeur ajoutée, TVA) applies to taxable transactions in Burkina Faso and to imports within the statutory rules. This guide uses the General Tax Code as consolidated with the initial 2026 Finance Law. Check later enactments, including Law 039-2026/ALP, before applying exemptions or incentives. [General Tax Code, 2026 edition][code] · [Gazette, 30 September 2026, Law 039-2026/ALP listing][supplement]
 
-AI-drafted from official sources (DGI Burkina Faso, Code Général des Impôts — Loi 058-2017/AN, Lois de Finances 2024–2026). Pending accountant verification. Article numbers vary across CGI editions — treat citations as indicative and confirm against the current consolidated CGI.
+## Rates and supplies
 
-## Section 1 -- Quick reference
+The standard rate is 18%. Apply 10% to domestic air transport and to accommodation and catering services supplied by approved hotels, restaurants and similar establishments. Identify exemptions separately under articles 307 and 308. Exported goods, services and equivalent transactions qualify for input deduction on the same conditions as taxable transactions if they would be taxable domestically. Check the relevant place-of-supply and deduction rules for each export or imported service. [General Tax Code, arts 296–308 and 317–321][code]
 
-**Quick reference table**
+## VAT status and invoicing
 
-| Field | Value |
-| --- | --- |
-| Country | Burkina Faso |
-| Currency | FCFA (XOF) |
-| Standard rate | 18% |
-| Reduced rate | 10% on domestic air transport (transport aérien national), from 1 Jan 2025 |
-| Exports | Exempt with right to deduct input TVA (zero-rated in effect) |
-| Exempt supplies (without deduction) | Medicines/medical equipment; agricultural & livestock equipment; solar energy equipment; books, newspapers, periodicals; international air transport; medical consultations; approved education; water/electricity at social tariff (CGI Art. 307, 308) |
-| Who may charge TVA | Only Régime du Réel Normal (RNI) taxpayers — annual turnover HT >= 50,000,000 FCFA |
-| RSI / CME taxpayers | NOT authorised to invoice TVA (turnover < 50,000,000 FCFA) |
-| Filing frequency | Monthly |
-| Deadline | 15th of the month following the period |
-| Return form | Déclaration de la Taxe sur la Valeur Ajoutée (DGI); e-filing via eSINTAX |
-| Retenue à la source (VAT withholding) | 30% of the TVA (raised from 20%, effective 1 Jan 2026); withheld by DGE large enterprises, public accountants, exporters; creditable for the supplier |
-| E-commerce | Platforms selling to BF residents liable to collect TVA (from 2025) |
-| Late/insufficient payment penalty | 10% of TVA due + interest 1% per month of delay (CGI Art. 778) |
-| Failure to file penalty | 25% of TVA due, minimum 50,000 FCFA (CGI Art. 777) |
-| Authority | Direction Générale des Impôts (DGI) |
-| Primary legislation | CGI (Loi 058-2017/AN) Art. 299–392; Lois de Finances 2024–2026 |
-| Contributor | Open Accounting Skills Registry |
-| Validated by | Pending |
-| Last research update | June 2026 |
+Ordinary businesses making taxable supplies are subject to VAT under the normal real regime (RNI), generally at annual turnover of XOF 50 million or more excluding tax. Ordinary supplies by simplified real-regime and micro-enterprise taxpayers are exempt under article 307(1)(a), subject to statutory options. Certain agricultural operators can opt into VAT and qualifying normal-regime road transport businesses can opt in for transport activities. A qualifying simplified real-regime taxpayer can elect the normal regime under article 530. Review options, part-year and transition rules before charging VAT. VAT invoiced is payable, and VAT charged unlawfully is not deductible. [General Tax Code, arts 300–302, 307, 320 and 527–530][code]
 
-## Section 2 -- Rates and scope
+## Monthly return, payment and withholding
 
-- **Standard rate scope** — 18% standard on taxable supplies of goods and services in Burkina Faso  _(CGI Art. 317)_
-- **Reduced rate on domestic air transport** — 10% percent (Domestic air transport only (transport aérien national))  _(CGI Art. 317, 319-6; Loi de Finances 2025)_
-- **Exports treatment** — Exempt with right to deduct (recover) input TVA — functions like zero-rating  _(CGI Art. 318)_
-- **2026 rate change status** — The standard 18% / reduced 10% rates were unchanged by the 2026 Loi de Finances.
+Submit the VAT declaration to the competent tax office by the 15th of the following month, including for a month without taxable transactions. Pay the tax on the declaration under the ordinary domestic route. Verify the filing channel with DGI. [General Tax Code, art 334(1)–(3)][code] · [Public Services Portal, eSINTAX][esintax]
 
-## Section 3 -- Exemptions (exonérations)
+From 1 January 2026, eligible exporters and companies administered by the Direction des grandes entreprises withhold 30% of the VAT on their qualifying purchases. Payers under public contracts also withhold 30% of VAT when paying resident suppliers. Separate rules cover non-resident public contractors. Give the supplier the prescribed withholding certificate annotated with the payment receipt details so it can claim that amount on its return. Follow article 334 for self-assessment on relevant intangible imports and services from non-residents and for e-commerce operators' registration, collection and remittance. [2026 Finance Law, art 23][budget] · [General Tax Code, arts 299 and 334][code]
 
-- **Exempt without deduction list** — Medicines and pharmaceutical/medical equipment; agricultural and livestock equipment; solar energy equipment; school/scientific publications, newsprint, newspapers and periodicals; purebred breeding animals; domestic poultry; international air transport; medical consultations; education in approved institutions; non-profit association services; water and electricity at the social (domestic) tariff.  _(CGI Art. 307, 308)_
-- **Recent exemption additions** — Locally-produced frozen meat; aviation fuel/jet fuel; cement produced for export; certified electronic invoicing systems (2025); cattle/goats/sheep, shea & cashew nuts sold to local processors, fertile incubation eggs (2026).  _(Lois de Finances 2025–2026)_
+## Records and deductions
 
-## Section 4 -- Registration and tax regimes
+Keep the applicable invoices and supporting evidence. Review the statutory exclusions, mixed-use apportionment and timing rules before claiming input VAT or seeking a credit refund. Late payment and failure to file have separate penalties under articles 777 and 778. [General Tax Code, arts 318–332 and 777–778][code]
 
-TVA status follows the income-tax regime (turnover HT, all activities):
-
-**Registration and tax regimes table**
-
-| Regime | Turnover HT | TVA |
-| --- | --- | --- |
-| Réel Normal (RNI) | >= 50,000,000 FCFA | Charges & recovers TVA |
-| Réel Simplifié (RSI) | 15,000,000 to < 50,000,000 FCFA | Cannot invoice TVA |
-| Contribution des Micro-Entreprises (CME) | < 15,000,000 FCFA | Cannot invoice TVA |
-
-Only RNI taxpayers are habilités to invoice TVA. See [bf-income-tax](bf-income-tax.md) and [bf-tax-optimization](bf-tax-optimization.md).
-
-## Section 5 -- Retenue à la source (VAT withholding)
-
-- **VAT withholding rate** — 30% percent (Withheld on TVA of supplier invoices by DGE large enterprises, public-order payers (comptables publics), and eligible exporters; raised from 20% effective 1 Jan 2026; withheld amount is an advance creditable on the supplier's own TVA return; does not change the 18%/10% rate itself)  _(CGI Art. 334 §4)_
-
-## Section 6 -- Filing, deadlines, penalties
-
-- **Filing frequency and deadline** — Monthly declaration and payment, no later than the 15th of the following month; e-filing via eSINTAX  _(CGI Art. 334)_
-- **Late/insufficient/non-payment penalty** — 10% of TVA due plus interest 1% per month of delay  _(CGI Art. 778)_
-- **Failure to file penalty** — 25% of TVA due, minimum 50,000 FCFA  _(CGI Art. 777)_
-
-## Section 7 -- Prohibitions
-
-- **Prohibition - RSI/CME charging TVA** — NEVER let an RSI or CME taxpayer (turnover < 50,000,000 FCFA) charge or recover TVA.
-- **Prohibition - incorrect rate application** — NEVER apply any rate other than 18% (standard) or 10% (domestic air transport).
-- **Prohibition - exempt supplies input recovery** — NEVER treat exempt-without-deduction supplies as recovering input TVA.
-- **Prohibition: engine computing numbers** — NEVER compute numbers — the engine handles arithmetic.
-- **Article confirmation requirement** — Confirm every article number against the current consolidated CGI before filing.
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com).
+[code]: https://dgi.bf/wp-content/uploads/2026/10/CGI-2026-v2.pdf
+[budget]: https://www.finances.gov.bf/fileadmin/user_upload/storage/fichiers/jo-N__01-special_Loi_de_finances_2026.pdf
+[supplement]: https://jobf.gov.bf/newspapers/2026/special/34
+[esintax]: https://service-public.gov.bf/actualites/esintax-declarez-vos-impots-en-ligne
 
 <!-- openaccountants-cta-block -->
 

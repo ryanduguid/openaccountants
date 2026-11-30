@@ -62,7 +62,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | CI | Côte d’Ivoire | 4 | 0 |
 | CK | Cook Islands | 5 | 0 |
 | CL | Chile | 7 | 0 |
-| CM | Cameroon | 4 | 0 |
+| CM | Cameroon | 5 | 0 |
 | CN | China | 14 | 0 |
 | CO | Colombia | 7 | 0 |
 | CR | Costa Rica | 7 | 0 |

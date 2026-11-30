@@ -40,7 +40,6 @@ skills/international/brazil::minas gerais
 skills/international/brazil::s o paulo
 skills/international/bulgaria::health insurance
 skills/international/bulgaria::unemployment
-skills/international/burkina-faso::standard
 skills/international/canada::alberta
 skills/international/canada::credit
 skills/international/canada::employee

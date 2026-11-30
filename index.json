@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2227,
+  "guides": 2228,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -5501,8 +5501,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bf-income-tax",
@@ -5514,8 +5514,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bf-payroll",
@@ -5527,8 +5527,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bf-social-contributions",
@@ -5566,8 +5566,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bf-vat",
@@ -5579,8 +5579,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-company-formation",
@@ -5762,7 +5762,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "cameroon-payroll",
@@ -5775,7 +5775,7 @@
    "reviewed_by": "Nkinyam Courage Ndasi",
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "cameroon-social-contributions",
@@ -5788,7 +5788,20 @@
    "reviewed_by": "Nkinyam Courage Ndasi",
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
+  },
+  {
+   "slug": "cameroon-tax-overview",
+   "path": "skills/international/cameroon/cameroon-tax-overview.md",
+   "name": "cameroon-tax-overview",
+   "jurisdiction": "CM",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "cameroon-vat",
@@ -5800,8 +5813,8 @@
    "verified_by": null,
    "reviewed_by": "Nkinyam Courage Ndasi",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-12"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "ab-corporate-tax",
@@ -10234,7 +10247,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "gm-corporate-income-tax",
@@ -10247,7 +10260,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "gm-income-tax",
@@ -10260,7 +10273,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "gm-payroll-social",
@@ -10286,7 +10299,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "gm-vat-gst",
@@ -10299,7 +10312,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "ge-company-formation",
