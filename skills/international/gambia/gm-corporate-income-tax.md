@@ -4,8 +4,8 @@ description: "Source-cited draft: corporate income tax for Gambia (tax year 2025
 jurisdiction: GM
 category: international
 tax_year: 2025
-last_updated: 2026-11-10
-version: 1.2
+last_updated: 2026-11-28
+version: 1.3
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -17,10 +17,8 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 Gambian companies pay corporation tax on net profits, subject to an alternative minimum tax based on turnover. Withholding taxes apply to certain payments. These figures are a draft to be confirmed by a licensed Gambian accountant.
 
-- **Standard corporate income tax rate** — 27% of net taxable profit  _(Income and Value Added Tax Act — https://www.gra.gm/domestic-faqs)_
-- **Corporation tax computation rule** — Higher of 27% of net profit, or 1% of turnover (audited accounts) / 2% of turnover (unaudited accounts)  _(Income and Value Added Tax Act — https://www.gra.gm/domestic-faqs)_
-- **Alternative minimum tax — audited accounts** — 1% of annual turnover  _(Income and Value Added Tax Act — https://www.gra.gm/domestic-faqs)_
-- **Alternative minimum tax — unaudited accounts** — 2% of annual turnover  _(Income and Value Added Tax Act — https://www.gra.gm/domestic-faqs)_
+- **Ordinary computation for 2025** — In the GRA guidance, compare 27% of net taxable profit with 1% of turnover where accounts are audited or 2% otherwise. Take the higher amount. The original 2012 Act has earlier figures. Confirm the amending instruments for special and historical cases. [GRA Domestic Taxes FAQs](https://www.gra.gm/domestic-faqs) · [GRA corporation tax brochure](https://www.gra.gm/download-file/8d0c7954-d217-11ed-9b31-029254d29bb1)
+- **Residence and source** — A company qualifies as resident through local incorporation or formation, or control and management exercised in The Gambia in the tax year. Resident gross income generally includes income from all sources. A non-resident generally includes Gambian-source income. [Income and Value Added Tax Act, section 6](https://assembly.gm/documents/part/42/view) · [Section 15](https://assembly.gm/documents/part/45/view)
 - **Tax base** — Net profit per accounts adjusted for tax (non-deductibles added back, allowances deducted), or turnover where minimum tax applies (approx — confirm)  _(Income and Value Added Tax Act)_
 - **Fringe benefits tax** — 27%  _(Income and Value Added Tax Act — https://www.gra.gm/domestic-faqs)_
 - **Capital gains tax (companies / partnerships)** — Higher of 25% of the gain or 10% of the consideration  _(Income and Value Added Tax Act — https://www.gra.gm/domestic-faqs)_
@@ -31,7 +29,7 @@ Gambian companies pay corporation tax on net profits, subject to an alternative 
 - **Withholding tax on payments to non-resident contractors** — 15%  _(Income and Value Added Tax Act — https://www.gra.gm/domestic-faqs)_
 - **Withholding tax on commercial rent** — 15% of gross rent where the property is used for commercial purposes  _(Gambia Revenue Authority, Withholding Tax on Contract Payments brochure — https://www.gra.gm/download-file/8d0d0925-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Rental Income Tax brochure — https://www.gra.gm/download-file/8d0ce2c1-d217-11ed-9b31-029254d29bb1)_
 - **Withholding tax on residential rent** — 8% of gross rent where the property is used for residential purposes  _(Gambia Revenue Authority, Withholding Tax on Contract Payments brochure — https://www.gra.gm/download-file/8d0d0925-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Rental Income Tax brochure — https://www.gra.gm/download-file/8d0ce2c1-d217-11ed-9b31-029254d29bb1)_
-- **Corporation tax return deadline** — 31 March of the year following the tax year  _(Income and Value Added Tax Act — https://www.gra.gm/domestic-faqs)_
+- **Ordinary return and payment** — For a company using the calendar year, the ordinary 2025 return and balance were due on 31 March 2026. A company with an approved special tax year ordinarily files and pays within 3 months of that period end. [Income and Value Added Tax Act 2012, section 80](https://assembly.gm/documents/part/66/view) · [Section 86](https://assembly.gm/documents/part/68/view)
 
 <!-- openaccountants-cta-block -->
 

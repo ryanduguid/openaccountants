@@ -4,31 +4,37 @@ description: "Source-cited draft: personal income tax for Gambia (tax year 2025)
 jurisdiction: GM
 category: international
 tax_year: 2025
-last_updated: 2026-11-10
-version: 1.2
+last_updated: 2026-11-28
+version: 1.3
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Gambia Personal Income Tax
+# The Gambia personal income tax
 
-## Personal income tax bands and rates
+## 2025 employment income bands
 
-- **Annual tax-free threshold** — D36,000 per year (D3,000 per month) GMD  _(Gambia Revenue Authority, Employment Income Tax (PAYE) brochure — https://www.gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Income Tax Table 2025 (monthly and half-monthly paid employees) — https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1)_
-- **Band 1: D0 to D36,000** — 0 percent  _(Gambia Revenue Authority, Employment Income Tax (PAYE) brochure — https://www.gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Income Tax Table 2025 (monthly and half-monthly paid employees) — https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1)_
-- **Band 2: D36,001 to D46,000** — 5 percent  _(Gambia Revenue Authority, Employment Income Tax (PAYE) brochure — https://www.gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Income Tax Table 2025 (monthly and half-monthly paid employees) — https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1)_
-- **Band 3: D46,001 to D56,000** — 10 percent  _(Gambia Revenue Authority, Employment Income Tax (PAYE) brochure — https://www.gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Income Tax Table 2025 (monthly and half-monthly paid employees) — https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1)_
-- **Band 4: D56,001 to D66,000** — 15 percent  _(Gambia Revenue Authority, Employment Income Tax (PAYE) brochure — https://www.gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Income Tax Table 2025 (monthly and half-monthly paid employees) — https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1)_
-- **Band 5: D66,001 to D76,000** — 20 percent  _(Gambia Revenue Authority, Employment Income Tax (PAYE) brochure — https://www.gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Income Tax Table 2025 (monthly and half-monthly paid employees) — https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1)_
-- **Top band: above D76,000** — 25 percent  _(Gambia Revenue Authority, Employment Income Tax (PAYE) brochure — https://www.gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1 ; Gambia Revenue Authority, Income Tax Table 2025 (monthly and half-monthly paid employees) — https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1)_
-- **PAYE employment income threshold** — Employees earning above D3,000 per month (D36,000 per year) are subject to employment income tax GMD  _(Income and Value Added Tax Act https://www.gra.gm/domestic-faqs)_
-- **Minimum tax for individual business income** — Higher of the schedule rate or 1% of turnover (audited accounts) / 2% of turnover (otherwise)  _(Income and Value Added Tax Act https://www.gra.gm/domestic-faqs)_
-- **Small business turnover tax** — 3% of turnover as a final tax where annual business turnover is under D500,000; above that, personal business income tax is the higher of the tax on chargeable income and 1% of audited turnover (2% where the accounts are unaudited)  _(Gambia Revenue Authority, Personal Income Tax brochure — https://www.gra.gm/download-file/8d0cd78a-d217-11ed-9b31-029254d29bb1)_
-- **Capital gains tax (individuals)** — Higher of 15% of the gain or 5% of the consideration  _(Income and Value Added Tax Act https://www.gra.gm/domestic-faqs)_
-- **Residence test** — An individual is resident if they reside in The Gambia for at least 183 days during the tax year; an entity incorporated, managed or controlled in The Gambia is resident  _(Gambia Revenue Authority, Withholding Tax on Contract Payments brochure — https://www.gra.gm/download-file/8d0d0925-d217-11ed-9b31-029254d29bb1)_
-- **Individual annual return deadline** — 31 March of the following year  _(Income and Value Added Tax Act https://www.gra.gm/domestic-faqs)_
-- **PAYE remittance deadline** — Within 15 days after the end of the month  _(Income and Value Added Tax Act https://www.gra.gm/domestic-faqs)_
+The 2025 approved budget publishes the following annual chargeable income bands. The Gambia Revenue Authority (GRA) publishes separate monthly and half-monthly amounts for 2025 payroll. The monthly zero band runs through GMD 3,000 for covered employment. Apply the relevant pay-period table to the actual withholding calculation. [2025 Approved Budget, citizens' version, p. 28](https://mofea.gov.gm/wp-content/uploads/2025/04/2025-Approved-Budget-Citizens-Version.pdf) · [2025 GRA income tax table](https://www.gra.gm/download-file/2a69ec11-c633-11ef-b086-029254d29bb1)
+
+| Annual chargeable income in GMD | Marginal rate |
+| --- | ---: |
+| Up to 36,000 | 0% |
+| Over 36,000 to 46,000 | 5% |
+| Over 46,000 to 56,000 | 10% |
+| Over 56,000 to 66,000 | 15% |
+| Over 66,000 to 76,000 | 20% |
+| Over 76,000 | 25% |
+
+The GRA describes a minimum turnover calculation for individual businesses of 1% with audited accounts or 2% otherwise, compared with tax on chargeable income. It describes a separate 3% turnover regime for annual business turnover under GMD 500,000. The GRA also describes a separate individual capital gains charge, generally the higher of 15% of the gain or 5% of the consideration. Confirm the applicable amending provision, the business regime, actual taxpayer facts and any relief. [GRA Domestic Taxes FAQs](https://www.gra.gm/domestic-faqs)
+
+## Residence, return and payment
+
+An individual is resident if they reside in The Gambia at any time during the tax year, are present for at least 183 days in total during the year, or are a Gambian government employee or official posted abroad during the year. Apply the entry or departure rule when relevant. Resident gross income generally includes income from all sources. Section 71 exempts foreign employment income where foreign income tax has been paid, including through employer withholding. [Income and Value Added Tax Act 2012, sections 5, 15 and 71](https://assembly.gm/documents/part/42/view) · [Gross income](https://assembly.gm/documents/part/45/view) · [Foreign employment income](https://assembly.gm/documents/part/63/view)
+
+Where a return was required for the 2025 calendar year, the ordinary income tax return and balance were due on 31 March 2026. Section 81 gives a return exception for a taxpayer whose sole income is employment income subject to section 89 withholding, or income subject to final withholding under section 102. The GRA lists the ordinary monthly PAYE schedule and remittance within 15 days of month end. [Income and Value Added Tax Act, sections 80 and 81](https://assembly.gm/documents/part/66/view) · [Section 86](https://assembly.gm/documents/part/68/view) · [GRA Domestic Taxes FAQs](https://www.gra.gm/domestic-faqs)
+
+Confirm case-specific residence, source, filing and withholding. The original amending rate schedule, specialist calculations, foreign relief and period-specific payment routes remain for further review.
 
 <!-- openaccountants-cta-block -->
 

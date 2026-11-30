@@ -9,7 +9,8 @@
 2. `cameroon-income-tax.md`
 3. `cameroon-payroll.md`
 4. `cameroon-social-contributions.md`
-5. `cameroon-vat.md`
+5. `cameroon-tax-overview.md`
+6. `cameroon-vat.md`
 
 ## Shared files this package needs
 
