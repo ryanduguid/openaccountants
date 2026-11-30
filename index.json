@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2228,
+  "guides": 2230,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -5593,7 +5593,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-corporate-income-tax",
@@ -5606,7 +5606,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-income-tax",
@@ -5619,7 +5619,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-payroll-social",
@@ -5644,8 +5644,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-vat-gst",
@@ -5658,7 +5658,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "cambodia-vat",
@@ -10172,6 +10172,19 @@
    "last_updated": "2026-11-02"
   },
   {
+   "slug": "tf-tax-overview",
+   "path": "skills/international/french-southern-territories/tf-tax-overview.md",
+   "name": "tf-tax-overview",
+   "jurisdiction": "TF",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
+  },
+  {
    "slug": "ga-company-formation",
    "path": "skills/international/gabon/ga-company-formation.md",
    "name": "ga-company-formation",
@@ -13175,6 +13188,19 @@
    "last_updated": "2026-11-10"
   },
   {
+   "slug": "ci-tax-overview",
+   "path": "skills/international/ivory-coast/ci-tax-overview.md",
+   "name": "ci-tax-overview",
+   "jurisdiction": "CI",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-29"
+  },
+  {
    "slug": "ivory-coast-income-tax",
    "path": "skills/international/ivory-coast/ivory-coast-income-tax.md",
    "name": "ivory-coast-income-tax",
@@ -13185,7 +13211,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-29"
   },
   {
    "slug": "ivory-coast-payroll",
@@ -13223,8 +13249,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-12"
+   "tax_year": "2026",
+   "last_updated": "2026-11-29"
   },
   {
    "slug": "jamaica-gct",

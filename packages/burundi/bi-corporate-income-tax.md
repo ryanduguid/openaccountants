@@ -4,9 +4,9 @@ description: "Source-cited draft covering Burundi corporate income tax and the 2
 jurisdiction: BI
 category: international
 tax_year: 2026
-tax_year_notes: "The statutory text read here is loi n° 1/02 du 24 janvier 2013 relative aux impôts sur les revenus as amended by loi n° 1/14 du 24 décembre 2020, the most recent consolidation the OBR publishes. Burundi's budget year runs 1 July to 30 June and the Loi de Finances 2026/2027 (loi n° 1/10 du 30 juin 2026) makes year-specific changes; it does not alter the 30% rate."
-version: 0.1
-last_updated: 2026-11-10
+tax_year_notes: "The ordinary corporate rules refer to the Income Tax Law as amended in 2020. The 2026-27 Finance Law entered into force on 1 July 2026. The taxpayer’s ordinary fiscal year is the calendar year unless an eligible entity has approval for a different year."
+version: 0.2
+last_updated: 2026-11-28
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -91,12 +91,8 @@ capital-gains rate. Article 122 withholding is a separate question.
 
 ## 5. Filing and instalments
 
-- **The return is due the last day of the third month of the following fiscal year** ;
-  art. 104, in the form the Commissioner General specifies. For a 31 December year end
-  that is 31 March, which is what the previous version said; but the rule is expressed
-  **relative to the fiscal year**, so a company on a different year end has a
-  different date. The previous version gave "generally by 31 March following the close
-  of the calendar tax year ((approx: confirm))" and treated a derived date as the rule  _(art. 104: https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf)_
+- **Ordinary annual company return and payment.** File in the form specified by the Commissioner-General and pay any balance by the last day of the third month of the following fiscal year. Under the ordinary calendar year this is 31 March. Check the applicable certification and alternate-year rules. [Income Tax Law arts 16–18 and 104–106](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf).
+- **Rental income.** For the 2026-27 budget period, one annual taxable rental income declaration is due by 31 March following the year rent was received. Rental income includes qualifying building and land rents. An advance is ordinarily due by 30 September, of at least one-quarter of the preceding fiscal year’s rental income tax. [Finance Law arts 78 and 80–81](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf#page=25).
 - **Persons on the *prélèvement forfaitaire libératoire* do not file**: they are
   dispensed from a declaration across the whole distribution chain  _(art. 104: https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf)_
 - **Three instalments of 25%, not four**: the quarterly provisional instalments for

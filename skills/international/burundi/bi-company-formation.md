@@ -4,8 +4,8 @@ description: "Source-cited draft: company formation & entity choice for Burundi 
 jurisdiction: BI
 category: formation
 tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+last_updated: 2026-11-28
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -26,7 +26,7 @@ Business registration in Burundi is centralised through the Agence de Promotion 
 - **Incorporation steps** — Reserve company name with API, draft articles of association, deposit capital in a corporate bank account, file the registration application with API, obtain the registration certificate (RC) and tax identification number (NIF)  _([Agence de Promotion des Investissements (API) procedures](https://www.expanship.com/bi/blog/incorporation-requirements-in-burundi))_
 - **Incorporation timeline** — Approximately 1 to 2 weeks via the API one-stop shop (approx — confirm)  _([Agence de Promotion des Investissements (API) procedures](https://www.healyconsultants.com/burundi-company-registration/incorporation-steps/))_
 - **Indicative company registration fee** — Around BIF 40,000 (varies by entity type) (approx — confirm)  _([Agence de Promotion des Investissements (API) fee schedule](https://www.expanship.com/bi/blog/incorporation-requirements-in-burundi))_
-- **Tax identification** — Each company must obtain a Numéro d'Identification Fiscale (NIF) from the OBR and register for VAT if turnover exceeds the threshold  _(OBR registration rules under the General Tax Code)_
+- **Tax identification.** Obtain a Numéro d’Identification Fiscale (NIF) from the OBR. Check compulsory VAT registration when an applicable threshold is met, including any separate purchases, imports and stock tests. See the [Burundi VAT guide](bi-vat-gst.md) for current thresholds.
 - **Core annual compliance** — File the annual corporate income tax return, maintain statutory accounting records, file monthly VAT and payroll/INSS declarations, and file the annual employer declaration  _(Law No. 1/02 of 24 January 2013 (income tax law) and OBR filing rules)_
 
 <!-- openaccountants-cta-block -->

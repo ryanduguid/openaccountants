@@ -4,9 +4,9 @@ description: "Source-cited draft covering Burundi personal income tax and the sm
 jurisdiction: BI
 category: international
 tax_year: 2026
-tax_year_notes: "The scale in §1 is article 21 of loi n° 1/02 du 24 janvier 2013 as amended by loi n° 1/14 du 24 décembre 2020. The small-trader regime in §2 is article 190 of the Loi de Finances 2026/2027 (loi n° 1/10 du 30 juin 2026), expressed to apply 'au titre de la gestion budgétaire 2026/2027': it is year-specific and must be re-checked against each Finance Act. Burundi's budget year runs 1 July to 30 June."
-version: 0.3
-last_updated: 2026-11-10
+tax_year_notes: "The scale in section 1 is article 21 of the Income Tax Law as amended in 2020. The small-trader rule in section 2 is article 190 of the 2026-27 Finance Law, which took effect on 1 July 2026 under article 277. Check its application to other periods."
+version: 0.4
+last_updated: 2026-11-28
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -86,7 +86,11 @@ _(Loi de Finances 2026/2027 (loi n° 1/10 du 30 juin 2026), art. 190: https://ww
 
 ## 3. Filing
 
-- **Annual deadline:** where an annual individual return is required, article 24 sets the deadline at the last day of the third month after the accounting year closes. Apply the small-trader rules in Section 2 where relevant. [Income tax law, art. 24](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf).
+For the 2026-27 budget period, one annual taxable rental income declaration is due by 31 March following the year rent was received. Rental income includes qualifying building and land rents. An advance is ordinarily due by 30 September, of at least one-quarter of the preceding fiscal year’s rental income tax. [Finance Law arts 78 and 80–81](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf#page=25).
+
+For users of UMUTANGAKORI II, the OBR moved the relevant individual and employment income filings and payments due 15 October 2026 and the business and rental advances due 30 September 2026 to 31 October 2026. [OBR October 2026 notice](https://www.obr.bi/images/Francais.png).
+
+- **Annual return and payment.** Where required, file and pay by the last day of the third month after the accounting year closes. Apply the special rental income and small-trader rules where relevant. [Income Tax Law arts 24–28](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf).
 - **Exemption for income already withheld:** article 25 exempts a person receiving only employment income withheld under article 113, income withheld under articles 119 and 120, or both categories. Article 26 permits an exempt person to file voluntarily, including to claim an overpayment. A person with only correctly withheld salary therefore does not have a mandatory annual return under article 24. Other income requires a separate filing assessment. [Income tax law, arts. 25–26](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf).
 - **Employer annual recapitulative:** article 24 excludes this employer filing from the individual deadline. Article 115 requires it within 30 days after the accounting year ends. See `bi-payroll-social`. [Income tax law, arts. 24 and 115](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf).
 - **Employee monthly filing:** where the employer is not obliged to withhold, article 116 requires the employee to file and pay by the 15th of the month following payment. [Income tax law, art. 116](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf).

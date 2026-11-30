@@ -1,10 +1,11 @@
 ---
 name: ivory-coast-income-tax
 description: Use this skill whenever asked about Côte d'Ivoire (Ivory Coast) personal income tax, salary tax, or self-employed/business income tax. Trigger on phrases like "how much tax do I pay in Côte d'Ivoire", "Ivory Coast income tax", "ITS", "impôt sur les traitements et salaires", "salaire net", "net pay Abidjan", "CNPS contributions", "régime de l'entreprenant", "microentreprise tax", "BIC", "BNC", "taxe sur salaires", "RICF family reduction", "DGI", or any question about computing or filing income tax for an employee, self-employed person, or small business in Côte d'Ivoire. Also trigger when reading an Ivorian payslip or bank statement (FCFA / XOF), computing employer payroll tax, or advising on the entreprenant / microentreprise / réel regimes. This skill covers the post-2024-reform monthly ITS progressive scale, the RICF family-responsibility reduction, employer payroll tax, CNPS social security, business income regimes by turnover, withholding on BNC, filing deadlines, and penalties. ALWAYS read this skill before touching any Ivorian income tax work.
-version: 0.2
+version: 0.3
 jurisdiction: CI
 tax_year: 2025
-last_updated: 2026-11-10
+tax_year_notes: "Existing examples use the 2025 reference period unless dated separately. The 2026 TEE example and income and BIC filing updates identify their periods."
+last_updated: 2026-11-29
 review_status: pending_review
 depends_on:
   - income-tax-workflow-base
@@ -15,9 +16,9 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Côte d'Ivoire (Ivory Coast) Income Tax
 
-## Côte d'Ivoire (Ivory Coast) Income Tax -- Skill v0.2
+## Côte d'Ivoire (Ivory Coast) Income Tax -- Skill v0.3
 
-> **Tier 2 — research-verified, NOT yet professionally verified.** All figures are sourced inline to the consolidated Code général des Impôts and Livre de Procédures fiscales (the DGI's online edition, updated to 3 January 2026), the annexes fiscales published by the DGBF, the DGI's 2025 tax booklet and fiscal calendar, the CNPS and CLEISS. Items with weak provenance are flagged `[RESEARCH GAP — reviewer to confirm]`. A warranted Ivorian tax practitioner (expert-comptable / conseil fiscal) must sign off before filing.
+> **Tier 2 — research-verified, NOT yet professionally verified.** All figures are sourced inline to the consolidated Code général des Impôts and Livre de Procédures fiscales (the DGI's 2026 online edition), the annexes fiscales published by the DGBF, the DGI's 2025 tax booklet and fiscal calendar, the CNPS and CLEISS. Items with weak provenance are flagged `[RESEARCH GAP — reviewer to confirm]`. A warranted Ivorian tax practitioner (expert-comptable / conseil fiscal) must sign off before filing.
 
 ## Section 1 -- Quick Reference
 
@@ -29,17 +30,19 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Tax | Personal income tax — **ITS** (Impôt sur les Traitements, Salaires, pensions et rentes viagères) on employment; BIC/BNC on business income |
 | Currency | West African CFA franc — **XOF / FCFA** only |
 | Tax year | Calendar year (1 January -- 31 December) |
-| Primary legislation | Code Général des Impôts (CGI); **Ordonnance n°2023-719 du 13 sept. 2023, Art. 119 bis** (merged ITS scale, effective 1 Jan 2024); **Loi de Finances 2025 (n°2024-1109 du 18 déc. 2024)** — no change to the salary scale (Deloitte) |
+| Primary legislation | [DGI Code général des Impôts, 2026 edition](https://cgici.com/), including art. 119 bis for the monthly salary scale effective from 1 January 2024 |
 | Tax authority | **Direction Générale des Impôts (DGI)** — dgi.gouv.ci |
 | Social security | **Caisse Nationale de Prévoyance Sociale (CNPS)** |
 | Filing portal | DGI e-services (e-impots / SIGICI) |
 | Salary tax collection | **PAYE** — withheld and remitted monthly by the employer |
-| Annual business-profit deadline | **30 May** (standard) / **30 June** (companies whose accounts must be certified by a statutory auditor) (CGI art. 35; DGI fiscal calendar) |
+| Ordinary BIC results deadline | 30 May for businesses subject to prior visa and 30 June for businesses subject to statutory audit certification. See the separate payment calendar below. [CGI art. 35](https://cgici.com/V2026/page-5.html?V=2020276) and [art. 50](https://cgici.com/V2026/page-6.html?V=2020276) |
 | Validated by | Pending — requires sign-off by a warranted Ivorian tax practitioner |
 | Validation date | Pending |
-| Skill version | 0.2 |
+| Skill version | 0.3 |
 
-> **Côte d'Ivoire DOES have a personal income tax.** Salaries are taxable when the earner is domiciled in Côte d'Ivoire, wherever the work is done or the employer sits, and when an earner domiciled abroad works in Côte d'Ivoire; pensions follow the same two tests, subject to treaties  _(CGI art. 115, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/)_
+> **Côte d'Ivoire DOES have a personal income tax.** Salaries are taxable when the earner is domiciled in Côte d'Ivoire, wherever the work is done or the employer sits, and when an earner domiciled abroad works in Côte d'Ivoire; pensions and annuities can be taxable by the beneficiary's Ivorian domicile or the payer's Ivorian domicile or establishment, subject to treaties  _(CGI art. 115, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/)_
+
+The ordinary art. 255 annual IGR return is suspended until the general reform is completed. Check special declarations and income-category obligations separately. For taxable salaries paid from abroad to an Ivorian-domiciled person, art. 121(2) sets out self-calculation and payment under the withholding schedule. [CGI art. 255](https://cgici.com/V2026/page-69.html?V=2020276) · [CGI arts. 121–122](https://cgici.com/V2026/page-25.html?V=2020276) · [DGI fiscal calendar](https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf)
 
 ### CRITICAL — which scale is current
 
@@ -49,7 +52,7 @@ A 2023/2024 reform (**Ordonnance n°2023-719**, effective **1 Jan 2024**) **merg
 
 Applied **monthly**, per taxpayer (spouses taxed separately).
 
-**ITS Monthly Progressive Scale**  _(Source: CGI art. 119 bis (Ordonnance n°2023-719, art. 1), DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, p. 16 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
+**ITS Monthly Progressive Scale**  _(Source: CGI art. 119 bis (Ordonnance n°2023-719, art. 1), DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, p. 16 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
 
 | Monthly taxable income (FCFA) | Rate | Cumulative tax at top of band (FCFA) |
 | --- | --- | --- |
@@ -71,7 +74,7 @@ Applied **monthly**, per taxpayer (spouses taxed separately).
 
 A flat **monthly reduction** of the computed gross ITS, by number of "parts" (shares), capped at 5 parts.
 
-**RICF reduction by parts**  _(Source: CGI art. 120 1°, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, pp. 17-18 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
+**RICF reduction by parts**  _(Source: CGI art. 120 1°, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, pp. 17-18 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
 
 | Parts | Monthly reduction (FCFA) |
 | --- | --- |
@@ -83,7 +86,7 @@ A flat **monthly reduction** of the computed gross ITS, by number of "parts" (sh
 
 **Shares (parts) allocation:**
 
-**Shares (parts) allocation**  _(Source: CGI art. 120 2°, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/)_
+**Shares (parts) allocation**  _(Source: CGI art. 120 2°, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/)_
 
 | Situation | Parts |
 | --- | --- |
@@ -95,7 +98,7 @@ A flat **monthly reduction** of the computed gross ITS, by number of "parts" (sh
 | Minor/infirm adult dependent | +1.0 |
 | **Maximum** | **5.0** |
 
-- **Over-70 retirees additional reduction** — 75% reduction of the tax computed after the RICF (art. 120 1°). Employer contributions to complementary pension and provident schemes are exempt within one tenth of gross monthly taxable pay, excluding benefits in kind, and 320,000 FCFA a month (art. 116-9, as amended by Ordonnance n°2023-719)  _(CGI arts. 116 and 120, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/)_
+- **Over-70 retirees additional reduction** — 75% reduction of the tax computed after the RICF (art. 120 1°). Employer contributions to complementary pension and provident schemes are exempt within one tenth of gross monthly taxable pay, excluding benefits in kind, and 320,000 FCFA a month (art. 116-9, as amended by Ordonnance n°2023-719)  _(CGI arts. 116 and 120, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/)_
 
 ### Conservative Defaults
 
@@ -292,23 +295,23 @@ All amounts in **FCFA (XOF)**. ITS scale and RICF per Section 1.
 
 **Classification:** Gross fee 1,000,000; WHT credit 75,000; net received 925,000. Annual BNC profit taxed at 25% with WHT credited.
 
-### Example 6 -- Régime de l'entreprenant, Taxe d'État (TEE)
+### Example 6 -- Régime de l'entreprenant, Taxe d'État (TEE), 2026
 
 **Input:** Service provider, annual turnover **30,000,000 FCFA TTC**, NOT a CGA member.
 - Falls in entreprenant TEE band (5,000,001–50,000,000). Services rate = **5%** (commerce/retail would be 4%).
 - Annual TEE = 5% × 30,000,000 = **1,500,000**
-- Paid monthly at 1/12 = **125,000/month**, due by the **10th** (blog.ivoire-juriste.com; ccesp.ci)
-- If a CGA member: rate halved (50%) → 2.5% → annual **750,000** (125,000... i.e. 62,500/month)
+- Once the annual tax is fixed, four equal instalments of **375,000** are due by **31 March, 30 June, 30 September and 30 November**. Until assessment, art. 79 uses one quarter of the preceding year's annual tax per payment. Reconcile when the current tax is fixed. [CGI art. 79](https://cgici.com/V2026/page-128.html?V=2020276) · [2026 fiscal annex art. 36](https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf)
+- An eligible Centre de Gestion Agréé (CGA) member pays **750,000** annual tax, or **187,500** per instalment once assessed. Verify membership timing and conditions. [CGI art. 80](https://cgici.com/V2026/page-128.html?V=2020276)
 
-**Classification:** TEE 1,500,000/year (125,000/month); 750,000/year if CGA member.
+**Classification:** TEE 1,500,000 for 2026, or 750,000 with the qualifying CGA reduction.
 
 ## Section 5 -- Tier 1 Rules (When Data Is Clear)
 
 ### 5.1 ITS taxable base
 
-- **ITS taxable base composition** — Includes all cash remuneration — base salary, living/housing allowances, bonuses, and employer-paid social contributions. The 2024 reform eliminated the former 20% abatement / standard employment-expense deduction. Benefits in kind (housing, electricity, water, A/C) are taxed at DGI deemed scheduled values.  _(CGI arts. 116 and 118, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/; annexe fiscale 2025, art. 16, on the removed 20% abatement — https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf)_
+- **ITS taxable base composition** — Includes all cash remuneration — base salary, living/housing allowances, bonuses, and employer-paid social contributions. The 2024 reform eliminated the former 20% abatement / standard employment-expense deduction. Benefits in kind (housing, electricity, water, A/C) are taxed at DGI deemed scheduled values.  _(CGI arts. 116 and 118, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/; annexe fiscale 2025, art. 16, on the removed 20% abatement — https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf)_
 
-**Some non-taxable thresholds**  _(CGI art. 116, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/)_
+**Some non-taxable thresholds**  _(CGI art. 116, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/)_
 
 | Item | Exempt up to |
 | --- | --- |
@@ -323,7 +326,7 @@ All amounts in **FCFA (XOF)**. ITS scale and RICF per Section 1.
 
 ### 5.3 Employer payroll tax (taxe sur salaires, employer-borne)
 
-**Employer payroll tax rates**  _(Annexe fiscale à la Loi de Finances n° 2024-1109 du 18 décembre 2024, art. 16 (CGI art. 146) — https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf; CGI art. 146, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/)_
+**Employer payroll tax rates**  _(Annexe fiscale à la Loi de Finances n° 2024-1109 du 18 décembre 2024, art. 16 (CGI art. 146) — https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf; CGI art. 146, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/)_
 
 | Component | Local staff | Expatriate staff |
 | --- | --- | --- |
@@ -357,7 +360,7 @@ All amounts in **FCFA (XOF)**. ITS scale and RICF per Section 1.
 
 ### 5.6 Business income regimes (by annual turnover, CA TTC)
 
-**Business income regimes by turnover**  _(Sources: CGI arts. 34, 45, 71 bis, 73 and 77, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, pp. 9-13 and 127-128 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
+**Business income regimes by turnover**  _(Sources: CGI arts. 34, 45, 71 bis, 73 and 77, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, pp. 9-13 and 127-128 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
 
 | Regime | Turnover band (FCFA TTC) | Tax |
 | --- | --- | --- |
@@ -371,7 +374,7 @@ The bands are read in the consolidated CGI (arts. 34, 45, 71 bis and 73); the 7%
 
 ### 5.7 Profit-tax rates (réel regimes) and minimum tax
 
-**Profit-tax rates and minimum tax**  _(Source: CGI arts. 39, 51 and 90, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, pp. 8-9 and 13-15 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
+**Profit-tax rates and minimum tax**  _(Source: CGI arts. 39, 51 and 90, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, pp. 8-9 and 13-15 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
 
 | Item | Rate |
 | --- | --- |
@@ -382,7 +385,7 @@ The bands are read in the consolidated CGI (arts. 34, 45, 71 bis and 73); the 7%
 
 ### 5.8 Withholding on BNC service payments
 
-**Withholding on BNC service payments**  _(Source: CGI arts. 92 and 93, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, pp. 14-15 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
+**Withholding on BNC service payments**  _(Source: CGI arts. 92 and 93, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/; DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, pp. 14-15 — https://www.dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D%27IVOIRE%20.pdf)_
 
 | Payee | WHT rate | Final? |
 | --- | --- | --- |
@@ -545,7 +548,7 @@ ONBOARDING QUESTIONS -- CÔTE D'IVOIRE INCOME TAX
 | Topic | Reference |
 | --- | --- |
 | Merged ITS salary scale (current) | Ordonnance n°2023-719 du 13 sept. 2023, Art. 119 bis (eff. 1 Jan 2024) |
-| No change to scale for 2025 | Loi de Finances 2025, n°2024-1109 du 18 déc. 2024 (Deloitte) |
+| Current progressive salary scale | [DGI CGI 2026 edition, art. 119 bis](https://cgici.com/V2026/page-326.html?V=2020276) |
 | Salary scale & RICF figures | CGI arts. 119 bis and 120, DGI consolidated edition (cgici.com); DGI booklet 2025 pp. 16-18 |
 | Employer payroll tax (2.8%/12%) | CGI art. 146 (DGI consolidated edition); annexe fiscale 2025, art. 16-3 |
 | CNPS contributions & ceilings | CNPS, Employeur (cnps.ci); CLEISS, Les cotisations en Côte d'Ivoire |
@@ -553,18 +556,21 @@ ONBOARDING QUESTIONS -- CÔTE D'IVOIRE INCOME TAX
 | Corporate/BIC rate & IMF minimum tax | CGI arts. 39 and 51; DGI booklet 2025 pp. 8-9 |
 | BNC withholding (7.5% / 25% non-resident) | CGI arts. 92 and 93; DGI booklet 2025 pp. 14-15 |
 | SMIG / SMAG | Décret n°2022-986; guidedufonctionnaire.com; sikafinance.com |
-| Filing deadlines (30 May / 30 June) | CGI art. 35; DGI, Calendrier des obligations fiscales |
+| Ordinary annual BIC results filing dates | CGI arts. 35 and 50. See the separate payment schedule below. |
 | Penalties | Livre de Procédures fiscales arts. 161 to 163 (DGI consolidated edition, cgici.com) |
 
 ### Filing, payment, administration
 
 - **Tax year = calendar year.** Salary tax is **withheld monthly by the employer (PAYE)** on each employee's own pay and parts (CGI arts. 119 bis and 120); the employer files monthly returns for both the employee ITS and the employer contributions, an annual salary summary (état 301) by 30 May, or 30 June where the accounts are audited, and an ITS regularisation statement in February. Employees with a local employer generally do not file a separate return  _(DGI, Calendrier des obligations fiscales, pp. 17-20 — https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf; CGI art. 138 — https://cgici.com/)_
-- **Monthly payment due dates (for the preceding month):** taxpayers of the centres des impôts — **15th**; entreprenant (TEE) and microenterprise taxpayers — **10th**; taxpayers of the large and medium enterprise directorates (DGE/DME) — **10th** for industrial, oil and mining companies, **15th** for commercial companies, **20th** for service providers. Withholdings of at most 10,000 FCFA a month may be paid for the half-year by 15 July and 15 January  _(DGI, Calendrier des obligations fiscales, pp. 17-19 — https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf)_
-- **Annual business-profit deadlines:** companies whose accounts must be certified by a statutory auditor — **30 June**; other companies — **30 May**; BNC result returns by 15 April (centres des impôts) or 20 April (DGE/DME)  _(CGI art. 35 — https://cgici.com/; DGI, Calendrier des obligations fiscales, pp. 8-12 — https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf)_
+- **Monthly payment due dates (for the preceding month):** taxpayers of the centres des impôts — **15th**; entreprenant (TEE) and microenterprise taxpayers — **10th**; taxpayers of the large and medium enterprise directorates (DGE/DME) — **10th** for industrial, oil and mining companies, **15th** for commercial companies, **20th** for service providers. Art. 126 permits half-year payment when monthly ITS withholding is at most 10,000 FCFA, by 15 July or 15 January. If withholding exceeds 5,000 FCFA in a month, the article accelerates all withholding for the semester to the first 15 days of the following month. [CGI art. 126](https://cgici.com/V2026/page-26.html?V=2020276)  _(DGI, Calendrier des obligations fiscales, pp. 17-19 — https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf)_
+- **BIC annual results.** The statutory due date is 30 June for businesses subject to statutory audit certification and 30 May for other businesses in both real regimes. The DGI's 29 October 2026 notice extended financial statement filing for the year ended 31 December 2025 to 30 October 2026 for both certification and prior-visa cohorts. Verify any extension to results returns or separate obligations independently. [CGI arts. 35–36](https://cgici.com/V2026/page-5.html?V=2020276) · [CGI arts. 49 bis and 50](https://cgici.com/V2026/page-6.html?V=2020276) · [DGI notice 244](https://www.dgi.gouv.ci/#/liste-communiques)
+- **BIC payment.** Pay the completed year's BIC or applicable minimum tax in three equal instalments on 15 April, 15 June and 15 September. DGE and DME industrial, petroleum and mining businesses use the 10th of those months, commercial businesses the 15th and service businesses the 20th. [CGI art. 42](https://cgici.com/V2026/page-5.html?V=2020276) · [CGI art. 52](https://cgici.com/V2026/page-6.html?V=2020276) · [DGI fiscal calendar](https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf)
+- **BNC results and payment.** CGI art. 100 states a 20 April results deadline. The DGI lists 15 April for local tax centres and 20 April for DGE or DME. Confirm the assigned office and the applicable earlier date. The ordinary tax instalments are due on 15 April, 15 June and 15 September under art. 103, with the DGI calendar listing the 10th of each month for DGE or DME. [CGI art. 100](https://cgici.com/V2026/page-348.html?V=2020276) · [CGI art. 103](https://cgici.com/V2026/page-17.html?V=2020276) · [DGI fiscal calendar, pp. 11–12](https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf)
+- See the [Côte d’Ivoire tax overview](ci-tax-overview.md) for the ordinary 2026 system.
 
 ### Penalties (DGI / CGI / Livre des Procédures Fiscales)
 
-**Penalties table**  _(Source: Livre de Procédures fiscales arts. 161 to 163, DGI online consolidated edition (Code général des Impôts 2025 updated to 3 January 2026) — https://cgici.com/)_
+**Penalties table**  _(Source: Livre de Procédures fiscales arts. 161 to 163, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/)_
 
 | Situation | Charge |
 | --- | --- |
@@ -599,9 +605,9 @@ Expected: employer taxe sur salaires = 12% × 1,000,000 = **120,000** (vs 28,000
 Input: registered resident, gross fee 1,000,000.
 Expected: WHT = 7.5% × 1,000,000 = **75,000** (creditable advance); net received 925,000; annual profit taxed at 25% with WHT credited.
 
-**Test 7 — Entreprenant TEE, services, non-CGA.**
+**Test 7 — Entreprenant TEE, 2026 services, non-CGA.**
 Input: services, turnover 30,000,000 TTC, not CGA.
-Expected: TEE = 5% × 30,000,000 = **1,500,000/year** (125,000/month); 750,000/year if CGA.
+Expected: TEE = 5% × 30,000,000 = **1,500,000** for 2026, paid in 4 instalments of 375,000 once assessed. If the CGA reduction applies, total tax is 750,000.
 
 **Test 8 — Pre-2024 scale rejection.**
 Input: a worksheet applying 0/10/15/20/25/35/60% + 1.5% IGR + 1.5% CN.
