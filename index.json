@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2230,
+  "guides": 2234,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -15329,8 +15329,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-corporate-income-tax",
@@ -15342,8 +15342,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-income-tax",
@@ -15355,8 +15355,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-payroll-social",
@@ -15368,8 +15368,47 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "mg-property-tax",
+   "path": "skills/international/madagascar/mg-property-tax.md",
+   "name": "mg-property-tax",
+   "jurisdiction": "MG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "mg-special-tax-regimes",
+   "path": "skills/international/madagascar/mg-special-tax-regimes.md",
+   "name": "mg-special-tax-regimes",
+   "jurisdiction": "MG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "mg-tax-compliance",
+   "path": "skills/international/madagascar/mg-tax-compliance.md",
+   "name": "mg-tax-compliance",
+   "jurisdiction": "MG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-tax-overview",
@@ -15381,8 +15420,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-vat-gst",
@@ -15394,8 +15433,21 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "mg-withholding-cross-border",
+   "path": "skills/international/madagascar/mg-withholding-cross-border.md",
+   "name": "mg-withholding-cross-border",
+   "jurisdiction": "MG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "mw-company-formation",
@@ -23571,8 +23623,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tg-income-tax",
@@ -23584,8 +23636,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tg-payroll-social",
@@ -23597,8 +23649,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tg-tax-overview",
@@ -23610,8 +23662,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tg-vat-gst",
@@ -23623,8 +23675,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tk-customs-import-duty-reference",
