@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2225,
+  "guides": 2227,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -2251,8 +2251,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "ao-vat-gst",
@@ -2265,7 +2265,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "ai-gst",
@@ -16968,7 +16968,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "mozambique-payroll",
@@ -16981,7 +16981,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "mozambique-social-contributions",
@@ -16997,6 +16997,19 @@
    "last_updated": "2026-11-10"
   },
   {
+   "slug": "mozambique-tax-overview",
+   "path": "skills/international/mozambique/mozambique-tax-overview.md",
+   "name": "mozambique-tax-overview",
+   "jurisdiction": "MZ",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
+  },
+  {
    "slug": "mozambique-vat",
    "path": "skills/international/mozambique/mozambique-vat.md",
    "name": "mozambique-vat",
@@ -17007,7 +17020,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "mm-company-formation",
@@ -23271,9 +23284,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Baraka Cassian",
-   "review_status": "current",
+   "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "tanzania-vat",
@@ -23284,9 +23297,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Baraka Cassian",
-   "review_status": "current",
+   "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "tanzania-withholding-tax",
@@ -23300,6 +23313,19 @@
    "review_status": "current",
    "tax_year": "2025",
    "last_updated": "2026-11-10"
+  },
+  {
+   "slug": "tz-tax-overview",
+   "path": "skills/international/tanzania/tz-tax-overview.md",
+   "name": "tz-tax-overview",
+   "jurisdiction": "TZ",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "thailand-references",

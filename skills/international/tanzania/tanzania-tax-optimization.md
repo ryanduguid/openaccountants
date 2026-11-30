@@ -4,20 +4,23 @@ description: Tanzania Mainland tax-optimization, statutory reliefs, and incentiv
 jurisdiction: TZ
 category: tax-optimization
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
+version: 1.1
 reviewed_by: Baraka Cassian
-review_status: current
+review_status: pending_review
 tier: 1
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
 # Tanzania Tax Optimization
 
-## Tanzania Tax Optimization & Statutory Reliefs — Skill v1.0
+## Tanzania Tax Optimization and Statutory Reliefs
 
 **Scope note.** This skill covers **Tanzania Mainland** tax-optimization, statutory reliefs, and incentive regimes administered by the **Tanzania Revenue Authority (TRA)**, plus the Export Processing Zones Authority (EPZA) for zone-based incentives. All figures are TZS (Tanzanian Shilling) unless stated. Tax year = calendar year (1 January – 31 December) unless an entity has an approved substituted accounting period. **Zanzibar** runs a separate administration (Zanzibar Revenue Authority — ZRA) with its own VAT/levy regime; Zanzibar differentials are flagged where relevant but Zanzibar-specific filings are out of scope — escalate. Several positions below changed under the **Finance Act 2025 (in force 1 July 2025 unless a later date is stated)** — those are flagged **FA2025**.
 
 > **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Baraka Cassian** on 2026-06-12; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text.
+>
+> **VAT update pending practitioner review, 28 November 2026.** The 16% implementation correction postdate the June 2026 sign-off.
 
 ## Section 1 — Quick Reference
 
@@ -33,7 +36,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Tax authority | Tanzania Revenue Authority (TRA); EPZA (zones); ZRA (Zanzibar) |
 | Standard CIT rate | 30% (baseline against which all reduced-rate reliefs are measured) |
 | Verified by | Baraka Cassian (CPA(T), CTA), Cassian & Associates |
-| Skill version | 1.0 |
+| Skill version | 1.1 |
 
 ### Reduced-Rate CIT Reliefs (Income Tax Act, Cap. 332, First Schedule)
 
@@ -77,7 +80,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Position | Rule | Reference / flag |
 | --- | --- | --- |
 | VAT input recovery | Keep **taxable supplies > 90%** of total supplies for **full input credit**; consistent-refund exporters may apply for **monthly** refund lodgement | VAT Act, Cap. 148 |
-| Electronic-payment VAT rate | B2C supplies paid via bank / approved electronic systems attract **16%** instead of 18% **from 1 Sep 2025** | VAT Act, Cap. 148 as amended by **FA2025** — effective **1 Sep 2025** |
+| Electronic-payment VAT rate | Check the implementation notice before applying the conditional 16% rate | [VAT Act, s 5(6)](https://africanlii.org/en/akn/tz/act/2014/5/eng%402026-07-01) · [TRA notice](https://www.tra.go.tz/images/uploads/public_notice/english/Effective_Application_of_VAT_Reduced_Rate_of_16%25.pdf) |
 | Treaty structuring | **9 DTTs** (Canada, Denmark, Finland, India, Italy, Norway, South Africa, Sweden, Zambia); apply **lower of treaty/domestic WHT** with a **residence certificate** | DTT network |
 | Zanzibar differentials | **VAT 15%**, **SDL 5%**, **VAT threshold TZS 100m** — separate administration (**ZRA**) | Zanzibar legislation |
 
@@ -191,9 +194,9 @@ Use immediate/enhanced expensing to accelerate deductions into the earliest year
 
 - **VAT input recovery** — Keep taxable supplies above 90% of total supplies to secure full input-VAT credit. Below that, input recovery is restricted (apportioned). Exporters in a consistent refund position may apply for monthly refund lodgement to improve cash flow.  _(VAT Act, Cap. 148)_
 
-### 3.13 Electronic-Payment VAT Rate — 16% from 1 Sep 2025 (FA2025)
+### 3.13 Conditional Electronic-Payment VAT Rate
 
-- **Electronic-payment VAT rate** — From 1 Sep 2025, B2C supplies paid via bank or approved electronic systems attract VAT at 16% instead of the standard 18%. This is relevant to retail pricing and EFD configuration — ensure the EFD applies 16% only to qualifying electronic-payment B2C transactions and 18% otherwise.  _(VAT Act, Cap. 148 as amended by FA2025)_
+- **Electronic-payment VAT rate.** Section 5(6) commenced on 1 September 2025. It provides for 16% on qualifying Mainland supplies to an unregistered person in Mainland Tanzania who pays by bank or an approved electronic payment system. TRA's notice of 2 September 2025 says application depends on a further notice naming eligible persons and setting out the procedure. Confirm that notice covers the supply and its date before configuring or charging 16%. Section 70(3) requires payment proof. [VAT Act, ss 5(6) and 70(3)](https://africanlii.org/en/akn/tz/act/2014/5/eng%402026-07-01) · [TRA implementation notice](https://www.tra.go.tz/images/uploads/public_notice/english/Effective_Application_of_VAT_Reduced_Rate_of_16%25.pdf)
 
 ### 3.14 Treaty Structuring — Lower of Treaty/Domestic WHT
 
@@ -300,7 +303,7 @@ Contribution (15,000,000) exceeds the ceiling → deductible amount capped at **
 | VAT input recovery, electronic-payment rate | **Value Added Tax Act, Cap. 148** |
 | EPZ incentives | **Export Processing Zones Act, Cap. 373** |
 | SEZ incentives | **Special Economic Zones Act, Cap. 420** |
-| FA2025 changes (EPZ/SEZ domestic-sales exemption removed; AMT; deemed distribution; 16% electronic-payment VAT) | **Finance Act 2025** — in force **1 Jul 2025** unless stated (electronic-payment VAT rate effective **1 Sep 2025**) |
+| FA2025 changes (EPZ/SEZ domestic-sales exemption removed; AMT; deemed distribution; conditional electronic-payment VAT) | **Finance Act 2025** and [TRA reduced-rate implementation notice](https://www.tra.go.tz/images/uploads/public_notice/english/Effective_Application_of_VAT_Reduced_Rate_of_16%25.pdf) |
 | Bond-market WHT exemption | ITA Cap. 332 exemptions — bonds **≥3 years** issued from **1 Jul 2021** |
 | Treaty network | **DTT network** — 9 treaties: Canada, Denmark, Finland, India, Italy, Norway, South Africa, Sweden, Zambia |
 | Zone administration | **EPZA** (Export Processing Zones Authority) |
@@ -315,7 +318,7 @@ Contribution (15,000,000) exceeds the ceiling → deductible amount capped at **
 | EPZ/SEZ domestic-market sales | Income tax exemption **removed** for sales into the domestic market | 1 Jul 2025 |
 | AMT | 1% of turnover after 3 consecutive loss years (agriculture/health/education exempt; tea processing to 30 Jun 2027) | 1 Jul 2025 |
 | Deemed distribution | 30% of undistributed after-tax profit deemed distributed → 10% WHT if not applied within 12 months | 1 Jul 2025 |
-| Electronic-payment VAT | 16% (vs 18%) on B2C electronic-payment supplies | 1 Sep 2025 |
+| Electronic-payment VAT | Conditional 16% provision commenced on 1 September 2025. Verify the separate implementation notice and first operative date | [TRA notice](https://www.tra.go.tz/images/uploads/public_notice/english/Effective_Application_of_VAT_Reduced_Rate_of_16%25.pdf) |
 
 ## PROHIBITIONS
 
@@ -325,7 +328,7 @@ Contribution (15,000,000) exceeds the ceiling → deductible amount capped at **
 - NEVER assume perpetual losses are costless — **3 consecutive loss years trigger 1% AMT on turnover** (unless agriculture/health/education, or tea processing to 30 Jun 2027).
 - NEVER ignore the **12-month** distribution window — undistributed/unapplied after-tax profit risks a deemed 30% distribution and 10% WHT.
 - NEVER deduct charitable/CSR contributions above **2% of taxable income**.
-- NEVER apply the **16%** electronic-payment VAT rate before **1 Sep 2025**, or to non-qualifying (non-electronic / non-B2C) supplies.
+- Verify the Commissioner General's implementation notice, the first operative date and the payment evidence before using the conditional 16% electronic-payment VAT rate.
 - NEVER claim a treaty WHT rate without a valid **residence certificate** — apply the domestic rate by default.
 - NEVER apply Mainland VAT (18%), SDL, or thresholds to **Zanzibar** operations — Zanzibar uses VAT 15%, SDL 5%, TZS 100m threshold under ZRA.
 - NEVER claim a CGT exemption outside its stated limit — DSE-listed shares (resident), non-resident holdings <25%, private residence gain ≤ TZS 15m, agricultural land MV ≤ TZS 10m.

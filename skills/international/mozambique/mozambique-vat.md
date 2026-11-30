@@ -1,17 +1,19 @@
 ---
 name: mozambique-vat
-description: Use this skill whenever asked to prepare, review, or classify transactions for a Mozambique VAT (IVA) return. Standard rate 16%, reduced 5%. ISPC simplified regime for small taxpayers. Portuguese-language terminology. ALWAYS read before handling Mozambique IVA work.
-version: 2.0
+description: "Mozambique VAT reference for the 2025 baseline, with the ordinary monthly deadlines and regime transition from 1 January 2026. Pending practitioner review."
+version: 2.1
 jurisdiction: MZ
 category: international
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
 # Mozambique VAT
+
+The examples and classifications below describe the 2025 baseline. For transactions from 1 January 2026, confirm treatment under the amended Code, including former VAT exemption and simplified cases, digital supplies and the separate ISPC. [Law 10/2025, arts 1–5 and Law 9/2025](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
 
 ## Section 1 -- Quick reference
 
@@ -27,9 +29,9 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Filing portal | https://efatura.at.gov.mz |
 | Authority | Autoridade Tributaria de Mocambique (AT) |
 | Currency | MZN (Metical) |
-| Filing frequency | Monthly (large) or Quarterly (standard) |
-| Deadline | Last working day of following month/quarter |
-| Registration threshold | MZN 2,500,000 |
+| Filing frequency from 1 January 2026 | Monthly ordinary return. See Section 9. |
+| Ordinary deadlines from 1 January 2026 | Last day of next month for payments. 15th for credit or nil-activity returns. |
+| Registration and legacy regimes | Check the regime and period. Law 10/2025 repeals the former VAT exemption and simplified regimes from 1 January 2026. |
 | Primary legislation | CIVA, Law 32/2007 as amended |
 | Contributor | Open Accounting Skills Registry |
 | Validated by | Pending |
@@ -83,7 +85,7 @@ Net: Lines 15-17 (net, credit transitado, payable/credit).
 
 ## Section 7 -- Reverse charge (autoliquidacao)
 
-- **Non-resident services reverse charge** — Non-resident services: self-assess 16%. Net zero.  _(CIVA Art. 23)_
+- **Non-resident services.** Check the place of supply, buyer's status, applicable rate and input recovery. The amended art 26(4) separately addresses specified digital supplies and requires a separate filing timetable under art 32. [Law 10/2025, amended arts 6, 23, 26 and 32](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
 
 ## Section 8 -- Deductibility and blocked input
 
@@ -92,7 +94,7 @@ Net: Lines 15-17 (net, credit transitado, payable/credit).
 
 ## Section 9 -- Filing, deadlines, and penalties
 
-- **Filing frequency and deadline** — Monthly or quarterly. Last working day of following month.
+- **Ordinary periods from 1 January 2026.** File each month. File and pay by the last day of the next month where tax is due. File a credit or nil-activity return by the 15th of the following month. Article 26(4) digital cases have a separate 10th-day rule. [Law 10/2025, amended art 32](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
 - **Late filing penalty** — MZN 5K-50K
 - **Late payment penalty** — 2%/month
 

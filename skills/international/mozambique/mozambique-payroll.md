@@ -1,10 +1,10 @@
 ---
 name: mozambique-payroll
 description: Use this skill whenever asked about Mozambique payroll processing for employed persons. Trigger on phrases like "Mozambique payroll", "IRPS withholding", "IRPS Moçambique", "INSS deduction", "segurança social Moçambique", "PAYE Mozambique", "Form 19", "Modelo 19", "M/19", "tax withholding Mozambique", "salário líquido Moçambique", "net salary Mozambique", "employer INSS Mozambique", "salário mínimo Moçambique", "minimum wage Mozambique", "MAIBOR penalty", "gross to net Mozambique", "non-resident 20% Mozambique", "Lista Nominal", or any question about computing employee pay, income-tax withholding, or social-security contributions for Mozambique-based employees. This skill covers IRPS (income tax) monthly withholding by the employer, INSS social security (employee 3% + employer 4%), the monthly PAYE table, non-resident flat withholding, minimum wage by sector, and filing obligations to the Autoridade Tributária (AT) and INSS. ALWAYS read this skill before processing any Mozambique payroll.
-version: 0.4
+version: 0.5
 jurisdiction: MZ
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 review_status: pending_review
 depends_on:
   - payroll-workflow-base
@@ -15,7 +15,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Mozambique Payroll
 
-## Mozambique Payroll Skill v0.4
+## Mozambique Payroll Skill v0.5
 
 > **Tier 2 (research-verified) — NOT yet accountant-verified.** Several figures carry `[RESEARCH GAP — reviewer to confirm]` markers. A licensed Mozambican *contabilista* or *técnico de contas* must reconcile those before any output is presented as final. In particular the full **monthly PAYE per-cell deduction matrix** (income band × dependents) and the **exact statutory penalty schedule** are incomplete here.
 
@@ -38,15 +38,15 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | IRPS PAYE deadline | By the **20th** of the following month (RSM 2025 pp.3–4) |
 | INSS return deadline | By the **10th** of the following month (RSM 2025 pp.3–4) |
 | Annual Nominal List (Lista Nominal) | By **30 April** each year (RSM 2025 pp.3–4) |
-| Key legislation | Código do IRPS; Lei n.º 11/2025 (IRPS reform, eff. 29 Dec 2025); Código Geral Tributário; Lei do INSS; INSS Note n.º 246/INSS/GAB-DG/432/2024 |
+| Key legislation | Código do IRPS; Lei n.º 11/2025 (IRPS reform, eff. 1 January 2026); Código Geral Tributário; Lei do INSS; INSS Note n.º 246/INSS/GAB-DG/432/2024 |
 | Validated by | Pending -- requires sign-off by a licensed Mozambican accountant |
-| Skill version | 0.4 |
+| Skill version | 0.5 |
 
 ## Section 2 -- Income Tax Withholding (IRPS — Imposto sobre o Rendimento das Pessoas Singulares)
 
 Mozambique **does** levy personal income tax on employees. The employer is the **withholding agent**: it deducts IRPS monthly from payroll and remits it monthly to the AT. IRPS is formally **assessed annually** on a progressive 10%–32% scale, but the operative payroll mechanism is the **monthly PAYE table** (RSM 2025 p.14), which approximates the annual scale and is keyed to **monthly remuneration AND the number of dependents (0–4+)**.
 
-The IRPS employment-income brackets (10%–32%) and thresholds were **re-confirmed unchanged by Lei n.º 11/2025** (effective 29 December 2025) (DLA Piper Africa).
+The IRPS employment-income brackets (10%–32%) and thresholds were **re-confirmed unchanged by Lei n.º 11/2025** (effective 1 January 2026) (DLA Piper Africa).
 
 ### IRPS Annual Progressive Table — residents (secondary summary, 2024 tax year; unchanged by Lei 11/2025)
 
@@ -81,9 +81,7 @@ The IRPS employment-income brackets (10%–32%) and thresholds were **re-confirm
 
 ### Non-residents
 
-- **Non-resident flat withholding on MZ-source employment income** — 20%  _(secondary summary; RSM 2025 p.14)_
-
-This also applies to a resident not present in the country (see residency note) and to income paid to a service provider.
+The 20% final withholding route for Mozambique-source employment income requires non-residence in Mozambique. Determine residence under the amended Article 21 for the period from 1 January 2026. A worker can remain resident whilst outside Mozambique. Classify service payments separately. [IRPS Code, art 57](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf). [Law 11/2025, amended arts 21 and 57](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf).
 
 ### Other IRPS rates relevant to payroll-adjacent income (RSM 2025 p.15)
 
@@ -95,9 +93,9 @@ This also applies to a resident not present in the country (see residency note) 
 | Professional artists and athletes | **10%** | RSM 2025 p.15 |
 | Electronic-money agents' commissions; non-resident digital services | **10% final WHT** (new, Lei 11/2025) | DLA Piper Africa |
 
-### Lei n.º 11/2025 changes (effective 29 December 2025)
+### Lei n.º 11/2025 changes (effective 1 January 2026)
 
-- **180-day test eliminated** — Eliminates the 180-day physical-presence test; residency now based on primary residence / centre of economic interests / professional activity.  _(DLA Piper Africa — https://www.dlapiperafrica.com/en/mozambique/insights/2026/Changes-to-the-Personal-Income-Tax-Code)_
+- **Residence from 1 January 2026.** Establish primary residence, relevant professional activity, centre of economic interests or the specified crew rule. Check the family and official posting provisions before applying withholding. [Law 11/2025, amended art 21](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
 - **New digital services WHT** — Adds 10% final WHT on digital services and e-money agent commissions.  _(DLA Piper Africa — https://www.dlapiperafrica.com/en/mozambique/insights/2026/Changes-to-the-Personal-Income-Tax-Code)_
 - **Brackets unchanged** — Employment-income brackets (10%–32%) and thresholds unchanged.  _(DLA Piper Africa — https://www.dlapiperafrica.com/en/mozambique/insights/2026/Changes-to-the-Personal-Income-Tax-Code)_
 
@@ -149,14 +147,14 @@ When an input is missing or ambiguous, apply the conservative assumption (the on
 
 | Unknown | Conservative default | Why |
 | --- | --- | --- |
-| Residency status | Treat as **resident** (progressive PAYE table) ONLY if presence/economic-interest evidence supports it; otherwise FLAG. If clearly non-resident, apply flat **20%**. | Lei 11/2025 changed the residency test |
+| Residency status | Check the period, statutory residence and source facts and applicable treaty before selecting a withholding route. | Law 11/2025, art 1 and amended IRPS arts 21–22 |
 | Number of dependents | Use **0 dependents** if unproven | Fewer dependents → higher withholding → conservative |
 | Whether monthly pay ≤ 20,249.99 floor | Apply **0% PAYE** only when clearly at/below the floor | Floor is the published exemption |
 | INSS base composition | Include only **regular** remuneration; exclude meal subsidy, profit-share, dividends, holiday pay | RSM 2025 p.16 |
 | INSS ceiling | **None** — contribute on full regular remuneration | No ceiling in sources |
 | Employee INSS deductibility for IRPS | Always deduct employee **3%** before IRPS base | secondary summary |
 | Expat INSS | Register and contribute **3%/4%** unless foreign-scheme coverage proven | RSM 2025 pp.16–17 |
-| Tax year | Default to **2025** table unless date triggers Lei 11/2025 changes (≥ 29 Dec 2025) | Skill tax_year is 2025 |
+| Tax year | Default to **2025** table unless date triggers Lei 11/2025 changes (≥ 1 January 2026) | Skill tax_year is 2025 |
 | Currency | Metical (MZN) | Local currency |
 
 ## Section 6 -- Required Inputs + Refusal Catalogue
@@ -167,7 +165,7 @@ When an input is missing or ambiguous, apply the conservative assumption (the on
 - **2. Residency status** — Residency status (resident vs non-resident) and supporting evidence.
 - **3. Number of dependents** — Number of dependents (0–4+) for the monthly PAYE cell.
 - **4. Pay frequency** — Pay frequency (monthly assumed).
-- **5. Tax/fiscal year** — Tax/fiscal year (2024/2025 table vs Lei 11/2025 changes from 29 Dec 2025).
+- **5. Tax/fiscal year** — Tax/fiscal year (2024/2025 table vs Lei 11/2025 changes from 1 January 2026).
 - **6. Expat foreign coverage** — Whether the employee is an expat with proven foreign social-security coverage.
 - **7. Non-regular pay components** — Confirmation of any non-regular pay components (meal subsidy, profit-share, holiday pay).
 
@@ -300,7 +298,7 @@ Classify bank-statement lines deterministically. Match case-insensitively; longe
 - **5. Non-resident flat rate** — Non-residents pay a flat 20% final withholding on MZ-source employment income.  _(secondary summary; RSM 2025 p.14)_
 - **6. Exclusions from INSS base** — Meal subsidies and irregular payments (profit-share, dividends, holiday pay) are excluded from the INSS base.  _(RSM 2025 p.16)_
 - **7. Nominal List deadline** — The annual Nominal List (Lista Nominal) is due 30 April.  _(RSM 2025 pp.3–4)_
-- **8. Lei 11/2025 residency change** — Lei 11/2025 (eff. 29 Dec 2025) left the 10%–32% employment brackets unchanged but redefined residency (no 180-day test) — confirm residency before choosing the table.  _(DLA Piper Africa)_
+- **8. Lei 11/2025 residency change** — Lei 11/2025 (eff. 1 January 2026) left the 10%–32% employment brackets unchanged but redefined residency (no 180-day test) — confirm residency before choosing the table.  _(DLA Piper Africa)_
 - **9. Estimate disclaimer** — Every output is an estimate pending licensed-accountant sign-off.
 
 ## Section 10 -- Tier 2 Catalogue (reviewer judgement required)

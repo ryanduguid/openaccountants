@@ -12,6 +12,7 @@
 5. `tanzania-tax-optimization.md`
 6. `tanzania-vat.md`
 7. `tanzania-withholding-tax.md`
+8. `tz-tax-overview.md`
 
 ## Shared files this package needs
 
