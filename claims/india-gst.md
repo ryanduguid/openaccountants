@@ -1,0 +1,101 @@
+# Claims for `india-gst`
+
+Checked 1 December 2026 for ordinary single-GSTIN returns in FY 2026-27. Each claim uses the date stated or the current return period. The existing accountant attribution remains. The new claims await practitioner review.
+
+## Ordinary returns and deadlines
+
+FY 2026-27. The dates are ordinary deadlines. Check the portal eligibility, assigned filing frequency, relevant deadline notification and period-specific extension.
+
+> | Filing frequencies | Monthly unless a valid quarterly filing option applies. For QRMP, check PAN-based aggregate turnover of INR 5 crore or less in the current and preceding financial years, where applicable, and confirm that the taxpayer has filed the last due GSTR-3B and meets the portal's other conditions. [GST portal QRMP eligibility](https://tutorial.gst.gov.in/userguide/returns/FAQs_change_profile.htm) · [QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf) |
+
+> | GSTR-3B deadline | Ordinarily the 20th of the following month for monthly filers and the 22nd or 24th of the month after the quarter for QRMP, according to the principal place of business. Check period-specific extensions. [GST portal QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf) |
+
+> | GSTR-1 deadline | Ordinarily the 11th of the following month for monthly filers and the 13th of the month after the quarter for QRMP. Check period-specific extensions. [GST portal GSTR-1 instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm) · [QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf) |
+
+> An eligible QRMP taxpayer files GSTR-1 and GSTR-3B quarterly. For the first 2 months of the quarter use PMT-06 for the applicable deposit by the 25th of the following month. The optional IFF is for eligible B2B details in those 2 months, ordinarily by the 13th of the following month. Avoid reporting the same invoice twice in the quarterly GSTR-1. [GST portal QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf)
+
+## B2C split and return mapping
+
+Notification 12/2024 and the current GST portal distinguish the August 2024 threshold from the earlier boundary. The portal describes the ordinary reports and the source for each adjustment. Circular 170/02/2022 separates permanent reversals under Table 4(B)(1) from the time and place restrictions under 4(D)(2).
+
+> | 5 | Taxable inter-state supplies to unregistered buyers with invoice value over INR 1 lakh (B2C Large from the August 2024 return period) |
+
+> | 7 | Taxable intra-state supplies to unregistered buyers and taxable inter-state supplies to unregistered buyers with invoice value at or below INR 1 lakh (rate-wise from the August 2024 return period) |
+
+> Use the threshold applicable to the return period. Up to July 2024, the boundary for the inter-state split was INR 2.5 lakh. [Notification 12/2024–Central Tax, rule 59(4)](https://gstcouncil.gov.in/sites/default/files/2024-09/central-tax-12-2024-11072024.pdf#page=5) · [GST portal instructions, Tables 5 and 7](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)
+
+> | 4(D) | Other ITC details, including section 16(4) time-barred and place-of-supply restricted amounts in 4(D)(2). Use 4(B)(1) for permanent reversals such as blocked section 17(5) amounts included in 4(A). [CBIC Circular 170/02/2022](https://cbic-gst.gov.in/pdf/Circular-170-02-2022-GST.pdf#page=3) |
+
+> | 3.1.1 | For notified section 9(5) supplies, the registered supplier reports taxable value in 3.1.1(ii) and the operator owing the tax reports in 3.1.1(i). Use the separate 3.1(d) row for the taxpayer's inward supplies subject to reverse charge. [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm) |
+
+> | 14(b) | Registered supplier reporting on notified supplies for which the operator pays GST under section 9(5). Report the appropriate net summary. [GST portal Tables 14 and 15 advisory](https://tutorial.gst.gov.in/downloads/news/updated_advisory_new_table1415_cr23892_sj_10.01.2024.pdf#page=1) |
+
+> For ordinary domestic supplies compare the supplier's location with the place of supply determined under the applicable IGST Act rule. A recipient's GSTIN or address alone does not determine the result. Check the separate rules for goods, services, imports and SEZ supplies. [IGST Act ss 7–13](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile)
+
+## Rates and utility classifications
+
+Use the September 2025 schedules and the relevant later amendments. The revised electricity exemptions cover the specified good or service, and the section 9(2) and 5(2) commencement condition is separate from any GST on pipeline transport.
+
+> | Common rates | 5% and 18%, with 40% for specified tariff entries. Check the actual HSN or SAC, the effective date and every rate condition. [Goods schedule](https://egazette.gov.in/WriteReadData/2025/266209.pdf) · [Services schedule](https://egazette.gov.in/WriteReadData/2025/266220.pdf) |
+
+> | Rate changes | The revised schedules took effect on 22 September 2025, subject to their transition provisions and subsequent notifications. The schedules also contain other rates. [September 2025 Gazette](https://egazette.gov.in/WriteReadData/2025/266209.pdf) |
+
+> Check each billed line. Separate the supply of electricity or fuel from separately charged services. For petroleum crude, high-speed diesel, motor spirit (petrol), natural gas and aviation turbine fuel, sections 9(2) and 5(2) require a notified start for the GST levy. Confirm the applicable period and the tax on any separately identified service. Pipeline transportation is a separate service entry, and a rate for it does not establish GST on a sale of natural gas. [CGST Act s 9(2)](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [IGST Act s 5(2)](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [CBIC service rates](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html)
+
+> Electrical energy under HSN 2716 00 00 is exempt under entry 111 of Notification 10/2025 from 22 September 2025. Check the exemption for transmission or distribution by a utility. The separate exemption for specified ancillary services to consumers began on 10 October 2024. The 06/2025 rate amendments align its wording with transmission or distribution from 16 January 2025. Use entry 25A for central and Union territory tax and entry 26A for integrated tax. Keep the actual invoice and refer a disputed charge. [September 2025 exemptions](https://egazette.gov.in/WriteReadData/2025/266210.pdf) · [Notification 08/2024](https://gstcouncil.gov.in/sites/default/files/2024-10/ctr-08-2024.pdf) · [Circular 234/28/2024](https://gstcouncil.gov.in/sites/default/files/2024-10/cir-cgst-234-2024.pdf#page=5) · [Notification 06/2025 Central Tax (Rate)](https://egazette.gov.in/WriteReadData/2025/260280.pdf#page=17) · [Integrated Tax (Rate)](https://egazette.gov.in/WriteReadData/2025/260280.pdf#page=19) · [Union Territory Tax (Rate)](https://egazette.gov.in/WriteReadData/2025/260280.pdf#page=21)
+
+> Qualifying individual life and health insurance and specified related reinsurance are exempt from 22 September 2025. Check the actual policy and whether it meets the individual policy exemption. Treat group policies separately and apply the blocked-credit rules to any GST charged. [September 2025 services and exemptions Gazette](https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=53) · [CGST Act s 17(5)](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf)
+
+## Accommodation, restaurant and delivery
+
+Apply the published accommodation and restaurant entries to the actual supply. The 27 October 2026 Gazette introduced the stated same-line credit rules and delivery entries from 1 November 2026. The operator return rule is separate from the statutory credit restrictions on the purchaser.
+
+> From 22 September 2025, hotel accommodation at a taxable value of INR 7,500 or less per unit per day or equivalent is in the 5% entry. The accommodation entry above that amount is 18%. From 1 November 2026, a supplier using the 5% entry may claim otherwise eligible credit for accommodation procured from another accommodation supplier. Where the input IGST rate exceeds 5%, the credit is capped at 5% of the input service's taxable value. Apply the corresponding central and State or Union territory provisions to a split-tax invoice. Other inputs remain subject to the 5% entry's restrictions. [CBIC heading 9963](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html) · [September 2025 rate amendment](https://egazette.gov.in/WriteReadData/2025/266220.pdf) · [November 2026 Gazette, Notification 06/2026](https://egazette.gov.in/WriteReadData/2026/277456.pdf)
+
+> Classify restaurant service by the legal definition of specified premises for the period. Restaurant service outside specified premises falls in the 5% entry. From 1 November 2026, the supplier's otherwise eligible credit exception covers restaurant service procured from another restaurant service supplier outside specified premises. Check the separate specified-premises entry and any valid premises declaration. [September 2025 rate schedule](https://egazette.gov.in/WriteReadData/2025/266220.pdf) · [Notification 06/2026 Central Tax (Rate)](https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=6) · [Integrated Tax (Rate)](https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=14) · [Union Territory Tax (Rate)](https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=23)
+
+> From 1 November 2026, the 5% delivery entry applies to qualifying delivery supplied through an operator by a supplier who is not liable to register under section 22(1), or delivery in relation to goods supplied through an operator. It excludes the preceding postal or courier entries and disallows the delivery supplier's input tax credit for the service. Identify separately who owes the GST under the applicable operator-liability notification. [November 2026 Gazette, Notifications 06/2026 and 09/2026](https://egazette.gov.in/WriteReadData/2026/277456.pdf)
+
+> The rate condition on a restaurant or delivery supplier is separate from the purchaser's eligibility. For a meal invoice, check section 17(5)(b), including any applicable onward-supply or employer obligation exception. [CGST Amendment Act 2018 s 9](https://www.gstcouncil.gov.in/sites/default/files/2024-03/annexure-3_cgst-amendment-act_2018.pdf#page=3)
+
+## Input credit and reverse charge
+
+For the 2026-27 return, confirm the statutory credit conditions and use the current GSTR-3B rows. Apply the section 16(4) time limit and reserve the historical and restored-registration exceptions. Use the seating and usage conditions in section 17(5)(a), as substituted in 2018, and the rule 88A order for ordinary ITC utilisation.
+
+> Identify the contracting entity and check whether the service is a domestic supply, import of services or an overseas supplier's OIDAR supply to a non-taxable online recipient. A foreign merchant name or absence of an Indian GSTIN alone cannot resolve liability. Check the current section 2 definitions and section 14 before classifying an unregistered recipient. For a taxable import of services on which the registered recipient owes GST, record output in 3.1(d) and eligible credit, after paying the reverse charge, in 4(A)(2). [IGST Act ss 2, 5 and 14](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
+
+> Identify the notified category and confirm the supplier, recipient and any exemption. Use 3.1(d) and the electronic cash ledger for reverse-charge liability. Enter eligible credit on imported services in 4(A)(2), eligible domestic reverse charge in 4(A)(3) and eligible import-of-goods tax in 4(A)(1). Keep the payment and credit conditions separate. [CGST Act ss 9 and 16](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
+
+> Check the eligible invoice or debit note, receipt, required supplier reporting to the recipient, any communicated credit restriction, payment of tax and filing of the recipient return. Reconcile GSTR-2B and the invoice. A matching GSTR-2B entry alone does not establish entitlement. [CGST Act s 16](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
+
+> Under section 16(4), the ordinary last date to take eligible invoice or debit-note credit is the earlier of 30 November after the relevant financial year and the date of furnishing its annual return. Check sections 16(5) and (6) separately for affected historical or cancelled-registration cases. [CBIC Circular 237/31/2024, section 16 time limits](https://gstcouncil.gov.in/sites/default/files/2024-10/circular-no-237-2024.pdf#page=1)
+
+> Check the statutory 180-day supplier-payment rule for ordinary purchases, including the proportionate reversal or payment and reclaim conditions. The current proportionate rule applies from 1 October 2022. Reverse-charge supplies are excepted from that supplier-payment rule. [CGST Act s 16](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [Notification 26/2022, rule 37](https://www.gstcouncil.gov.in/sites/default/files/2024-05/ct26-2022.pdf#page=2)
+
+> Apply section 17(5) to the actual acquisition. The ordinary passenger-vehicle block is for motor vehicles for transporting persons with approved seating capacity of 13 or fewer, including the driver, subject to the statutory onward supply, passenger transport and training exceptions. Check food, catering, health, insurance, employee benefits, personal use, gifts and immovable property against their own exceptions. Apply the business-use and exempt-supply apportionment rules separately. [CGST Act s 17](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [CGST Amendment Act 2018 s 9](https://www.gstcouncil.gov.in/sites/default/files/2024-03/annexure-3_cgst-amendment-act_2018.pdf#page=3)
+
+> Use IGST credit first for IGST and then apply any balance to CGST and SGST or UTGST in either order. Exhaust IGST credit before using other credit. Apply each local credit against its own tax head first, then eligible IGST as prescribed. CGST credit cannot pay SGST or UTGST and State or Union territory credit cannot pay CGST. Use the cash ledger for reverse charge. [CBIC Circular 98/17/2019 and rule 88A](https://cbic-gst.gov.in/pdf/Circular-98-17-2019-GST.pdf#page=2)
+
+> The invoice and contract establish a taxable import on which the registered recipient owes IGST under reverse charge. The established taxable value is INR 1,000 and the applicable rate is 18%. Report INR 180 in 3.1(d) and pay it from the electronic cash ledger. Record the eligible INR 180 in 4(A)(2) only after payment and after the normal credit conditions are satisfied. [IGST Act s 5](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
+
+> An eligible supplier invoice establishes an inter-State supply with INR 20,000 taxable value and INR 3,600 IGST, for INR 23,600 total. Reconcile the invoice to GSTR-2B and check the credit conditions. Where all conditions are met, post the INR 3,600 to other eligible credit in 4(A)(5). [IGST Act ss 7–13](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
+
+> The recipient is a business entity outside the legal-services exemption. The invoice and place of supply establish an intra-State taxable legal service of INR 50,000 at 18%. Report INR 4,500 CGST and INR 4,500 SGST in 3.1(d). Pay INR 9,000 through the cash ledger. Claim eligible domestic reverse-charge credit in 4(A)(3) only after payment and the other conditions are satisfied. [CGST Act ss 9 and 16](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
+
+## Registration, invoicing and exports
+
+Rule 14A has applied since 1 November 2025. Notification 10/2023 applies the notified e-invoicing threshold from 1 August 2023 and the IRP advisory sets the applicable document reporting window from 1 April 2025. Exports are subject to the statutory requirements and their specific refund or LUT route.
+
+> | Registration | Apply sections 22 and 24 with the applicable location, activities, exemptions and compulsory registration rules. Optional rule 14A and its B2B output-tax limit are separate from turnover thresholds. [CGST Act ss 22 and 24](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [Notification 18/2025](https://egazette.gov.in/WriteReadData/2025/267302.pdf) |
+
+> From 1 November 2025, the optional rule 14A route has a limit of INR 2.5 lakh per month on output tax on supplies to registered persons. Include central, State or Union territory and integrated tax and any applicable compensation cess in that total. Check the separate eligibility, Aadhaar and same-PAN conditions before using it. [Notification 18/2025](https://egazette.gov.in/WriteReadData/2025/267302.pdf) · [GST portal GSTR-1 instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)
+
+> From 1 August 2023, the general threshold for the notified class is aggregate turnover exceeding INR 5 crore in any relevant preceding FY from 2017-18 onwards. Check notified exclusions and document scope before using the Invoice Registration Portal. From 1 April 2025 the IRP applies a 30-day reporting window to the affected documents for businesses with annual aggregate turnover of at least INR 10 crore. [Notification 10/2023](https://www.gstcouncil.gov.in/sites/default/files/2024-05/10ct_eng.pdf) · [IRP advisory](https://einvoice6.gst.gov.in/content/revised-time-limit-for-e-invoice-reporting-for-businesses-with-aato-of-%E2%82%B910-crores-above/)
+
+> Keep the evidence for a qualifying export or supply for authorised operations. Check the section 16 route, relevant LUT, declarations and refund conditions. For periods from 1 October 2023, check the notified categories and exclusions before using the route with payment of IGST and refund. For a qualifying export use GSTR-1 Table 6A and the zero-rated row of GSTR-3B. Review the separate SEZ routing where applicable. [IGST Act s 16](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [Notification 05/2023 and related amendments](https://www.gstcouncil.gov.in/sites/default/files/gst-knowledge/Recent-Amendment.pdf#page=46) · [GSTR-1 portal instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)
+
+## Outstanding evidence
+
+- Verify the actual filing and registration records, State or Union territory rules, notified extensions, current interest and late-fee treatment and case-specific operator reporting before use.
+- Refer specialist e-commerce, e-invoicing exclusions, goods movement, mixed supplies, joint registrations, SEZ, refund, property, cess, and cross-border place-of-supply and credit-restriction cases. The guide covers selected ordinary consumption and import GST, reporting and compliance.
+- A fuel levy, electricity recharge or digital-services result requires the operative instrument and the actual invoice and supply. Hold a rate or credit claim where those inputs are missing.
