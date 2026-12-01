@@ -12442,9 +12442,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "RILIA PUTRI",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "indonesia-references",
