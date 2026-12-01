@@ -3408,6 +3408,7 @@
    "name": "Kiribati",
    "files": [
     "intake.md",
+    "ki-tax-system-orientation.md",
     "ki-vat-reference.md",
     "README.md"
    ],
@@ -5880,6 +5881,7 @@
    "files": [
     "intake.md",
     "tv-npf-contribution-reference.md",
+    "tv-tax-system-orientation.md",
     "README.md"
    ],
    "shared": [

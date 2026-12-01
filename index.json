@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2239,
+  "guides": 2241,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -14280,6 +14280,19 @@
    "last_updated": "2026-11-10"
   },
   {
+   "slug": "ki-tax-system-orientation",
+   "path": "skills/international/kiribati/ki-tax-system-orientation.md",
+   "name": "ki-tax-system-orientation",
+   "jurisdiction": "KI",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
+  },
+  {
    "slug": "ki-vat-reference",
    "path": "skills/international/kiribati/ki-vat-reference.md",
    "name": "ki-vat-reference",
@@ -14290,7 +14303,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-12"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "kosovo-income-tax",
@@ -21453,7 +21466,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sl-income-tax",
@@ -21465,8 +21478,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sl-payroll-social",
@@ -21478,8 +21491,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sl-tax-overview",
@@ -21491,8 +21504,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sl-vat-gst",
@@ -21504,8 +21517,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sg-cpf-medisave",
@@ -24483,6 +24496,19 @@
    "review_status": "pending_review",
    "tax_year": "2022",
    "last_updated": "2026-10-28"
+  },
+  {
+   "slug": "tv-tax-system-orientation",
+   "path": "skills/international/tuvalu/tv-tax-system-orientation.md",
+   "name": "tv-tax-system-orientation",
+   "jurisdiction": "TV",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ug-company-formation",
