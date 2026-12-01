@@ -5315,6 +5315,7 @@
     "south-africa-vat.md",
     "za-capital-gains.md",
     "za-income-tax.md",
+    "za-payroll-paye-uif-sdl.md",
     "za-provisional-tax.md",
     "za-tax-residency.md",
     "za-tax-system-orientation.md",
@@ -5323,6 +5324,7 @@
    ],
    "shared": [
     "foundation.md",
+    "payroll-workflow-base.md",
     "transfer-pricing-workflow-base.md",
     "vat-workflow-base.md",
     "workflow-base.md"

@@ -11,16 +11,18 @@
 4. `south-africa-vat.md`
 5. `za-capital-gains.md`
 6. `za-income-tax.md`
-7. `za-provisional-tax.md`
-8. `za-tax-residency.md`
-9. `za-tax-system-orientation.md`
-10. `za-vat-return.md`
+7. `za-payroll-paye-uif-sdl.md`
+8. `za-provisional-tax.md`
+9. `za-tax-residency.md`
+10. `za-tax-system-orientation.md`
+11. `za-vat-return.md`
 
 ## Shared files this package needs
 
 These are part of this package and live once in [`../_shared/`](../_shared/):
 
 - [`foundation.md`](../_shared/foundation.md)
+- [`payroll-workflow-base.md`](../_shared/payroll-workflow-base.md)
 - [`transfer-pricing-workflow-base.md`](../_shared/transfer-pricing-workflow-base.md)
 - [`vat-workflow-base.md`](../_shared/vat-workflow-base.md)
 - [`workflow-base.md`](../_shared/workflow-base.md)

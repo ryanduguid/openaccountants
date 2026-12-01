@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2241,
+  "guides": 2242,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -22078,6 +22078,19 @@
    "review_status": "pending_review",
    "tax_year": "2026",
    "last_updated": "2026-11-10"
+  },
+  {
+   "slug": "za-payroll-paye-uif-sdl",
+   "path": "skills/international/south-africa/za-payroll-paye-uif-sdl.md",
+   "name": "za-payroll-paye-uif-sdl",
+   "jurisdiction": "ZA",
+   "category": "payroll",
+   "tier": 2,
+   "verified_by": "pending",
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2027",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "za-provisional-tax",
