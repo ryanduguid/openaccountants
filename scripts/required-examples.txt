@@ -96,6 +96,7 @@ skills/international/poland/pl-corporate-income-tax.md
 skills/international/poland/pl-small-company-financial-statements.md
 skills/international/saint-barthelemy/bl-cfae-legislative-reference.md
 skills/international/saint-vincent-and-the-grenadines/vc-persons-abroad-contributions-reference.md
+skills/international/singapore/singapore-gst.md
 skills/international/state-of-palestine/ps-vat-legislative-reference.md
 skills/international/sweden/se-corporate-income-tax.md
 skills/international/sweden/se-income-tax.md
