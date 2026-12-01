@@ -600,8 +600,6 @@ skills/international/serbia/serbia-social-contributions.md::rate table without a
 skills/international/serbia/serbia-social-contributions.md::rate table without a tax-authority or statute citation: | Fund | Employee | Employer | Combined | Source | / | Pension & disability (PIO) | 14% | 10% | 24% | secondary summary |
 skills/international/serbia/serbia-social-contributions.md::rate table without a tax-authority or statute citation: | Item | Rate | Source | / | Corporate income tax | 15% flat | secondary summary |
 skills/international/serbia/serbia-social-contributions.md::rate table without a tax-authority or statute citation: | Pattern | Treatment | Notes | / | PIO, FOND PIO, PENZIJSKO | EXCLUDE -- pension & disability (PIO) | 24% combined base |
-skills/international/singapore/sg-cpf-medisave.md::rate table without a tax-authority or statute citation: | Age as at 1 Jan | MediSave Rate | / | Below 35 | 4.00% of NTI |
-skills/international/singapore/sg-cpf-medisave.md::rate table without a tax-authority or statute citation: | Age as at 1 Jan | MediSave Rate | / | Below 35 | 8.00% of NTI |
 skills/international/singapore/singapore-crypto-tax.md::rate table without a tax-authority or statute citation: | Chargeable Income (S$) | Rate | Cumulative Tax (S$) | / | First 20,000 | 0% | 0 |
 skills/international/singapore/singapore-crypto-tax.md::rate table without a tax-authority or statute citation: | Income Type | Rate | / | Employment income | Higher of 15% flat or progressive resident rates |
 skills/international/singapore/singapore-crypto-tax.md::rate table without a tax-authority or statute citation: | Parameter | Value | / | Headline rate | 17% |
