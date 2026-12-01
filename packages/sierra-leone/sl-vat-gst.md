@@ -1,30 +1,34 @@
 ---
 name: sl-vat-gst
-description: "Source-cited draft: vat / gst for Sierra Leone (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Sierra Leone GST for 2026 with the standard rate, registration, monthly return and payment rules."
 jurisdiction: SL
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-11-30
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
+version: 0.2
 ---
 
-# Sierra Leone VAT / GST
+# Sierra Leone Goods and Services Tax
 
-## Goods and Services Tax (GST)
+The standard rate is 15% on the GST-exclusive value of a taxable supply or import, unless the First Schedule zero-rates it. Check the distinct exemption and relief schedules before classifying a supply. The supplier normally accounts for GST on a taxable domestic supply. The importer normally pays GST at import. Check agency, cross-border service rules and any statutory relief separately. [GST Act 2009, ss 14 and 39–40][gst] · [Finance Act 2026, ss 17–26][f2026]
 
-Sierra Leone levies a single-rate Goods and Services Tax (GST), a VAT-style consumption tax introduced in 2010 and administered by the NRA under the Goods and Services Tax Act 2009. There is no separate sales tax.
+## Registration and records
 
-- **Standard GST rate** — 15 percent  _(Goods and Services Tax Act 2009 (Sierra Leone), as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **GST on imports** — 15 percent (applied to imported goods and services for local use)  _(Goods and Services Tax Act 2009 (Sierra Leone), as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Zero-rated supplies** — 0 percent (Exports and certain supplies are zero-rated (approx — confirm))  _(Goods and Services Tax Act 2009)_
-- **Exempt supplies** — Basic foodstuffs, financial services, education, medical services and similar items are exempt (approx — confirm)  _(Goods and Services Tax Act 2009)_
-- **Registration threshold** — 100,000 NLe (Annual taxable turnover of NLe 100,000 or more (approx — confirm))  _(Goods and Services Tax Act 2009)_
-- **Filing frequency** — Monthly GST returns (approx — confirm)  _(Goods and Services Tax Act 2009)_
-- **Return and payment deadline** — By the last working day of the month following the tax period (approx — confirm)  _(Goods and Services Tax Act 2009)_
-- **Input tax credit** — Registered persons may credit input GST against output GST on taxable supplies  _(Goods and Services Tax Act 2009)_
-- **Reverse charge on imported services** — Recipients of services from non-resident suppliers self-account for GST under the reverse-charge mechanism (approx — confirm)  _(Goods and Services Tax Act 2009)_
+For a domestic business, section 15 checks taxable supplies against the statutory threshold over specified historic and expected periods. It also requires certain bodies and public entertainment operators to register irrespective of turnover. Confirm the current monetary unit and threshold with the National Revenue Authority (NRA) before calculating an obligation. From 1 January 2026, section 15(4)(c) requires registration for taxable digital services supplied to consumers in Sierra Leone, including by suppliers without a physical presence. Verify the scope and prescribed route for the actual supply. [GST Act 2009, s 15][gst] · [Finance Act 2024, s 13][f2024] · [Finance Act 2026, ss 1 and 18][f2026]
+
+Retain tax invoices, import evidence and records of inputs and outputs. Section 27 calculates the net domestic GST with allowable input credits. Check credit eligibility and documentation under the amended provisions, including any rules specific to registered taxpayers, exemptions, partial use and electronic invoices. [GST Act 2009, ss 25–31 and 35–36][gst] · [Finance Act 2026, ss 20–21][f2026]
+
+## Filing and payment
+
+For ordinary monthly domestic periods from January 2026, lodge the return and input/output schedule within 21 days after the tax period. Pay by the end of the following month. The return rule began in 2025. For 2025 periods the then-operative payment rule linked payment to the return deadline. Confirm the dates and process for a non-monthly period, imports, an extension or a late return. [GST Act 2009, ss 2, 37–38 and 40][gst] · [Finance Act 2025, ss 1 and 13][f2025] · [Finance Act 2026, ss 1 and 22][f2026]
+
+[gst]: https://webtestcms.nra.gov.sl/uploads/Compilation_GST_Act_2009_Consolidated_to_include_amendments_and_repeals_up_to_2016_7ce053284a.pdf
+[f2024]: https://webtestcms.nra.gov.sl/uploads/The_Finance_Act_2024_0d6d83e684.pdf
+[f2025]: https://webtestcms.nra.gov.sl/uploads/The_Finance_Act_2025_beb680faed.pdf
+[f2026]: https://webtestcms.nra.gov.sl/uploads/The_Finance_Act_2026_121df05d9b.pdf
 
 <!-- openaccountants-cta-block -->
 

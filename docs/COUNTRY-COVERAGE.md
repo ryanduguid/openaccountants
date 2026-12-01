@@ -132,7 +132,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | KE | Kenya | 14 | 0 |
 | KG | Kyrgyzstan | 7 | 0 |
 | KH | Cambodia | 7 | 0 |
-| KI | Kiribati | 1 | 0 |
+| KI | Kiribati | 2 | 0 |
 | KM | Comoros | 1 | 0 |
 | KN | Saint Kitts and Nevis | 2 | 0 |
 | KP | Democratic People's Republic of Korea | 0 | 0 |
@@ -241,7 +241,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | TO | Tonga | 6 | 0 |
 | TR | Türkiye | 7 | 0 |
 | TT | Trinidad and Tobago | 6 | 0 |
-| TV | Tuvalu | 1 | 0 |
+| TV | Tuvalu | 2 | 0 |
 | TW | Taiwan | 6 | 0 |
 | TZ | United Republic of Tanzania | 7 | 6 |
 | UA | Ukraine | 16 | 0 |

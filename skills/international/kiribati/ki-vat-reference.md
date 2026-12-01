@@ -7,8 +7,8 @@ category: international
 tax_year: 2026
 tax_year_notes: "2026 VAT periods. Act 14/2013 read with VAT Regulations 2014, Exempt Supplies Regulations 2016, VAT (Amendment) Act 2025 and Third Schedule Regulations 2025, the last 2 from 1 January 2026. Amending instruments from 2014 to 2024 other than those regulations are neither found nor excluded. Regulations called for by the 2025 Act not found. Revenue Administration Act 2013 read as enacted; commencement date and later amendments not established. Undated MTCIC/KPF administrative registration and employer guidance read 11 November 2026; statutory periods remain unverified. Original investment Act 2018 bears assent 24 December 2018; its commencement notice and later chain are unverified. Regulations 2019 notice appoints 4 November 2019; later amendments and 2026 application are unverified. Original Provident Fund amendments 2012 and 2019 read as printed; exact commencement and complete operative chain remain unverified. Data Protection Act 2025 selected amending text read with its 20 August 2026 commencement notice; principal Business Names/Companies Act context and the complete later chain remain unverified."
 tier: 2
-last_updated: 2026-11-12
-version: 0.6
+last_updated: 2026-11-30
+version: 0.7
 review_status: pending_review
 verified_by: pending
 depends_on:
@@ -17,7 +17,7 @@ depends_on:
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Kiribati VAT Reference, 2026 (v0.6)
+# Kiribati VAT Reference, 2026 (v0.7)
 
 > **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
 
@@ -501,7 +501,7 @@ The guide, PDF page 4, attributes KCCI membership for businesses registering a b
 
 For tax registration, the guide, PDF page 5, and [MTCIC's tax-registration page](https://www.investinkiribati.mtcic.gov.ki/step-by-step-guide-to-starting-a-business/boost-your-income) direct individuals and companies to the MFED Tax Division for a TIN, with a confirmation letter identifying registered tax types. They describe a signed authorised application and identity/bank-confirmation attachments, no application fee and processing up to 3 days. Do not equate this with automatic VAT registration. Their VAT threshold shorthand 'within a tax year' does not replace the preceding statutory rolling/prospective 12-month tests.
 
-Those tax-registration sources describe employers collecting PAYE from employee income and remitting monthly **within 15 days after month-end**, with an **annual PAYE return within 3 months after year-end**. They mention monthly and annual prescribed forms but do not establish that a monthly return has the payment deadline. These are undated administrative positions, not verification of Income Tax Act 2023, its operative chain, the applicable tax year, wage base, bands, employee/residence scope, benefits, reliefs or penalties. HOLD a payroll calculation or filing-ready PAYE return until those points and current forms are established.
+The Tax Division’s [January 2026 obligations pamphlet](https://tax.gov.ki/wp-content/uploads/2026/01/JAN-2026-Tax-Obligation-pamphlet.pdf) and [current guidance](https://tax.gov.ki/) give **21 days after month end** to file and pay monthly withholding, including PAYE. The pamphlet gives **3 months after year end** for the separate annual employer return. The investment ministry’s undated registration sources above describe a **15-day** monthly PAYE remittance clock. For a particular period, establish the applicable Income Tax Act 2023 provisions, commencement, filing route and due date before relying on either administrative position. Also confirm the wage base, bands, employee and residence scope, benefits, relief and penalties before producing a payroll calculation or return.
 
 The guide, PDF page 6, directs a foreign investor/company to the relevant licensing authority in **each jurisdiction of operation**, with annual renewal and fees depending on activity, category and turnover. It gives local council contacts. It quotes AUD5 for the form and AUD50 for failing to pay before the end of March; these are not established as universal or all-inclusive council charges. Obtain the relevant council's operative schedule, renewal date and variation requirements. The KPF passage's reference to an MTCIC operating licence differs from this local-licensing step; HOLD the correct issuer and prerequisite for the particular application.
 
