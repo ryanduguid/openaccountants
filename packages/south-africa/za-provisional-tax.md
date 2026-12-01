@@ -1,287 +1,79 @@
 ---
 name: za-provisional-tax
-description: Use this skill whenever asked about South African provisional tax (IRP6) for self-employed individuals. Trigger on phrases like "IRP6", "provisional tax", "SARS provisional", "estimated tax South Africa", "first provisional period", "second provisional period", "third provisional", "underestimation penalty", or any question about South African provisional tax obligations for self-employed persons. Covers first period (Aug 31), second period (Feb 28), voluntary third period (Sep 30), underestimation penalties, basic amount rules, and edge cases. ALWAYS read this skill before touching any South African provisional tax work.
-version: 2.1
+description: Use this skill for South African provisional tax (IRP6) for individuals, including self-employed people. Covers taxpayer status, payment periods, the basic amount, estimated tax, filing, penalties and interest. Use the relevant annual rate and confirm the taxpayer's facts before filing.
+version: 2.2
 jurisdiction: ZA
 category: international
 tax_year: 2026
 tax_year_notes: "2026/27"
-last_updated: 2026-11-10
+last_updated: 2026-12-02
 reviewed_by: Werner Britz
 review_status: pending_review
 tier: 1
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# ZA Provisional Tax
+# South Africa provisional tax for individuals
 
-## South Africa Provisional Tax (IRP6) -- Self-Employed Skill v2.1
-
-> **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Werner Britz** on 2026-06-12; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text. On 2026-09-29 Test 1 was recomputed on SARS's published 2026/27 table (R44,118 + 26% above R245,100), which differs from the Budget-day figures the review recorded; `review_status` is `pending_review` until the reviewer confirms it.
-
-## Section 1 -- Quick reference
-
-**Section 1 -- Quick reference table**
-
-| Field | Value |
+| Attribution | Record |
 | --- | --- |
-| Country | South Africa |
-| Authority | SARS (South African Revenue Service) |
-| Primary legislation | Income Tax Act 58 of 1962, Fourth Schedule |
-| Supporting legislation | Tax Administration Act 28 of 2011 |
-| Year of assessment | 1 March to 28/29 February |
-| First period due | 31 August |
-| Second period due | 28/29 February |
-| Third period (voluntary) | 30 September |
-| Underestimation threshold (<= R1,800,000) | 90% of actual AND >= basic amount |
-| Underestimation threshold (> R1,800,000) | 80% of actual (no safe harbour) |
-| Penalty rate | 20% of shortfall |
-| Interest rate (s89quat) | 10.50% p.a. from 1 September 2026 on underpayment (10.25% from 1 March to 31 August 2026; SARS Table 1, https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf); 6.50% from 1 September 2026 on overpayments (6.25% from 1 March to 31 August 2026; SARS Table 2, s 89quat(4), https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-02-Interest-Rates-Table-2.pdf). No fixed quarterly cycle: the rate follows changes in the PFMA s 80(1)(b) rate, so read the current tables. |
-| Tax threshold (under 65, 2026/27 year of assessment) | R99,000 (SARS, Rates of tax for individuals, 2027) |
-| Filing method | SARS eFiling (IRP6) |
-| Currency | ZAR only |
 | Contributor | Open Accountants |
 | Validated by | Werner Britz CA(SA), Spurwing CFO |
 | Validation date | May 2026 |
 
-## Section 2 -- Required inputs and refusal catalogue
+Werner Britz's 12 June 2026 review covered the earlier rates and thresholds. Review of the current amendments is pending.
 
-### Required inputs
+## Confirm the taxpayer and period
 
-- **Required inputs list** — Before computing, you MUST obtain: 1. Is client a provisional taxpayer? -- receives income not subject to PAYE? 2. Year of assessment 3. Prior year taxable income -- determines "basic amount" 4. Estimated current year taxable income 5. PAYE credits? -- offset against provisional tax 6. Expected taxable income above R1,800,000? -- different threshold
+Provisional tax is a prepayment of normal income tax. This guide covers ordinary natural persons and sole traders using IRP6. Obtain all income sources, allowable expenditure, age, residency, prior SARS assessments and dates, supporting credits, PAYE records and payment receipts. Check companies, trusts, turnover tax, approved alternative dates and tax disputes separately. [SARS Interpretation Note 1, issue 3, parts 2 and 4](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf)
 
-### Refusal catalogue
+The Fourth Schedule paragraph 1 definition includes an individual with qualifying income outside remuneration or remuneration from an employer unregistered for employees' tax. Check the statutory exclusions. An individual with no income from carrying on a business can be excluded if taxable income is at or below the applicable tax threshold, or if taxable income from the specified passive sources and unregistered-employer remuneration totals at most R30,000. Check the statutory income categories and age threshold. A sole trader's low income alone does not establish that exclusion. [Fourth Schedule paragraph 1, reproduced in SARS Interpretation Note 1](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS provisional tax guide](https://www.sars.gov.za/guide-to-provisional-tax/)
 
-- **R-ZA-PROV-1 -- Tax dispute / objection** — Trigger: client wants to object to SARS penalty. Message: "Objections to SARS penalties require qualified tax practitioner review. Escalate."
-- **R-ZA-PROV-2 -- Company provisional tax** — Trigger: question about company (not individual) provisional tax. Message: "This skill covers individuals only. Companies have different rules."
+For an ordinary February year end, submit the first IRP6 and pay by the last business day at or before 31 August. Submit the second and pay by the last business day of February. Submit an applicable IRP6 even if the payment is nil. A voluntary top-up by the effective date, ordinarily 30 September after the end of a February year, can reduce underpayment interest. Apply the preceding-business-day rule for weekends and public holidays and verify the payment cut-off. [Fourth Schedule paragraphs 21 and 23A, reproduced in SARS Interpretation Note 1](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS provisional tax calendar](https://www.sars.gov.za/individuals/i-need-help-with-my-tax/calendar/) · [SARS payment dates](https://www.sars.gov.za/faq/faq-when-must-provisional-tax-be-paid/)
 
-### Prohibitions
+## Estimate the full year
 
-- **Prohibitions list** — - NEVER estimate without asking about ALL income sources - NEVER tell a client with income > R1.8M that basic amount protects them -- it does not - NEVER advise that an estimate within tolerance protects against penalty if the payment is late. From 25 February 2026, the 20% underestimation penalty applies even where the estimate is correct but the payment is late. - NEVER ignore PAYE credits - NEVER confuse underestimation penalty (locked at second period) with s89quat interest (reducible via third period) - NEVER assume third period is mandatory -- it is voluntary - NEVER present provisional tax as a separate tax -- it is a prepayment - NEVER compute penalties without both estimate AND actual - NEVER use outdated SARS interest rates
+For both periods, estimate total taxable income for the relevant year. Include the taxable portion of current-year capital gains and apply the statutory exclusions for retirement and severance amounts. Reconcile each source, deductible expense and relevant credit. Compare the result to the applicable basic amount and obtain SARS agreement before using a lower estimate where paragraph 19 requires it. [Fourth Schedule paragraph 19, reproduced in SARS Interpretation Note 1](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS provisional tax guide, estimates](https://www.sars.gov.za/guide-to-provisional-tax/#estimates-of-taxable-income)
 
-## Section 3 -- Who is a provisional taxpayer
+Start the basic amount with the latest preceding assessment whose notice was issued at least 14 days before the estimate was submitted. Remove the applicable prior taxable capital gains, qualifying lump sums, severance and other amounts specified by paragraph 19. If the estimate must be made more than 18 months after that assessment year's end, add 8% of the base per year from that year end to the end of the year being estimated. This is a simple increase. Where there is no usable assessment or a prior loss, prepare a supportable current estimate and confirm the evidence SARS requires. [Fourth Schedule paragraph 19(1)(d)–(e), reproduced in SARS Interpretation Note 1, part 4.3.1 and annex A](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf)
 
-- **Legislation** — ITA Fourth Schedule, paragraph 1  _(ITA Fourth Schedule, paragraph 1)_
+If SARS asks for particulars under paragraph 19(3), check the notice and promptly provide the estimated income, expenditure and supporting documents. SARS's 16 October 2026 guidance specifies 10 business days for the requested upload via eFiling or the online query system. Reconcile any revised SARS estimate before using it. [SARS provisional tax guide update](https://www.sars.gov.za/latest-news/updated-guide-for-provisional-tax/)
 
-**Who is a provisional taxpayer table**
+## Calculate and lodge IRP6
 
-| Category | Provisional taxpayer? |
-| --- | --- |
-| Self-employed / sole proprietor | YES |
-| Freelancer / contractor | YES |
-| Rental income recipient | YES (if above threshold) |
-| Non-executive director (NED fees, per BGR 40) | YES -- no PAYE on NED fees |
-| Executive director (salary + director fees, PAYE deducted) | NO (not solely on account of director fees) |
-| Salaried employee ONLY (all PAYE) | NO |
-| Under 65, taxable income <= R99,000 | NO |
+Use the applicable rates at the date of payment. Paragraph 17(4) starts with rates in force for that year, then uses the rates foreshadowed for the year in the budget if the rate has yet to be fixed, then the latest preceding fixed rates. Check the enacted table, commencement and current SARS calculation for the actual period. The published 2027 SARS table covers 1 March 2026 to 28 February 2027 and supplies the reference rates for the example below. [Fourth Schedule paragraph 17(4), reproduced in SARS Interpretation Note 1](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS 2027 individual rates and rebates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/)
 
-- **Exemption (para 18)** — A natural person is not a provisional taxpayer if (a) they carry on no business AND their taxable income for the year will not exceed the tax threshold, OR (b) their taxable income from interest, foreign dividends, rental and remuneration from an unregistered employer does not exceed R30,000 for the year of assessment. A salaried employee with interest, dividend or rental income above R30,000 is therefore still a provisional taxpayer.  _(Fourth Schedule para 18)_
+For the first payment, calculate full-year normal tax on the supported estimate and deduct applicable rebates and medical tax credits. Halve that amount before deducting the first-period PAYE and any eligible foreign tax credit for that period. For the second payment, use the full-year estimate and deduct applicable rebates, full-year medical tax credits, eligible full-year PAYE and foreign tax credits, and the first payment actually made. Record a nil payment when the relevant balance is zero or below. [Fourth Schedule paragraph 21, reproduced in SARS Interpretation Note 1, part 4.2.1](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS amount due example](https://www.sars.gov.za/types-of-tax/provisional-tax/how-to-work-out-amounts-due-for-provisional-tax-example/)
 
-## Section 4 -- Payment periods, basic amount, and estimation
+For a voluntary top-up, reconcile actual annual tax after eligible rebates and credits to PAYE and provisional payments already made, including any earlier top-ups. Keep the third payment and any excess credits separate from the year-end penalty calculation. [Fourth Schedule paragraph 23A and Income Tax Act section 89quat, reproduced in SARS Interpretation Note 1, part 4.5](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS third-period calculation](https://www.sars.gov.za/faq/faq-how-is-the-provisional-tax-payment-calculated-for-the-third-period/)
 
-### Payment periods
+In SARS eFiling, request the applicable period under Returns, Returns Issued, Provisional Tax (IRP6). Confirm taxpayer particulars, estimated gross and taxable income, applicable credits and PAYE, then reconcile the system calculation to the working paper. Preserve the accepted return, payment reference and receipts. Reconcile these provisional payments to the separate annual return. [SARS IRP6 eFiling guide](https://www.sars.gov.za/how-to-efile-your-provisional-tax-return/)
 
-**Payment periods table**
+## Underestimation, late payments and interest
 
-| Period | Covers | Due date | Requirement |
-| --- | --- | --- | --- |
-| First (IRP6) | First 6 months | 31 August | Estimate full year; pay half of estimated tax |
-| Second (IRP6) | Full year | 28 February | Estimate full year; pay balance |
-| Third (voluntary) | Top-up | 30 September | Avoids interest on underpayment |
+Use the R1 million dividing line in the enacted paragraph 20 text checked on 2 December 2026. The test uses final taxable income as defined for the penalty and the taxpayer's final estimate. The tabled Bill B33-2026 proposes a R1.8 million dividing line for years starting from 1 March 2026 and a separate deemed-estimate rule for a short second payment after one month. Confirm assent, final wording, commencement and any SARS application before relying on either proposal. [Fourth Schedule paragraph 20, reproduced in SARS Interpretation Note 1, part 4.4.2 and annex A](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [Bill B33-2026 cl 3](https://www.sars.gov.za/legal-lprep-bills-2026-02-tax-administration-laws-amendment-bill-b33-2026-21-october-2026/) · [SARS provisional tax guide, penalties](https://www.sars.gov.za/guide-to-provisional-tax/#penalties)
 
-### Basic amount
+Above R1 million of final taxable income, paragraph 20 tests whether the final estimate falls below 80% of actual taxable income. Its tax benchmark is normal tax after applicable rebates on 80% of that taxable income. At or below R1 million, the estimate must fall below both 90% of actual taxable income and the applicable basic amount to trigger the ordinary underestimation rule. Use the lower of the after-rebate normal tax on 90% of actual taxable income and the normal tax on the basic amount. [Fourth Schedule paragraph 20(1)(a)–(b), reproduced in SARS Interpretation Note 1](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf)
 
-- **Basic amount definition** — The "basic amount" = taxable income per the latest preceding ASSESSMENT, EXCLUDING taxable capital gains, retirement lump sums, and severance benefits. Safe harbour benchmark for underestimation.
-- **14-month escalation rule** — If the latest assessment is more than 14 months old at the IRP6 due date, increase the basic amount by 8% per annum (compounded) for each complete year beyond 14 months.
+For a triggered case, compare the applicable tax benchmark with eligible employees' tax and provisional tax paid by the end of the year. The ordinary underestimation penalty is 20% of the positive difference, subject to the paragraph 20 adjustments and any reduction for an applicable paragraph 27 penalty. Check the actual assessment when the difference is zero or negative or the required figures are disputed. Paragraph 19(6) deems the final estimate to be nil if it remains unsubmitted 4 months after year end. The original filing date still applies. [Fourth Schedule paragraphs 19(6) and 20, reproduced in SARS Interpretation Note 1](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS provisional tax guide, penalties](https://www.sars.gov.za/guide-to-provisional-tax/#penalties)
 
-**Basic amount table**
+Late payment is a separate calculation. Paragraph 27 ordinarily charges 10% of the amount unpaid within the applicable compulsory period and section 89bis may add overdue interest. Section 89quat instead uses the relevant credit and normal tax at assessment and the effective date. The SARS tables show 10.50% for the applicable outstanding-tax category and 6.50% for eligible section 89quat(4) overpayment from 1 September 2026, subject to a later prescribed rate change. Use each applicable period and confirm any remission or special treatment. [SARS Interpretation Note 1, parts 4.3–4.5](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS interest Table 1](https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf#page=4) · [SARS interest Table 2](https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-02-Interest-Rates-Table-2.pdf#page=4)
 
-| Situation | Basic amount |
-| --- | --- |
-| Prior year assessed | Prior year taxable income (excl. capital gains, retirement lump sums, severance) |
-| No prior assessment | Zero |
-| Prior year loss | Zero |
-| Latest assessment > 14 months old | Increase by 8% p.a. |
+## Worked example
 
-### Estimation rules
+Assume an ordinary taxpayer under 65 expects R300,000 of taxable income in both estimates for the 2027 year of assessment. Assume the published SARS 2027 table applies, with a primary rebate of R17,820, no medical or foreign tax credits and PAYE of R6,000 in the first period and R12,000 for the full year. The first payment is made in full. [SARS 2027 individual rates and rebates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/) · [SARS provisional tax amount due example](https://www.sars.gov.za/types-of-tax/provisional-tax/how-to-work-out-amounts-due-for-provisional-tax-example/)
 
-- **First period penalty rule** — First period: no underestimation penalty (penalty applies only to second period).
-- **Second period accuracy thresholds** — Second period: accuracy thresholds apply (see Section 5).
+| Computation | ZAR |
+| --- | ---: |
+| R44,118 plus 26% above R245,100 | 58,392 |
+| Normal tax after primary rebate | 40,572 |
+| First payment after first-period PAYE | 14,286 |
+| Second payment after full-year PAYE and first payment | 14,286 |
+| Total PAYE and provisional payments | 40,572 |
 
-## Section 5 -- Underestimation penalties
+## Evidence still required
 
-- **Legislation** — ITA Fourth Schedule, paragraph 20  _(ITA Fourth Schedule, paragraph 20)_
-
-### Thresholds
-
-**Thresholds table**
-
-| Taxable income | Penalty trigger |
-| --- | --- |
-| <= R1,800,000 | If estimate < 90% of actual AND estimate < basic amount |
-| > R1,800,000 | If estimate < 80% of actual |
-
-### Safe harbour
-
-**Safe harbour table**
-
-| Income | Safe harbour |
-| --- | --- |
-| <= R1.8M | Use basic amount as estimate -- NO penalty even if actual is higher |
-| > R1.8M | No safe harbour -- must estimate within 80% |
-
-### Penalty calculation
-
-- **Penalty calculation <= R1.8M** — penalty = 20% x (tax on LESSER of [basic amount] and [90% of actual] - tax on estimate) The estimate amount does NOT feature directly -- SARS uses the basic amount as the floor.
-- **Penalty calculation > R1.8M** — penalty = 20% x (tax on 80% of actual - tax on estimate)
-- **Late payment note** — From 25 February 2026, the 20% underestimation penalty also applies where the estimate is within tolerance but payment is late.
-
-## Section 6 -- Third period and interest
-
-### Third provisional payment (voluntary)
-
-**Third provisional payment table**
-
-| Item | Detail |
-| --- | --- |
-| Due | 30 September |
-| Purpose | Reduce s89quat interest |
-| Mandatory? | NO |
-| Effect | Reduces interest, NOT the underestimation penalty |
-
-### Interest on underpayment (s89quat)
-
-- **Interest rate on underpayment** — Rate 10.50% p.a. from 1 September 2026 on underpayment (10.25% from 1 March to 31 August 2026; SARS Table 1, https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-01-Interest-Rates-Table-1.pdf); 6.50% from 1 September 2026 on overpayments (6.25% from 1 March to 31 August 2026; SARS Table 2, s 89quat(4), https://www.sars.gov.za/wp-content/uploads/Legal/Rates/Legal-Pub-IRT-02-Interest-Rates-Table-2.pdf). No fixed quarterly cycle: the rate follows changes in the PFMA s 80(1)(b) rate, so read the current tables. Runs from period due date to payment date.
-
-## Section 7 -- Registration, filing, and payment calculation
-
-### Registration
-
-- **Registration rule** — Provisional taxpayer status follows automatically from meeting the para 1 definition; no separate registration is strictly required, and SARS issues an IRP6 where it detects provisional taxpayer characteristics. Activate provisional tax on the eFiling profile so the IRP6 returns appear, or visit a SARS branch.  _(Fourth Schedule para 1; SARS eFiling)_
-
-### Payment calculation
-
-- **Payment calculation formula** — first_period = ((estimated_annual_tax - rebates - medical_credits) - PAYE_for_6_months) / 2 second_period = (full_year_tax - rebates - medical_credits - PAYE_full_year) - first_provisional_payment third_period = actual_tax - first_provisional - second_provisional - PAYE_full_year
-
-## Section 8 -- Edge case registry
-
-### EC1 -- New self-employed, no prior assessment
-
-Situation: First year, no basic amount.
-Resolution: Basic amount = zero. No safe harbour. Must estimate accurately.
-
-### EC2 -- Just above R1.8M
-
-Situation: Actual R1,900,000.
-Resolution: Above R1.8M threshold. Must estimate within 80% (R1,520,000+). No basic amount safe harbour.
-
-### EC3 -- Loss year followed by profit
-
-Situation: Prior year loss, current R500,000.
-Resolution: Basic amount = zero. No safe harbour.
-
-### EC4 -- Employee with side income (below R1.8M)
-
-Situation: Salary R800,000 + freelance R400,000 = R1,200,000.
-Resolution: Provisional taxpayer. Below R1.8M threshold, so basic amount safe harbour applies. 90% of actual AND >= basic amount test. PAYE credited.
-
-### EC5 -- Underestimation below R1.8M
-
-Situation: Basic amount R400,000, estimate R350,000, actual R700,000.
-Resolution: Estimate < basic amount, so penalty applies. Had client used R400,000 (the basic amount), no penalty.
-
-### EC6 -- Third period timing
-
-Situation: Realizes in August that second estimate too low.
-Resolution: Third payment by Sep 30 reduces interest but not penalty.
-
-### EC7 -- Mid-year commencement
-
-Situation: Started business October 2024.
-Resolution: Still must file second provisional by February 28. Flag for reviewer on first period.
-
-### EC8 -- Cessation mid-year
-
-Situation: Closes business November 2024.
-Resolution: Still files second provisional by February 28.
-
-### EC9 -- Capital gain in current year
-
-Situation: Client sells property mid-year with R500,000 capital gain. Taxable capital gain (40% inclusion = R200,000).
-Resolution: The R200,000 taxable capital gain must be included in the provisional tax estimate. However, it is EXCLUDED from the basic amount calculation (basic amount excludes taxable capital gains, retirement lump sums, and severance benefits).
-
-### EC10 -- Late payment penalty
-
-Situation: Estimate within 90% of actual (compliant) but payment one day late.
-Resolution: Under amended paragraph 20 (effective 25 February 2026), the 20% underestimation penalty applies even where the estimate is correct but payment is late.
-
-## Section 9 -- Reviewer escalation protocol
-
-When a situation requires reviewer judgement:
-
-```
-REVIEWER FLAG
-Tier: T2
-Client: [name]
-Situation: [description]
-Issue: [what is ambiguous]
-Options: [possible treatments]
-Recommended: [most likely correct treatment and why]
-Action Required: Qualified tax practitioner must confirm before advising client.
-```
-
-When a situation is outside skill scope:
-
-```
-ESCALATION REQUIRED
-Tier: T3
-Client: [name]
-Situation: [description]
-Issue: [outside skill scope]
-Action Required: Do not advise. Refer to qualified tax practitioner. Document gap.
-```
-
-## Section 10 -- Test suite
-
-### Test 1 -- Standard first period (2026/27 rates)
-
-Input: Estimated annual taxable income R600,000. No PAYE.
-Expected output: Tax = R44,118 + 26% x (R600,000 - R245,100) = R44,118 + R92,274 = R136,392; less the R17,820 primary rebate = R118,572. First period = R118,572 / 2 = R59,286. (2026/27 table per SARS, Rates of tax for individuals, 2027.)
-
-### Test 2 -- Second period, basic amount safe harbour
-
-Input: Prior year R500,000. Actual R700,000. Estimate = R500,000.
-Expected output: No penalty. Safe harbour applies (<= R1.8M, estimate >= basic amount).
-
-### Test 3 -- Second period penalty (below R1.8M)
-
-Input: Basic amount R400,000. Estimate R350,000. Actual R800,000.
-Expected output: Estimate < basic amount. Penalty = 20% x (tax on LESSER of [basic amount R400,000] and [90% of actual R720,000] - tax on R350,000) = 20% x (tax on R400,000 - tax on R350,000).
-
-### Test 4 -- Above R1.8M, no safe harbour
-
-Input: Actual R2,000,000. Estimate R1,500,000. Basic amount R1,200,000.
-Expected output: Above R1.8M. 80% of actual = R1,600,000. Estimate R1,500,000 < R1,600,000. Penalty = 20% x (tax on R1,600,000 - tax on R1,500,000).
-
-### Test 5 -- Third period reducing interest
-
-Input: Second estimate R500,000. Actual R800,000. Third payment R100,000 by Sep 30.
-Expected output: Third reduces interest, not penalty.
-
-### Test 6 -- Employee with side income (below R1.8M)
-
-Input: Salary R900,000 (PAYE) + freelance R300,000 = R1,200,000.
-Expected output: Below R1.8M. Basic amount safe harbour available. 90% of actual AND >= basic amount test. PAYE credited.
-
-### Test 7 -- New taxpayer
-
-Input: First year. No prior. Estimated R400,000.
-Expected output: Basic amount = zero. No safe harbour.
-
-### Test 8 -- Late payment penalty
-
-Input: Estimate R700,000. Actual R750,000 (estimate within 90%). Payment submitted one day after due date.
-Expected output: Under amended para 20 (effective 25 Feb 2026), 20% penalty applies despite estimate being within tolerance, because payment was late.
+Confirm the taxpayer's status, dates, actual facts, relevant legal rate, active form version, assessment notice and supporting records. Check B33-2026 and B34-2026 status at the applicable date, actual payment records and eligibility for penalty relief. Hold nonstandard year ends, short years, cessation of residence, foreign credits, statutory classifications and disputed assessments for case-specific verification. Local practitioner sign-off on this update remains outstanding.
 
 ## Disclaimer
 
