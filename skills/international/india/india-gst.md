@@ -1,11 +1,12 @@
 ---
 name: india-gst
 description: Use this skill whenever asked to prepare, review, classify, or advise on India's Goods and Services Tax (GST) for a self-employed individual, freelancer, or small business. Trigger on phrases like "GST return", "GSTR-1", "GSTR-3B", "GSTR-9", "file GST", "GST classification", "HSN code", "SAC code", "input tax credit", "ITC", "reverse charge", "e-invoicing", "e-way bill", "CGST", "SGST", "IGST", "inter-state supply", "intra-state supply", "place of supply", or any request involving Indian indirect tax compliance. This skill covers regular (non-composition) GST-registered taxpayers with a single state GSTIN only. Composition scheme, multi-state, SEZ, e-commerce operator, and ISD registrations are in the refusal catalogue. ALWAYS read this skill before touching any India GST work.
-version: 2.0
+version: 2.1
 jurisdiction: IN
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+tax_year_notes: "2026-27"
+last_updated: 2026-12-01
 reviewed_by: Mayur Deokar
 review_status: pending_review
 tier: 1
@@ -14,13 +15,13 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # India GST
 
-## India GST Return Skill (GSTR-3B / GSTR-1) v2.0
+## India GST Return Skill (GSTR-3B / GSTR-1) v2.1
 
-> **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text. Figures changed on 2026-10-31 for electricity bills postdate that sign-off and await review.
+> **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text. The 31 October 2026 electricity update and the 1 December 2026 filing, rate and classification updates postdate that sign-off and await practitioner review.
 
 ## Section 1 -- Quick reference
 
-Read this whole section before classifying anything.
+Use this guide for ordinary FY 2026-27 GSTR-1 and GSTR-3B preparation for a regular taxpayer with one GSTIN. The specific transition dates below govern affected supplies. Confirm the registration, invoices and period in the GST portal before preparing a filing workbook.
 
 **Quick reference fields**
 
@@ -28,25 +29,22 @@ Read this whole section before classifying anything.
 | --- | --- |
 | Country | India (Republic of India) |
 | Tax structure | Dual GST: CGST + SGST/UTGST (intra-state) or IGST (inter-state) |
-| Standard rate | 18% (CGST 9% + SGST 9% / IGST 18%) |
-| Lower rate | 5% (CGST 2.5% + SGST 2.5% / IGST 5%) |
-| Demerit rate | 40% (CGST 20% + SGST 20% / IGST 40%) -- luxury/sin goods only |
-| Former slabs | 12% and 28% abolished from 22 September 2025 (56th GST Council); their items moved to 5% and 18%, except cigarettes, specified chewing and unmanufactured tobacco and beedi, which kept their existing rates and cess until their new rates took effect on 1 February 2026 (Notification 19/2025-Central Tax (Rate)). Apply the rate in force on the date of supply |
-| Nil/exempt | 0% -- fresh food, healthcare, education |
-| Zero-rated | 0% -- exports, SEZ supplies (with ITC refund) |
-| Key rule | IGST rate = CGST rate + SGST rate, always |
+| Common rates | 5% and 18%, with 40% for specified tariff entries. Check the actual HSN or SAC, the effective date and every rate condition. [Goods schedule](https://egazette.gov.in/WriteReadData/2025/266209.pdf) · [Services schedule](https://egazette.gov.in/WriteReadData/2025/266220.pdf) |
+| Rate changes | The revised schedules took effect on 22 September 2025, subject to their transition provisions and subsequent notifications. The schedules also contain other rates. [September 2025 Gazette](https://egazette.gov.in/WriteReadData/2025/266209.pdf) |
+| Nil or exempt | Use the relevant exemption entry for the actual supply. [CBIC rates and exemptions](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html) |
+| Zero-rated | Qualifying exports and supplies to SEZ units or developers for authorised operations follow the separate zero-rating and refund rules. [IGST Act s 16](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) |
+
 | Primary return forms | GSTR-3B (summary + tax payment); GSTR-1 (outward supply details) |
 | Filing portal | https://gst.gov.in (GST Common Portal) |
 | Authority | Central Board of Indirect Taxes and Customs (CBIC) |
 | Currency | INR only |
-| Filing frequencies | Monthly (turnover > INR 5 crore); turnover <= INR 5 crore may opt for quarterly returns under QRMP or stay monthly |
-| GSTR-3B deadline | 20th of following month (monthly); 22nd-24th of month after quarter (quarterly, by state) |
-| GSTR-1 deadline | 11th of following month (monthly); 13th of month after quarter (quarterly) |
-| Registration threshold (goods, general) | INR 40 lakh aggregate turnover |
-| Registration threshold (goods, special states) | INR 20 lakh |
-| Registration threshold (services, all) | INR 20 lakh (INR 10 lakh special states) |
-| E-invoicing threshold | INR 5 crore aggregate turnover (any FY from 2017-18) |
-| E-way bill threshold | INR 50,000 consignment value for inter-state movement; intra-state limits are set state by state (CGST Rules r 138 with the state notifications) |
+| Filing frequencies | Monthly unless a valid quarterly filing option applies. For QRMP, check PAN-based aggregate turnover of INR 5 crore or less in the current and preceding financial years, where applicable, and confirm that the taxpayer has filed the last due GSTR-3B and meets the portal's other conditions. [GST portal QRMP eligibility](https://tutorial.gst.gov.in/userguide/returns/FAQs_change_profile.htm) · [QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf) |
+| GSTR-3B deadline | Ordinarily the 20th of the following month for monthly filers and the 22nd or 24th of the month after the quarter for QRMP, according to the principal place of business. Check period-specific extensions. [GST portal QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf) |
+| GSTR-1 deadline | Ordinarily the 11th of the following month for monthly filers and the 13th of the month after the quarter for QRMP. Check period-specific extensions. [GST portal GSTR-1 instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm) · [QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf) |
+| Registration | Apply sections 22 and 24 with the applicable location, activities, exemptions and compulsory registration rules. Optional rule 14A and its B2B output-tax limit are separate from turnover thresholds. [CGST Act ss 22 and 24](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [Notification 18/2025](https://egazette.gov.in/WriteReadData/2025/267302.pdf) |
+| E-invoicing | Confirm whether the taxpayer is in the notified class, including turnover above INR 5 crore and applicable exclusions. The current threshold applies from 1 August 2023. [Notification 10/2023](https://www.gstcouncil.gov.in/sites/default/files/2024-05/10ct_eng.pdf) |
+| E-way bill | Check rule 138 and the applicable exceptions and state notifications before treating a movement as reportable. [GST e-way bill portal](https://ewaybillgst.gov.in/) |
+
 | GSTIN format | 15-digit: 2 state code + 10 PAN + entity code + Z + checksum |
 | Contributor | Open Accounting Skills Project |
 | Validated by | Deep research verification, April 2026 |
@@ -56,16 +54,17 @@ Read this whole section before classifying anything.
 
 | Table | Meaning |
 | --- | --- |
-| 3.1(a) | Outward taxable supplies (other than zero-rated, nil-rated, exempted) -- all taxable sales + tax collected |
+| 3.1(a) | Ordinary taxable outward supplies for which the supplier accounts for GST. Separate Table 3.1.1 supplies |
 | 3.1(b) | Outward taxable supplies (zero-rated) -- exports + SEZ supplies |
 | 3.1(c) | Other outward supplies (nil-rated, exempted) |
 | 3.1(d) | Inward supplies (liable to reverse charge) -- RCM purchases |
-| 3.1(e) | Non-GST outward supplies -- petroleum, alcohol, etc. |
+| 3.1(e) | Non-GST outward supplies |
+| 3.1.1 | For notified section 9(5) supplies, the registered supplier reports taxable value in 3.1.1(ii) and the operator owing the tax reports in 3.1.1(i). Use the separate 3.1(d) row for the taxpayer's inward supplies subject to reverse charge. [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm) |
 | 3.2 | Inter-state supplies to unregistered persons, composition taxpayers, UIN holders |
 | 4(A) | ITC Available -- imports, RCM, ISD, other ITC |
 | 4(B) | ITC Reversed -- Rule 42/43 reversals, others |
 | 4(C) | Net ITC Available -- 4(A) minus 4(B) |
-| 4(D) | Ineligible ITC -- as per Sec 17(5) |
+| 4(D) | Other ITC details, including section 16(4) time-barred and place-of-supply restricted amounts in 4(D)(2). Use 4(B)(1) for permanent reversals such as blocked section 17(5) amounts included in 4(A). [CBIC Circular 170/02/2022](https://cbic-gst.gov.in/pdf/Circular-170-02-2022-GST.pdf#page=3) |
 | 5.1 | Interest and late fee payable |
 | 6.1 | Tax payment -- IGST, CGST, SGST -- cash + ITC utilization |
 
@@ -73,28 +72,22 @@ Read this whole section before classifying anything.
 
 | Table | Meaning |
 | --- | --- |
-| 4A/4B/6B/6C | B2B supplies (invoices, debit notes, credit notes) |
-| 5A/5B | B2C inter-state (invoice value > INR 2.5 lakh) |
-| 7 | B2C other (intra-state and inter-state below INR 2.5 lakh, rate-wise) |
+| 4A/4B | Ordinary B2B invoices, with the separate reverse-charge designation where applicable |
+| 6B/6C | Supplies to SEZ and deemed exports respectively |
+| 5 | Taxable inter-state supplies to unregistered buyers with invoice value over INR 1 lakh (B2C Large from the August 2024 return period) |
+| 7 | Taxable intra-state supplies to unregistered buyers and taxable inter-state supplies to unregistered buyers with invoice value at or below INR 1 lakh (rate-wise from the August 2024 return period) |
 | 6A | Exports (with payment / without payment of tax) |
 | 8A/8B/8C/8D | Nil-rated, exempted, and non-GST supplies |
-| 9B | Credit notes / debit notes (unregistered) |
-| 11A/11B | Amendments to prior period B2B / export invoices |
+| 9A/9B | Use the correct prior-invoice amendment or credit and debit note tile for the underlying supply |
+| 11A/11B | Advances and their adjustment, where taxable |
 | 12 | HSN-wise summary of outward supplies |
+| 14(b) | Registered supplier reporting on notified supplies for which the operator pays GST under section 9(5). Report the appropriate net summary. [GST portal Tables 14 and 15 advisory](https://tutorial.gst.gov.in/downloads/news/updated_advisory_new_table1415_cr23892_sj_10.01.2024.pdf#page=1) |
 
-**Conservative defaults -- India-specific**
+Use the threshold applicable to the return period. Up to July 2024, the boundary for the inter-state split was INR 2.5 lakh. [Notification 12/2024–Central Tax, rule 59(4)](https://gstcouncil.gov.in/sites/default/files/2024-09/central-tax-12-2024-11072024.pdf#page=5) · [GST portal instructions, Tables 5 and 7](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)
 
-| Ambiguity | Default |
-| --- | --- |
-| Unknown rate on a sale | 18% |
-| Unknown VAT status of a purchase | Not deductible (no ITC) |
-| Unknown counterparty state | Same state as client (intra-state, CGST+SGST) |
-| Unknown B2B vs B2C status for buyer | B2C (no GSTIN, no ITC for buyer) |
-| Unknown business-use proportion (vehicle, phone, home office) | 0% recovery |
-| Unknown SaaS billing entity | Reverse charge from non-resident (IGST) |
-| Unknown blocked-input status (entertainment, personal use) | Blocked under Sec 17(5) |
-| Unknown whether transaction is in scope | In scope |
-| Unknown inter-state vs intra-state | Intra-state (CGST+SGST) |
+**When evidence is missing**
+
+Hold the affected return line and request the invoice or transaction facts. A merchant label, cash movement or counterparty address alone cannot establish a rate, refund, GSTIN, place of supply, reverse charge or entitlement to credit. Apply the statutory place-of-supply and ITC tests to the actual transaction. [IGST Act ss 7–13](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [CGST Act ss 16–17](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf)
 
 **Red flag thresholds -- country slot values for reviewer brief**
 
@@ -110,13 +103,9 @@ Read this whole section before classifying anything.
 
 ### Required inputs
 
-**Minimum viable** -- bank statement for the month/quarter in CSV, PDF, Excel, or pasted text. Must cover the full filing period. Acceptable from any Indian bank: SBI, HDFC, ICICI, Axis, Kotak, PNB, Bank of Baroda, IndusInd, Yes Bank, IDFC First, or any other scheduled bank. Also acceptable: Razorpay, Paytm, or other payment processor settlement reports.
+Confirm the GSTIN, registration type, filing frequency and return period against the GST portal. Obtain the sales and purchase registers, supporting invoices, GSTR-2B, applicable import or export documents, and any prior return that affects the period. Reconcile bank and processor activity to the registers.
 
-**Recommended** -- purchase and sales invoices for the period (especially for inter-state B2B, exports, and reverse charge), prior period GSTR-3B and GSTR-1 filed copies, GSTR-2B (auto-drafted ITC statement) from the GST portal, Form 26AS / AIS (for cross-verification of TDS and high-value transactions).
-
-**Ideal** -- Tally ERP / Zoho Books / ClearTax / Busy Accounting export (trial balance + GST-ready transaction register), complete invoice register with HSN/SAC codes, GSTR-9 from prior year, e-invoicing JSON exports if applicable.
-
-**Refusal policy if minimum is missing -- SOFT WARN.** If no bank statement or transaction data is available at all, hard stop. If bank statement only without invoices, proceed but record in the reviewer brief: "This GSTR-3B was produced from bank statement alone. The reviewer must verify, before approval, that ITC claims are supported by tax invoices appearing in GSTR-2B, that all inter-state vs intra-state classifications are correct, and that reverse-charge self-assessments match the supplier's invoice."
+A bank statement alone can identify transactions for follow-up. Hold the affected return rows until the supply, party, tax head and eligibility are established. [GST portal GSTR-1 instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
 ### India-specific refusal catalogue
 
@@ -128,394 +117,145 @@ If any trigger fires, stop, output the refusal message verbatim, end the convers
 - **R-IN-4 -- E-commerce operator (TCS obligations)** — Trigger: client operates an e-commerce platform and must collect TCS under Sec 52, or is a supplier through e-commerce with specific compliance obligations. Message: "E-commerce operators have TCS collection, GSTR-8 filing, and platform-level compliance obligations that are outside the scope of this skill. Please use a qualified GST practitioner."
 - **R-IN-5 -- Input Service Distributor (ISD)** — Trigger: client is registered as an ISD or needs to distribute common input services across multiple GSTINs. Message: "ISD distribution requires proportional credit allocation across GSTINs under CGST Rules. This skill covers single-GSTIN regular taxpayers only. Please use a qualified CA/GST practitioner for ISD compliance."
 
-## Section 3 -- Supplier pattern library (the lookup table)
+## Section 3 -- Invoice checks by transaction type
 
-This is the deterministic pre-classifier. When a transaction's counterparty matches a pattern in this table, apply the treatment from the table directly. Do not second-guess. Do not consult Tier 1 rules -- the table is authoritative for patterns it covers.
+Use statement patterns as prompts to obtain source documents. Check the contract, taxable value, supply classification, date, invoice tax heads and GSTIN before including a line in a return.
 
-**How to read this table.** Match by case-insensitive substring on the counterparty name/description as it appears in the bank statement. If multiple patterns match, use the most specific. If none match, fall through to Tier 1 rules in Section 5.
+### 3.1 Banks and payment processors
 
-### 3.1 Indian banks (fees exempt -- exclude)
+Split gross sales, processor charges, tax and settlement movements using settlement reports and invoices. Separate loan principal and interest from taxable processing or account charges. Check the actual fee and the interest exemption rather than classifying all bank charges as exempt. [CBIC rates and exemptions](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html)
 
-**Indian banks fee exclusions**
+### 3.2 Government payments and employment
 
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| SBI, STATE BANK OF INDIA | EXCLUDE for bank charges/fees | Financial service, exempt under Notification 12/2017-CT(Rate) |
-| HDFC BANK, HDFC BK | EXCLUDE for bank charges/fees | Same |
-| ICICI BANK, ICICI BK | EXCLUDE for bank charges/fees | Same |
-| AXIS BANK | EXCLUDE for bank charges/fees | Same |
-| KOTAK MAHINDRA, KOTAK BK | EXCLUDE for bank charges/fees | Same |
-| PNB, PUNJAB NATIONAL BANK | EXCLUDE for bank charges/fees | Same |
-| BOB, BANK OF BARODA | EXCLUDE for bank charges/fees | Same |
-| INDUSIND, YES BANK, IDFC FIRST | EXCLUDE for bank charges/fees | Same |
-| INTEREST, BYAJ, INT PAID, INT RECD | EXCLUDE | Interest income/expense, exempt financial service |
-| LOAN, EMI, PERSONAL LOAN, HOME LOAN | EXCLUDE | Loan principal/EMI movement, not a supply |
-| FD, FIXED DEPOSIT, RD | EXCLUDE | Investment movement, not a supply |
+Separate tax remittances from charges for an actual licence, rent or service. Government and local authority services can require exemption or reverse-charge checks. Employee services to the employer in the course of employment fall within Schedule III item 1. Confirm employment before excluding a payment. [CGST Act s 9 and Schedule III](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf)
 
-### 3.2 Government (exclude entirely -- not a supply)
+### 3.3 Telecom, electricity, water and fuel
 
-**Government exclusions**
+Check each billed line. Separate the supply of electricity or fuel from separately charged services. For petroleum crude, high-speed diesel, motor spirit (petrol), natural gas and aviation turbine fuel, sections 9(2) and 5(2) require a notified start for the GST levy. Confirm the applicable period and the tax on any separately identified service. Pipeline transportation is a separate service entry, and a rate for it does not establish GST on a sale of natural gas. [CGST Act s 9(2)](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [IGST Act s 5(2)](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [CBIC service rates](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html)
 
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| GST PMT, GST PAYMENT, GST CHALLAN, GSTN | EXCLUDE | Tax payment to government |
-| INCOME TAX, IT DEPT, TDS, ADVANCE TAX, CPC BANGALORE | EXCLUDE | Direct tax payment |
-| MCA, ROC FEE, COMPANY AFFAIRS | EXCLUDE | Regulatory fee |
-| EPFO, PF, ESI, ESIC, PROVIDENT FUND | EXCLUDE | Statutory social security contribution |
-| PROFESSIONAL TAX, PT PAYMENT | EXCLUDE | State professional tax |
-| STAMP DUTY, REGISTRATION FEE (govt) | EXCLUDE | Government fee, not a supply |
-| MUNICIPAL, NAGAR NIGAM, PROPERTY TAX | EXCLUDE | Local body tax |
-
-### 3.3 Telecom and utilities (18%)
-
-**Telecom and utilities**
-
-| Pattern | Treatment | GSTR-3B Table | Notes |
-| --- | --- | --- | --- |
-| JIO, RELIANCE JIO | 18% input, CGST+SGST or IGST | 4(A) | Telecom service |
-| AIRTEL, BHARTI AIRTEL | 18% input | 4(A) | Telecom service |
-| VI, VODAFONE IDEA | 18% input | 4(A) | Telecom service |
-| BSNL, MTNL | 18% input | 4(A) | Government telecom, still taxable |
-| TATA POWER, ADANI ELECTRICITY, BSES, BESCOM, MSEDCL | EXCLUDE |  | Electricity bill: no GST to claim, so no ITC. Electrical energy (HSN 2716 00 00) is exempt at S.No. 111 of Notification 10/2025-CT(Rate), in force 22 Sep 2025, which superseded Notification 2/2017-CT(Rate) (entry 104). Transmission or distribution by a utility is Nil at entry 25 of Notification 12/2017-CT(Rate); metering rent, testing, connection, shifting and duplicate bills supplied by the utility to its consumers are Nil at entry 25A (inserted by Notification 8/2024-CT(Rate), from 10 Oct 2024). If a tax invoice nonetheless shows GST on a charge, flag that charge for review. A consolidated current text of Notification 12/2017 was not read. |
-| MAHANAGAR GAS, IGL, ADANI GAS | 5% input | 4(A) | Piped natural gas for domestic/CNG at 5% |
-| WATER SUPPLY, JALABOARD | EXCLUDE |  | Municipal water, exempt |
+Electrical energy under HSN 2716 00 00 is exempt under entry 111 of Notification 10/2025 from 22 September 2025. Check the exemption for transmission or distribution by a utility. The separate exemption for specified ancillary services to consumers began on 10 October 2024. The 06/2025 rate amendments align its wording with transmission or distribution from 16 January 2025. Use entry 25A for central and Union territory tax and entry 26A for integrated tax. Keep the actual invoice and refer a disputed charge. [September 2025 exemptions](https://egazette.gov.in/WriteReadData/2025/266210.pdf) · [Notification 08/2024](https://gstcouncil.gov.in/sites/default/files/2024-10/ctr-08-2024.pdf) · [Circular 234/28/2024](https://gstcouncil.gov.in/sites/default/files/2024-10/cir-cgst-234-2024.pdf#page=5) · [Notification 06/2025 Central Tax (Rate)](https://egazette.gov.in/WriteReadData/2025/260280.pdf#page=17) · [Integrated Tax (Rate)](https://egazette.gov.in/WriteReadData/2025/260280.pdf#page=19) · [Union Territory Tax (Rate)](https://egazette.gov.in/WriteReadData/2025/260280.pdf#page=21)
 
 ### 3.4 Insurance
 
-**Insurance**
+Qualifying individual life and health insurance and specified related reinsurance are exempt from 22 September 2025. Check the actual policy and whether it meets the individual policy exemption. Treat group policies separately and apply the blocked-credit rules to any GST charged. [September 2025 services and exemptions Gazette](https://egazette.gov.in/WriteReadData/2025/266220.pdf#page=53) · [CGST Act s 17(5)](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf)
 
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| LIC, LIFE INSURANCE CORP | EXCLUDE | Life insurance premium -- exempt (pure life, term). Endowment/ULIP policies may have GST but ITC blocked under Sec 17(5)(d) |
-| HDFC ERGO, ICICI LOMBARD, BAJAJ ALLIANZ | 18% -- but check Sec 17(5)(d) | General insurance at 18%. ITC blocked unless: (i) government-mandated employee coverage, or (ii) used for making taxable supply of same category |
-| STAR HEALTH, NIVA BUPA, CARE HEALTH | 18% -- but check Sec 17(5)(d) | Health insurance at 18%. ITC blocked unless government-mandated employee coverage |
-| NEW INDIA ASSURANCE, UNITED INDIA | 18% -- but check Sec 17(5)(d) | Same treatment as HDFC Ergo |
+### 3.5 Domestic and imported digital services
 
-### 3.5 SaaS and cloud -- Indian entities (18%)
+Identify the contracting entity and check whether the service is a domestic supply, import of services or an overseas supplier's OIDAR supply to a non-taxable online recipient. A foreign merchant name or absence of an Indian GSTIN alone cannot resolve liability. Check the current section 2 definitions and section 14 before classifying an unregistered recipient. For a taxable import of services on which the registered recipient owes GST, record output in 3.1(d) and eligible credit, after paying the reverse charge, in 4(A)(2). [IGST Act ss 2, 5 and 14](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
-**SaaS Indian entities**
+### 3.6 Travel and hotel accommodation
 
-| Pattern | Billing entity | Treatment | Notes |
-| --- | --- | --- | --- |
-| AWS INDIA, AMAZON INTERNET SERVICES | Amazon Internet Services Pvt Ltd (IN) | 18% IGST (if inter-state) or CGST+SGST (if same state) | Check supplier GSTIN state code vs client state |
-| GOOGLE INDIA, GOOGLE CLOUD INDIA | Google India Pvt Ltd / Google Cloud India Pvt Ltd (IN) | 18% | Check invoice for GSTIN |
-| ZOHO, ZOHO CORP | Zoho Corporation Pvt Ltd (IN, Chennai) | 18% IGST or CGST+SGST | Check state code |
-| FRESHWORKS | Freshworks Technologies Pvt Ltd (IN, Chennai) | 18% | Same treatment |
-| MICROSOFT INDIA | Microsoft Corporation India Pvt Ltd (IN) | 18% | Check invoice for Indian GSTIN |
-| CLEARTAX, CLEAR | Clear (formerly ClearTax) (IN) | 18% | Accounting/compliance SaaS |
+Check the fare class, actual supplier, underlying transport and any separate agency fee. The passenger air transport schedule has separate economy and other-than-economy entries. International travel requires its own place-of-supply and exemption check.
 
-### 3.6 Non-resident SaaS (reverse charge under IGST Act Sec 5(3))
+From 22 September 2025, hotel accommodation at a taxable value of INR 7,500 or less per unit per day or equivalent is in the 5% entry. The accommodation entry above that amount is 18%. From 1 November 2026, a supplier using the 5% entry may claim otherwise eligible credit for accommodation procured from another accommodation supplier. Where the input IGST rate exceeds 5%, the credit is capped at 5% of the input service's taxable value. Apply the corresponding central and State or Union territory provisions to a split-tax invoice. Other inputs remain subject to the 5% entry's restrictions. [CBIC heading 9963](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html) · [September 2025 rate amendment](https://egazette.gov.in/WriteReadData/2025/266220.pdf) · [November 2026 Gazette, Notification 06/2026](https://egazette.gov.in/WriteReadData/2026/277456.pdf)
 
-**Non-resident SaaS reverse charge**
+### 3.7 Restaurant and delivery services
 
-| Pattern | Billing entity | Treatment | Notes |
-| --- | --- | --- | --- |
-| NOTION, NOTION LABS | Notion Labs Inc (US) | RCM -- self-assess IGST 18% via cash ledger | Report in GSTR-3B Table 3.1(d). ITC claimable in 4(A)(3) |
-| OPENAI, CHATGPT | OpenAI Inc (US) | RCM -- IGST 18% | Same |
-| GITHUB (US entity) | GitHub Inc (US) | RCM -- IGST 18% | Check if billed by Indian or US entity |
-| ANTHROPIC, CLAUDE | Anthropic PBC (US) | RCM -- IGST 18% | Same |
-| FIGMA | Figma Inc (US) | RCM -- IGST 18% | Same |
-| CANVA | Canva Pty Ltd (AU) | RCM -- IGST 18% | Non-resident, reverse charge |
-| SLACK (US) | Slack Technologies LLC (US) | RCM -- IGST 18% | If billed by US entity. Salesforce Ireland = check |
-| HUBSPOT (US) | HubSpot Inc (US) | RCM -- IGST 18% | Check billing entity |
-| TWILIO | Twilio Inc (US) | RCM -- IGST 18% | Same |
+Classify restaurant service by the legal definition of specified premises for the period. Restaurant service outside specified premises falls in the 5% entry. From 1 November 2026, the supplier's otherwise eligible credit exception covers restaurant service procured from another restaurant service supplier outside specified premises. Check the separate specified-premises entry and any valid premises declaration. [September 2025 rate schedule](https://egazette.gov.in/WriteReadData/2025/266220.pdf) · [Notification 06/2026 Central Tax (Rate)](https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=6) · [Integrated Tax (Rate)](https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=14) · [Union Territory Tax (Rate)](https://egazette.gov.in/WriteReadData/2026/277456.pdf#page=23)
 
-### 3.7 Payment processors (18%)
+From 1 November 2026, the 5% delivery entry applies to qualifying delivery supplied through an operator by a supplier who is not liable to register under section 22(1), or delivery in relation to goods supplied through an operator. It excludes the preceding postal or courier entries and disallows the delivery supplier's input tax credit for the service. Identify separately who owes the GST under the applicable operator-liability notification. [November 2026 Gazette, Notifications 06/2026 and 09/2026](https://egazette.gov.in/WriteReadData/2026/277456.pdf)
 
-**Payment processors**
+The rate condition on a restaurant or delivery supplier is separate from the purchaser's eligibility. For a meal invoice, check section 17(5)(b), including any applicable onward-supply or employer obligation exception. [CGST Amendment Act 2018 s 9](https://www.gstcouncil.gov.in/sites/default/files/2024-03/annexure-3_cgst-amendment-act_2018.pdf#page=3)
 
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| RAZORPAY | 18% input (IGST or CGST+SGST) | Payment gateway fees -- check GSTIN state code |
-| PAYTM, ONE97 COMMUNICATIONS | 18% input | Same |
-| STRIPE INDIA, STRIPE PAYMENTS INDIA | 18% input | Indian entity -- check invoice |
-| STRIPE (US/IE entity) | RCM -- IGST 18% | Non-resident -- reverse charge if no Indian GSTIN |
-| CASHFREE, INSTAMOJO, PHONEPE BUSINESS | 18% input | Payment processing service |
-| PAYPAL (transaction fees from foreign entity) | RCM -- IGST 18% | PayPal Pte Ltd (SG) -- non-resident reverse charge |
-| CCAVENUE, BILLDESK | 18% input | Indian payment processors |
+### 3.8 Professional services and rent
 
-### 3.8 Travel (5% / 18%)
-
-**Travel**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| INDIGO, INTERGLOBE AVIATION | 5% (economy class) | Domestic air travel economy = 5%. Business class = 18%. Check ticket class |
-| AIR INDIA | 5% (economy) / 18% (business) | Same split. International flights = zero-rated |
-| SPICEJET, AKASA AIR, AIR ASIA INDIA | 5% (economy) / 18% (business) | Same treatment |
-| VISTARA, TATA SIA | 5% (economy) / 18% (business) | Same |
-| OLA, ANI TECHNOLOGIES | 5% | Ride-hailing at 5% (non-AC auto/e-rickshaw may be exempt) |
-| UBER INDIA | 5% | Same as Ola |
-| IRCTC, INDIAN RAILWAYS | 5% | Rail transport of passengers. Sleeper/AC chair at 5%. Local suburban exempt |
-| MAKEMYTRIP, GOIBIBO, YATRA | 18% on service fee; underlying transport at transport rate | Platform commission at 18%. Underlying ticket at 5%/18% per class |
-| HOTELS, OYO, TAJ, ITC HOTELS, LEMON TREE | 18% (tariff > INR 7,500/night) or 5% (tariff <= INR 7,500, without ITC option) | Check declared tariff |
-
-### 3.9 Restaurants (5% no ITC vs 18%)
-
-**Restaurants**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| SWIGGY | 5% (collected by platform) | Restaurant service via e-commerce -- 5% with no ITC. Platform is liable to collect and remit GST |
-| ZOMATO | 5% (collected by platform) | Same as Swiggy |
-| Restaurant (direct, non-hotel, non-AC) | 5% output (no ITC) | Restaurant choosing 5% rate foregoes ITC |
-| Restaurant (in hotel, tariff > INR 7,500) | 18% (with ITC) | Hotel restaurant where declared room tariff > INR 7,500 |
-| DOMINOS, PIZZA HUT, MCDONALDS, KFC, BURGER KING | 5% (dine-in/takeaway) | QSR chains at 5% without ITC |
-| CLOUD KITCHEN, REBEL FOODS | 5% via platform | Same treatment as Swiggy/Zomato delivery |
-
-### 3.10 Professional services (18%)
-
-**Professional services**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| CA, CHARTERED ACCOUNTANT, [name] & ASSOCIATES | 18% input (CGST+SGST or IGST) | Professional services. ITC available if used for taxable outward supply |
-| CS, COMPANY SECRETARY | 18% input | Same |
-| ADVOCATE, ADV, LAWYER, LAW FIRM | 18% -- RCM applies | Legal services by individual advocate/firm = reverse charge. Recipient pays GST |
-| CONSULTANT, CONSULTANCY | 18% input | Check if RCM applies (non-resident consultant = RCM) |
-| ARCHITECT, INTERIOR DESIGNER | 18% input | Forward charge from registered supplier |
-
-### 3.11 Rent
-
-**Rent**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| RENT (commercial property) | 18% input (CGST+SGST or IGST) | Commercial property rent at 18%. ITC available |
-| RENT (residential, to registered person for business) | 18% RCM | From 18 Jul 2022, residential property rented to registered person = RCM on tenant. Tenant self-assesses 18% |
-| RENT (residential, to unregistered person) | EXCLUDE | Exempt. Not a taxable supply when tenant is unregistered |
-| COWORKING, WEWORK, AWFIS, COWRKS, 91SPRINGBOARD | 18% input | Commercial workspace service at 18% |
-
-### 3.12 Salaries and wages (exclude entirely -- not a supply)
-
-**Salaries and wages**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| SALARY, WAGES, STIPEND, PAYROLL | EXCLUDE | Employer-employee relationship. Schedule III -- not a supply |
-| BONUS, GRATUITY, LEAVE ENCASHMENT | EXCLUDE | Same |
-| CONTRACTOR (individual, no GSTIN) | EXCLUDE from GST; flag for TDS | Not a GST supply if unregistered. May need 194C TDS |
+Check the service and the parties before choosing forward or reverse charge. Legal services, director services and rent each have separate conditions. Verify the date, supplier and recipient registration and relevant exemption or notification. Refer property rent and transactions with an insufficient document trail. [CGST Act s 9](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [CBIC rates and exemptions](https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html)
 
 ## Section 4 -- Worked examples
 
-These are six fully worked classifications drawn from a hypothetical HDFC Bank statement of a Mumbai-based self-employed software consultant (GSTIN: 27XXXXX1234X1Z5, Maharashtra). They illustrate the trickiest cases. Pattern-match against these when you encounter similar lines in any real statement.
+These are hypothetical invoice classifications for a regular single-GSTIN business. Use the established tax facts in each example.
 
-### Example 1 -- Non-resident SaaS reverse charge (Notion)
+### Example 1 -- Taxable import of software services
 
-**Input line:**
-`05.01.2026 ; NOTION LABS INC DEBIT CARD ; DR ; USD 10.00 ; INR 840.00`
+The invoice and contract establish a taxable import on which the registered recipient owes IGST under reverse charge. The established taxable value is INR 1,000 and the applicable rate is 18%. Report INR 180 in 3.1(d) and pay it from the electronic cash ledger. Record the eligible INR 180 in 4(A)(2) only after payment and after the normal credit conditions are satisfied. [IGST Act s 5](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
-**Reasoning:**
-Notion Labs Inc is a US entity (Section 3.6). No GST on the charge. This is an import of services -- the client must self-assess IGST at 18% under reverse charge (IGST Act Sec 5(3)). RCM liability paid via electronic cash ledger only. ITC claimable in the same period if conditions under Sec 16 are met. Net effect = zero (cash-neutral for fully taxable person).
+### Example 2 -- Domestic software invoice
 
-**Output table**
+An eligible supplier invoice establishes an inter-State supply with INR 20,000 taxable value and INR 3,600 IGST, for INR 23,600 total. Reconcile the invoice to GSTR-2B and check the credit conditions. Where all conditions are met, post the INR 3,600 to other eligible credit in 4(A)(5). [IGST Act ss 7–13](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
-| Date | Counterparty | Gross (INR) | Net | GST self-assessed | Rate | GSTR-3B Table (output) | GSTR-3B Table (input) | Default? | Question? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 05.01.2026 | NOTION LABS INC | -840 | -840 | IGST 151 | 18% | 3.1(d) | 4(A)(3) | N | -- |
+### Example 3 -- Ordinary restaurant meal bought through an operator
 
-### Example 2 -- Indian SaaS, inter-state (AWS India)
+An itemised January 2026 invoice identifies INR 1,000 for restaurant service outside specified premises and INR 50 GST. The notified operator accounts for GST on the restaurant service in this example. The purchaser is a software consultant using the meal for a meeting, with no exception to section 17(5)(b), so the purchaser claims no ITC. Apply the separate delivery rules only when the invoice includes that service. [September 2025 rate schedule](https://egazette.gov.in/WriteReadData/2025/266220.pdf) · [CGST Act s 17(5)(b)](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf)
 
-**Input line:**
-`10.01.2026 ; AMAZON INTERNET SERVICES PVT LTD NEFT ; DR ; INR 23,600.00`
+### Example 4 -- Advocate's invoice subject to reverse charge
 
-**Reasoning:**
-Amazon Internet Services Pvt Ltd is registered in Telangana (GSTIN: 36XXXXXX). Client is in Maharashtra (27). Different states = inter-state = IGST at 18%. Invoice amount INR 23,600 is gross (INR 20,000 net + INR 3,600 IGST). ITC of INR 3,600 IGST claimable if reflected in GSTR-2B.
+The recipient is a business entity outside the legal-services exemption. The invoice and place of supply establish an intra-State taxable legal service of INR 50,000 at 18%. Report INR 4,500 CGST and INR 4,500 SGST in 3.1(d). Pay INR 9,000 through the cash ledger. Claim eligible domestic reverse-charge credit in 4(A)(3) only after payment and the other conditions are satisfied. [CGST Act ss 9 and 16](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
-**Output table**
+### Example 5 -- Documented business air travel
 
-| Date | Counterparty | Gross (INR) | Net | GST paid | Rate | GSTR-3B Table | Default? | Question? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 10.01.2026 | AMAZON INTERNET SERVICES | -23,600 | -20,000 | IGST 3,600 | 18% | 4(A)(5) | N | -- |
+A qualifying domestic economy ticket shows INR 5,000 taxable value and INR 250 GST. The trip is for business and the ticket establishes the correct recipient and tax heads. Claim other eligible credit in 4(A)(5) only after the invoice and statutory conditions are satisfied. A holiday travel benefit to an employee needs the separate section 17(5)(b) check. [September 2025 services rate schedule](https://egazette.gov.in/WriteReadData/2025/266220.pdf) · [CGST Act ss 16 and 17](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf)
 
-### Example 3 -- Domestic restaurant, blocked ITC (Swiggy)
+### Example 6 -- Passenger car bought by a consultant
 
-**Input line:**
-`15.01.2026 ; BUNDL TECHNOLOGIES SWIGGY ; DR ; INR 450.00`
-
-**Reasoning:**
-Swiggy (Bundl Technologies) is a restaurant aggregator platform. Restaurant food at 5% -- but ITC on food and beverages is blocked under Sec 17(5)(b). The 5% GST is collected and remitted by the e-commerce platform. For the recipient (our client), no ITC is available regardless of business purpose. Exclude from ITC claim. The expense may still be deductible for income tax purposes if business-related.
-
-**Output table**
-
-| Date | Counterparty | Gross (INR) | Net | GST | Rate | ITC? | Default? | Question? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 15.01.2026 | SWIGGY | -450 | -429 | 21 (5%) | 5% | BLOCKED -- Sec 17(5)(b) | Y | "Was this a business meal or personal?" |
-
-### Example 4 -- Legal services under reverse charge (Advocate)
-
-**Input line:**
-`20.01.2026 ; ADV RAJESH SHARMA NEFT ; DR ; INR 50,000.00`
-
-**Reasoning:**
-Payment to an advocate for legal services. Under Notification 13/2017-CT(Rate) Sl. No. 2, legal services by an individual advocate or firm of advocates to any business entity attract reverse charge. The client (business entity) must self-assess GST at 18%. Since both advocate and client are in Maharashtra, this is intra-state: CGST 9% + SGST 9% on INR 50,000 = INR 9,000 total. Paid via cash ledger. ITC of INR 9,000 claimable if the legal service was for business purposes.
-
-**Output table**
-
-| Date | Counterparty | Gross (INR) | Net | GST self-assessed | Rate | GSTR-3B Table (output) | GSTR-3B Table (input) | Default? | Question? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20.01.2026 | ADV RAJESH SHARMA | -50,000 | -50,000 | CGST 4,500 + SGST 4,500 | 18% | 3.1(d) | 4(A)(3) | Y | "Confirm advocate is in same state (intra-state) and not an employee" |
-
-### Example 5 -- Domestic air travel, economy class
-
-**Input line:**
-`22.01.2026 ; INTERGLOBE AVIATION INDIGO 6E-1234 ; DR ; INR 5,250.00`
-
-**Reasoning:**
-IndiGo domestic flight. Economy class domestic air travel attracts 5% GST (CGST 2.5% + SGST 2.5% or IGST 5%). Net = INR 5,000, GST = INR 250. ITC of INR 250 is available if the travel was for business purposes and not blocked under Sec 17(5)(e) (travel benefits to employees on vacation are blocked, but business travel by the proprietor is not LTC). Check: business class would be 18%.
-
-**Output table**
-
-| Date | Counterparty | Gross (INR) | Net | GST | Rate | GSTR-3B Table | Default? | Question? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 22.01.2026 | INTERGLOBE AVIATION | -5,250 | -5,000 | 250 | 5% | 4(A)(5) | Y | "Economy or business class? Business purpose?" |
-
-### Example 6 -- Motor vehicle (personal car), hard block
-
-**Input line:**
-`28.01.2026 ; MARUTI SUZUKI INDIA LTD NEFT ; DR ; INR 8,50,000.00`
-
-**Reasoning:**
-Car purchase payment. ITC on motor vehicles is hard-blocked under Sec 17(5)(a) unless the vehicle is used for: (i) further supply of vehicles, (ii) transportation of passengers, (iii) driving training, or (iv) transportation of goods. A software consultant does not qualify for any exception. Full ITC block regardless of business use. The GST paid (18% or 40% depending on vehicle type) is a cost to the business. Do not claim any ITC.
-
-**Output table**
-
-| Date | Counterparty | Gross (INR) | Net | GST | Rate | ITC? | Default? | Question? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 28.01.2026 | MARUTI SUZUKI | -8,50,000 | -- | -- | 18%/40% | BLOCKED -- Sec 17(5)(a) | Y | "Motor vehicle: blocked. Is this for transport of goods/passengers as primary business?" |
+The invoice shows an ordinary 5-seat passenger car. The consultant neither supplies such vehicles nor transports passengers or gives driving instruction. The section 17(5)(a) passenger vehicle credit block applies. Keep the tax shown by the invoice and do not claim it as ITC. [CGST Amendment Act 2018 s 9](https://www.gstcouncil.gov.in/sites/default/files/2024-03/annexure-3_cgst-amendment-act_2018.pdf#page=3)
 
 ## Section 5 -- Tier 1 classification rules (compressed)
 
 Each rule states the legal source and the GSTR-3B table mapping. Apply silently if the data is unambiguous.
 
-### 5.1 GST rate slabs (post-GST 2.0, effective 22 Sep 2025)
+### 5.1 Applicable rate and tax heads
 
-- **Legislation** — CGST Act Sec 9; 56th GST Council; Notification 01/2017-CT(Rate) as amended.  _(CGST Act Sec 9; 56th GST Council; Notification 01/2017-CT(Rate))_
-- **5% slab** — packaged food, medicines, economy transport, insurance, EVs, restaurants (without ITC option), small hotels  _(56th GST Council, 22 Sep 2025)_
-- **18% slab** — most goods and services -- IT, telecom, financial services, professional services, branded garments, consumer durables, cement, non-luxury automobiles, commercial rent  _(56th GST Council, 22 Sep 2025)_
-- **40% slab** — demerit/luxury only -- aerated drinks, energy drinks, premium motor vehicles (SUVs >4m, >1500cc), online gaming/casinos/betting  _(56th GST Council, 22 Sep 2025)_
-- **0% (nil/exempt)** — fresh food (milk, cereals, vegetables, fruits), healthcare, education  _(56th GST Council, 22 Sep 2025)_
-- **0% (zero-rated)** — exports, SEZ supplies  _(56th GST Council, 22 Sep 2025)_
-- **Former slabs abolished** — Former 12% and 28% slabs abolished 22 Sep 2025. Items moved to 5% or 18% respectively, except cigarettes, specified chewing and unmanufactured tobacco and beedi, which kept their existing rates and cess until their new rates took effect on 1 February 2026 (Notification 19/2025-Central Tax (Rate)).  _(56th GST Council, 22 Sep 2025; Notification 19/2025-Central Tax (Rate))_
+Use the published rate entry for the actual supply and date, including transitional rules when the rate changes between invoice, supply and payment. The September 2025 schedules and later amendments are the starting point. Determine supplier location and statutory place of supply before assigning IGST or split tax. [CGST Act ss 9 and 14](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [IGST Act ss 7–13](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [Goods schedule](https://egazette.gov.in/WriteReadData/2025/266209.pdf) · [Services schedule](https://egazette.gov.in/WriteReadData/2025/266220.pdf)
 
-### 5.2 CGST+SGST vs IGST determination
+### 5.2 CGST and SGST or UTGST versus IGST
 
-- **Legislation** — CGST Act Sec 9; IGST Act Sec 5; IGST Act Chapter V (Place of Supply).  _(CGST Act Sec 9; IGST Act Sec 5; IGST Act Chapter V)_
+For ordinary domestic supplies compare the supplier's location with the place of supply determined under the applicable IGST Act rule. A recipient's GSTIN or address alone does not determine the result. Check the separate rules for goods, services, imports and SEZ supplies. [IGST Act ss 7–13](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile)
 
-**Scenario table**
+### 5.3 Import of services
 
-| Scenario | Tax type |
-| --- | --- |
-| Supplier state = Buyer state (intra-state) | CGST + SGST (half rate each) |
-| Supplier state = Buyer UT (intra-UT) | CGST + UTGST |
-| Supplier state != Buyer state (inter-state) | IGST (full rate) |
-| Import of goods | IGST (via Customs) + BCD (no ITC on BCD) |
-| Import of services | IGST under reverse charge |
-| Export | Zero-rated (IGST or under LUT) |
+Check the supplier and recipient locations and statutory place of supply. Apply the applicable charging notification and recipient status, including the separate OIDAR rules. Once a taxable reverse-charge obligation is confirmed, report and pay it as set out in Section 5.4. [IGST Act ss 2, 5 and 14](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile)
 
-- **Key determination** — Compare first two digits of supplier GSTIN vs buyer GSTIN. If same state code = intra-state. If different = inter-state. If buyer has no GSTIN (B2C), use buyer's billing address to determine state.  _(IGST Act Chapter V)_
+### 5.4 Reverse charge and import credit
 
-### 5.3 Reverse charge on import of services
+Identify the notified category and confirm the supplier, recipient and any exemption. Use 3.1(d) and the electronic cash ledger for reverse-charge liability. Enter eligible credit on imported services in 4(A)(2), eligible domestic reverse charge in 4(A)(3) and eligible import-of-goods tax in 4(A)(1). Keep the payment and credit conditions separate. [CGST Act ss 9 and 16](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
-- **Legislation** — IGST Act Sec 5(3); Sec 5(4).  _(IGST Act Sec 5(3); Sec 5(4))_
-- **RCM on import of services** — ANY import of services where supplier is outside India and recipient is in India -- IGST must be self-assessed and paid by recipient under reverse charge. No threshold. Paid via electronic cash ledger only (ITC cannot be used to discharge RCM liability). ITC on the RCM payment is available in the same period if Sec 16 conditions are met. Net effect = zero for a fully taxable recipient.  _(IGST Act Sec 5(3); Sec 5(4))_
-- **Reporting** — Report: GSTR-3B Table 3.1(d) for output; Table 4(A)(3) for ITC.  _(IGST Act Sec 5(3); Sec 5(4))_
+### 5.5 E-invoicing
 
-### 5.4 Domestic reverse charge (specified services)
+From 1 August 2023, the general threshold for the notified class is aggregate turnover exceeding INR 5 crore in any relevant preceding FY from 2017-18 onwards. Check notified exclusions and document scope before using the Invoice Registration Portal. From 1 April 2025 the IRP applies a 30-day reporting window to the affected documents for businesses with annual aggregate turnover of at least INR 10 crore. [Notification 10/2023](https://www.gstcouncil.gov.in/sites/default/files/2024-05/10ct_eng.pdf) · [IRP advisory](https://einvoice6.gst.gov.in/content/revised-time-limit-for-e-invoice-reporting-for-businesses-with-aato-of-%E2%82%B910-crores-above/)
 
-- **Legislation** — CGST Act Sec 9(3); Notification 13/2017-CT(Rate).  _(CGST Act Sec 9(3); Notification 13/2017-CT(Rate))_
-- **Key RCM categories** — Legal services by individual advocate/firm of advocates; Services by director (not as employee) to company; Services by Goods Transport Agency (GTA) -- if GTA has not opted for forward charge; Sponsorship services to body corporate/partnership; Services by government/local authority to business entity; Security services from unincorporated supplier to registered person  _(CGST Act Sec 9(3); Notification 13/2017-CT(Rate))_
-- **Mechanics** — self-assess at applicable rate, pay via cash ledger, report in 3.1(d), claim ITC in 4(A)(3).  _(CGST Act Sec 9(3); Notification 13/2017-CT(Rate))_
+### 5.6 ITC conditions and time limit
 
-### 5.5 E-invoicing (INR 5 crore threshold)
+Check the eligible invoice or debit note, receipt, required supplier reporting to the recipient, any communicated credit restriction, payment of tax and filing of the recipient return. Reconcile GSTR-2B and the invoice. A matching GSTR-2B entry alone does not establish entitlement. [CGST Act s 16](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
-- **Legislation** — CGST Rule 48(4); Notification 13/2020-CT and amendments.  _(CGST Rule 48(4); Notification 13/2020-CT)_
-- **E-invoicing rules** — If aggregate turnover in any FY from 2017-18 onwards exceeds INR 5 crore: Mandatory e-invoice for all B2B supplies; Upload JSON to Invoice Registration Portal (IRP) at einvoice1.gst.gov.in; Receive IRN (Invoice Reference Number) + QR code; IRN + QR must appear on invoice; E-invoice auto-populates GSTR-1 and e-way bill Part A; 30-day reporting rule: taxpayers with AATO >= INR 10 crore must report within 30 days of invoice date (from 1 Apr 2025); MFA mandatory for all GST portal access from 1 Apr 2025  _(CGST Rule 48(4); Notification 13/2020-CT)_
+Under section 16(4), the ordinary last date to take eligible invoice or debit-note credit is the earlier of 30 November after the relevant financial year and the date of furnishing its annual return. Check sections 16(5) and (6) separately for affected historical or cancelled-registration cases. [CBIC Circular 237/31/2024, section 16 time limits](https://gstcouncil.gov.in/sites/default/files/2024-10/circular-no-237-2024.pdf#page=1)
 
-### 5.6 ITC conditions (all four must be met)
+Check the statutory 180-day supplier-payment rule for ordinary purchases, including the proportionate reversal or payment and reclaim conditions. The current proportionate rule applies from 1 October 2022. Reverse-charge supplies are excepted from that supplier-payment rule. [CGST Act s 16](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [Notification 26/2022, rule 37](https://www.gstcouncil.gov.in/sites/default/files/2024-05/ct26-2022.pdf#page=2)
 
-- **Legislation** — CGST Act Sec 16(2).  _(CGST Act Sec 16(2))_
-- **Four conditions** — 1. Possession of tax invoice or debit note. 2. Receipt of goods or services. 3. Tax actually paid to government by supplier (reflected in GSTR-2B). 4. Recipient has filed GSTR-3B.  _(CGST Act Sec 16(2))_
-- **ITC cap** — ITC cannot exceed amount in GSTR-2B. If supplier has not uploaded invoice, recipient CANNOT claim ITC.  _(CGST Act Sec 16(2))_
-- **Time limit** — Earlier of 30 Nov of year following the FY, or date of filing GSTR-9 for that FY.  _(CGST Act Sec 16(2))_
-- **Non-payment reversal** — If recipient does not pay supplier within 180 days of invoice date, ITC must be reversed. Re-claim upon payment.  _(CGST Act Sec 16(2))_
+### 5.7 Blocked and mixed-use credits
 
-### 5.7 Blocked credits -- Sec 17(5) (absolute blocks)
+Apply section 17(5) to the actual acquisition. The ordinary passenger-vehicle block is for motor vehicles for transporting persons with approved seating capacity of 13 or fewer, including the driver, subject to the statutory onward supply, passenger transport and training exceptions. Check food, catering, health, insurance, employee benefits, personal use, gifts and immovable property against their own exceptions. Apply the business-use and exempt-supply apportionment rules separately. [CGST Act s 17](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [CGST Amendment Act 2018 s 9](https://www.gstcouncil.gov.in/sites/default/files/2024-03/annexure-3_cgst-amendment-act_2018.pdf#page=3)
 
-**Blocked credits table**  _(CGST Act Sec 17(5))_
+### 5.8 ITC utilisation order
 
-| Category | Blocked? | Exception |
-| --- | --- | --- |
-| Motor vehicles and conveyances | YES | Only if used for: further supply of vehicles, transport of passengers, driving training, transport of goods |
-| Food, beverages, outdoor catering, beauty, health, cosmetic surgery | YES | Only if used for making outward taxable supply of same category, or as element of taxable composite/mixed supply |
-| Club membership, health and fitness centre | YES | None |
-| Rent-a-cab, life insurance, health insurance | YES | Government-mandated employee provision; or used for making taxable supply of same category |
-| Travel benefits to employees on vacation (LTC/LTA) | YES | None |
-| Works contract for immovable property (not plant & machinery) | YES | Input service for further supply of works contract |
-| Construction of immovable property on own account (not plant & machinery) | YES | None |
-| Personal consumption | YES | None |
-| Goods lost, stolen, destroyed, written off, gifts, free samples | YES | None -- ITC must be reversed |
+Use IGST credit first for IGST and then apply any balance to CGST and SGST or UTGST in either order. Exhaust IGST credit before using other credit. Apply each local credit against its own tax head first, then eligible IGST as prescribed. CGST credit cannot pay SGST or UTGST and State or Union territory credit cannot pay CGST. Use the cash ledger for reverse charge. [CBIC Circular 98/17/2019 and rule 88A](https://cbic-gst.gov.in/pdf/Circular-98-17-2019-GST.pdf#page=2)
 
-### 5.8 ITC utilization order
+### 5.9 Common credit and reversals
 
-- **Legislation** — CGST Act Sec 49(5); Circular 98/17/2019-GST.  _(CGST Act Sec 49(5); Circular 98/17/2019-GST)_
-- **Utilization order** — IGST Credit --> First against IGST liability --> Then against CGST liability --> Then against SGST/UTGST liability CGST Credit --> First against CGST liability --> Then against IGST liability --> CANNOT be used against SGST/UTGST SGST Credit --> First against SGST liability --> Then against IGST liability --> CANNOT be used against CGST  _(CGST Act Sec 49(5); Circular 98/17/2019-GST)_
-- **IGST exhaustion rule** — IGST credit must be fully exhausted before CGST or SGST credit is used against IGST liability.  _(CGST Act Sec 49(5); Circular 98/17/2019-GST)_
+Identify exclusive business, exempt and non-business amounts before apportioning common credit under rules 42 and 43. Verify the period, formula inputs and annual true-up. Refer complex reversals and allocation rather than applying one percentage to all credit. [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
-### 5.9 ITC reversal -- Rule 42/43
+### 5.10 Filing and payment
 
-- **Legislation** — CGST Rules, Rule 42 (inputs/input services), Rule 43 (capital goods).  _(CGST Rules, Rule 42, Rule 43)_
-- **Reversal formula** — ITC to reverse = (Exempt turnover / Total turnover) x Common Credit  _(CGST Rules, Rule 42)_
-- **Capital goods reversal** — Capital goods: 5-year useful life. Monthly reversal = Total ITC / 60 x (exempt / total turnover).  _(CGST Rules, Rule 43)_
+Use the ordinary dates in Section 1 and confirm the actual period, any notification extending it and the GST portal status. For late filing, late payment or wrong credit, determine separate interest and fee amounts from current statutory limits, waivers, the affected period and the portal. Hold contested or historical amounts for review rather than carrying over a generic rate or cap. [GST portal GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm)
 
-### 5.10 Filing deadlines and late fees
+### 5.11 Exports and SEZ
 
-**Filing deadlines and late fees table**
+Keep the evidence for a qualifying export or supply for authorised operations. Check the section 16 route, relevant LUT, declarations and refund conditions. For periods from 1 October 2023, check the notified categories and exclusions before using the route with payment of IGST and refund. For a qualifying export use GSTR-1 Table 6A and the zero-rated row of GSTR-3B. Review the separate SEZ routing where applicable. [IGST Act s 16](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile) · [Notification 05/2023 and related amendments](https://www.gstcouncil.gov.in/sites/default/files/gst-knowledge/Recent-Amendment.pdf#page=46) · [GSTR-1 portal instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)
 
-| Return | Deadline | Late fee (with tax liability) | Late fee (nil) |
-| --- | --- | --- | --- |
-| GSTR-3B (monthly) | 20th of following month | INR 50/day (max INR 10,000) | INR 20/day (max INR 500) |
-| GSTR-1 (monthly) | 11th of following month | INR 50/day (max INR 10,000) | INR 50/day (max INR 10,000) |
-| GSTR-9 | 31st December following FY | INR 200/day (max 0.5% of turnover) | Same |
+### 5.12 E-way bills and invoice codes
 
-- **Interest on late payment** — 18% per annum on net cash liability. Excess ITC claimed and utilized: 24% per annum.
+Check rule 138 against the consignment, route, movement and state exceptions, and use the effective validity rules. Confirm the HSN or SAC classification and the notification for invoice digit requirements before preparing the return. [GST e-way bill portal](https://ewaybillgst.gov.in/) · [GSTR-1 portal instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)
 
-### 5.11 Exports -- two options
+### 5.13 Compensation cess and other levies
 
-- **Legislation** — IGST Act Sec 16(3); CGST Rules, Rule 96/96A.  _(IGST Act Sec 16(3); CGST Rules, Rule 96/96A)_
+Check the classification and period against the operative rate and cess notifications. Treat tobacco transitions, compensation cess, fuel levies and other sector-specific charges as separate determinations. [September 2025 Gazette](https://egazette.gov.in/WriteReadData/2025/266209.pdf)
 
-**Export options table**
+### 5.14 QRMP and IFF
 
-| Option | Mechanism | Refund |
-| --- | --- | --- |
-| Export with payment of IGST | Charge IGST on invoice | Automatic refund via shipping bill (Rule 96) |
-| Export under LUT (without tax) | File Letter of Undertaking annually (RFD-11), invoice at 0% | Claim refund of accumulated ITC (Rule 89, RFD-01) |
+An eligible QRMP taxpayer files GSTR-1 and GSTR-3B quarterly. For the first 2 months of the quarter use PMT-06 for the applicable deposit by the 25th of the following month. The optional IFF is for eligible B2B details in those 2 months, ordinarily by the 13th of the following month. Avoid reporting the same invoice twice in the quarterly GSTR-1. [GST portal QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf)
 
-- **Reporting** — Report in GSTR-3B Table 3.1(b). GSTR-1 Table 6A.  _(IGST Act Sec 16(3); CGST Rules, Rule 96/96A)_
+### 5.15 Optional rule 14A registration
 
-### 5.12 E-way bill
-
-- **E-way bill requirement** — Required for movement of goods where consignment value > INR 50,000. Validity: 1 day per 200 km. Generated on ewaybillgst.gov.in. Not applicable to services.  _(CGST Rules, Rule 138)_
-
-### 5.13 HSN/SAC on invoices
-
-**HSN/SAC requirements table**
-
-| Turnover | HSN digits required |
-| --- | --- |
-| Up to INR 5 crore | 4-digit HSN on B2B invoices |
-| Above INR 5 crore | 6-digit HSN on all invoices |
-
-- **HSN vs SAC** — HSN = goods (based on WCO classification). SAC = services (starts with 99xxxx).
-
-### 5.14 Compensation cess -- abolished
-
-- **Cess abolition** — Abolished for non-tobacco items from 22 Sep 2025. Abolished for tobacco/pan masala from 1 Feb 2026 (replaced by Health Security and National Security Cess on production capacity). Do NOT apply compensation cess to any invoice dated on or after these dates.
-
-### 5.15 QRMP scheme
-
-- **Legislation** — CGST Rule 61A; Notification 84/2020-CT.  _(CGST Rule 61A; Notification 84/2020-CT)_
-- **QRMP eligibility and mechanics** — Eligible if aggregate turnover <= INR 5 crore in preceding FY. GSTR-1 and GSTR-3B filed quarterly. Tax paid monthly via PMT-06 by 25th of following month. Invoice Furnishing Facility (IFF) available for optional B2B invoice upload in months 1 and 2 of quarter (max INR 50 lakh/month).  _(CGST Rule 61A; Notification 84/2020-CT)_
+From 1 November 2025, the optional rule 14A route has a limit of INR 2.5 lakh per month on output tax on supplies to registered persons. Include central, State or Union territory and integrated tax and any applicable compensation cess in that total. Check the separate eligibility, Aadhaar and same-PAN conditions before using it. [Notification 18/2025](https://egazette.gov.in/WriteReadData/2025/267302.pdf) · [GST portal GSTR-1 instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)
 
 ## Section 6 -- Tier 2 catalogue (compressed)
 
@@ -523,31 +263,31 @@ For each ambiguity type: pattern, why the bank statement is insufficient, conser
 
 ### 6.1 Vehicle costs (petrol/diesel)
 
-Pattern: HPCL, BPCL, IOCL, SHELL, petrol pump, fuel station, toll charges (FASTag/NHAI). Why insufficient: vehicle type and business-use proportion unknown. If vehicle is a car -> ITC on the car itself is blocked under Sec 17(5)(a), and fuel for a blocked vehicle is also typically blocked. If commercial vehicle (delivery van, truck) -> ITC available. Default: 0% recovery. Question: "Is this fuel for a car (ITC blocked) or a commercial vehicle used for business? What percentage is business use?"
+Use the itemised invoice to distinguish petrol or high-speed diesel from separately billed supplies and services. Section 9(2) requires a notified start for the GST levy on supplies of those fuels. Commercial use on its own does not create GST credit on the fuel. Check the invoice, actual use and the applicable credit rules for any other charge. [CGST Act s 9(2)](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf#page=13)
 
-### 6.2 Restaurants via platforms (Swiggy/Zomato)
+### 6.2 Meals and deliveries
 
-Pattern: SWIGGY, ZOMATO, BUNDL TECHNOLOGIES, ZOMATO LTD, food delivery charges. Why insufficient: personal vs business meal unknown. GST at 5% is collected by the platform (e-commerce operator liable from 1 Jan 2022). ITC on food is blocked under Sec 17(5)(b) regardless. Default: no ITC claim. Expense may still be income tax deductible if business purpose established. Question: "Was this a business meal (e.g., client meeting) or personal? (Note: ITC is blocked either way -- this is for income tax records.)"
+Obtain the invoice and separate food, delivery and other charges. Establish who accounted for tax and whether the recipient has a statutory credit exception. See Section 3.7.
 
-### 6.3 Home office (rent/utilities)
+### 6.3 Rent and utilities
 
-Pattern: rent payment, electricity bill, internet bill from residential address. Why insufficient: proportion of business use unknown. Residential rent to registered person triggers RCM at 18% from 18 Jul 2022 -- but the ITC on residential rent for personal use is blocked under Sec 17(5)(g). Mixed use requires apportionment but lacks clear methodology. Default: 0% ITC recovery on residential expenses. Question: "Do you work from home? What percentage of the property is used exclusively for business? Is the rent in your personal name or business name?"
+Obtain the lease, invoice and recharge details. Separate supply of property from utility or service charges and verify GST or reverse charge by supplier, recipient and effective period before assigning credit.
 
-### 6.4 Cash withdrawals
+### 6.4 Mixed personal and business purchases
 
-Pattern: ATM, CASH WDL, CASH WITHDRAWAL. Why insufficient: unknown what cash was spent on. Cash expenses need invoices for ITC. Default: exclude as owner drawing. Question: "What was the cash used for? Do you have invoices for any cash purchases?"
+Obtain an evidenced use allocation. Apply the credit exclusions and business or exempt-use rules before entering credit. Hold an unsupported amount. [CGST Act ss 16–17](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf)
 
 ### 6.5 Mixed B2B/B2C sales (GSTIN determination)
 
-Pattern: incoming payments from individuals or entities where GSTIN is unknown. Why insufficient: B2B (with GSTIN) requires per-invoice reporting in GSTR-1 Table 4A. B2C inter-state above INR 2.5 lakh requires Table 5A. B2C below threshold goes to Table 7 (rate-wise summary). Without knowing if buyer has GSTIN, cannot determine correct GSTR-1 table. Default: B2C (no GSTIN). Question: "For each sale: does the buyer have a GSTIN? If yes, what is it?"
+Verify the buyer’s status and GSTIN from the invoice and registration evidence. For an ordinary taxable inter-state sale to an unregistered buyer, report invoice values over INR 1 lakh in Table 5 and values at or below it in Table 7 from the August 2024 return period. Use Table 7 for ordinary taxable intra-state sales to unregistered buyers. Hold the classification when registration or place of supply is unresolved. [Notification 12/2024–Central Tax](https://gstcouncil.gov.in/sites/default/files/2024-09/central-tax-12-2024-11072024.pdf#page=5) · [GST portal instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm)
 
 ### 6.6 Inter-state vs intra-state (counterparty location)
 
-Pattern: payments to/from entities where state is unclear from bank statement description. Why insufficient: CGST+SGST vs IGST determination depends on comparing supplier and buyer state codes. Wrong determination = wrong tax heads = demand notice risk. Default: intra-state (same state as client) = CGST+SGST. Question: "Where is [counterparty] located? Same state as you, or a different state? If B2B, what is their GSTIN?"
+Request the invoice, supplier location and the transaction facts needed to determine the statutory place of supply. For ordinary domestic supplies the comparison is between the supplier’s location and that place of supply. Confirm exceptions such as SEZ supplies. Hold the affected return line until the tax head is established. [IGST Act ss 7–13](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile)
 
-### 6.7 Digital services from abroad (reverse charge -- is it really B2B?)
+### 6.7 Services from abroad
 
-Pattern: foreign SaaS, cloud services, streaming subscriptions where business vs personal use is ambiguous. Why insufficient: RCM on import of services applies only when the service is received "in relation to business or commerce." Personal subscriptions (Netflix, Spotify personal) are not subject to RCM -- the foreign OIDAR supplier registers and pays under Simplified Registration (IGST Sec 14). Default: if the subscription appears on a business bank statement, treat as business use -> RCM applies. Question: "Is [service] used for business or personal purposes? If personal, it should not be on the business bank statement."
+Obtain the supplier invoice, contracting entity and recipient registration details. Determine the location and nature of supply and verify the applicable import or OIDAR rules before assessing liability. Hold the line while the material facts are missing. [IGST Act ss 2, 5 and 14](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile)
 
 ## Section 7 -- Excel working paper template (India-specific)
 
@@ -560,7 +300,7 @@ Columns:
 - D: Gross amount (INR)
 - E: Net amount (INR)
 - F: GST amount (INR)
-- G: GST rate (0%, 5%, 18%, 40%, RCM, Exempt, Excluded)
+- G: Applicable GST rate or classification from the verified invoice and law
 - H: Tax type (CGST+SGST / IGST / RCM-IGST / RCM-CGST+SGST / Nil / Excluded)
 - I: GSTR-3B table reference (3.1(a), 3.1(b), 3.1(c), 3.1(d), 4(A), 4(D), Excluded)
 - J: GSTR-1 table reference (4A, 5A, 7, 6A, 8A, Excluded)
@@ -581,7 +321,7 @@ One row per table. Column A = table number, Column B = description, Column C = t
 | 4(A)   | ITC Available | =SUMIFS(...) | ... |
 | 4(B)   | ITC Reversed | =SUMIFS(...) | ... |
 | 4(C)   | Net ITC | =4(A)-4(B) | ... |
-| 4(D)   | Ineligible ITC (Sec 17(5)) | =SUMIFS(...) | ... |
+| 4(D)   | Other ITC details, including time or place-of-supply restrictions | =SUMIFS(...) | ... |
 ```
 
 ### Sheet "Tax Computation"
@@ -591,14 +331,14 @@ Output tax liability:
   IGST payable on outward supplies = [from 3.1(a) IGST column]
   CGST payable = [from 3.1(a) CGST column]
   SGST payable = [from 3.1(a) SGST column]
-  Add: RCM liability (IGST/CGST/SGST) = [from 3.1(d)]
+  Track RCM separately (IGST/CGST/SGST) = [from 3.1(d)], payable via cash ledger
 
 Less: ITC utilized (per utilization order in Section 5.8):
-  IGST credit applied -> IGST -> CGST -> SGST
+  IGST credit applied to IGST, then remaining balance to CGST and SGST or UTGST in either order
   CGST credit applied -> CGST -> IGST
   SGST credit applied -> SGST -> IGST
 
-Net payable via cash = Output - ITC utilized
+Cash payable = balance of forward-charge liability after eligible credit + reverse-charge liability
 ```
 
 ### Color and formatting conventions
@@ -629,7 +369,7 @@ Typical CSV columns: Date, Narration, Chq/Ref No, Value Dt, Withdrawal Amt, Depo
 - `POS 123456789012 AMAZON` -> card purchase at Amazon
 - `BIL/ONL/AIRTEL` -> online bill payment to Airtel
 - `INT.PD` -> interest paid (exclude)
-- `CHG-GST` or `SERVICE CHARGES` -> bank charges (exclude, exempt)
+- `CHG-GST` or `SERVICE CHARGES` -> request the bank fee statement or invoice and verify tax and credit
 
 ### SBI statement format
 
@@ -643,7 +383,7 @@ Typical columns: S No, Value Date, Transaction Date, Cheque Number, Transaction 
 
 **UPI payments:** Most common. Format varies but always contains "UPI" and a UPI ID or reference. The counterparty name is usually extractable. UPI to individuals without GSTIN -> likely personal or unregistered supplier -> Tier 2 question needed.
 
-**NEFT/RTGS/IMPS:** Business payments. IFSC code in the narration can identify the counterparty bank branch. Large RTGS payments (> INR 2 lakh) are likely business transactions.
+**NEFT/RTGS/IMPS:** Payment method and bank routing clues. Obtain the underlying invoice or contract to identify the transaction.
 
 **Card transactions (POS/online):** Merchant name is embedded but often truncated. "AMAZON", "FLIPKART", "SWIGGY" are recognizable. "POS 4XXXXX" with no name -> ask client.
 
@@ -655,17 +395,17 @@ Typical columns: S No, Value Date, Transaction Date, Cheque Number, Transaction 
 - FD maturity/creation: "FD-[number]" -> exclude
 - ATM self-withdrawal: "ATM-SELF", "ATM WDL" -> exclude as drawing
 
-**Refunds and reversals:** "REVERSAL", "REFUND", "RETURN-NEFT". Book as negative in the same classification as the original transaction. Correct in the period booked, not by amending the original period.
+**Refunds and reversals:** "REVERSAL", "REFUND", "RETURN-NEFT". Trace the original invoice and distinguish a bank-only correction from a tax credit note or prior-return amendment. Check the applicable GST periods and portal process.
 
 **Salary credits (if client has employees):** "PAYROLL", "SALARY-[month]", outgoing to multiple individuals on same date. Exclude -- not a supply (Schedule III).
 
 **Loan disbursement/repayment:** "LOAN DISB", "EMI-[Account]". Exclude -- not a supply.
 
-**Foreign currency transactions:** Some banks show forex in narration: "FCY-USD-[amount]". Convert to INR at the transaction date rate shown on the statement. Note the rate in column L.
+**Foreign currency transactions:** Some banks show forex in narration: "FCY-USD-[amount]". Confirm the applicable GST valuation and exchange-rate basis for the supply. Record the rate and evidence in the workbook.
 
 ## Section 9 -- Onboarding fallback (only when inference fails)
 
-The workflow mandates inferring the client profile from the data first and only confirming with the client when inference fails. The questionnaire below is a fallback.
+Use the questionnaire to confirm filing period, registration and any material facts missing from authoritative records. Treat narration and bank profile details as prompts to verify.
 
 ### 9.1 Legal name and GSTIN
 
@@ -677,11 +417,11 @@ Inference rule: if client is asking for GSTR-3B/GSTR-1, they are regular (non-co
 
 ### 9.3 State of registration
 
-Inference rule: first two digits of GSTIN. Also inferable from the bank branch location in IFSC codes. Fallback question: "Which state is your GST registration in?"
+Inference rule: first two digits of GSTIN. Confirm against the actual registration and invoice. Fallback question: "Which state is your GST registration in?"
 
 ### 9.4 Filing period and frequency
 
-Inference rule: first and last transaction dates on the bank statement. Monthly filers: single month. QRMP filers: full quarter. Fallback question: "Which period does this cover? Are you a monthly filer or quarterly (QRMP)?"
+Check the GST portal for the assigned period and filing frequency. Fallback question: "Which period does this cover? Are you a monthly filer or quarterly (QRMP)?"
 
 ### 9.5 Business activity
 
@@ -693,7 +433,7 @@ Inference rule: if outward payments or receipts involve GSTINs from different st
 
 ### 9.7 Exports
 
-Inference rule: foreign currency receipts, forex conversion entries, "FIRC" or "EXPORT" in narration. Fallback question: "Do you export goods or services? If so, do you have a Letter of Undertaking (LUT) filed for this financial year?"
+Verify the export conditions, relevant receipt evidence and documents supporting the invoice. Fallback question: "Do you export goods or services? If so, do you have a Letter of Undertaking (LUT) filed for this financial year?"
 
 ### 9.8 Reverse charge purchases
 
@@ -711,91 +451,38 @@ Inference rule: not inferable from a single period statement. Always ask. Questi
 
 ### Validation status
 
-This skill is v2.0, rewritten in April 2026 to align with the Malta v2.0 three-tier architecture (Quick reference, Supplier pattern library, Worked examples, Tier 1/Tier 2 split). It supersedes v1.0 (standalone monolithic skill). The India-specific content (rate structure, GSTR-3B/GSTR-1 table mappings, blocked credits, reverse charge, e-invoicing, e-way bill) has been compiled from the CGST Act 2017, IGST Act 2017, CGST Rules 2017, and CBIC notifications/circulars. Post-GST 2.0 rate rationalization (56th GST Council, 22 Sep 2025) is reflected.
+Version 2.1 covers ordinary FY 2026-27 return preparation as checked on 1 December 2026. Apply the relevant effective dates and retain the existing accountant record. The new filing, rate and classification changes await practitioner review.
 
 ### Sources
 
-**Primary legislation:**
-1. Central Goods and Services Tax Act, 2017 (CGST Act) -- https://cbic-gst.gov.in
-2. Integrated Goods and Services Tax Act, 2017 (IGST Act) -- https://cbic-gst.gov.in
-3. CGST Rules, 2017 -- https://cbic-gst.gov.in
-4. State Goods and Services Tax Acts (each state)
-5. Goods and Services Tax (Compensation to States) Act, 2017 (abolished 2025/2026)
-
-**Key notifications:**
-6. Notification 01/2017-CT(Rate) -- GST rate schedule for goods (as amended by GST 2.0)
-7. Notification 11/2017-CT(Rate) -- GST rate schedule for services (as amended)
-8. Notification 12/2017-CT(Rate) -- Exempt services list; Notification 10/2025-CT(Rate) -- Exempt goods list (replaced Notification 2/2017-CT(Rate) from 22 Sep 2025)
-9. Notification 13/2017-CT(Rate) -- Reverse charge on specified services
-10. Notification 13/2020-CT -- E-invoicing applicability
-11. Notification 84/2020-CT -- QRMP scheme
-12. Notification 02/2025 -- Compensation cess abolition (non-tobacco)
-
-**Key circulars:**
-13. Circular 98/17/2019-GST -- ITC utilization order
-14. Circular 140/10/2020-GST -- Director services RCM clarification
-15. Circular 164/20/2021-GST -- Restaurant composite/mixed supply
-
-**Portals:**
-16. GST Common Portal -- https://gst.gov.in
-17. E-Invoice Portal -- https://einvoice1.gst.gov.in
-18. E-Way Bill Portal -- https://ewaybillgst.gov.in
+- [CGST Act 2017](https://indiacode.nic.in/bitstream/123456789/7771/1/cgst-act.pdf) · [IGST Act 2017](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_2_00043_201713_1517807328116&filename=a2017-13.pdf&type=actfile)
+- [GSTR-1 instructions](https://tutorial.gst.gov.in/userguide/returns/Creation_of_Outward_Supplies_Return_in_GSTR-1.htm) · [GSTR-3B instructions](https://tutorial.gst.gov.in/userguide/returns/Create_and_Submit_GSTR3B.htm) · [QRMP advisory](https://tutorial.gst.gov.in/offlineutilities/returns/QRMP_Advisory.pdf)
+- [September 2025 goods Gazette](https://egazette.gov.in/WriteReadData/2025/266209.pdf) · [September 2025 services Gazette](https://egazette.gov.in/WriteReadData/2025/266220.pdf) · [November 2026 Gazette](https://egazette.gov.in/WriteReadData/2026/277456.pdf)
 
 ### Known gaps
 
-1. The supplier pattern library covers common Indian vendors but does not cover every regional vendor or local supplier. Add patterns as they emerge.
-2. Worked examples are drawn from a hypothetical Mumbai-based IT consultant. They do not cover manufacturing, trading, or hospitality specifically. A v2.1 should add sector-specific examples.
-3. HSN/SAC classification requires looking up the master schedule -- this skill does not contain the full HSN/SAC master. Flag unknown classifications as [T2].
-4. Place of supply for services is frequently disputed (IGST Act Sec 12/13). Complex scenarios involving multiple states or cross-border elements should be flagged [T2].
-5. The GST 2.0 rate rationalization (56th GST Council, 22 Sep 2025) abolished the 12% and 28% slabs. Some transitional edge cases may exist for invoices straddling the effective date.
-6. Health Security and National Security Cess (replacing compensation cess on tobacco/pan masala from 1 Feb 2026) is not detailed in this skill. Flag as [T3] if encountered.
-7. The e-invoicing threshold (INR 5 crore) and 30-day reporting rule (INR 10 crore AATO) are as of April 2026. Verify for future periods.
-8. ITC reversal calculations under Rule 42/43 require annual reconciliation in GSTR-9. This skill covers the monthly computation but not the annual true-up.
-
-### PROHIBITIONS [T1]
-
-- NEVER allow ITC on blocked credits under Sec 17(5) -- absolute blocks regardless of business use.
-- NEVER apply intra-state rates (CGST+SGST) to inter-state supplies, or vice versa.
-- NEVER let AI guess HSN/SAC codes -- classification must be verified against the HSN/SAC master.
-- NEVER allow ITC claims that do not appear in GSTR-2B.
-- NEVER discharge RCM liability using ITC -- must be paid via electronic cash ledger only.
-- NEVER allow ITC beyond the time limit (30 Nov of following FY).
-- NEVER classify a mixed supply as composite to achieve a lower rate.
-- NEVER ignore the ITC utilization order (IGST must be exhausted first).
-- NEVER allow e-invoicing-applicable businesses to issue invoices without IRN/QR code.
-- NEVER assume export status without LUT filing or IGST payment proof.
-- NEVER compute any number -- all arithmetic is handled by the deterministic engine, not Claude.
+- Verify classification, state rules and actual registration, extension and interest or late-fee notices for the transaction and period. The guide covers ordinary single-GSTIN return preparation.
+- Check disputed or specialist place-of-supply and refund cases, inter-State exceptions, property, composite supplies, operator liability, exempt or mixed-use credit and sector-specific cess separately.
+- Refer composition, multi-GSTIN, input service distributor, SEZ and specialist operator returns. Obtain practitioner review for the new filing, rate and classification changes.
 
 ### Change log
+
+- **v2.1 (December 2026):** Reconciled ordinary GSTR-1 and GSTR-3B filing, selected rate changes and reverse-charge reporting with the 2026 primary sources. Retained accountant attribution.
 
 - **v2.0 (April 2026):** Full rewrite to Malta v2.0 architecture. Quick reference with GSTR-3B/GSTR-1 table structure moved to top (Section 1). Supplier pattern library added with 12 sub-tables covering Indian banks, government, telecom, insurance, SaaS, non-resident SaaS, payment processors, travel, restaurants, professional services, rent, salaries (Section 3). Six worked examples from hypothetical HDFC Bank statement (Section 4). Tier 1 rules compressed with post-GST 2.0 rates (Section 5). Tier 2 catalogue with 7 ambiguity types (Section 6). Excel working paper template (Section 7). Indian bank statement reading guide covering HDFC, SBI, ICICI formats (Section 8). Onboarding moved to fallback with inference rules (Section 9). Five India-specific refusals: R-IN-1 (composition), R-IN-2 (multi-state), R-IN-3 (SEZ), R-IN-4 (e-commerce operator), R-IN-5 (ISD).
 - **v1.0 (April 2026):** Initial skill. Standalone monolithic document covering CGST/IGST Acts, rate classification, return forms, ITC rules, blocked credits, reverse charge, e-invoicing, e-way bill, composition scheme, edge cases, and test suite. Compiled from deep research verification.
 
-### Self-check (v2.0 of this document)
+### Before preparing the filing workbook
 
-1. Quick reference at top with GSTR-3B table and conservative defaults: yes (Section 1).
-2. Supplier library as literal lookup tables: yes (Section 3, 12 sub-tables).
-3. Worked examples drawn from hypothetical HDFC Bank statement: yes (Section 4, 6 examples).
-4. Tier 1 rules compressed with post-GST 2.0 rates (5%/18%/40%): yes (Section 5, 15 rules).
-5. Tier 2 catalogue compressed with inference rules: yes (Section 6, 7 items).
-6. Excel template specification with mandatory recalc: yes (Section 7).
-7. Onboarding as fallback only, inference rules first: yes (Section 9, 10 items).
-8. All 5 India-specific refusals present: yes (Section 2, R-IN-1 through R-IN-5).
-9. Reference material at bottom: yes (Section 10).
-10. Blocked credits (Sec 17(5)) hard-block explicit: yes (Section 5.7 + Examples 3, 6).
-11. Motor vehicle hard-block explicit: yes (Section 5.7 + Example 6).
-12. RCM on import of services explicit: yes (Section 5.3 + Example 1).
-13. RCM on domestic specified services (advocate) explicit: yes (Section 5.4 + Example 4).
-14. CGST+SGST vs IGST determination explicit: yes (Section 5.2 + Example 2).
-15. Restaurant/food ITC block explicit: yes (Section 5.7 + Example 3).
+Verify registration, period, taxable value, tax heads and evidence for each material line. Reconcile invoices, settlements, GSTR-1 and GSTR-2B to the ledgers. Separate the reverse-charge cash liability from recoverable credit. Use the return preview to catch missing facts, blocked credit and duplicate reporting.
 
-## End of India GST Return Skill v2.0
+End of India GST Return Skill v2.1
 
 ## Disclaimer
 
 This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
 
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com). Log in to access the latest version, request a professional review from a licensed accountant, and track updates as tax law changes.
+Use the source guide and recorded validation for the version and period under review.
 
 <!-- openaccountants-cta-block -->
 
