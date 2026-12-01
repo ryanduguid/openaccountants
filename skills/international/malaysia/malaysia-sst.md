@@ -1,351 +1,104 @@
 ---
 name: malaysia-sst
-description: Use this skill whenever asked to prepare, review, or classify transactions for a Malaysia Sales and Service Tax (SST) return (SST-02) for any client. Trigger on phrases like "Malaysia SST", "Sales Tax Malaysia", "Service Tax Malaysia", "SST-02", "MySST", "RMCD", or any request involving Malaysia SST. This is NOT a VAT — there is NO input tax credit. MUST be loaded alongside vat-workflow-base v0.1 or later. ALWAYS read this skill before touching any Malaysia SST work.
-version: 2.1
+description: Prepare, review or classify transactions for Malaysia Sales Tax and Service Tax, including SST-02 and imported-service declarations. Load vat-workflow-base for the working paper. Verify the assigned return and eligibility for exemptions or deductions.
+version: 2.2
 jurisdiction: MY
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: MUHAMMAD HANIS MAT HUSSIN, CA-53636
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Malaysia Sst
+# Malaysia SST
 
-## Section 1 — Quick reference
+**MUHAMMAD HANIS MAT HUSSIN, CA-53636** remains credited on this guide. Licensed Malaysian practitioner review of the amendments is pending.
 
-**Quick reference fields**
+## Quick reference
 
 | Field | Value |
 | --- | --- |
-| Country | Malaysia |
-| Tax type | Sales and Service Tax (SST) — NOT a VAT. No input tax credit. |
-| Sales Tax rate | 10% (standard); 5% (specific goods); specific rates (petroleum) |
-| Service Tax rate | 8% (standard, from 1 March 2024); 6% (retained: F&B, telecoms, parking, logistics); 6% for rental or leasing from 1 January 2026 (Service Tax (Rate of Tax) (Amendment) Order 2026 [P.U. (A) 125/2026], as reported by KPMG: https://kpmg.com/my/en/insights/2026/03/6-percent-service-tax-rate-for-rental-or-leasing-services.html; gazette text not read) |
-| Exempt goods | Basic foodstuffs, live animals, certain agriculture, medical devices |
-| Return form | SST-02 (bimonthly for both Sales Tax and Service Tax) |
-| Filing portal | https://mysst.customs.gov.my (MySST) |
-| E-invoice portal | https://myinvois.hasil.gov.my (IRBM, from August 2024) |
-| Authority | Royal Malaysian Customs Department (RMCD / JKDM) |
-| Currency | MYR (Malaysian Ringgit) |
-| Filing frequency | Bimonthly (Jan-Feb, Mar-Apr, May-Jun, Jul-Aug, Sep-Oct, Nov-Dec) |
-| Deadline | Last day of month following the bimonthly period |
-| Companion skill | vat-workflow-base v0.1 or later — MUST be loaded |
+| Authority and currency | Royal Malaysian Customs Department (RMCD), Malaysian ringgit (MYR) |
+| Sales Tax | Single-stage tax on taxable imported goods and covered supplies or disposal by registered manufacturers. Check the current tariff, rate and exemption. |
+| Service Tax | 8% for ordinarily taxable services from 1 March 2024, with 6% applying to specified categories and a specific card charge. |
+| Ordinary domestic return | Separate SST-02 declarations for Sales Tax and Service Tax through the applicable MySST route. |
+| Ordinary period and deadline | Each assigned 2-month period after the first. File and pay by the last day of the following month. |
+| Imported services | Confirm whether the recipient accounts on SST-02 or SST-02A, or has an exemption or separate digital-services treatment. |
 | Validated by | Pending — requires licensed Malaysian tax agent |
 
-**Key SST-02 fields**
+## Confirm the taxpayer and supplies
 
-| Part | Field | Meaning |
-| --- | --- | --- |
-| A1/A2 | Sales Tax 10% | Taxable goods at standard rate |
-| A3/A4 | Sales Tax 5% | Taxable goods at reduced rate |
-| A7 | Exempt goods | Including exports |
-| A9 | Total Sales Tax | A2 + A4 + A6 |
-| B1/B2 | Service Tax 8% | Standard rate services |
-| B3/B4 | Service Tax 6% | Retained rate services (F&B, telecoms, parking, logistics) |
-| B6 | Total Service Tax | B2 + B4 |
-| C5 | Net SST payable | A9 + B6 - adjustments |
+Obtain the registration certificates, taxable periods, approved exemptions, relevant invoices and settlement and customs records. Reconcile the transactions to the ledger. Use bank records to identify missing documents, tie settlements to invoices and check the consideration. Hold unclassified transactions until the goods, supplier, service, period and liability are established.
 
-- **No input tax credit** — CRITICAL: NO INPUT TAX CREDIT under SST. SST paid on inputs is a cost. Manufacturers use Schedule A/B exemptions on raw materials (exemption at purchase, not credit after payment).
+Sales Tax can arise on importation or on sale, use or disposal of taxable goods by a registered manufacturer. For local manufacturing, check the ordinary MYR 500,000 registration threshold for taxable goods and the separate subcontract manufacturing test. The historical test uses the current month and preceding 11 months. The future test uses the current month and following 11 months. Verify any exemption and liability date. [RMCD, Understanding SST](https://mysst.customs.gov.my/understanding-sst/) · [RMCD, registration tests](https://mysst.customs.gov.my/registering-business/)
 
-**Conservative defaults**
+For goods, confirm the tariff code and the applicable rate, exemption and date. The Sales Tax (Rate of Sales Tax) Order 2025 applies from 1 July 2025 with 5%, 10% and specific-rate categories. The 2026 rate amendment took effect on 1 August 2026 and changes specified headings. Check the current orders for the product. Verify the exemption instrument and evidence for exports and purchases under Schedules A, B or C. [RMCD, transition FAQ](https://mysst.customs.gov.my/faq-transition-of-sales-tax-rate-changes-2025/) · [RMCD, current orders](https://mysst.customs.gov.my/sst-orders/)
 
-| Ambiguity | Default |
+Service Tax applies to prescribed services. Determine the service group, taxable person and total under the relevant entry in the First Schedule to the Service Tax Regulations 2018 as amended. Use the group-specific threshold and the applicable 12-month test. The ordinary restaurant threshold is MYR 1.5 million. The 2025 expansion set MYR 1 million thresholds for rental or leasing and the covered fee- or commission-based financial services. Check rentals, construction, private healthcare, education and financial services against the expanded rules and current exemptions. [RMCD, service-tax registration](https://mysst.customs.gov.my/registering-business/) · [RMCD, food and beverage guide, para 14](https://mysst.customs.gov.my/assets/document/Industry%20Guides/GI/Panduan%20Makanan%20%26%20Minuman_V7%2019042024.pdf#page=8) · [Ministry of Finance, 27 June 2025](https://www.mof.gov.my/portal/en/news/press-release/revision-to-the-expanded-sales-tax-and-service-tax-take-into-account-public-and-industry-feedback)
+
+Food and beverage, telecommunications, parking and logistics retain 6% from 1 March 2024. Check the defined scope of the 6% construction, private healthcare and education categories. The rental or leasing rate is 6% for taxable services from 1 January 2026 under P.U. (A) 125/2026. Confirm the transition treatment and exemptions for the transaction. The ordinary card service rate is MYR 25 per applicable card. [RMCD, Service Tax rates](https://mysst.customs.gov.my/Background/) · [Federal Government Gazette, P.U. (A) 125/2026](https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/3413687/P.U.%20%28A%29%20125_2026.pdf#page=3)
+
+For domestic Service Tax under section 11, the ordinary tax point is receipt of payment for a taxable service. If some or all is unpaid 12 months after the service was provided, tax on the unpaid amount becomes due the following day. Confirm any approved invoice basis under section 11(1A). Account for Sales Tax on its own statutory basis. [Service Tax Act 2018, s 11](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2590513_BI/Act%20807%20%28Online%202024%29.pdf#page=22) · [RMCD, issuing invoices](https://mysst.customs.gov.my/issuing-invoices/)
+
+SST has no general input credit. Check specific manufacturer deductions under Sales Tax Act section 41A and separate exemption certificates. Verify any credit note, authorised service tax deduction, recovery or bad-debt relief before adjusting the return. Use the actual reason, approval and records. [RMCD, manufacturer's tax deduction](https://mysst.customs.gov.my/news-1-application-of-tax-deduction-facilities-formerly-known-as-credit-system/) · [RMCD, General Guide on Service Tax, para 107](https://mysst.customs.gov.my/assets/document/General%20Guides/General%20Guide%20on%20Service%20Tax%2020211011.pdf#page=30)
+
+## Imported services and foreign suppliers
+
+For taxable imported services, the tax point is the earlier of payment and receipt of the invoice. A taxable person uses its SST-02. A business recipient other than a taxable person uses SST-02A and pays by the last day of the month following the month of that earlier event. Verify the recipient's actual status, the statutory service classification, timing and rate, and any exemption. [Service Tax Act 2018, ss 11, 26 and 26A](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2590513_BI/Act%20807%20%28Online%202024%29.pdf) · [RMCD, General Guide on Service Tax, para 96](https://mysst.customs.gov.my/assets/document/General%20Guides/General%20Guide%20on%20Service%20Tax%2020211011.pdf#page=27) · [RMCD, tax forms](https://mysst.customs.gov.my/sst-forms/)
+
+Check the contracting entity and supplier invoice before classifying cloud, advertising and subscription costs. Check whether a foreign registered supplier has already charged Malaysian tax and verify the applicable overlap rule before self-accounting.
+
+For a foreign provider supplying covered digital services to consumers in Malaysia, the registration threshold is MYR 500,000. Apply the applicable historical or prospective 12-month test and confirm the assigned registration date. [Service Tax Act 2018, ss 56B–56D](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2590513_BI/Act%20807%20%28Online%202024%29.pdf) · [P.U. (A) 269/2019, reg 3](https://mysst.customs.gov.my/assets/document/SST%20Regulations/regula/Service%20Tax%20%28Digital%20Services%29%20Regulations%202019.pdf#page=19)
+
+A foreign registered person ordinarily accounts for digital-service tax when payment is received. Use an invoice basis only if authorised. The ordinary taxable period is 3 months. File the applicable return, including a nil return for an applicable period, and pay by the last day of the following month. Verify the actual period and any special rule or variation. [Service Tax Act 2018, ss 11, 56H and 56I](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2590513_BI/Act%20807%20%28Online%202024%29.pdf)
+
+From 28 October 2026, regulation 16 uses Malaysian standard time, UTC+8, for electronic receipt and allows receipt at any time when the system is available. The statutory last day still applies when it falls on a listed weekly or public holiday in Malaysia or the provider's country. Allow time for maintenance. [Federal Government Gazette, P.U. (A) 371/2026, reg 16](https://pub-359af8e1f79c472292a7e44ec60f3027.r2.dev/SST%20Regulations/PUA%20371_2026.pdf#page=4)
+
+## Prepare the return
+
+Use the taxpayer's assigned taxable period. The ordinary first taxable period starts when the person should have been registered and ends at the last day of the following month. Subsequent periods ordinarily span 2 months. Confirm a different period if approved. File and pay by the last day of the month after the period ends. Submit a nil SST-02 for an applicable period without tax due. [Sales Tax Act 2018, ss 25–26](https://www.mysst.customs.gov.my/assets/document/SST%20Act/Sales%20Tax%20Act%202018_b.pdf#page=30) · [Service Tax Act 2018, ss 25–26](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2590513_BI/Act%20807%20%28Online%202024%29.pdf) · [RMCD, filing and payment](https://mysst.customs.gov.my/filing-text-returns/)
+
+Use the RMCD's published October 2026 SST-02 layout for the ordinary reconciliation below. Prepare separate declarations for the 2 taxes. Confirm the active fields and the payment and acknowledgement in MySST. [RMCD, SST-02 form, pages 1–3](https://mysst.customs.gov.my/wp-content/uploads/2026/10/BORANG-SST-02-AMENDMENT-02102026.pdf) · [RMCD, system guides](https://mysst.customs.gov.my/system-guides/)
+
+| Printed field | Purpose |
 | --- | --- |
-| Unknown Sales Tax rate | 10% |
-| Unknown Service Tax rate | 8% |
-| Unknown whether manufacturer or trader | Trader (no Sales Tax obligation on output) |
-| Unknown service classification | Not prescribed (no Service Tax) |
-| Unknown SST paid on inputs | Cost (no credit) |
-
-**Red flag thresholds**
-
-| Threshold | Value |
-| --- | --- |
-| HIGH single-transaction size | RM 50,000 |
-| HIGH tax-delta on a single default | RM 2,000 |
-
-## Section 2 — Required inputs and refusal catalogue
-
-### Required inputs
-
-- **Minimum viable and recommended inputs** — Minimum viable — bank statement for the bimonthly period. Acceptable from: Maybank, CIMB, Public Bank, RHB, Hong Leong, AmBank, Bank Islam, Bank Rakyat, OCBC Malaysia, UOB Malaysia, or any other. Recommended — sales invoices, Schedule A/B approval letters, SST registration certificates (separate for Sales Tax and Service Tax).
-
-### Malaysia-specific refusal catalogue
-
-- **R-MY-1 — Free Zone / Licensed Manufacturing Warehouse** — Trigger: client in Free Zone or LMW. Message: "Free Zone and LMW operations have special SST treatment. Please escalate to a licensed tax agent."
-- **R-MY-2 — Petroleum and crude oil taxation** — Trigger: client in petroleum sector with specific-rate Sales Tax. Message: "Petroleum-specific Sales Tax rates require specialist analysis. Please escalate."
-- **R-MY-3 — Foreign digital service provider registration** — Trigger: foreign entity providing digital services to Malaysian consumers under Section 56C. Message: "Foreign DSP registration under Section 56C has specific obligations. Please escalate."
-- **R-MY-4 — GST transitional claims** — Trigger: client has unclaimed GST input credits from pre-September 2018. Message: "GST transitional provisions have largely expired. Please escalate for assessment of any remaining claims."
-
-## Section 3 — Supplier pattern library
-
-### 3.1 Malaysian banks (fees — cost, no credit)
-
-**Malaysian banks table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| MAYBANK, MALAYAN BANKING | EXCLUDE for bank charges | No SST on exempt financial services |
-| CIMB, CIMB BANK | EXCLUDE for bank charges | Same |
-| PUBLIC BANK, PBB | EXCLUDE for bank charges | Same |
-| RHB, HONG LEONG, AMBANK | EXCLUDE for bank charges | Same |
-| BANK ISLAM, BANK RAKYAT | EXCLUDE for bank charges | Same |
-| OCBC MY, UOB MY, STANDARD CHARTERED MY | EXCLUDE for bank charges | Same |
-| INTEREST, LOAN, REPAYMENT | EXCLUDE | Out of scope |
-
-### 3.2 Government and statutory bodies (exclude)
-
-**Government and statutory bodies table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| RMCD, CUSTOMS, JKDM | EXCLUDE | Tax/duty payment |
-| LHDN, IRBM, INLAND REVENUE | EXCLUDE | Income tax |
-| SSM, COMPANIES COMMISSION | EXCLUDE | Registration fee |
-| EPF, KWSP, SOCSO, PERKESO, EIS | EXCLUDE | Employee contributions |
-| LEMBAGA HASIL | EXCLUDE | Tax authority |
-
-### 3.3 Utilities
-
-**Utilities table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| TENAGA NASIONAL, TNB | Cost (includes 6% Service Tax) | Electricity — SST embedded, no credit |
-| SYABAS, AIR SELANGOR, SAJ | Cost | Water |
-| TM, TELEKOM MALAYSIA, MAXIS, DIGI, CELCOM, U MOBILE | Cost (includes 6% Service Tax) | Telecoms — retained 6% rate |
-| UNIFI, TIME INTERNET | Cost (includes 6% Service Tax) | Broadband |
-
-### 3.4 Insurance
-
-**Insurance table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| GREAT EASTERN, AIA, PRUDENTIAL, ALLIANZ MY | Cost (Service Tax embedded) | Insurance services taxable at 8% |
-| TAKAFUL, ETIQA | Cost | Same |
-
-### 3.5 SaaS and international services
-
-**SaaS and international services table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| GOOGLE, MICROSOFT, META, FACEBOOK | Self-account 8% via SST-02A | Imported service — Section 26 |
-| AWS, AMAZON, ZOOM, SLACK | Self-account 8% via SST-02A | Same |
-| CANVA, FIGMA, NOTION, OPENAI | Self-account 8% via SST-02A | Same |
-| NETFLIX, SPOTIFY, DISNEY+ | Should be collected by provider (Section 56C) | Check if SST included |
-
-### 3.6 E-commerce platforms
-
-**E-commerce platforms table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| SHOPEE, LAZADA, GRAB | Platform fees are cost | Service Tax embedded in platform commission |
-| FOODPANDA, DELIVEREAT | Cost | Same |
-
-### 3.7 Professional services
-
-**Professional services table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| AUDIT FIRM, ACCOUNTING, CONSULTANT | Cost (8% Service Tax embedded) | Group C prescribed service |
-| LAW FIRM, LEGAL, PEGUAM | Cost (8% Service Tax embedded) | Same |
-| ARCHITECT, ENGINEER, SURVEYOR | Cost (8% Service Tax embedded) | Same |
-
-### 3.8 Payroll and exclusions
-
-**Payroll and exclusions table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| SALARY, GAJI, WAGES | EXCLUDE | Outside SST scope |
-| OWN TRANSFER, INTERNAL | EXCLUDE | Internal movement |
-| DIVIDEND | EXCLUDE | Out of scope |
-| CASH WITHDRAWAL | TIER 2 — ask | Default exclude |
-
-## Section 4 — Worked examples
-
-### Example 1 — Manufacturer domestic sale at 10% Sales Tax
-
-**Input line:** `05.04.2026 ; FURNITURE RETAILER SDN BHD ; CREDIT ; Invoice MY-041 ; RM 88,000`
-
-**Reasoning:** Registered manufacturer sells taxable goods. Sales Tax at 10%. Net = RM 80,000, Sales Tax = RM 8,000. SST-02 Part A1/A2.
-
-**Example 1 transaction table**
-
-| Date | Counterparty | Gross | Net | Tax | Rate | SST-02 field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 05.04.2026 | FURNITURE RETAILER | +88,000 | +80,000 | 8,000 | 10% | A1/A2 | N | — |
-
-### Example 2 — Professional service at 8% Service Tax
-
-**Input line:** `10.04.2026 ; CONSULTANCY FEES ; CREDIT ; Advisory April ; RM 32,400`
-
-**Reasoning:** Prescribed taxable service (Group C). Service Tax at 8%. Net = RM 30,000, Tax = RM 2,400. SST-02 Part B1/B2.
-
-**Example 2 transaction table**
-
-| Date | Counterparty | Gross | Net | Tax | Rate | SST-02 field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 10.04.2026 | CLIENT SDN BHD | +32,400 | +30,000 | 2,400 | 8% | B1/B2 | N | — |
-
-### Example 3 — Restaurant at retained 6% Service Tax
-
-**Input line:** `15.04.2026 ; FOOD SALES ; CREDIT ; F&B revenue ; RM 5,300`
-
-**Reasoning:** F&B retains 6% rate. Net = RM 5,000, Tax = RM 300. SST-02 Part B3/B4.
-
-**Example 3 transaction table**
-
-| Date | Counterparty | Gross | Net | Tax | Rate | SST-02 field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 15.04.2026 | F&B REVENUE | +5,300 | +5,000 | 300 | 6% | B3/B4 | N | — |
-
-### Example 4 — Imported cloud service (self-account)
-
-**Input line:** `18.04.2026 ; AWS ; DEBIT ; Cloud hosting ; RM -2,350`
-
-**Reasoning:** Imported service. Self-account 8% via SST-02A. Service Tax = RM 188. This is a COST — no credit.
-
-**Example 4 transaction table**
-
-| Date | Counterparty | Gross | Net | Tax | Rate | SST-02 field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 18.04.2026 | AWS | -2,350 | -2,350 | 188 | 8% | SST-02A | N | — |
-
-### Example 5 — Export, exempt from Sales Tax
-
-**Input line:** `22.04.2026 ; AUSTRALIAN BUYER PTY ; CREDIT ; Exported textiles ; RM 500,000`
-
-**Reasoning:** Export of manufactured goods. Exempt from Sales Tax. SST-02 Part A7.
-
-**Example 5 transaction table**
-
-| Date | Counterparty | Gross | Net | Tax | Rate | SST-02 field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 22.04.2026 | AUSTRALIAN BUYER | +500,000 | +500,000 | 0 | Exempt | A7 | N | — |
-
-### Example 6 — Bank charges, excluded
-
-**Input line:** `30.04.2026 ; MAYBANK ; DEBIT ; Service charge ; RM -30`
-
-**Example 6 transaction table**
-
-| Date | Counterparty | Gross | Net | Tax | Rate | SST-02 field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 30.04.2026 | MAYBANK | -30 | — | — | — | — | N | "Exempt financial service" |
-
-## Section 5 — Tier 1 classification rules (compressed)
-
-### 5.1 Sales Tax — manufacturers only
-
-- **Sales Tax manufacturers only** — Only registered manufacturers of taxable goods are liable. Retailers/wholesalers do NOT charge Sales Tax. 10% standard, 5% specific goods.
-
-### 5.2 Service Tax — prescribed services only
-
-- **Service Tax prescribed services only** — Only services in First Schedule of Service Tax Regulations 2018. 8% standard (from 1 March 2024). 6% retained for F&B, telecoms, parking, logistics.
-
-### 5.3 NO INPUT TAX CREDIT
-
-- **No input tax credit** — SST is single-stage. No offset mechanism. Manufacturers use Schedule A/B/C exemptions on raw materials (applied at purchase, not as credit).
-
-### 5.4 Imported services — self-account (Section 26)
-
-- **Imported services self-account** — All persons in Malaysia receiving prescribed taxable services from non-resident: self-account at 8% (or 6% retained rate) via SST-02A. Pay within 30 days. This is a COST.  _(Section 26)_
-
-### 5.5 Exports — exempt
-
-- **Exports exempt** — Manufactured goods exported: exempt from Sales Tax. Report in SST-02 Part A7.
-
-### 5.6 Registration thresholds
-
-- **Sales Tax registration threshold** — RM 500,000 MYR (manufacturer turnover)
-- **Service Tax registration threshold — general** — RM 500,000 MYR
-- **Service Tax registration threshold — F&B** — RM 1,500,000 MYR
-- **Service Tax registration threshold — rental or leasing, and fee- or commission-based financial services** — RM 1,000,000 MYR, for the services added from 1 July 2025  _(Ministry of Finance press release, 27 June 2025: https://www.mof.gov.my/portal/en/news/press-release/revision-to-the-expanded-sales-tax-and-service-tax-take-into-account-public-and-industry-feedback)_
-
-### 5.7 E-invoicing
-
-- **E-invoicing phases** — Phase 1 (Aug 2024): > RM 100M. Phase 2 (Jan 2025): > RM 25M. Phase 3 (Jul 2025): all. IRBM MyInvois system.
-
-### 5.8 Credit notes
-
-- **Credit notes treatment** — Excess SST from returned goods/reduced consideration: deduct from next SST-02 Part C4. Within 6 years.
-
-### 5.9 Bad debt relief
-
-- **Bad debt relief** — SST portion of debt outstanding > 6 months and written off: claim via Part C3. If recovered, repay.
-
-## Section 6 — Tier 2 catalogue (compressed)
-
-### 6.1 Manufacturing vs service boundary
-
-- **Manufacturing vs service boundary** — Pattern: subcontractor processing. Default: flag. Question: "Is the activity manufacturing (Sales Tax) or a service (Service Tax)?"
-
-### 6.2 Mixed supply (goods + services)
-
-- **Mixed supply** — Default: flag. Question: "Can goods and services be separately invoiced?"
-
-### 6.3 SaaS billing entities
-
-- **SaaS billing entities** — Default: self-account 8%. Question: "Check invoice entity — Malaysian or foreign?"
-
-### 6.4 Schedule A/B exemption status
-
-- **Schedule A/B exemption status** — Default: no exemption. Question: "Do you have RMCD approval for Schedule A/B input exemption?"
-
-### 6.5 Service scope expansion (July 2025)
-
-- **Service scope expansion** — Default: check if newly prescribed. Question: "Confirm service type against expanded First Schedule." Rental or leasing and fee- or commission-based financial services register at RM 1,000,000 (5.6). Rental or leasing is charged at 6% from 1 January 2026 under P.U. (A) 125/2026, deemed in operation from that date and replacing the interim 2% exemption, as reported by KPMG (https://kpmg.com/my/en/insights/2026/03/6-percent-service-tax-rate-for-rental-or-leasing-services.html). One summary (BDO) limited the cut to industrial rental before the order was gazetted; KPMG reports no such limit. Confirm the scope against the gazetted order before applying 6%.
-
-### 6.6 E-invoicing compliance
-
-- **E-invoicing compliance** — Default: required. Question: "What is annual turnover? Which phase applies?"
-
-## Section 7 — Excel working paper template
-
-Per vat-workflow-base Section 3, with Malaysia fields: Part A (Sales Tax 10%, 5%, specific, exempt), Part B (Service Tax 8%, 6%), Part C (totals, adjustments, net payable).
-
-## Section 8 — Bank statement reading guide
-
-Maybank, CIMB, Public Bank exports CSV/PDF with DD/MM/YYYY. MYR primary. Internal transfers between Maybank/CIMB/Public Bank: exclude. EPF/SOCSO/EIS deductions: exclude (payroll). Grab/Shopee settlements: separate platform fee from underlying revenue.
-
-## Section 9 — Onboarding fallback
-
-### 9.1 Registration type — "Are you registered for Sales Tax, Service Tax, or both?"
-
-### 9.2 SST registration numbers — "Provide Sales Tax and/or Service Tax registration numbers."
-
-### 9.3 Manufacturer status — "Are you a manufacturer of taxable goods?"
-
-### 9.4 Prescribed services — "Which services do you provide from the First Schedule?"
-
-### 9.5 Schedule A/B approval — "Do you hold RMCD exemption approvals?"
-
-### 9.6 Filing period — Bimonthly. "Which period?"
-
-### 9.7 E-invoicing phase — "What is your annual turnover?"
-
-## Section 10 — Reference material
-
-### Sources
-
-1. Sales Tax Act 2018 (Act 806). 2. Service Tax Act 2018 (Act 807). 3. Sales Tax Regulations 2018. 4. Service Tax Regulations 2018 (and 2025 amendment). 5. RMCD MySST portal. 6. IRBM e-Invoice Guidelines v4.1.
-
-### Known gaps
-
-1. Free Zone/LMW refused. 2. Petroleum specific rates refused. 3. Supplier library covers major banks and utilities only. 4. Service scope expansion (July 2025) partially mapped.
+| A | Tax type, registration and taxable period |
+| B1, fields 5–10 | Description and tariff or service code, and applicable selling, use, disposal and service values |
+| B2, fields 11(a) and 11(b) | Taxable goods at 5% and 10% |
+| B2, fields 11(c), 11(d) and 11(e) | Taxable services at 6%, 8% and the prescribed Group H card charge |
+| 12 | Rate-based tax total for the return's tax type |
+| 13 and 13A | Separate deductions, relief information and Sales Tax deduction adjustment, subject to the applicable rules |
+| 14, 15 and 16 | Balance before penalty, penalty and total including penalty |
+| 17 | Separate specific-rate goods schedule. Check the current tariff and the portal mapping. |
+| 18(a), 18(b) and 18(c) | Applicable export, special-area or designated-area goods values, exempt local goods sales and exempt taxable services |
+
+Check SST invoice and record requirements separately from the Inland Revenue Board's MyInvois rollout. See the Malaysia e-invoice guide and the latest official eligibility, phase and exemption notices. [RMCD, issuing invoices](https://mysst.customs.gov.my/issuing-invoices/) · [Inland Revenue Board, e-invoice](https://www.hasil.gov.my/en/e-invoice/)
+
+### Worked examples
+
+These examples assume the classification, period and rates have already been verified, the amounts are in MYR and there are no deductions or penalties. Use the appropriate separate filing for each taxpayer.
+
+| Transaction | Base | SST | Treatment |
+| --- | ---: | ---: | --- |
+| Taxable manufacturer sale at 10%, 88,000 including tax | 80,000 | 8,000 | Sales Tax, SST-02 field 11(b) |
+| Ordinary taxable advisory services at 8%, 32,400 including tax | 30,000 | 2,400 | Service Tax, SST-02 field 11(d) |
+| Taxable restaurant supplies at 6%, 5,300 including tax | 5,000 | 300 | Service Tax, SST-02 field 11(c) |
+| Taxable imported service of 2,350 subject to 8%, exclusive of SST, bought by a business recipient other than a taxable person | 2,350 | 188 | Imported Service Tax, SST-02A, based on the earlier of receipt of the invoice and payment |
+
+## Evidence still required
+
+- Actual registration, first and subsequent taxable periods, codes, rate, approved deductions and live return version.
+- Supporting invoices, settlements, customs declarations and export or exemption evidence.
+- Case-specific treatment for petroleum, warehousing, designated areas, construction, leasing exemptions, finance, foreign suppliers and overlapping imported services.
+- Confirmation of e-invoicing duties, any authority decision and local practitioner sign-off.
 
 ### Change log
 
-- v2.0 (April 2026): Full rewrite to Malta v2.0 ten-section structure. Critical "no input credit" distinction emphasized throughout.
-- v2.1 (1 November 2026): Added the RM1,000,000 Service Tax threshold for rental or leasing and financial services, and the 6% rental or leasing rate from 1 January 2026 (scope to confirm against the gazetted order).
+| Version | Date | Change |
+| --- | --- | --- |
+| 2.2 | 2 December 2026 | Corrected the 2026 rental rate authority, return fields, registration, imported services and transaction checks. |
 
 ## Disclaimer
 
