@@ -23,6 +23,7 @@ WORKFLOWS = REPO_ROOT / ".github" / "workflows"
 #: The workflows that run this repository's own checks.
 GATES = ("validate.yml", "sync-integrity.yml")
 DISCOVER = 'unittest discover -s tests -p "test_*.py"'
+PIP_INSTALL = r"\bpip(?:3(?:\.\d+)?)?\s+install\b"
 TARGETS = ("help", "install", "build", "merge-main", "bundle", "validate", "sync-check", "checkers", "baselines", "test", "calculators", "check")
 #: The gate checkers (scripts/oa_tools/findings.py), as CI and the Makefile name them.
 GATE_CHECKERS = ("arithmetic", "bracket-tables", "expired-rules", "fact-conflicts", "coverage-claims", "sourcing-floor")
@@ -59,6 +60,12 @@ def _run_lines(workflow: str) -> str:
         for job in doc["jobs"].values()
         for step in job["steps"]
     )
+
+
+def _requirement_tokens(path: str) -> list[str]:
+    lines = (REPO_ROOT / path).read_text(encoding="utf-8").splitlines()
+    parts = " ".join(line.split("#", 1)[0] for line in lines).split()
+    return [part for part in parts if part != "\\" and not part.startswith("--hash=")]
 
 
 class MakefileTests(unittest.TestCase):
@@ -128,10 +135,21 @@ class MakefileTests(unittest.TestCase):
             self.assertIn(f"make {target}", result.stdout)
 
     def test_test_target_runs_both_suites_the_way_ci_does(self) -> None:
+        steps = _yaml(WORKFLOWS / "sync-integrity.yml")["jobs"]["unit-tests"]["steps"]
+        for command, condition in (
+            (f"python -m {DISCOVER}", "matrix.name != 'unit-tests'"),
+            (f"python -m coverage run -m {DISCOVER}", "matrix.name == 'unit-tests'"),
+        ):
+            invocations = [
+                (step.get("working-directory", "."), step.get("if"))
+                for step in steps
+                if step.get("run", "").startswith(command)
+            ]
+            self.assertEqual(invocations, [(".", condition), ("mcp", condition)])
+
         out = _dry_run("test")
         self.assertEqual(out.count(DISCOVER), 2, out)
         self.assertIn("cd mcp &&", out)
-        self.assertEqual(_run_lines("sync-integrity.yml").count(DISCOVER), 2)
 
     def test_validate_target_runs_the_validator_ci_runs(self) -> None:
         self.assertIn("scripts/validate-guides.py", _dry_run("validate"))
@@ -189,31 +207,32 @@ class RequirementsTests(unittest.TestCase):
         installed = set()
         for workflow in GATES:
             run = re.sub(r"--only-binary\s+\S+|--require-hashes\b", "", _run_lines(workflow))
-            for match in re.finditer(r"pip install\s+(?:-r\s+)?(\S+)", run):
+            for match in re.finditer(PIP_INSTALL + r"\s+(?:-r\s+)?(\S+)", run):
                 installed.add(match.group(1))
         self.assertTrue(installed, "no pip install found in the gate workflows")
         ci_file = "scripts/requirements-validation-ci.txt"
         if ci_file in installed:
             installed.remove(ci_file)
             installed.add("scripts/requirements-validation.txt")
+        coverage_file = "requirements-coverage.txt"
+        if coverage_file in installed:
+            installed.remove(coverage_file)
+            installed.update(_requirement_tokens(coverage_file))
         covered = {"-r scripts/requirements-validation.txt": "scripts/requirements-validation.txt", "-e ./mcp": "./mcp"}
-        covered.update({line: line for line in self.lines
-                        if re.fullmatch(r"[a-zA-Z0-9_.-]+==\d+(?:\.\d+)*", line)})
+        for line in self.lines:
+            pin = line.split(";", 1)[0].strip()
+            if re.fullmatch(r"[a-zA-Z0-9_.-]+==\d+(?:\.\d+)*", pin):
+                covered[line] = pin
         for line, target in covered.items():
             self.assertIn(line, self.lines, line)
         self.assertEqual(installed - set(covered.values()), set(), "CI installs something requirements-dev.txt does not")
 
     def test_ci_validation_pin_matches_the_contributor_requirement(self) -> None:
-        common = (REPO_ROOT / "scripts/requirements-validation.txt").read_text(encoding="utf-8")
-        ci = (REPO_ROOT / "scripts/requirements-validation-ci.txt").read_text(encoding="utf-8")
-        requirements = []
-        for text in (common, ci):
-            parts = " ".join(line.split("#", 1)[0] for line in text.splitlines()).split()
-            requirements.append([part for part in parts
-                                 if part != "\\" and not part.startswith("--hash=")])
-        self.assertEqual(len(requirements[0]), 1)
-        self.assertRegex(requirements[0][0], r"^PyYAML==\d+(?:\.\d+)*$")
-        self.assertEqual(requirements[1], requirements[0])
+        common = _requirement_tokens("scripts/requirements-validation.txt")
+        ci = _requirement_tokens("scripts/requirements-validation-ci.txt")
+        self.assertEqual(len(common), 1)
+        self.assertRegex(common[0], r"^PyYAML==\d+(?:\.\d+)*$")
+        self.assertEqual(ci, common)
 
     def test_optional_tools_are_pinned(self) -> None:
         for package in ("pytest", "openpyxl"):
@@ -250,7 +269,10 @@ class WorkflowHygieneTests(unittest.TestCase):
         checked = 0
         for workflow in GATES:
             for name, job in _yaml(WORKFLOWS / workflow)["jobs"].items():
-                installs = any("pip install" in step.get("run", "") for step in job["steps"])
+                commands = "\n".join(step.get("run", "") for step in job["steps"])
+                if not re.search(r"\b(?:python|pip)3?\b", commands):
+                    continue
+                installs = re.search(PIP_INSTALL, commands)
                 setups = [s for s in job["steps"] if str(s.get("uses", "")).startswith("actions/setup-python@")]
                 self.assertTrue(setups, f"{workflow}: job {name} does not set up Python")
                 if not installs:
