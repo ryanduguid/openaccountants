@@ -262,6 +262,6 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | XK | Kosovo | 6 | 0 |
 | YE | Yemen | 0 | 0 |
 | YT | Mayotte | 2 | 0 |
-| ZA | South Africa | 9 | 4 |
+| ZA | South Africa | 10 | 4 |
 | ZM | Zambia | 6 | 0 |
 | ZW | Zimbabwe | 6 | 0 |
