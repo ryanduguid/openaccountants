@@ -1,11 +1,11 @@
 ---
 name: mg-income-tax
-description: "Source-cited draft: personal income tax for Madagascar (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Madagascar income tax for 2026, with salary residence, IRSA bands and ordinary business filing."
 jurisdiction: MG
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+tax_year: 2026
+last_updated: 2026-11-30
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,24 +13,38 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Madagascar Personal Income Tax
 
-## Salary income tax (IRSA) bands and rates
+## Salary income and residence in 2026
 
-IRSA (impôt sur les revenus salariaux et assimilés) is a monthly withholding on employment income under Title III of the Code des impôts. The figures below are read from the consolidated codes that the Direction Générale des Impôts publishes for the Loi de finances 2025 and the Loi de finances 2026. The 2026 code adds a 25% band above MGA 4,000,000 a month and leaves the other bands, the minimum and the dependant reduction unchanged.
+IRSA covers salary and assimilated income. It applies to the relevant income from all sources for habitual residents and to relevant Malagasy-source income for non-residents, subject to applicable treaty rules. The source test includes work performed in Madagascar and income paid by a Malagasy employer. Confirm habitual residence under article 01.01.05. [CDI, articles 01.03.02 and 01.03.04–05][cdi]
 
-- **IRSA band 1 — up to MGA 350,000 / month** — 0%  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.16 A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **IRSA band 2 — MGA 350,001 to 400,000 / month** — 5%  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.16 A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **IRSA band 3 — MGA 400,001 to 500,000 / month** — 10%  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.16 A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **IRSA band 4 — MGA 500,001 to 600,000 / month** — 15%  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.16 A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **IRSA band 5 — MGA 600,001 to 4,000,000 / month** — 20% (for 2025 the 20% band had no upper limit)  _(Code des impôts 2026, art. 01.03.16 A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf ; Code des impôts 2025, art. 01.03.16 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI%20_%20LFI%202025.pdf)_
-- **IRSA band 6 — above MGA 4,000,000 / month, from 2026** — 25%; introduced by the Loi de finances 2026 and absent from the 2025 scale  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.16 A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Tax-free monthly threshold** — 350,000 MGA; the monthly base is rounded down to the nearest hundred ariary  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.16 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Minimum IRSA payable** — 3,000 MGA per month regardless of income; the dependant reduction cannot take the tax below this floor  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.16 and 01.03.19 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Reduction per dependant** — 2,000 MGA per dependant per month for taxpayers whose taxable income exceeds MGA 350,000; dependants are the taxpayer's or spouse's children under 21 at 1 January (under 25 if studying, no age limit if disabled) and the other persons listed in the article, none with separate income  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.19 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Deductibility of mandatory social contributions** — Employee pension contributions (CNaPS) are deductible up to 10% of the gross pay subject to withholding; employee contributions to a company health organisation or health insurer (OSTIE and similar) up to 2% of gross salary  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.09 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Non-resident salary income** — Residents are taxable on employment income from any source; non-residents on Malagasy-source employment income, which includes pay for work performed in Madagascar and pay from an employer in Madagascar; staff of NGOs, international bodies, embassies and projects are taxable whether resident or not  _(Code des impôts 2026 (Loi de finances 2026), art. 01.03.02, 01.03.04 and 01.03.05 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **IRSA collection mechanism** — Withheld by the employer at each payment and remitted within the first 15 days of the following month; employers under the synthetic regime may remit every two months  _(Code des procédures fiscales 2026, art. I-20 and I-21 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf)_
-- **Dependant reduction for individuals taxed on business income (IR)** — 24,000 MGA a year per dependant  _(Code des impôts 2026 (Loi de finances 2026), art. 01.01.16 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Annual filing for individuals with business income under the synthetic regime** — Impôt synthétique declared and paid by 31 March of the following year, with advance payments due by 31 March and 30 June of the current year  _(Code des procédures fiscales 2026, art. I-17 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf)_
+### Ordinary monthly scale
+
+Round taxable salary down to the nearest MGA 100. Apply the rates to successive slices of the rounded base and add their tax. The statutory minimum is MGA 3,000. The top band above MGA 4 million is part of the 2026 scale. [CDI, article 01.03.16][cdi]
+
+| Monthly taxable slice (MGA) | Rate |
+| --- | --- |
+| Up to 350,000 | 0% |
+| Above 350,000 to 400,000 | 5% |
+| Above 400,000 to 500,000 | 10% |
+| Above 500,000 to 600,000 | 15% |
+| Above 600,000 to 4,000,000 | 20% |
+| Above 4,000,000 | 25% |
+
+At MGA 5 million of monthly taxable salary, the slices produce MGA 2,500 + 10,000 + 15,000 + 680,000 + 250,000 = MGA 957,500 before dependant relief. Eligible pension withholding and contributions are deductible subject to the 10% limit and conditions in article 01.03.09. Qualifying employee health deductions are capped at 2% of gross salary. [CDI, articles 01.03.09 and 01.03.16][cdi]
+
+Where monthly taxable income exceeds MGA 350,000, deduct MGA 2,000 for each qualifying dependant, subject to the MGA 3,000 floor. Check the age, study, disability and separate-income conditions for descendants and the resource condition for ascendants. The rules also determine which spouse may claim the reduction. [CDI, article 01.03.19][cdi]
+
+The employer or payer withholds before paying the worker. Ordinarily remit within the first 15 days of the next month. The CPF permits 2-month aggregation for payers under the synthetic regime. Other limited exceptions are set out in article I-21. Check independently any reporting or payment obligation for salary from an overseas payer. [CPF, articles I-20–23][cpf]
+
+## Individual business income
+
+Check whether business income falls under IR or the synthetic tax. The ordinary real-regime IR follows the annual result return and payment deadlines in CPF article I-11. An individual under IR may claim MGA 24,000 annually per eligible dependant. For calendar-year synthetic taxpayers, ordinary filing and payment fall on 31 March of the following year, subject to a DGI extension where granted. For other closings, article I-17 sets a third-month-end return and payment date. From the July amendment, the advances are due by 31 March and 30 June for calendar-year entities and at the end of the third and sixth months after other closings. [CDI, articles 01.01.13 and 01.01.16][cdi] [CPF, articles I-11 and I-17][cpf] [July law, article 2.2][lfr]
+
+Confirm the personal tax residence, any treaty relief, actual payroll deductions and eligibility for business or dependant relief before filing.
+
+[cdi]: https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf
+[cpf]: https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf
+[lfr]: https://www.mef.gov.mg/assets/vendor/ckeditor/plugins/kcfinder/upload/files/2026/lfr/LFR2026%20Ampliation%20SIGNEE%20DATEE.pdf
 
 <!-- openaccountants-cta-block -->
 

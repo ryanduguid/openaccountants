@@ -3697,8 +3697,12 @@
     "mg-corporate-income-tax.md",
     "mg-income-tax.md",
     "mg-payroll-social.md",
+    "mg-property-tax.md",
+    "mg-special-tax-regimes.md",
+    "mg-tax-compliance.md",
     "mg-tax-overview.md",
     "mg-vat-gst.md",
+    "mg-withholding-cross-border.md",
     "README.md"
    ],
    "shared": [
