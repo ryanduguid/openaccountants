@@ -1,11 +1,11 @@
 ---
 name: cambodia-vat
 description: Use this skill whenever asked to prepare, review, or classify transactions for a Cambodia VAT return for any client. Trigger on phrases like "Cambodia VAT", "GDT filing", "tax on value added", or any request involving Cambodia VAT. MUST be loaded alongside vat-workflow-base v0.1 or later. ALWAYS read this skill before touching any Cambodia VAT work.
-version: 2.0
+version: 2.1
 jurisdiction: KH
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,351 +13,74 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Cambodia VAT
 
-## Section 1 — Quick reference
+## Rate, registration and supply
 
-**Quick reference**
-
-| Field | Value |
+| Field | Ordinary 2026 treatment |
 | --- | --- |
-| Country | Cambodia (Kingdom of Cambodia) |
-| Standard rate | 10% |
-| Zero rate | 0% (exports, international transport) |
-| Exempt | Financial services, public postal, medical, education, electricity/water (residential) |
-| Return form | Monthly VAT return (Form submitted via E-Filing) |
-| Filing portal | https://www.tax.gov.kh (GDT E-Filing) |
-| Authority | General Department of Taxation (GDT), Ministry of Economy and Finance |
-| Currency | KHR (Cambodian Riel); USD widely used |
-| Filing frequency | Monthly |
-| Deadline | 20th of the month following the tax period |
+| Standard rate | 10% on the taxable value of ordinary domestic supplies. [Law on Taxation, art 65(1)](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=28) |
+| Zero rate | Exported goods and qualifying taxable services performed outside Cambodia. Check the place of supply, any special rule and evidence of export. [Law on Taxation, arts 62 and 65(2)–(3)](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=26) |
+| Non-taxable supplies | Apply the conditions for the specific art 63 category, such as public postal services or qualifying medical and dental services and incidental goods. Verify special and state-borne VAT treatment separately. [Law on Taxation, arts 63–64](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=27) |
 | Companion skill | vat-workflow-base v0.1 or later — MUST be loaded |
 | Validated by | Pending local practitioner validation |
 
-**Key return fields**
+Article 58 defines ordinary taxable persons by reference to the self-assessment regime and taxable supplies. Article 77 requires VAT registration within 15 days after becoming a taxable person and provides for authority registration and liability from the original due date where registration was missed. Verify the business classification, TIN, registration and actual effective date. Check the separate simplified regime for covered non-resident e-commerce. [Law on Taxation, arts 58–59 and 77](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=31) · [General Department of Taxation (GDT) tax services](https://www.tax.gov.kh/en/e-service)
 
-| Field | Meaning |
+For an ordinary domestic taxable supply, include the consideration and associated charges to the buyer, including transport and applicable taxes, excluding VAT itself. For an import, reconcile to the customs value and applicable duties and taxes at import under art 60. Check the classification, assessment and basis before using the amount in the return. [Law on Taxation, arts 59–60](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=26)
+
+Article 61 generally fixes the VAT time of supply at the required invoice date or the earlier date the invoice was issued. Issue the ordinary VAT invoice no later than 7 days after delivery or performance, or after advance payment when it comes first. Check the prescribed rules for continuing or instalment supplies. [Law on Taxation, art 61(1)–(4)](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=26)
+
+For imported goods the time of supply is when the importer files the prescribed customs declaration. For exports, match the invoice, dispatch and qualifying place of supply to customs or other evidence accepted by GDT. [Law on Taxation, arts 61(5), 62 and 65(3)](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=26)
+
+## Invoices and input VAT
+
+Reconcile the sales ledger, purchase records, approved invoices, customs entries, credit notes, collections and payments. Check the tax period against the invoice and supply rules where accounting records precede settlement. Ask for the underlying records if a bank description cannot establish the treatment. [GDT Instructions 37705 and 37706 of 2 December 2025](https://www.tax.gov.kh/en/instruction)
+
+For an ordinary supply under art 78, a taxable supplier issues a serially numbered tax invoice to a buyer in the self-assessment regime and a commercial invoice to a buyer outside it. Confirm the customer status, taxable supply and prescribed invoice details. [Law on Taxation, art 78](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=31)
+
+Check that input VAT is eligible for the activity and supported by the prescribed tax invoice or, for an import, the customs declaration and payment receipt or prescribed customs proof. For mixed taxable and non-taxable use, substantiate the taxable portion and check any specific treatment. [Law on Taxation, arts 68–69](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=29)
+
+Separate purchases subject to art 70, which includes blocked input VAT on categories such as hospitality, entertainment, car purchases and certain petroleum products. Confirm the implementing rule and any applicable exception before claiming a credit. [Law on Taxation, art 70](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=29)
+
+Reconcile total output VAT against the overall allowed input VAT credit for the same month. If there is excess credit, check earlier VAT owed before carrying the remaining amount forward under art 72. Review the separate refund conditions in arts 73 and 74 before claiming a refund. [Law on Taxation, arts 66 and 72–74](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=30)
+
+## Monthly return and evidence
+
+Article 71 sets a monthly declaration and payment due by the 20th of the following month. Check the dates for the permitted filing method. In its 2026 calendar GDT ordinarily lists manual filing on the 20th and online filing on the 25th of the following month, subject to the actual published dates. For November 2026 the published dates are 21 December 2026 for manual filing and 25 December 2026 for online filing. [Law on Taxation, art 71](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=29) · [GDT filing calendar](https://www.tax.gov.kh/en/) · [GDT monthly e-filing](https://www.tax.gov.kh/en/e-service)
+
+On the published paper package, reconcile the ordinary VAT result to row 04 of the total monthly declaration TTR001 using schedule T7 01. The paper schedule uses Cambodian riel (KHR) and a separate state-charge section. Confirm the taxpayer's current electronic fields, branch reporting, foreign-currency conversion rules and any permitted tax treatment before you file. [GDT monthly return package, pp 1 and 4–5](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/84b4bfae-4ec5-4b51-9ffc-1539ff47abb3#page=5)
+
+| Ordinary VAT field on the paper T7 01 schedule | What to reconcile |
 | --- | --- |
-| Output tax | VAT on domestic sales at 10% |
-| Zero-rated output | Exports and qualifying supplies at 0% |
-| Exempt output | Exempt supplies (reported but no VAT) |
-| Input tax — domestic | VAT on local purchases with proper tax invoice |
-| Input tax — imports | VAT paid at customs |
-| Net VAT | Output tax minus total input tax |
+| 03–06 | Tax-exclusive ordinary domestic acquisitions and associated eligible VAT in 03 and 04, and imports and associated eligible VAT in 05 and 06. |
+| 07–11 | Non-taxed purchase amounts in 07 and 08, non-creditable purchases in 09 and 10 and total creditable input VAT in 11. |
+| 12–15 | Tax-exclusive 10% sales and associated VAT split between taxable and non-taxable buyers. |
+| 16–18 | Qualifying zero-rated exports in 16 and non-taxed sales by customer category in 17 and 18. |
+| 19 | Total output VAT. Compare with field 11 and reconcile the period's payable or credit result. |
 
-**Conservative defaults**
+## Cross-border e-commerce
 
-| Ambiguity | Default |
+Articles 58 and 59 include covered digital goods and services supplied to Cambodia by non-residents. GDT uses its separate NR-VAT01 return for simplified VAT-registered non-resident suppliers and NR-VAT02 for self-assessment taxpayers buying covered goods or services through e-commerce from non-residents. GDT's implementation notice records 1 April 2022 as the start of the e-commerce rules. Verify the purchaser and supplier status, applicable form, remittance and the evidence for any credit. [Law on Taxation, arts 58–59](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=25) · [GDT NR-VAT forms](https://www.tax.gov.kh/en/document-form) · [GDT implementation notice](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/a215feb2-ec69-4993-8338-88c3d9b900bc#page=60)
+
+Prakas 542's small-taxpayer reverse-charge exception is transitional. It states a 5-year period from the Prakas's effective date. The Prakas was signed on 8 September 2021 and GDT Notice 776 postponed implementation to 1 April 2022. Obtain current GDT confirmation for the transaction period before using any exception or preparing a small taxpayer's NR-VAT02. Leave the expiry and any exemption for the actual case open until confirmed. [Signed Prakas 542, arts 14(2) and 17](https://data.opendevelopmentcambodia.net/en/dataset/156ea54e-b782-45fb-b24d-dbbf0908fe6c/resource/81edb17e-225a-4b23-8d63-021f8ab36bd1/download/p45.pdf#page=6) · [GDT implementation questions, question 9](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/b0766b9e-34c4-4bee-a0e1-8d33d7bcf2d5#page=4) · [GDT NR-VAT02, p 1](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/f8b9b926-0412-4f21-bb15-3ea2b5fc610f#page=1)
+
+## Worked reconciliation
+
+These fictional amounts assume an ordinary registered taxpayer, eligible documents and a month with no imports, prior credit or other adjustments. [Law on Taxation, arts 65–66, 68 and 69](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e#page=28) · [GDT T7 01, p 5](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/84b4bfae-4ec5-4b51-9ffc-1539ff47abb3#page=5)
+
+| Case | Reconciliation |
 | --- | --- |
-| Unknown rate on a sale | 10% |
-| Unknown VAT status of a purchase | Not deductible |
-| Unknown counterparty location | Domestic Cambodia |
-| Unknown business-use proportion | 0% recovery |
-| Unknown blocked-input status | Blocked |
+| Ordinary taxable sale of KHR 10,000,000 excluding VAT to a taxable buyer | Output VAT of KHR 1,000,000 in field 13, included in total 19. |
+| Ordinary domestic business purchase of KHR 4,000,000 excluding VAT, wholly eligible | Input VAT of KHR 400,000 in field 04, included in total 11. |
+| These are the sole transactions of the period | KHR 1,000,000 less KHR 400,000 leaves KHR 600,000 payable. |
 
-**Red flag thresholds**
+## Filing checks and outstanding evidence
 
-| Threshold | Value |
-| --- | --- |
-| HIGH single-transaction size | USD 5,000 |
-| HIGH tax-delta on a single default | USD 500 |
-| MEDIUM counterparty concentration | >40% of output OR input |
-| MEDIUM conservative-default count | >4 across the return |
-
-## Section 2 — Required inputs and refusal catalogue
-
-### Required inputs
-
-- **Minimum viable inputs** — bank statement for the month. Acceptable from: ABA Bank, ACLEDA Bank, Canadia Bank, Prince Bank, Wing Bank, or any other.
-- **Recommended inputs** — sales invoices, purchase invoices with supplier TIN, client's TIN.
-- **Ideal inputs** — complete purchase/sales registers, prior period return, credit brought forward reconciliation.
-
-### Cambodia-specific refusal catalogue
-
-- **R-KH-1 — Qualified Investment Project (QIP) entity** — Trigger: client holds a QIP certificate from Council for the Development of Cambodia. Message: "QIP entities have special VAT exemptions and incentive periods. Please escalate to a qualified Cambodian tax practitioner."
-- **R-KH-2 — Special Economic Zone (SEZ) enterprise** — Trigger: client operates in an SEZ. Message: "SEZ enterprises have special import/export VAT treatment. Out of scope."
-- **R-KH-3 — Non-resident tax obligations** — Trigger: non-resident entity with Cambodian obligations. Message: "Non-resident tax obligations require specialist analysis. Please escalate."
-
-## Section 3 — Supplier pattern library
-
-### 3.1 Cambodian banks (fees exempt — exclude)
-
-**Cambodian banks (fees exempt — exclude)**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| ABA BANK, ABA | EXCLUDE for bank charges/fees | Financial service, exempt |
-| ACLEDA, ACLEDA BANK | EXCLUDE for bank charges/fees | Same |
-| CANADIA BANK, PRINCE BANK | EXCLUDE for bank charges/fees | Same |
-| WING, WING BANK | EXCLUDE for transfer fees | Mobile money, exempt |
-| ANZ ROYAL, J TRUST ROYAL | EXCLUDE for bank charges | Same |
-| INTEREST, INCOME INTEREST | EXCLUDE | Out of scope |
-| LOAN, REPAYMENT | EXCLUDE | Loan principal, out of scope |
-
-### 3.2 Government and statutory bodies (exclude)
-
-**Government and statutory bodies (exclude)**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| GDT, GENERAL DEPARTMENT OF TAXATION | EXCLUDE | Tax payment |
-| CUSTOMS, GDCE | EXCLUDE | Customs duty (import VAT separate) |
-| MOC, MINISTRY OF COMMERCE | EXCLUDE | Registration/licence fees |
-| NSSF, SOCIAL SECURITY | EXCLUDE | Social security contribution |
-
-### 3.3 Utilities
-
-**Utilities**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| EDC, ELECTRICITE DU CAMBODGE | Domestic 10% | Electricity (commercial) |
-| PHNOM PENH WATER SUPPLY | Domestic 10% | Water (commercial use) |
-| SMART, CELLCARD, METFONE | Domestic 10% | Telecoms |
-
-### 3.4 Insurance (exempt — exclude)
-
-**Insurance (exempt — exclude)**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| FORTE INSURANCE, CAMBODIA RE | EXCLUDE | Insurance, exempt |
-| INFINITY GENERAL, ASIA INSURANCE | EXCLUDE | Same |
-
-### 3.5 Digital payments
-
-**Digital payments**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| WING TRANSFER FEE | EXCLUDE | Financial service fee, exempt |
-| PI PAY, TRUE MONEY, BAKONG | EXCLUDE for fees | Same |
-
-### 3.6 SaaS and international services
-
-**SaaS and international services**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| GOOGLE, MICROSOFT, META, FACEBOOK | Self-assess 10% (reverse charge) | Non-resident digital service |
-| AWS, AMAZON, ZOOM, SLACK | Self-assess 10% | Same |
-| CANVA, FIGMA, NOTION, OPENAI | Self-assess 10% | Same |
-
-### 3.7 Professional services
-
-**Professional services**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| LAW FIRM, LEGAL, ADVOCATE | Domestic 10% | Deductible if business purpose |
-| AUDIT, ACCOUNTING, CONSULTANT | Domestic 10% | Professional overhead |
-
-### 3.8 Property and rent
-
-**Property and rent**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| RENT, OFFICE RENT | Domestic 10% | Commercial lease with VAT invoice |
-| RESIDENTIAL RENT | EXCLUDE | Residential, exempt |
-
-### 3.9 Payroll (exclude)
-
-**Payroll (exclude)**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| SALARY, WAGES, BONUS | EXCLUDE | Outside VAT scope |
-| NSSF CONTRIBUTION | EXCLUDE | Social security |
-
-### 3.10 Internal transfers
-
-**Internal transfers**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| OWN TRANSFER, INTERNAL | EXCLUDE | Internal movement |
-| DIVIDEND | EXCLUDE | Out of scope |
-| CASH WITHDRAWAL, ATM | TIER 2 — ask | Default exclude |
-
-## Section 4 — Worked examples
-
-### Example 1 — Standard domestic sale at 10%
-
-**Example 1 — Standard domestic sale at 10%**
-
-| Date | Counterparty | Gross | Net | VAT | Rate | Field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 05.04.2026 | XYZ TRADING CO | +1,100 | +1,000 | 100 | 10% | Output tax | N | — |
-
-### Example 2 — Local purchase with input credit
-
-**Example 2 — Local purchase with input credit**
-
-| Date | Counterparty | Gross | Net | VAT | Rate | Field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 10.04.2026 | ACLEDA SUPPLIES | -550 | -500 | 50 | 10% | Input — domestic | N | — |
-
-### Example 3 — Export, zero-rated
-
-**Example 3 — Export, zero-rated**
-
-| Date | Counterparty | Gross | Net | VAT | Rate | Field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 15.04.2026 | THAI IMPORTS CO | +8,000 | +8,000 | 0 | 0% | Zero-rated output | N | — |
-
-### Example 4 — Non-resident digital service
-
-**Example 4 — Non-resident digital service**
-
-| Date | Counterparty | Gross | Net | VAT | Rate | Field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 18.04.2026 | GOOGLE CLOUD | -200 | -200 | 20 | 10% | Output + Input | N | — |
-
-### Example 5 — Bank charges, excluded
-
-**Example 5 — Bank charges, excluded**
-
-| Date | Counterparty | Gross | Net | VAT | Rate | Field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 30.04.2026 | ABA BANK | -15 | — | — | — | — | N | "Exempt" |
-
-### Example 6 — Salary payment, excluded
-
-**Example 6 — Salary payment, excluded**
-
-| Date | Counterparty | Gross | Net | VAT | Rate | Field | Default? | Excluded? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 25.04.2026 | EMPLOYEE SOPHEAK | -800 | — | — | — | — | N | "Wages — out of scope" |
-
-## Section 5 — Tier 1 classification rules (compressed)
-
-### 5.1 Standard rate 10% (Law on Taxation)
-
-- **Standard rate application** — Default rate for all taxable supplies. Sales = output tax. Purchases with valid tax invoice = input tax.  _(Law on Taxation)_
-
-### 5.2 Zero rate
-
-- **Zero rate application** — Exports with customs documentation. International transport services. Input VAT on related purchases fully recoverable.
-
-### 5.3 Exempt supplies
-
-- **Exempt supplies** — Financial services (banking, insurance), public postal services, medical/dental, educational, residential electricity/water, public transport. No output VAT, no input recovery on related costs.
-
-### 5.4 Input tax credit — eligibility
-
-- **Input tax credit eligibility** — Purchase must relate to taxable supplies. Valid tax invoice with supplier TIN required. Input tax on purchases related to exempt supplies is not recoverable.
-
-### 5.5 Input tax credit — apportionment
-
-- **Input tax credit apportionment** — If mixed taxable and exempt supplies: apportion based on ratio. Annual adjustment required. Flag for reviewer.
-
-### 5.6 Blocked input VAT
-
-- **Blocked input VAT** — Personal consumption, entertainment, passenger vehicles (unless transport business). Check blocked FIRST.
-
-### 5.7 Imports
-
-- **Imports** — VAT at 10% on CIF value plus customs duty. Paid at customs. Input credit claimable if for taxable supplies.
-
-### 5.8 Reverse charge on imported services
-
-- **Reverse charge on imported services** — Non-resident service provider: self-assess 10%. Input credit claimable if for taxable supplies.
-
-### 5.9 Credit notes
-
-- **Credit notes** — Reduce output/input VAT in the period issued. Must reference original invoice.
-
-### 5.10 Time of supply
-
-- **Time of supply** — VAT due at the earlier of: invoice, payment, or delivery.
-
-### 5.11 Withholding tax interaction
-
-- **Withholding tax interaction** — Cambodia has withholding tax on certain payments (separate from VAT). Do not confuse WHT with VAT. WHT is excluded from VAT return.
-
-## Section 6 — Tier 2 catalogue (compressed)
-
-### 6.1 Vehicle and fuel costs
-
-- **Vehicle and fuel costs** — Default: 0% recovery. Question: "Is this a commercial vehicle used exclusively for business?"
-
-### 6.2 Entertainment
-
-- **Entertainment** — Default: block. Question: "Was this a documented business entertainment expense?"
-
-### 6.3 SaaS billing entities
-
-- **SaaS billing entities** — Default: self-assess 10%. Question: "Check invoice for legal entity and country."
-
-### 6.4 Round-number incoming transfers
-
-- **Round-number incoming transfers** — Default: exclude as owner injection. Question: "Customer payment, capital injection, or loan?"
-
-### 6.5 USD vs KHR transactions
-
-- **USD vs KHR transactions** — Default: USD amounts as-is; KHR converted at NBC official rate. Question: "Confirm currency for dual-currency transactions."
-
-### 6.6 Cash withdrawals
-
-- **Cash withdrawals** — Default: exclude. Question: "What was the cash used for?"
-
-### 6.7 Rent payments
-
-- **Rent payments** — Default: no input credit without VAT invoice. Question: "Does landlord charge VAT on rent?"
-
-## Section 7 — Excel working paper template
-
-Per vat-workflow-base Section 3, with Cambodia-specific return fields: Output tax, Zero-rated output, Exempt output, Input tax domestic, Input tax imports, Net VAT.
-
-## Section 8 — Bank statement reading guide
-
-**Currency.** Cambodia uses dual currency (KHR and USD). Most business transactions in USD. Convert KHR at National Bank of Cambodia (NBC) official rate.
-
-**ABA Bank exports** typically CSV with Date, Description, Debit, Credit, Balance in USD. ACLEDA exports similar format.
-
-**Internal transfers.** Own-account transfers between ABA, ACLEDA, Wing. Always exclude.
-
-**Mobile money.** Wing, Pi Pay, True Money transfers. Classify based on underlying transaction, not payment method.
-
-## Section 9 — Onboarding fallback
-
-### 9.1 Entity type
-
-- **Entity type inference/fallback** — Inference: "Ltd", "Co., Ltd" = company. Fallback: "Sole proprietor, partnership, or company?"
-
-### 9.2 TIN
-
-- **TIN fallback** — Fallback: "What is your GDT Tax Identification Number?"
-
-### 9.3 Filing period
-
-- **Filing period inference/fallback** — Inference: transaction date range. Monthly. Fallback: "Which month?"
-
-### 9.4 Industry
-
-- **Industry inference/fallback** — Inference: counterparty mix. Fallback: "What does the business do?"
-
-### 9.5 Exports
-
-- **Exports inference/fallback** — Inference: foreign currency incoming. Fallback: "Do you export goods or services?"
-
-### 9.6 Credit brought forward
-
-- **Credit brought forward** — Always ask: "Excess credit from prior period?"
-
-## Section 10 — Reference material
-
-### Sources
-
-- **Sources list** — 1. Law on Taxation (as amended, 2023) 2. Prakas on VAT — GDT ministerial orders 3. GDT E-Filing Portal — https://www.tax.gov.kh
-
-### Known gaps
-
-1. QIP and SEZ treatment refused. 2. Supplier library covers major banks/utilities only. 3. Withholding tax interaction not fully mapped.
+Confirm the approved registration, entity and branch status, filing channel and period. Keep the reconciliation and evidence with the declaration, filing receipt and payment. Check any credit adjustment, refund, customs and export case, mixed use, property, foreign-currency conversion, non-resident or specialist treatment against the applicable documents and current regulations. Obtain local practitioner review of the updated guide.
 
 ### Change log
 
-- v2.0 (April 2026): Full rewrite to Malta v2.0 ten-section structure.
-- v1.1: Previous monolithic version.
+- v2.1 (December 2026). Corrected time of supply, filing routes, return fields, credit evidence and e-commerce reporting.
+- v2.0 (April 2026). Worked examples and transaction classification workflow.
 
 ## Disclaimer
 
