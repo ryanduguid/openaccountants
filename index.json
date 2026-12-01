@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2234,
+  "guides": 2239,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -9492,8 +9492,21 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "et-company-reporting",
+   "path": "skills/international/ethiopia/et-company-reporting.md",
+   "name": "et-company-reporting",
+   "jurisdiction": "ET",
+   "category": "formation",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "et-corporate-income-tax",
@@ -9505,8 +9518,60 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
+  },
+  {
+   "slug": "et-cross-border",
+   "path": "skills/international/ethiopia/et-cross-border.md",
+   "name": "et-cross-border",
+   "jurisdiction": "ET",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "et-property",
+   "path": "skills/international/ethiopia/et-property.md",
+   "name": "et-property",
+   "jurisdiction": "ET",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "et-special-regimes",
+   "path": "skills/international/ethiopia/et-special-regimes.md",
+   "name": "et-special-regimes",
+   "jurisdiction": "ET",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "et-tax-compliance",
+   "path": "skills/international/ethiopia/et-tax-compliance.md",
+   "name": "et-tax-compliance",
+   "jurisdiction": "ET",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "et-tax-overview",
@@ -9518,8 +9583,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ethiopia-income-tax",
@@ -9531,8 +9596,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ethiopia-payroll",
@@ -9544,8 +9609,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ethiopia-social-contributions",
@@ -9557,8 +9622,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ethiopia-vat",
@@ -9570,8 +9635,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "eu-vat-directive",

@@ -7,12 +7,17 @@
 
 1. `intake.md`
 2. `et-company-formation.md`
-3. `et-corporate-income-tax.md`
-4. `et-tax-overview.md`
-5. `ethiopia-income-tax.md`
-6. `ethiopia-payroll.md`
-7. `ethiopia-social-contributions.md`
-8. `ethiopia-vat.md`
+3. `et-company-reporting.md`
+4. `et-corporate-income-tax.md`
+5. `et-cross-border.md`
+6. `et-property.md`
+7. `et-special-regimes.md`
+8. `et-tax-compliance.md`
+9. `et-tax-overview.md`
+10. `ethiopia-income-tax.md`
+11. `ethiopia-payroll.md`
+12. `ethiopia-social-contributions.md`
+13. `ethiopia-vat.md`
 
 ## Shared files this package needs
 

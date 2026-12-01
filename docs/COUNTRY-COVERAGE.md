@@ -84,7 +84,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | EH | Western Sahara | 1 | 0 |
 | ER | Eritrea | 6 | 0 |
 | ES | Spain | 23 | 0 |
-| ET | Ethiopia | 7 | 0 |
+| ET | Ethiopia | 12 | 0 |
 | FI | Finland | 8 | 0 |
 | FJ | Fiji | 6 | 0 |
 | FK | Falkland Islands (Malvinas) | 3 | 0 |

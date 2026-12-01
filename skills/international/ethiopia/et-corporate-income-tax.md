@@ -1,11 +1,11 @@
 ---
 name: et-corporate-income-tax
-description: "Source-cited draft: corporate income tax for Ethiopia (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Ethiopia corporate income tax for 2026, covering Schedule C, minimum alternative tax and advances."
 jurisdiction: ET
 category: international
-tax_year: 2025
-version: 0.3
-last_updated: 2026-11-10
+tax_year: 2026
+version: 0.4
+last_updated: 2026-12-01
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,22 +13,60 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Ethiopia Corporate Income Tax
 
-## Corporate income tax rates and base
+This guide covers an ordinary Category A corporate body for 2026. Confirm the taxpayer's approved year-end, the authority responsible for filing and whether a specialist regime applies.
 
-Resident companies pay corporate income tax at a flat 30% on net business profit; non-resident companies are taxed on Ethiopian-source income. The 2025 amendment introduced a minimum alternative tax, a tax on undistributed profits, and higher dividend/interest withholding rates.
+## Ordinary business tax
 
-- **Standard corporate income tax rate** — 30  _(Income Tax Proclamation No. 979/2016, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Tax base** — Net business profit (gross income less deductible expenses) per the financial accounts as adjusted for tax  _(Income Tax Proclamation No. 979/2016)_
-- **Mining / petroleum sector rate** — Mining 25%; petroleum operations subject to separate sector rules (approx — confirm current sector rate)  _(Mining Income Tax Proclamation, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Minimum Alternative Tax (MAT)** — 2.5% of annual turnover where the declared tax liability falls below that amount; creditable against future tax  _(Income Tax (Amendment) Proclamation No. 1395/2025 (as described at [afriwise.com](https://www.afriwise.com/blog/update-on-ethiopias-new-income-tax-amendment-proclamation)))_
-- **Tax on undistributed profits** — 15% on undistributed profits of corporate bodies unless reinvested (used to increase capital/shareholders' equity) within 12 months of year-end  _([Income Tax (Amendment) Proclamation No. 1395/2025](https://chambers.com/articles/what-s-changed-under-ethiopia-s-new-income-tax-amendment-proclamation-no-1395-2025))_
-- **Withholding tax on dividends** — 15% (increased from 10%)  _(Income Tax (Amendment) Proclamation No. 1395/2025, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Withholding tax on interest** — 10% (increased from 5%); final tax  _(Income Tax (Amendment) Proclamation No. 1395/2025, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Withholding tax on royalties** — **10%**, and **5%** for royalties in art and culture. The split is by the KIND of royalty, not by the residency of the payee: a non-resident gets 10% with no art-and-culture reduction, and a resident gets 5% only for art and culture. Both rose from a flat 5% under the 2025 amendment  _(Income Tax (Amendment) Proclamation No. 1395/2025, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Withholding on domestic supplies of goods/services** — 2% withholding on payments for goods/services above a de minimis threshold (approx — confirm threshold)  _(Income Tax Proclamation No. 979/2016, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Non-resident taxable-presence (PE) time threshold** — Reduced from 183 days to 91 days for services and construction/installation projects  _(Income Tax (Amendment) Proclamation No. 1395/2025 (as described at [afriwise.com](https://www.afriwise.com/blog/update-on-ethiopias-new-income-tax-amendment-proclamation)))_
-- **Annual return filing/payment deadline** — Within 4 months of the end of the tax year (approx — confirm)  _(Tax Administration Proclamation No. 983/2016, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Quarterly advance income tax (large taxpayers)** — Category A large taxpayers make quarterly advance payments, settled within 30 days after each 3-month cycle  _([Ministry of Finance advance income tax directive (2025)](https://ethiodiasporahub.com/ethiopia-clarifies-advance-tax-payment-schedule/))_
+Apply **30%** to taxable Schedule C business income. Start with the financial statements and reconcile business income and deductions to the tax rules. A body is Category A independently of turnover. Residents are within the federal income-tax scope on worldwide income and non-residents on Ethiopian-source income. The exceptions for particular entities in art 19 and the treatment of permanent establishments, branches and exempt enterprises require separate analysis. [Federal Income Tax Proclamation 979/2016, arts 5–7 and 18–20][income]. [Income Tax Amendment 1395/2025, amended arts 3 and 19][amendment].
+
+## Minimum alternative tax
+
+For an ordinary taxpayer within amended art 23, compare Schedule C profit tax with **2.5%** of in-scope turnover. When ordinary tax is lower, reduce the minimum tax by ordinary business tax paid for that year. Aggregate in-scope turnover from all business activities, including activities with a loss. Article 23 excludes the Category B gross-revenue regime and sets special bases or exemptions for some taxpayers. Reconcile the advance and withholding credits under the regulations before determining the balance. [Proclamation 1395/2025, art 2(11) inserting art 23][amendment]. [Income Tax Amendment Regulation 597/2026, arts 57–61 of the regulations as amended][income-reg].
+
+The excess minimum tax can be carried forward for up to 5 years if the taxpayer keeps books and the authority confirms the statutory conditions. In a later year, the credit is limited to the ordinary tax above that year's minimum tax. Keep separate working papers for turnover, profit tax, credits and any prior losses. Article 4(1) applies the minimum tax to income tax collected from 8 July 2025. Confirm the first assessment period and the effect of the transition on unpaid amounts. Regulation 597/2026 was published on 28 October 2026 and has its own transitional provisions. [Proclamation 1395/2025, arts 3, 4(1) and 23(5)][amendment]. [Regulation 597/2026, amended art 58 and amending arts 3–4][income-reg].
+
+## Returns and payment
+
+File the annual Category A declaration with the profit and loss statement and balance sheet within 4 months of the end of the tax year. Pay the balance with the declaration after applying advances. Normally each quarterly advance starts from 25% of the business income tax paid for the prior year. The statute measures the deadline in 30 working days from the end of the applicable quarter. Regulation 597/2026 prescribes schedules for particular accounting periods and permits a specific Ministry calendar. Confirm the taxpayer's schedule and any early-filing exception before using a date. A first-time Category A taxpayer pays the first year's annual income tax at its declaration deadline. [Proclamation 979/2016, original art 83(4)–(5)][income]. [Proclamation 1395/2025, amended art 89(2) and (5)][amendment]. [Regulation 597/2026, amended arts 85–88][income-reg].
+
+From 7 August 2025, in-scope domestic withholding agents generally withhold 3% on covered payments for goods over ETB 20,000 per transaction or supply contract and for services over ETB 10,000 under one supply contract. For services, use the threshold in the governing Amharic text of amended art 97(1)(b). Verify the payer's status, the contract and the payee's TIN before applying withholding. [Proclamation 1395/2025, arts 2(36)–(37) and 4(2)][amendment]. [Federal Negarit Gazeta Establishment Proclamation 3/1995, art 2(4)][gazeta-rule].
+
+For otherwise covered payments, ETB 20,000 for goods and ETB 10,000 for services are at the respective thresholds. An amount one santim above either threshold crosses it. An amount one santim below does not. [Proclamation 1395/2025, amended art 97(1)][amendment].
+
+```oa-check
+name: Ethiopia domestic withholding thresholds
+tolerance: 0
+inputs:
+  goods_threshold: 20000
+  services_threshold: 10000
+  goods_below: 19999.99
+  goods_at: 20000
+  goods_above: 20000.01
+  services_below: 9999.99
+  services_at: 10000
+  services_above: 10000.01
+steps:
+  goods_below_crosses: ceil(clamp(goods_below - goods_threshold, 0, 1))
+  goods_at_crosses: ceil(clamp(goods_at - goods_threshold, 0, 1))
+  goods_above_crosses: ceil(clamp(goods_above - goods_threshold, 0, 1))
+  services_below_crosses: ceil(clamp(services_below - services_threshold, 0, 1))
+  services_at_crosses: ceil(clamp(services_at - services_threshold, 0, 1))
+  services_above_crosses: ceil(clamp(services_above - services_threshold, 0, 1))
+expected:
+  goods_below_crosses: 0
+  goods_at_crosses: 0
+  goods_above_crosses: 1
+  services_below_crosses: 0
+  services_at_crosses: 0
+  services_above_crosses: 1
+```
+
+Keep dividend, interest, royalty, retained-profit, repatriated-profit and treaty analysis separate from the 30% ordinary computation. The 2025 amendment changes these charges and their commencement dates. Local filing procedures, sector rules, incentive eligibility and the application of assessments straddling a change remain for confirmation. [Proclamation 1395/2025, amended arts 52 and 56–58, 64–65 and art 4][amendment]. [Regulation 597/2026, amending arts 3–4][income-reg].
+
+[income]: https://www.refworld.org/sites/default/files/2026-04/proclamation_979_2016.pdf
+[amendment]: https://www.ffic.gov.et/Portals/0/1395-2017.pdf
+[income-reg]: https://justice.gov.et/wp-content/uploads/2026/11/%E1%8B%B0%E1%8A%95%E1%89%A5-%E1%89%81%E1%8C%A5%E1%88%AD-597-2019.pdf
+[gazeta-rule]: https://justice.gov.et/en/law/federal-negarit-gazeta-establishment-proclamation/
 
 <!-- openaccountants-cta-block -->
 
