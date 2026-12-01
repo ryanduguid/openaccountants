@@ -16,3 +16,6 @@ venv/
 /dist/
 /mcp/build/
 /mcp/dist/
+.coverage
+.coverage.*
+coverage.lcov

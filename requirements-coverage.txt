@@ -1,0 +1,3 @@
+# The Ubuntu Python 3.11 job uses the wheel with the C tracer.
+coverage==7.17.5 \
+    --hash=sha256:4b47222f9727cd1476518ce6daaec7cf7c13f72eaeef8b1f8bb68f98b2372094

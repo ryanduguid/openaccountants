@@ -1,0 +1,18 @@
+[run]
+source =
+    ${COVERAGE_ROOT}/scripts
+    ${COVERAGE_ROOT}/mcp
+    ${COVERAGE_ROOT}/tools/workbooks
+source_pkgs = openaccountants_mcp
+omit =
+    ${COVERAGE_ROOT}/mcp/tests/*
+    ${COVERAGE_ROOT}/mcp/build/*
+patch = subprocess
+
+[paths]
+mcp =
+    ${COVERAGE_ROOT}/mcp/openaccountants_mcp
+    */site-packages/openaccountants_mcp
+
+[report]
+include_namespace_packages = True
