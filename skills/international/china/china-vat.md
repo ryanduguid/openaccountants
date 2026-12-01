@@ -1,10 +1,10 @@
 ---
 name: china-vat
 description: Use this skill whenever asked to prepare, review, or classify transactions for a China VAT (增值税 / VAT) return, handle Golden Tax System (金税系统) compliance, classify transactions for Chinese VAT purposes, or advise on VAT registration and filing in China. Trigger on phrases like "增值税", "VAT return China", "增值税申报", "增值税专用发票", "金税系统", "一般纳税人", "小规模纳税人", or any China VAT request. ALWAYS read this skill before touching any China VAT work.
-version: 2.1
+version: 2.2
 jurisdiction: CN
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-01
 review_status: pending_review
 depends_on:
   - vat-workflow-base
@@ -15,523 +15,154 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # China VAT
 
-## Section 1 — Quick reference
+Use this guide to prepare ordinary mainland China VAT working papers under the VAT Law and its implementing regulations, effective 1 January 2026. Confirm the taxpayer's status, tax period and return in the provincial Electronic Tax Bureau (电子税务局). Refer transition periods and specialist cases to a practitioner. [VAT Law, art 38](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [State Council Decree 826](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)
 
-**Quick reference table**
+## Section 1 — Quick reference
 
 | Field | Value |
 | --- | --- |
-| Country | People's Republic of China (中华人民共和国) |
-| Tax | 增值税 (Zēngzhíshuì / Value Added Tax) |
-| Currency | CNY (Renminbi 人民币 / RMB) only |
-| Tax year | Calendar year (January–December) |
-| Standard rate | 13% (goods including electricity, processing, repair, leasing of tangible assets) |
-| Reduced rate 9% | Agricultural products, tap water, heating, gas (not electricity, which is 13%), transport, basic telecom, construction, real estate, postal (VAT Law Art. 10(2)) |
-| Reduced rate 6% | Financial services, modern services (IT, consulting, R&D), value-added telecom, consumer services (VAT Law Art. 10(3)) |
-| Zero rate | Exports of goods and services (出口零税率) |
-| Small taxpayer rate | 3% (小规模纳税人); 1 January 2026 to 31 December 2027: reduced to 1% for all taxable transactions except selling or leasing immovable property and transferring land use rights (MOF and STA Announcement 2026 No. 10, Part 3(3) item 6); 2% and 1.5% special cases at section 5.7 |
-| Small taxpayer exemption (起征点) | 1 January 2026 to 31 December 2027: sales below CNY 100,000 a month, CNY 300,000 a quarter or CNY 1,000 per transaction or day are exempt; once sales reach the threshold, VAT is due on all sales for the period (VAT Law Art. 23; Announcement 2026 No. 10, Part 1) |
-| Tax authority | 国家税务总局 State Taxation Administration (STA) |
-| Filing portal | 电子税务局 (Online Tax Bureau — local provincial portals) |
-| General taxpayer filing | Monthly or quarterly; due 15th of following month/quarter |
-| Small taxpayer filing | Quarterly; due 15th of month following quarter |
-| General taxpayer registration (一般纳税人登记) | Entities and individual businesses must register once annual taxable sales exceed CNY 5,000,000, and use the general method from that period; below it, registration is voluntary with sound accounts; no return to small-scale status (VAT Law Art. 9; Implementing Regulations, State Council Decree 826, Art. 36). This test is for general taxpayer status, not ordinary tax registration (税务登记), which this guide does not cover |
-| Small-scale taxpayer test | Annual taxable sales not over CNY 5,000,000, in force 1 January 2026 (VAT Law Art. 9); natural persons are small-scale (Implementing Regulations Art. 7) |
-| e-Invoice | 电子发票 (全面推行 — fully rolled out; paper invoices being phased out) |
+| Tax | 增值税 (VAT) |
+| Currency | Calculate sales in CNY. For foreign-currency sales, use the central parity rate effective on the transaction date or the first day of that month. Retain the elected approach for 12 months. |
+| Standard rate | 13% for ordinary taxable goods, electricity, processing, repair and replacement services and leases of tangible movable property, subject to the listed lower rates and other special treatment. |
+| Reduced rate 9% | Includes listed agricultural goods, water and gas, transport, postal services, basic telecommunications, construction, immovable-property leases and sales, and transfers of land-use rights under the general method. |
+| Reduced rate 6% | Applies to other taxable services and intangibles under the general method, subject to the higher rates and specified zero rating. Examples include ordinary domestic IT consulting and value-added telecommunications. |
+| Zero rate | Exports of goods unless the State Council provides otherwise. Cross-border services and intangibles qualify only within the prescribed categories and conditions. |
+| Simplified levy | Statutory rate 3%. Check the temporary 1% rule and the small-scale exemption in section 5. |
+| Tax authority | State Taxation Administration (国家税务总局) |
 | Contributor | Open Accountants Community |
 | Validated by | Pending — requires sign-off by a China-licensed 注册税务师 (CTA) or 注册会计师 (CPA) |
-| Skill version | 2.1 |
+| Skill version | 2.2 |
 
-### Key return form lines (增值税申报表)
+The rates and CNY rule above apply from 1 January 2026 under VAT Law arts 10, 11 and 18 and Decree 826, art 17. Use the official descriptions to confirm the item or service. [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Decree 826](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) · [MOF and STA Announcement 9 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247431/content.html)
 
-**Key return form lines**
+### VAT status
 
-| Line | Meaning |
+- The small-scale standard is annual taxable sales of up to CNY 5 million. Test cumulative taxable sales over a continuous operating period of up to 12 months or 4 quarters, including periods with zero sales. The registration announcement excludes occasional sales of intangibles and transfers of immovable property from this test. [VAT Law, art 9](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [STA Announcement 2 of 2026, para 3](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246538/content.html)
+- An ordinary entity or individual business must register for general-taxpayer status if it exceeds the standard. Natural persons are small-scale. A non-enterprise unit can elect small-scale treatment if it makes taxable transactions infrequently and its main activity falls outside VAT. A taxpayer within the standard can register for the general method if it keeps sound accounts and can provide accurate tax information. Decree 826 bars a return to small-scale status after general-taxpayer registration. [Decree 826, arts 7 and 36](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) · [STA Announcement 2 of 2026, paras 1–2](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246538/content.html)
+- For an ordinary threshold crossing, register within the following month's filing period. General status normally takes effect on day 1 of the period in which the taxpayer exceeded the standard. A crossing caused by a sales adjustment has a separate 10-business-day deadline. Verify the effective date and correct any affected small-scale returns under Announcement 2. [STA Announcement 2 of 2026, paras 5–7 and 11](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246538/content.html)
+
+### Filing deadlines and forms
+
+| Assigned tax period | Ordinary deadline |
 | --- | --- |
-| 1 | Taxable sales at 13% (应税货物及劳务) |
-| 2 | Taxable sales at 9% |
-| 3 | Taxable sales at 6% |
-| 4 | Zero-rated sales (出口) |
-| 5 | Exempt sales (免税) |
-| 6 | Total output VAT (销项税额合计) |
-| 7 | Total input VAT (进项税额合计) |
-| 8 | Input VAT not deductible (进项税额转出) |
-| 9 | Net input VAT available (7 − 8) |
-| 10 | Net VAT payable (6 − 9) |
-| 11 | VAT reduction/exemption credits |
-| 12 | Excess credit carried forward |
-| 13 | Net VAT payable after credits |
+| Month or quarter | File and pay within 15 days after the period ends. Check the calendar for holiday adjustments and confirm any taxpayer-specific extension. |
+| 10 or 15 days | Prepay within 5 days after the period ends. File and pay within 15 days from the first day of the following month. |
+| Per transaction | Check the applicable transaction and payment route. |
 
-### Conservative defaults
+For filings covered by the 15-day rule and due in December 2026, the STA calendar gives 15 December. Check the assigned period, local notice and portal before using a calendar date. Customs sets separate deadlines for VAT on imported goods. [VAT Law, arts 30–32](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [STA 2026 filing calendar](https://shanghai.chinatax.gov.cn/tax/zcfw/zcfgk/swzsgl/202512/t478680.html)
 
-**Conservative defaults**
+Article 43 permits quarterly periods for small-scale taxpayers and specified categories of general taxpayers. Use the period confirmed by the competent tax authority. [Decree 826, art 43](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)
 
-| Ambiguity | Default |
+For ordinary non-pilot returns, STA Announcement 6 of 2026 retains the existing general-taxpayer, small-scale and prepayment forms and adjusts specified fields from 1 February 2026, subject to its exceptions. Use the applicable schedules to reconcile the main form. Confirm whether the tax authority has assigned a pilot form before using these line numbers. [STA Announcement 6 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247507/content.html) · [Small-scale form](https://12366.chinatax.gov.cn/bzds/003/003.html)
+
+| General-taxpayer main form line | Meaning |
 | --- | --- |
-| Unknown rate on a sale | 13% |
-| Unknown whether general or small taxpayer | General taxpayer (一般纳税人) — more conservative |
-| Unknown counterparty country | Domestic China |
-| Unknown whether special or ordinary invoice | Ordinary invoice — no input credit |
-| Unknown business-use % | 0% credit |
-| Unknown whether digital service is B2B or B2C | B2C — no reverse charge |
-| Unknown export documentation status | Not zero-rated — treat as domestic 13% |
+| 1 | Sales taxed at applicable general-method rates |
+| 11 | Output VAT |
+| 12 | Input VAT |
+| 13 | Prior-period retained credit |
+| 14 | Input VAT transferred out |
+| 19 | VAT due under the general method |
+| 20 | Period-end retained input credit |
 
-### Red flag thresholds
+Use the general-taxpayer schedules and instructions for the actual return, including periods without sales. Designated taxpayers in local pilots use the version assigned by their authority. Shanghai introduced its pilot on 5 June 2026 and Guangdong outside Shenzhen introduced its pilot on 1 October 2026. [General-taxpayer form](https://12366.chinatax.gov.cn/bzds/009/009.html) · [Shanghai pilot](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/zzs/202606/t480523.html) · [Guangdong pilot](https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-09/30/content_186f16bd364742a7a220b234c45ffedc.shtml)
 
-**Red flag thresholds**
+For an ordinary non-pilot small-scale return above the threshold, enter eligible 1% sales in the main form's 3% taxable-sales line 1 at their tax-exclusive value. Divide a VAT-inclusive amount by 1.01. Report the 2% reduction on those net sales in line 16 and the relief schedule. Confirm the form and relief code in the actual portal. [STA small-scale form](https://12366.chinatax.gov.cn/bzds/003/003.html) · [Guangxi tax authority filing instructions, 19 October 2026](https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202610/t20261019_441386.html)
 
-| Threshold | Value |
+## Section 2 — Required inputs
+
+Obtain the taxpayer category and assigned period, prior return, sales and purchase records, fapiao (发票) and other deduction documents. For cross-border items, obtain the contract, actual supplier and purchaser, delivery or consumption facts and any customs or withholding records relevant to the treatment.
+
+Reconcile transactions to the ledger and underlying records. A bank statement can help find unmatched receipts and payments. Record missing evidence and leave the classification open until the facts and treatment are supported. Keep ordinary taxable, simplified, exempt, zero-rated and out-of-scope items distinct in the working paper.
+
+For ordinary taxable sales the tax point is generally when the supplier receives the consideration or obtains evidence of the entitlement to collect it. An earlier invoice sets the tax point on its issue date. Verify advance payments, deemed transactions, prepayments and corrections separately. [VAT Law, art 28](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Decree 826](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)
+
+## Section 3 — Transaction checks
+
+| Bank or ledger clue | Evidence to obtain |
 | --- | --- |
-| HIGH single transaction | CNY 200,000 |
-| HIGH tax delta on single default | CNY 20,000 |
-| MEDIUM counterparty concentration | >40% of output or input |
-| MEDIUM conservative default count | >4 per period |
-| LOW absolute net VAT position | CNY 100,000 |
+| Bank charges or deposit interest (手续费 / 存款利息) | Identify each service and distinguish charges from deposit interest. Check the actual invoice for any credit claim. |
+| Card or payment-platform settlement | Match orders, returns, rebates, withheld fees and the amounts reported at settlement. Use the sales records to establish the taxable consideration. |
+| Electricity, water, gas or telecom | Match the service, itemised charges and invoice. Check the prescribed rate for each supply and any rule for a combined transaction. |
+| Freight, courier or travel | Establish whether the charge is transport, an ancillary service, or a trip used for private consumption. Check qualifying passenger documents where relevant. |
+| Retail or catering | Check the invoice lines and what the business bought. Hold directly consumed catering from the input claim. |
+| Software and other services | Confirm the invoicing entity, the service and the place of consumption. Review withholding if the supplier is outside mainland China. |
+| Payroll, inter-account transfers, deposits and loan payments | Match payroll or transfers to the underlying records. For deposits and loan payments, separate any consideration or fees from amounts held or repaid. |
 
-## Section 2 — Required inputs and refusal catalogue
+Employee services to an employer for wages or salary and receipt of deposit interest are outside VAT under article 6 from 1 January 2026. Confirm the relationship or the type of interest before using that rule. [VAT Law, art 6](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)
 
-### Required inputs
-
-- **Minimum viable** — bank statement for the period in CSV, PDF, or pasted text. Confirmation of taxpayer category (一般纳税人 general or 小规模纳税人 small).
-- **Recommended** — 增值税专用发票 (special VAT invoices) for all input credits, 税号 (TIN — 纳税人识别号 18-digit), prior period return.
-- **Ideal** — complete invoice register from Golden Tax System (金税系统), asset register, full general ledger.
-- **Refusal if minimum is missing** — SOFT WARN. No bank statement = hard stop. Without special invoices: "Input VAT credits in China require 增值税专用发票 (special VAT invoices) verified through the Golden Tax System. All input credits are provisional pending invoice verification."
-
-### Refusal catalogue
-
-- **R-CN-1** — Small taxpayer (小规模纳税人) claiming input credits. "Small taxpayers cannot recover input VAT. They apply a simplified 3% rate on sales excluding VAT (1% from 1 January 2026 to 31 December 2027, apart from immovable property, land use rights and the special cases in section 5.7). No input credit mechanism applies. This skill can calculate the simplified rate return but cannot process input credits."  _(R-CN-1)_
-- **R-CN-2** — VAT exemption schemes. "Certain industries have specific VAT exemption or reduction schemes (e.g., software enterprises, agriculture). These require specialist confirmation. Flag for review."  _(R-CN-2)_
-- **R-CN-3** — Real estate and construction (cross-period projects). "Long-term construction and real estate development projects have complex cross-period VAT rules. Out of scope — escalate to 注册税务师."  _(R-CN-3)_
-- **R-CN-4** — Cross-border services without clear PE analysis. "Services provided across the China border involving permanent establishment (PE) questions require specialist analysis. Out of scope."  _(R-CN-4)_
-- **R-CN-5** — Export refund (出口退税). "Export VAT refund claims require separate 出口退税申报 filings and customs documentation. Out of scope for this skill — escalate."  _(R-CN-5)_
-- **R-CN-6** — Financial institutions. "Banks and insurance companies have separate VAT calculation methods. Out of scope."  _(R-CN-6)_
-
-## Section 3 — Supplier pattern library
-
-Match by case-insensitive substring on counterparty name or transaction reference. Most specific match wins. Fall through to Section 5 if no match.
-
-### 3.1 Chinese banks — fees and charges (exempt / exclude)
-
-**Chinese banks fees and charges table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| 工商银行, ICBC, 中国工商银行 | EXCLUDE (fee lines) | Bank charges — exempt financial service |
-| 建设银行, CCB, 中国建设银行 | EXCLUDE (fee lines) | Same |
-| 农业银行, ABC, 中国农业银行 | EXCLUDE (fee lines) | Same |
-| 中国银行, BOC, BANK OF CHINA | EXCLUDE (fee lines) | Same |
-| 交通银行, BOCOM, 交通银行股份 | EXCLUDE (fee lines) | Same |
-| 招商银行, CMB, CHINA MERCHANTS | EXCLUDE (fee lines) | Same |
-| 浦发银行, SPDB | EXCLUDE (fee lines) | Same |
-| 中信银行, CITIC BANK | EXCLUDE (fee lines) | Same |
-| 手续费, 银行手续费 | EXCLUDE | Bank transaction fee — exempt |
-| 利息, 利息收入, INTEREST | EXCLUDE | Interest — exempt from VAT |
-
-### 3.2 Digital payment platforms (exclude platform fees)
-
-**Digital payment platforms table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| 支付宝, ALIPAY | EXCLUDE (fee lines) | Payment processing — exempt |
-| 微信支付, WECHAT PAY, 财付通 | EXCLUDE (fee lines) | Same |
-| 云闪付, UNIONPAY | EXCLUDE (fee lines) | Same |
-| 京东支付, JD PAY | EXCLUDE (fee lines) | Same |
-
-### 3.3 Chinese government and statutory (exclude)
-
-**Chinese government and statutory table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| 国家税务总局, 税务局, STA | EXCLUDE | Tax payment — not a supply |
-| 增值税, 企业所得税, 个人所得税 | EXCLUDE | Tax remittance |
-| 社会保险, 社保, SOCIAL INSURANCE | EXCLUDE | Statutory contribution |
-| 公积金, 住房公积金 | EXCLUDE | Housing provident fund |
-| 海关, 关税, CUSTOMS | EXCLUDE | Customs duty (but import VAT handled separately) |
-| 工商局, 市场监管 | EXCLUDE | Registration fees — government sovereign acts |
-
-### 3.4 Chinese utilities (taxable)
-
-**Chinese utilities table**
-
-| Pattern | Treatment | Rate | Notes |
-| --- | --- | --- | --- |
-| 国家电网, STATE GRID, 国网 | Input 13% | 13% | Electricity: standard rate; electricity is not in the 9% list (VAT Law Art. 10(1), (2)) |
-| 南方电网, CSG, 南网 | Input 13% | 13% | Electricity: standard rate; electricity is not in the 9% list (VAT Law Art. 10(1), (2)) |
-| 中国石油, CNPC, 中石油, PETROCHINA | Input 9%/13% | 9%/13% | Gas distribution 9%; crude/refined 13% |
-| 中国石化, SINOPEC, 中石化 | Input 13% | 13% | Fuel — standard rate |
-| 城市燃气, 天然气公司 | Input 9% | 9% | Gas — reduced rate |
-| 自来水, 供水公司 | Input 9% | 9% | Water — reduced rate |
-| 中国移动, CHINA MOBILE, 移动通信 | Input 9%/6% | 9%/6% | Basic telecom (基础电信: voice calls, bandwidth leasing) 9%; value-added telecom (增值电信: SMS/MMS, internet access, data services) 6% (VAT Law Art. 10(2), (3)). Use the rate on each invoice line |
-| 中国联通, CHINA UNICOM | Input 9%/6% | 9%/6% | Basic telecom (基础电信: voice calls, bandwidth leasing) 9%; value-added telecom (增值电信: SMS/MMS, internet access, data services) 6% (VAT Law Art. 10(2), (3)). Use the rate on each invoice line |
-| 中国电信, CHINA TELECOM | Input 9%/6% | 9%/6% | Basic telecom (基础电信: voice calls, bandwidth leasing) 9%; value-added telecom (增值电信: SMS/MMS, internet access, data services) 6% (VAT Law Art. 10(2), (3)). Use the rate on each invoice line |
-
-### 3.5 Transport and logistics (taxable)
-
-**Transport and logistics table**
-
-| Pattern | Treatment | Rate | Notes |
-| --- | --- | --- | --- |
-| 顺丰速运, SF EXPRESS, 顺丰控股 | Input 9% | 9% | Domestic transport — reduced rate |
-| 京东物流, JD LOGISTICS | Input 9% | 9% | Transport — reduced rate |
-| 中通快递, ZTO EXPRESS | Input 9% | 9% | Transport — reduced rate |
-| 圆通快递, YTO EXPRESS | Input 9% | 9% | Transport — reduced rate |
-| 申通快递, STO EXPRESS | Input 9% | 9% | Transport — reduced rate |
-| 韵达快递, YUNDA EXPRESS | Input 9% | 9% | Transport — reduced rate |
-| 邮政EMS, CHINA POST EMS | Input 9% | 9% | Postal transport — reduced rate |
-| 滴滴出行, DIDI | Input 6% | 6% | Ride-hailing — modern service rate |
-| 中国国航, AIR CHINA, 国航 | Input 9%/0% | 9%/0% | Domestic 9%; international 0% |
-| 中国东航, CHINA EASTERN | Input 9%/0% | 9%/0% | Same |
-| 南方航空, CHINA SOUTHERN | Input 9%/0% | 9%/0% | Same |
-| 高铁, 铁路, CHINA RAILWAY, 中国铁路 | Input 9% | 9% | Rail transport — reduced rate |
-
-### 3.6 Food and retail (taxable)
-
-**Food and retail table**
-
-| Pattern | Treatment | Rate | Notes |
-| --- | --- | --- | --- |
-| 盒马, HEMA FRESH, 盒马鲜生 | Input 9% (food) | 9% | Fresh food retail — agricultural reduced rate |
-| 美团, MEITUAN (food delivery) | Input 9% | 9% | Food delivery — reduced rate for food items |
-| 饿了么, ELEME | Input 9% | 9% | Food delivery — reduced rate |
-| 大润发, RT-MART | Input 13%/9% | Mixed | Non-food 13%; food 9% |
-| 沃尔玛, WALMART CHINA | Input 13%/9% | Mixed | Same |
-| 家乐福, CARREFOUR CHINA | Input 13%/9% | Mixed | Same |
-| 永辉超市, YONGHUI | Input 9% (grocery) | 9% | Food supermarket |
-
-### 3.7 SaaS — Chinese suppliers (modern services 6%)
-
-**SaaS Chinese suppliers table**
-
-| Pattern | Treatment | Rate | Notes |
-| --- | --- | --- | --- |
-| 用友网络, YONYOU | Input 6% | 6% | Chinese ERP — modern services |
-| 金蝶软件, KINGDEE | Input 6% | 6% | Chinese accounting software |
-| 钉钉, DINGTALK | Input 6% | 6% | Alibaba groupware |
-| 企业微信, WECHAT WORK | Input 6% | 6% | Tencent enterprise tool |
-| 阿里云, ALIBABA CLOUD | Input 6% | 6% | Cloud services — modern services |
-| 腾讯云, TENCENT CLOUD | Input 6% | 6% | Cloud services |
-| 华为云, HUAWEI CLOUD | Input 6% | 6% | Cloud services |
-| 百度智能云, BAIDU CLOUD | Input 6% | 6% | Cloud services |
-
-### 3.8 SaaS — international suppliers (note: many blocked in China)
-
-**SaaS international suppliers table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| GOOGLE (Search, Workspace, Ads) | BLOCKED in China | Google services not available without VPN — flag if appearing |
-| FACEBOOK, META ADS | BLOCKED in China | Not available — flag if appearing |
-| TWITTER, X | BLOCKED in China | Not available — flag if appearing |
-| MICROSOFT (365, Azure) | Input 6% via China entity | Microsoft operates via local China entity — standard 6% VAT invoiced |
-| MICROSOFT 中国 | Input 6% | Microsoft (China) Co. Ltd. — modern services |
-| SAP CHINA | Input 6% | SAP licensed via China entity |
-| ORACLE CHINA | Input 6% | Same |
-| ADOBE (China entity) | Input 6% | If via China entity — check invoice |
-
-### 3.9 Internal transfers and exclusions
-
-**Internal transfers and exclusions table**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| 内部转账, 账户间转账 | EXCLUDE | Internal transfer |
-| 借款, 贷款, 还款 | EXCLUDE | Loan principal |
-| 工资, 薪资, 薪酬 | EXCLUDE | Payroll — out of VAT scope |
-| 股利, 分红, DIVIDEND | EXCLUDE | Dividend — out of VAT scope |
-| 押金, 保证金 | EXCLUDE | Deposit — out of VAT scope until applied |
+For separate taxable transactions subject to different rates or levies, account for the sales separately. If the taxpayer fails to do so, apply the statutory higher-rate rule. For a single transaction with an identifiable principal and ancillary supplies, check the main-business rule and any specific exception before selecting a rate. [VAT Law, arts 12–13](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Decree 826, art 10](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)
 
 ## Section 4 — Worked examples
 
-Six classifications from a hypothetical bank statement of a Shanghai-based IT consulting firm. Format: 招商银行 (CMB) CSV export.
+These examples use fictional 2026 figures. The domestic general-method examples assume the stated classification and valid supporting records. Reconcile each figure to its supporting schedule before transferring it to the main form.
 
-### Example 1 — Domestic B2B service revenue (6%)
-
-**Input line:**
-`2025-04-15  转账收入  北京科技有限公司  发票号: INV-2025-041  +530,000.00  CNY`
-
-**Reasoning:**
-Incoming CNY 530,000 from a Beijing company for IT consulting. IT consulting is a "modern service" (现代服务) taxed at 6%. If the invoice is CNY 530,000 gross: net = CNY 500,000 (销项税基) + CNY 30,000 output VAT (6%). The 增值税专用发票 must be issued through the Golden Tax System showing the 6% rate. Report on line 3 (6% sales).
-
-**Classification:** Output VAT at 6% — CNY 30,000. Net sales: CNY 500,000.
-
-### Example 2 — Goods purchase (13%, input credit requires special invoice)
-
-**Input line:**
-`2025-04-10  转账支出  联想集团有限公司  采购笔记本电脑10台  -113,000.00  CNY`
-
-**Reasoning:**
-Purchase of 10 laptops from Lenovo. Goods at standard rate 13%. Gross CNY 113,000. Net = CNY 100,000 + CNY 13,000 input VAT. Input credit of CNY 13,000 available ONLY if a valid 增值税专用发票 (special VAT invoice) is obtained from Lenovo and verified in the Golden Tax System. If only an ordinary invoice (普通发票) is held, no input credit.
-
-**Classification:** Input VAT 13% — CNY 13,000 (provisional, pending special invoice verification).
-
-### Example 3 — Export services (zero-rated)
-
-**Input line:**
-`2025-04-22  外汇收入  ACME CORPORATION USA  技术服务费 Q1 2025  +700,000.00  CNY`
-
-**Reasoning:**
-Incoming CNY 700,000 (USD equivalent) from a US company for technical services. If the service qualifies as "exported services" (completely consumed outside China, provided to a foreign entity), it is zero-rated. Evidence required: signed contract, foreign payment records, proof service was consumed abroad. Report on line 4 (zero-rated). If export qualification uncertain — apply 6% default until confirmed.
-
-**Classification:** Zero-rated export sales — CNY 700,000. Output VAT: CNY 0 (if confirmed). Conservative default: 6% (CNY 42,000) pending confirmation.
-
-### Example 4 — Freight/logistics (9% reduced rate)
-
-**Input line:**
-`2025-04-08  转账支出  顺丰速运股份有限公司  快递费 2025年3月  -9,540.00  CNY`
-
-**Reasoning:**
-Payment to SF Express for domestic courier services. Transport is taxed at 9% reduced rate. Gross CNY 9,540. Net = CNY 8,752 + CNY 788 input VAT at 9%. Input credit requires a special invoice (增值税专用发票) from SF Express — they are a QIS equivalent registered supplier.
-
-**Classification:** Input VAT 9% — CNY 788. Net expense: CNY 8,752.
-
-### Example 5 — Cloud services from Chinese provider (6%)
-
-**Input line:**
-`2025-04-01  代扣  阿里云计算有限公司  云服务器费用 2025-04  -10,600.00  CNY`
-
-**Reasoning:**
-Monthly cloud hosting from Alibaba Cloud (阿里云). Cloud/IT services = modern services at 6%. CNY 10,600 gross. Net = CNY 10,000 + CNY 600 input VAT. Alibaba Cloud issues 增值税专用发票 — input credit available. Fully deductible for income tax purposes as well.
-
-**Classification:** Input VAT 6% — CNY 600. Net expense: CNY 10,000.
-
-### Example 6 — Payroll (outside VAT scope)
-
-**Input line:**
-`2025-04-25  工资发放  员工薪酬  2025年4月工资  -850,000.00  CNY`
-
-**Reasoning:**
-Payroll payment. Wages and salaries are outside VAT scope entirely — not a supply of goods or services. No VAT input or output. EXCLUDE from the VAT return. This will appear in income tax calculations but not VAT.
-
-**Classification:** EXCLUDE from VAT return entirely. Out of scope (不征税).
-
-## Section 5 — Tier 1 rules (compressed)
-
-### 5.1 Standard rate 13%
-
-- **Standard rate** — 13% (Default rate for taxable supply of goods, processing, repair and replacement services, and leasing of tangible movable property.)  _(VAT Law (增值税法) Article 2; 财税[2016]36号)_
-
-### 5.2 Reduced rate 9%
-
-- **Reduced rate 9%** — 9% (Agricultural products (农产品), tap water, heating, cooling, gas, coal (household), books/newspapers, animal feed, agricultural machinery, fertilizer; transport services; postal services; basic telecom services (基础电信); construction and real estate. Electricity is not on this list and is taxed at 13%.)  _(VAT Law (增值税法) Article 10(2); 财税[2016]36号 附件1)_
-
-### 5.3 Reduced rate 6%
-
-- **Reduced rate 6%** — 6% (Financial services (金融服务), modern services (现代服务: IT, consulting, R&D, advertising, design, logistics support), value-added telecom services (增值电信), life services (生活服务: catering, accommodation, tourism, entertainment, consumer services).)  _(VAT Law (增值税法) Article 10(3); 财税[2016]36号)_
-
-### 5.4 Zero rate — exports
-
-- **Zero rate — exports** — 0% (Exports of goods and eligible exported services (完全在境外消费 — consumed entirely outside China). Evidence: customs export declaration for goods; contracts and payment proof for services.)  _(增值税法 Article 2(3))_
-
-### 5.5 Exempt supplies
-
-- **Exempt supplies** — Medical and healthcare, education, childcare, elderly care, financial services (some), cultural services, residential rent, certain agricultural self-produced goods. No output VAT; no input credit on exempt revenues.  _(增值税法 Article 13; 营改增 exemption list)_
-
-### 5.6 Input VAT credit rules
-
-- **Input VAT credit conditions** — Input VAT is deductible only when: A valid 增值税专用发票 (or customs import VAT certificate) is held; The invoice is verified in the Golden Tax System (金税系统); The purchase relates to taxable (not exempt) business activities; Invoice is within the 360-day certification window. Ordinary invoices (普通发票) do NOT generate input credits.
-
-### 5.7 Small taxpayer (小规模纳税人) simplified calculation
-
-- **Small taxpayer simplified calculation** — Rate: 3% on sales excluding VAT (VAT Law Art. 17), reduced to 1% from 1 January 2026 to 31 December 2027 except on selling or leasing immovable property and transferring land use rights (MOF and STA Announcement 2026 No. 10, Part 3(3) item 6). Special cases in the same Part, from 1 January 2026: a small-scale taxpayer other than a natural person selling its own used fixed assets (item 2) and any seller of second-hand goods (item 3), 3% reduced to 2%; individuals, other than individual businesses that are general taxpayers, leasing housing (item 4), 3% reduced to 1.5%; housing rental under Announcement 2021 No. 24 (item 5) and used-car dealing under Announcement 2023 No. 63 (item 7) follow those instruments, which were not read. The announcement does not say which applies when item 2 or 3 and item 6 both fit a sale, so flag those sales for review. Exempt if sales for the period are below the threshold: CNY 100,000 monthly, CNY 300,000 quarterly, or CNY 1,000 per transaction or day for those taxed per transaction; at or above it, VAT is due on all sales for the period (VAT Law Art. 23; Announcement 2026 No. 10, Part 1). Natural persons in the listed cases use the monthly threshold on all their sales that month and cannot use the quarterly one (STA Announcement 2026 No. 4, item 2, and its official interpretation). No input credit. Invoice at 1% when the 1% rate applies; a small-scale taxpayer may give up the exemption or the 1% rate on some or all transactions to issue special VAT invoices (STA Announcement 2026 No. 4, items 1 and 4). Filing: quarterly. Sales excluding VAT × the applicable rate above = VAT payable. For periods to 31 December 2025, MOF and STA Announcement 2023 No. 19 applied: exempt at monthly sales up to and including CNY 100,000, and 3% reduced to 1%.
-
-### 5.8 Filing deadlines
-
-**Filing deadlines table**
-
-| Filer type | Period | Due date |
-| --- | --- | --- |
-| General taxpayer (monthly) | Monthly | 15th of following month |
-| General taxpayer (quarterly) | Quarterly | 15th of month following quarter |
-| Small taxpayer | Quarterly | 15th of month following quarter |
-| Annual reconciliation | Calendar year | 31 March following year |
-
-### 5.9 Penalties
-
-**Penalties table**
-
-| Offence | Penalty |
+| Transaction | Result |
 | --- | --- |
-| Late filing | CNY 2,000–10,000 fine |
-| Late payment (滞纳金) | 0.05% per day of unpaid tax |
-| Understatement | 50%–500% of tax evaded |
-| False invoicing (虚开发票) | Criminal liability possible |
+| Domestic taxable IT consulting, CNY 530,000 including VAT at 6% | Net sales CNY 500,000 and output VAT CNY 30,000. |
+| Business computers, CNY 113,000 including VAT at 13%, eligible taxable use and a verified special VAT invoice | Net purchase CNY 100,000 and deductible input VAT CNY 13,000. |
+| Domestic freight, CNY 10,900 including VAT at 9%, eligible taxable use and a verified special VAT invoice | Net expense CNY 10,000 and deductible input VAT CNY 900. |
+| Ordinary domestic cloud service, CNY 10,600 including VAT at 6%, eligible taxable use and a verified special VAT invoice | Net expense CNY 10,000 and deductible input VAT CNY 600. |
+| Wages paid to employees for services to their employer | Classify outside VAT and reconcile to payroll. |
+| Ordinary small-scale business, CNY 120,000 in tax-exclusive monthly taxable sales fully eligible for 1% with no other relief | CNY 1,200 VAT on the whole amount. |
 
-## Section 6 — Tier 2 catalogue
+The calculations apply the rates, tax-exclusive sales and deduction rules in VAT Law arts 6, 10, 14, 16, 17 and 23 and the temporary levy in Announcement 10. [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [MOF and STA Announcement 10 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)
 
-### 6.1 Export service qualification (境外消费确认)
+In the small-scale example, line 1 shows CNY 120,000, the VAT before the rate reduction is CNY 3,600 and the reduction is CNY 2,400 in line 16 and the relief schedule. The remaining VAT is CNY 1,200 before prepayments or other adjustments. [STA small-scale form](https://12366.chinatax.gov.cn/bzds/003/003.html) · [Guangxi tax authority filing instructions](https://guangxi.chinatax.gov.cn/nsfw/nszx/rdwd/202610/t20261019_441386.html)
 
-- **Export service qualification** — What it shows: Revenue from a foreign client. What's missing: Whether the service was consumed entirely outside China (required for zero-rating). Conservative default: 6% domestic rate. Question to ask: "Was this service fully consumed outside China? Can you provide the contract and evidence that the service output was used abroad?"
+## Section 5 — Input VAT and small-scale rules
 
-### 6.2 Mixed-rate retail purchases (supermarket)
+### 5.1 General-method deductions
 
-- **Mixed-rate retail purchases** — What it shows: Supermarket debit (Walmart, Carrefour, RT-Mart China). What's missing: Split between food items (9%) and non-food (13%). Conservative default: 13% (standard rate). Question to ask: "Do you have the itemised receipt showing food vs. non-food items?"
+Use eligible input VAT from the prescribed deduction document. Depending on the transaction, this can be a special VAT invoice, a customs import VAT payment certificate, a tax payment certificate or a qualifying agricultural or other prescribed deduction document. Match the taxpayer and invoice, verify its status, confirm the prescribed use in the applicable service platform and trace the amount to the return. [VAT Law, art 16](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Decree 826, arts 11–12](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)
 
-### 6.3 Invoice type — special vs. ordinary
+Hold an ordinary invoice unless it qualifies as a prescribed deduction document. For example, a qualifying domestic rail electronic ticket can support an input claim under the rules effective 1 January 2026. Check the purchaser and passenger conditions and the allowed amount. [MOF and STA Announcement 13 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247494/content.html)
 
-- **Invoice type special vs ordinary** — What it shows: Payment to a supplier. What's missing: Whether a 增值税专用发票 (special) or 普通发票 (ordinary) was received. Conservative default: No input credit (assume ordinary invoice). Question to ask: "Did you receive a 增值税专用发票 from this supplier, verified in the Golden Tax System?"
+STA Announcement 45 of 2019 removed the former certification, comparison and deduction deadlines from 1 March 2020 for its listed documents issued from 1 January 2017. Continue to confirm their use when filing. Paper and electronic VAT invoices have equal legal effect under article 34 from 1 January 2026. [STA Announcement 45 of 2019, para 1](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194904/content.html) · [VAT Law, art 34](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)
 
-### 6.4 Foreign SaaS / tech services (non-blocked)
+The national fully digital invoice programme applies from 1 December 2024. For eligible fully digital invoices, use the tax platform to verify the invoice, confirm its deduction purpose and check any red-letter correction before retaining the file. [STA Announcement 11 of 2024](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5236067/content.html)
 
-- **Foreign SaaS tech services non-blocked** — What it shows: Payment to an international software company accessible in China (Microsoft, Oracle, SAP via China entity). What's missing: Whether invoice is from China local entity (6% VAT invoiced) or foreign entity (withholding tax / no VAT credit). Conservative default: No input credit until invoice confirmed. Question to ask: "Is the invoice from a Chinese registered entity? Does it show a Chinese 税号 (TIN)?"
+Exclude input VAT attributable to simplified or exempt items and input VAT on purchases used for collective welfare or personal consumption. Article 22 also excludes specified abnormal losses and directly consumed catering, residents' daily services and entertainment. Confirm the allocation and adjustment rules before claiming shared-cost VAT. [VAT Law, art 22](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Decree 826](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)
 
-### 6.5 Partial exempt proration
+### 5.2 Small-scale VAT
 
-- **Partial exempt proration** — What it shows: Business makes both taxable and exempt sales. What's missing: The proration ratio for input VAT allocation. Conservative default: 0% credit on shared costs. Question to ask: "What proportion of your sales are taxable vs. exempt? Provide monthly breakdown."
+- Under the simplified method, multiply tax-exclusive sales by the applicable levy rate. The statutory rate is 3%. There is no input deduction in the simplified-method calculation. [VAT Law, arts 11, 14, 17 and 22](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)
+- From 1 January 2026 to 31 December 2027 the thresholds are CNY 100,000 per month, CNY 300,000 per quarter or CNY 1,000 per transaction or day for taxpayers taxed per transaction. Combine multiple transactions on the same day for the daily test. The threshold exemption requires sales below the relevant amount. At the threshold, calculate VAT on the full taxable amount subject to any other relief. [VAT Law, art 23](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [MOF and STA Announcement 10 of 2026, part 1](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)
+- For that same period, the ordinary 3% levy is reduced to 1% for eligible small-scale transactions. The temporary rule excludes sales and leases of immovable property and transfers of land-use rights. Confirm applicable special rates separately for used assets and goods, vehicles and housing. [MOF and STA Announcement 10 of 2026, part 3(3)](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html)
+- Issue a 1% VAT invoice when applying the 1% levy. An eligible small-scale taxpayer can give up the threshold exemption or the levy reduction for some or all transactions and issue a special VAT invoice, subject to the applicable conditions. Confirm any election and the correct sales and relief fields before filing. [STA Announcement 4 of 2026, paras 1 and 4](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html)
+- Natural persons generally apply the per-transaction test, with specific cases using total taxable sales for the month. Check which route applies and whether a domestic payer must withhold. [STA Announcement 4 of 2026, paras 2–3](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247426/content.html)
 
-## Section 7 — Excel working paper template
+## Section 6 — Cross-border and specialist cases
 
-```
-CHINA VAT WORKING PAPER — 增值税计算表
-Period: ____________  Entity: ____________  TIN: ____________
+- Verify that an exported service is in a prescribed zero-rated category and satisfies the conditions for that category. For example, qualifying software services supplied to an overseas entity must be consumed entirely abroad. Review the service, customer, consumption evidence and filing route before using zero rating. [VAT Law, arts 10 and 33](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Decree 826, art 9](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)
+- For an overseas supplier's taxable transaction in mainland China, the purchaser generally withholds VAT. The law provides an exception when an authorised domestic agent files and pays under the applicable rules. Check the domestic-consumption test and any exception. For a deduction based on a tax payment certificate, obtain the certificate, written contract, proof of payment and the overseas supplier's statement or invoice. [VAT Law, arts 4, 15–16](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Decree 826, arts 4 and 12](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) · [MOF and STA Announcement 13 of 2026, part 1(5)](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247494/content.html)
+- Refer exporter refunds, complex exemptions and input allocation, property, construction, retroactive adjustments, special small-scale treatments and domestic-payer withholding for natural persons to a practitioner. Record which fact, instrument or actual portal instruction must be confirmed.
 
-A. OUTPUT VAT (销项税额)
-  A1. Sales at 13% (net)                      ___________
-  A2. Sales at 9% (net)                       ___________
-  A3. Sales at 6% (net)                       ___________
-  A4. Zero-rated exports (net)                ___________
-  A5. Exempt sales (net)                      ___________
-  A6. Total output VAT (A1×13% + A2×9% + A3×6%)  _______
+## Section 7 — Working paper and filing
 
-B. INPUT VAT (进项税额)
-  B1. Purchases — special invoices 13% (net)  ___________
-  B2. Purchases — special invoices 9% (net)   ___________
-  B3. Purchases — special invoices 6% (net)   ___________
-  B4. Import VAT certificates (net)           ___________
-  B5. Total input VAT (B1×13% + B2×9% + B3×6% + B4)  ____
-  B6. Input VAT not deductible (转出)         ___________
-  B7. Net input VAT (B5 − B6)                 ___________
+1. Record the period, status, assigned form and filing deadline. Check whether the taxpayer has an official pilot assignment or specific notice.
+2. Total net sales and VAT by actual rate, levy and treatment. Reconcile the output schedules to the ledger.
+3. For the general method, total eligible input VAT from the documents, reconcile transfers out and validate any prior-period credit against the previous return. An excess of eligible input over output is subject to the carry-forward or refund rules. [VAT Law, arts 14 and 21](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [General-taxpayer form](https://12366.chinatax.gov.cn/bzds/009/009.html)
+4. For an ordinary non-pilot small-scale taxpayer, reconcile taxable, exempt and reduced-levy sales in the assigned small-scale return. Check the thresholds and elections. A general taxpayer reports eligible simplified-method transactions on the assigned general-taxpayer return and schedules. The ordinary non-pilot general return uses line 5 for simplified-method sales and line 21 for the VAT calculated by that method. Confirm eligibility, any election and actual pilot form assignment. [MOF and STA Announcement 10 of 2026, Part III](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html) · [STA Announcement 6 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5247507/content.html) · [STA general-taxpayer return](https://12366.chinatax.gov.cn/bzds/009/009.html)
+5. Check the schedules against the form, confirm filing and payment dates in the portal and retain the working papers and receipts.
 
-C. NET VAT PAYABLE
-  C1. Net VAT (A6 − B7)                       ___________
-  C2. VAT reduction credits                   ___________
-  C3. Prior period excess credit              ___________
-  C4. Net payable / (refund) (C1 − C2 − C3)  ___________
-
-REVIEWER FLAGS:
-  [ ] All special invoices verified in Golden Tax System?
-  [ ] Export qualification confirmed for zero-rated sales?
-  [ ] Small taxpayer status check (annual taxable sales over CNY 5,000,000 requires general taxpayer registration)?
-  [ ] Small taxpayer exemption check (sales below CNY 100,000 monthly or CNY 300,000 quarterly, 2026 to 2027)?
-  [ ] Any blocked/international SaaS invoice type confirmed?
-  [ ] Proration calculated for any exempt sales?
-```
-
-## Section 8 — Bank statement reading guide
-
-### Common Chinese bank CSV formats
-
-**Common Chinese bank CSV formats table**
-
-| Bank | Key columns | Date format | Amount format |
-| --- | --- | --- | --- |
-| 招商银行 CMB | 交易日期, 摘要, 交易金额, 账户余额 | YYYY-MM-DD | CNY with 2 decimals |
-| 工商银行 ICBC | 记账日期, 交易摘要, 收入金额, 支出金额, 账户余额 | YYYYMMDD | CNY |
-| 建设银行 CCB | 记账日期, 对方户名, 交易金额, 余额 | YYYY-MM-DD | CNY |
-| 中国银行 BOC | 交易日期, 摘要, 贷方金额, 借方金额, 余额 | YYYY/MM/DD | CNY |
-| 支付宝 Alipay | 交易时间, 交易对方, 商品说明, 收/支, 金额 | YYYY-MM-DD HH:MM | CNY |
-| 微信支付 WeChat | 交易时间, 交易类型, 交易对方, 金额 | YYYY-MM-DD HH:MM:SS | CNY |
-
-### Key Chinese banking terms
-
-**Key Chinese banking terms table**
-
-| Chinese | Meaning | Classification hint |
-| --- | --- | --- |
-| 转账收入 | Incoming transfer | Potential revenue |
-| 转账支出 | Outgoing transfer | Potential expense |
-| 代扣 | Direct debit / auto-deduction | Subscription expense |
-| 手续费 | Handling fee | Bank charge — exempt |
-| 利息 | Interest | Exempt |
-| 余额 | Balance | Running balance — ignore |
-| 摘要 | Description/narrative | Key classification field |
-| 对方户名 | Counterparty name | Key identification field |
-| 外汇收入 | Foreign currency receipt | Potential export |
-| 工资发放 | Payroll disbursement | Out of VAT scope |
-
-## Section 9 — Onboarding fallback
-
-If the client provides a bank statement but cannot immediately answer all questions:
-
-1. Classify using the pattern library (Section 3)
-2. Apply conservative defaults (Section 1)
-3. Mark all Tier 2 items as "PENDING — reviewer must confirm"
-4. Generate working paper with flags
-
-```
-CHINA VAT ONBOARDING — MINIMUM QUESTIONS
-1. Are you a 一般纳税人 (general taxpayer) or 小规模纳税人 (small taxpayer)?
-2. Your 纳税人识别号 (TIN / 18-digit tax registration number)?
-3. Filing frequency: monthly or quarterly?
-4. Do you make any export sales (zero-rated)?
-   If yes: do you have customs declarations or foreign payment evidence?
-5. Do you make any exempt sales (e.g. financial services, residential rent)?
-6. For all large purchases: do you hold 增值税专用发票 verified in 金税系统?
-7. Any international SaaS subscriptions? Which ones and are invoices from China entities?
-```
-
-## Section 10 — Reference material
-
-### Key legislation
-
-**Key legislation table**
-
-| Topic | Reference |
-| --- | --- |
-| VAT Law | 增值税法 (effective 2026) / 增值税暂行条例 (Provisional Regulations) |
-| VAT rates | 增值税法 Article 10 (13%, 9% and 6% lists; text at https://www.gz.gov.cn/zwgk/zdly/jsjf/zzsyhzczt/content/post_10088685.html); 财税[2016]36号; 财税[2018]32号 (rate reductions) |
-| Exemptions | 增值税法 Article 13 |
-| Input credit rules | 增值税法 Article 14; 财税[2016]36号 附件1 |
-| Export zero-rating | 增值税法 Article 2(3); 财税[2012]196号 |
-| e-Invoice | 税总发[2020]124号; 全面推行 nationwide rollout circulars |
-| Small taxpayer | 增值税法 Articles 9 and 23; 增值税法实施条例 (State Council Decree 826) Articles 7 and 36; MOF and STA Announcement 2026 No. 10; STA Announcement 2026 No. 4 |
-| Penalties | 税收征管法 (Tax Collection Administration Law) |
-
-### Known gaps
-
-- VAT refund for exporters (出口退税) — out of scope; requires separate filing
-- Real estate and construction cross-period rules — escalate
-- Financial institution simplified VAT — escalate
-- Transfer pricing adjustments affecting VAT base — escalate
-- Cultural/media VAT exemptions — verify current policy
-
-### Self-check before filing
-
-- [ ] All special invoices (专用发票) verified in Golden Tax System
-- [ ] Export sales supported by customs/payment evidence
-- [ ] Small taxpayer threshold confirmed
-- [ ] Input VAT not deductible (转出) calculated for exempt activities
-- [ ] Prior period excess credit applied correctly
+For late tax payment or late remittance of withheld tax, article 32 applies a daily surcharge of 0.05% to overdue tax. Check the actual statutory due date, payment date and the authority's assessment. [Tax Collection Administration Law, art 32](https://shanxi.chinatax.gov.cn/zcfg/detail/sx-11400-3815-1698071) · [Implementing rules, art 75](https://12366.chinatax.gov.cn/bzds/116/116-5-2.html)
 
 ### Changelog
-
-**Changelog table**
 
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2024 | Initial release |
-| 2.0 | April 2026 | Full v2.0 rewrite: pattern library, worked examples, no inline tier tags |
-| 2.0 | 31 October 2026 | Small-scale threshold, exemption and 1% rate corrected against the 2026 VAT instruments |
-| 2.1 | 1 November 2026 | Electricity moved to 13% and telecom split into basic 9% and value-added 6% (VAT Law Art. 10) |
-
-## Prohibitions
-
-- NEVER claim input credit from an ordinary invoice (普通发票) — special invoice required
-- NEVER apply 13% to transport or agricultural services — these are 9%
-- NEVER apply 6% to goods sales — goods are 13% (or 9% for agricultural)
-- NEVER allow small taxpayer (小规模) to claim input credits
-- NEVER zero-rate a service without confirming it was consumed entirely outside China
-- NEVER present calculations as definitive — direct to a 注册税务师 (CTA) for confirmation
+| 2.0 | April 2026 | Pattern library and worked examples |
+| 2.0 | 31 October 2026 | Small-scale threshold, exemption and temporary levy updated |
+| 2.1 | 1 November 2026 | Electricity and telecom rates updated |
+| 2.2 | 1 December 2026 | Corrected return lines and deadlines, credit evidence and bank reconciliation for the 2026 law |
 
 ## Disclaimer
 
 This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes. All outputs must be reviewed by a qualified professional (注册税务师 or 注册会计师) before filing.
 
-The most up-to-date version is maintained at openaccountants.com.
-
 <!-- openaccountants-cta-block -->
-
 ---
 
 ## Talk to a verified accountant
