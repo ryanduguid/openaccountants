@@ -1,10 +1,10 @@
 ---
 name: philippines-vat
 description: Use this skill whenever asked to prepare, review, or classify transactions for a Philippines VAT return (BIR Form 2550M/2550Q), classify transactions for Philippine VAT purposes, or advise on VAT registration and filing in the Philippines. Trigger on phrases like "Philippines VAT", "BIR Form 2550", "input VAT Philippines", "output VAT Philippines", "VAT-registered Philippines", "percentage tax Philippines", or any Philippines VAT request. ALWAYS read this skill before touching any Philippines VAT work.
-version: 2.1
+version: 2.2
 jurisdiction: PH
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-01
 reviewed_by: Jonathan I. Ruiz, CPA
 review_status: pending_review
 depends_on:
@@ -16,524 +16,104 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Philippines VAT
 
-## Section 1 — Quick reference
+**Jonathan I. Ruiz (CPA, Philippines)** corrected the earlier quick reference, exemptions, filing deadlines and digital-service references. Practitioner review of the current update is pending.
 
-**Quick reference table**  _(RA 10963 s.37; RMC 5-2023: https://bir-cdn.bir.gov.ph/local/pdf/RMC%20No.%205-2023.pdf; RMC 52-2023: https://bir-cdn.bir.gov.ph/local/pdf/RMC%20No.%2052-2023.pdf; RR 1-2024: https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%201-2024.pdf; RR 3-2024: https://bir-cdn.bir.gov.ph/BIR/pdf/RR%203-2024%20(final).pdf. Corrected by Jonathan I. Ruiz (CPA, Philippines))_
+## Quick reference
 
 | Field | Value |
 | --- | --- |
-| Country | Philippines (Republika ng Pilipinas) |
-| Tax | Value Added Tax (VAT) |
-| Currency | PHP (Philippine Peso / ₱) |
-| Tax year | Calendar year (1 Jan – 31 Dec) |
-| Standard rate | 12% |
-| Zero rate | 0% (exports; services to non-residents; PEZA/BOI-registered enterprises; international transport) |
-| Exempt | Agricultural products (unprocessed), educational services, medical/hospital services, housing below threshold (PHP 3,600,000, RR 1-2024; see 5.3), financial services (some), life insurance premiums, importation of basic necessities |
-| Registration threshold | PHP 3,000,000 per year in gross sales/receipts |
-| Non-VAT (percentage tax) | 3% on gross receipts for non-VAT-registered (< PHP 3M); quarterly Form 2551Q |
+| Tax and currency | Value-added tax (VAT), Philippine pesos (PHP) |
+| Standard rate | 12%. Use 0% or exemption only when the supply meets the applicable law. |
+| Ordinary threshold | PHP 3,000,000 under Tax Code section 109(CC), subject to statutory indexation. Apply the registration tests in section 236(F). |
+| Mandatory ordinary return | BIR Form 2550Q. File and pay within 25 days of the close of the taxable quarter. |
+| Optional monthly declaration | BIR Form 2550M under the BIR's optional route. The quarterly return remains due. |
 | Tax authority | Bureau of Internal Revenue (BIR) |
-| Monthly return | BIR Form 2550M — optional for transactions from 1 January 2023, with no prescribed deadline (RMC 5-2023; RMC 52-2023; see 5.7) |
-| Quarterly return | BIR Form 2550Q (due: 25th of month following quarter end) |
-| Filing portal | EFPS (Electronic Filing and Payment System) — https://efps.bir.gov.ph |
-| Tax invoice | Invoice — BIR-registered. Under RA 11976 (EOPT Act) and RR 3-2024 a single Invoice replaces Sales Invoices and Official Receipts for goods and services (see 5.4) |
-| TIN | Tax Identification Number (9 or 12 digits) |
-| RDO | Revenue District Office — taxpayer's registered district |
 | Contributor | Open Accountants Community |
 | Validated by | Pending — requires sign-off by a Philippine CPA or tax practitioner |
-| Skill version | 2.1 |
+| Skill version | 2.2 |
 
-### Key Form 2550M/Q lines
+Prepare a provisional reconciliation for an ordinary VAT-registered business. Obtain the registration details, taxpayer classification, activity, taxable quarter, sales and purchase records, sales and VAT invoices, bank records and prior accepted returns. Confirm the prescribed filing channel, form version and attachments. Use bank-only records to identify missing evidence and reconcile settlement.
 
-**Key Form 2550M/Q lines**
+## Confirm registration and period
 
-| Line | Meaning |
+The ordinary section 109(CC) threshold is PHP 3,000,000, subject to a three-year consumer price index adjustment. Under section 236(F), review non-exempt gross sales for the preceding 12 months and the reasonable forecast for the following 12 months. Registration is required when sales exceed the applicable threshold under either test. Check voluntary registration and special rules separately. Confirm the applicable threshold, registration date and taxpayer classification before applying VAT. [Republic Act 11976, Tax Code ss 109(CC) and 236(F)–(G)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96948)
+
+File and pay the ordinary quarterly return within 25 days after the close of the taxable quarter. The move to quarterly filing and payment took effect on 1 January 2023. A VAT-registered taxpayer can use the BIR's optional monthly declaration and payment route. Reconcile any payment against the quarterly liability and check the required channel, relief and deadline notice. [Tax Code s 114(A), as amended by RA 11976](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96948) · [BIR Circular 52-2023](https://bir-cdn.bir.gov.ph/local/pdf/RMC%20No.%2052-2023.pdf#page=1) · [BIR 2550Q instructions](https://bir-cdn.bir.gov.ph/BIR/pdf/2550Q%20guidelines%20April%202024_final.pdf)
+
+## Classify supplies and support input VAT
+
+- Confirm the actual supply, tax status, invoice, taxable quarter and rate for each material item. Verify which lines of a mixed invoice are standard-rated, zero-rated or exempt. Use the bank narrative as a prompt to obtain the record.
+- Link private and inter-account transfers, loan principal, wages, tax payments and refunds to supporting records. Review each fee or other charge separately. Escalate unclassified entries before filing.
+- Record the source invoice, transaction date, eligible sales or purchase value, tax, entity, filing bucket and any evidence gap. Reconcile invoice totals, settlements, credit notes, prior credits and relevant return or payment records.
+
+The standard rate is 12% for ordinary taxable domestic supplies. Under the accrual rules effective 27 April 2024, gross sales include the agreed amounts for services already rendered or property already supplied, subject to statutory exclusions. For services rendered before that date, declare outstanding receivables in the quarter of collection under the transition. Check separate rules for advances and adjustments. [Tax Code ss 106 and 108](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96948) · [Revenue Regulations 3-2024, ss 3 and 7](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.3-%202024.pdf) · [BIR Circular 116-2024 digest](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%20116-2024%20Digest.pdf#page=2)
+
+Verify zero-rating and exemption against the actual supply. For ordinary export services under section 108(B)(2), check that the VAT-registered supplier performed eligible services in the Philippines for a business conducted abroad or a nonresident non-business customer who was abroad at the time. Verify payment in acceptable foreign currency and accounting under Bangko Sentral ng Pilipinas rules. Obtain the contract and payment evidence. Check the distinct rules for processing, manufacturing, repacking, export enterprises and CREATE MORE incentives. [Tax Code ss 106, 108(B) and 109 as amended by RA 12066](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/98085) · [BIR Revenue Regulations 10-2025 digest](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%2010-2025.pdf)
+
+A VAT-registered seller must issue a VAT invoice for every sale. Verify the required supplier and purchaser identifiers, amounts, tax, date and description. Check the separate VAT amount, the breakdown on mixed supplies and any zero-rated or exempt label. For input VAT, obtain the appropriate VAT invoice, import VAT payment evidence or applicable withholding proof and confirm the statutory credit conditions. Review incomplete or disputed evidence under the rules for the specific defect. [Tax Code ss 110 and 113 as amended by RA 11976](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96948) · [BIR Circular 77-2024, Q29–30](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2077-2024.pdf#page=11) · [BIR 2550Q instructions](https://bir-cdn.bir.gov.ph/BIR/pdf/2550Q%20guidelines%20April%202024_final.pdf)
+
+For imports, use the customs records, applicable liability and paid VAT evidence before entering a credit. Keep customs duty and other charges separate in the reconciliation. Check attributable input on exempt sales and the allocation of shared inputs. Determine whether the special adjustment rules apply if sales remain uncollected or purchases remain unpaid. In the eligible seller's uncollected-receivable case, section 110(D) permits adjustment in the next quarter after the agreed payment period expires, subject to its conditions. Check recovery and corresponding purchaser adjustments separately. [Tax Code s 110, including s 110(D)](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/96948) · [BIR Form 2550Q, Part IV and Schedule 2](https://bir-cdn.bir.gov.ph/BIR/pdf/2550Q%20%20April%202024%20ENCS_Final.pdf#page=2)
+
+## Check electronic invoicing
+
+Revenue Regulations 26-2025 gives 4 groups until 31 December 2026 to issue electronic invoices. They are small, medium and large e-commerce or internet taxpayers, taxpayers under the Large Taxpayers Service, taxpayers classified as large under RA 11976 and RR 8-2024, and covered users of a Computerized Accounting System (CAS), Computerized Books of Accounts (CBA) with electronic invoicing or other invoicing software. The e-commerce category exempts micro taxpayers. Exporters and registered businesses availing of tax incentives that fall outside the covered software category, POS users and other taxpayers designated by the Commissioner are subject to separate implementing regulations once the required BIR system exists. Use the category guidance in Circular 98-2026 of 22 September 2026 to confirm the taxpayer's classification, approved system and later implementation dates. Check separate regulations for electronic sales reporting. [Revenue Regulations 26-2025, transitional paragraphs 1–8](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%2026-2025.pdf) · [BIR Circular 98-2026 digest](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2098-2026%20Digest.pdf)
+
+## Digital services bought from a nonresident
+
+Apply the Philippine digital service legislation to covered digital services consumed in the Philippines. The ordinary rate is 12%. Nonresident digital service VAT started on 2 June 2025. Check the contracting entity, Philippine consumption, whether the service is essentially automated, the tax base and any exemption or zero-rating. [RA 12023, Tax Code ss 105, 108, 108-A and 108-B](https://elibrary.judiciary.gov.ph//thebookshelf//showdocs/2/97876) · [Revenue Regulations 14-2025 digest](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%2014-2025.pdf) · [BIR Circular 59-2026](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2059-2026.pdf)
+
+For a non-VAT consumer, Tax Code section 108-B allocates VAT to the nonresident provider. It refers VAT-registered consumers to section 114(D) for buyer withholding and remittance. The BIR separately directs a wider group of covered business and government buyers, including non-VAT buyers, to withhold and remit on purchases from nonresident providers. For a confirmed buyer withholding obligation, file and remit on Form 1600-VT within 10 days after the end of the month of withholding. For a non-VAT buyer or where the contracting party, buyer status or allocation is disputed, hold the case-specific allocation and Form 1600-VT filing pending written BIR clarification or a case-specific determination by a Philippine tax practitioner. Seek that determination promptly to meet the applicable deadline. For ordinary consumer purchases, verify which supplier or platform accounts for VAT. [RA 12023, Tax Code ss 108-B and 114(D)](https://elibrary.judiciary.gov.ph//thebookshelf//showdocs/2/97876) · [Revenue Regulations 3-2025, ss 6–7](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%203-2025.pdf) · [BIR Circular 47-2025, A13 and A18](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2047-2025.pdf) · [BIR Circular 59-2026, Q3](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2059-2026.pdf#page=2)
+
+Only VAT-registered buyers can claim an eligible input credit. The BIR accepts the filed withholding VAT return as support. Keep the invoice, return and payment records with the working paper. Check the commercial consideration and whether it is VAT-inclusive before calculating the withheld amount. Review any applicable exemption or registered-activity treatment. [Revenue Regulations 3-2025, ss 6–7 and 10](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%203-2025.pdf) · [BIR Circular 47-2025](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2047-2025.pdf)
+
+For prepaid contracts spanning the start date, check later guidance before allocating. In Circular 59-2026 Q4, the BIR instructs the Philippine business buyer in its December 2024 prepaid cloud example to withhold and remit 12% for the covered June to November 2025 portion, even though the invoice omitted VAT. Check the contract, consumption period and current BIR position for other transition cases or cost-sharing. [BIR Circular 59-2026, Q2 and Q4](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2059-2026.pdf#page=3)
+
+## Prepare Form 2550Q
+
+Use the BIR's April 2024 ENCS paper layout to reconcile the ordinary fields below. Confirm the version and any field mapping in the active filing system. Prepare applicable attachments and check the acceptance and payment receipts. [BIR Form 2550Q, April 2024 ENCS](https://bir-cdn.bir.gov.ph/BIR/pdf/2550Q%20%20April%202024%20ENCS_Final.pdf)
+
+| Field | Ordinary purpose |
 | --- | --- |
-| Part I-A | Sales/receipts at 12% (net of VAT) |
-| Part I-B | Zero-rated sales |
-| Part I-C | Exempt sales |
-| Part II | Output VAT at 12% |
-| Part III | Input VAT from domestic purchases |
-| Part IV | Input VAT from importation |
-| Part V | Net input VAT available |
-| Part VI | VAT payable (Part II − Part V) |
-| Part VII | Tax credits/excess credit |
-| Part VIII | Net VAT still due |
-
-### Conservative defaults
-
-**Conservative defaults**
-
-| Ambiguity | Default |
-| --- | --- |
-| Unknown rate on a sale | 12% standard |
-| Unknown counterparty country | Domestic Philippines |
-| Unknown export/zero-rate qualification | 12% until evidence confirmed |
-| Unknown business-use % (vehicle, phone) | 0% input VAT |
-| Unknown whether the supplier's VAT Invoice is compliant | No input credit |
-| Unknown B2B vs B2C for digital services bought from a nonresident | Client engaged in business: reverse charge at 12% (Section 3.6) |
-| Unknown PEZA status | Not zero-rated until certificate confirmed |
-
-### Red flag thresholds
-
-**Red flag thresholds**
-
-| Threshold | Value |
-| --- | --- |
-| HIGH single transaction | PHP 500,000 |
-| HIGH tax delta on single default | PHP 60,000 |
-| MEDIUM counterparty concentration | >40% of output or input |
-| MEDIUM conservative default count | >4 per period |
-| LOW absolute net VAT position | PHP 200,000 |
-
-## Section 2 — Required inputs and refusal catalogue
-
-### Required inputs
-
-**Minimum viable** — bank statement for the period in CSV, PDF, or pasted text. TIN and confirmation of VAT registration (Certificate of Registration — COR, BIR Form 2303).
-
-**Recommended** — Invoices for all output VAT, supplier VAT Invoices for all input VAT claimed, prior period excess credit.
-
-**Ideal** — complete sales/purchase journal, import entries, prior quarterly return, EFPS filing confirmation.
-
-**Refusal if minimum missing — SOFT WARN.** No bank statement = hard stop. "Input VAT credits require BIR-registered VAT Invoices from VAT-registered suppliers. All credits are provisional pending invoice verification."
-
-### Refusal catalogue
-
-- **R-PH-1 — Non-VAT (percentage tax) taxpayer** — Businesses below the PHP 3M threshold pay percentage tax (3% of gross receipts) via Form 2551Q, not VAT. They cannot issue VAT Invoices and cannot recover input VAT. This skill covers VAT-registered businesses only.
-- **R-PH-2 — PEZA/BOI zero-rating complex structures** — PEZA-registered enterprises have specific zero-rating rules for sales within the ecozone. If the client sells to a PEZA entity and claims zero-rating, verify the PEZA certificate — if complex, escalate to a Philippine CPA.
-- **R-PH-3 — Partial exemption with mixed supplies** — If the business makes both taxable and exempt supplies and cannot directly attribute input VAT, an allocation is required. Out of scope without the annual ratio — escalate.
-- **R-PH-4 — Withholding VAT (Final Withholding VAT)** — Certain transactions (e.g., payments by government, non-residents) are subject to final withholding VAT. If significant government contracts exist, track separately — escalate to a CPA.
-- **R-PH-5 — Digital service providers (non-residents)** — Nonresident digital service providers (DSPs) must register for VAT under RA 12023 and RR 3-2025 s.5. Their own registration and Form 2550-DS are out of scope. A Philippine business buying from them is in scope: it withholds and remits the VAT by reverse charge (Section 3.6), including a buyer that is not VAT-registered.
-
-## Section 3 — Supplier pattern library
-
-Match by case-insensitive substring on counterparty name or reference. Most specific match wins. Fall through to Section 5 if no match.
-
-### 3.1 Philippine banks — fees and charges (exempt / exclude)
-
-**Philippine banks — fees and charges**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| BDO UNIBANK, BANCO DE ORO | EXCLUDE (fee lines) | Financial service — VAT exempt |
-| BANK OF THE PHILIPPINE ISLANDS, BPI | EXCLUDE (fee lines) | Same |
-| METROBANK, METROPOLITAN BANK | EXCLUDE (fee lines) | Same |
-| UNIONBANK OF THE PHILIPPINES | EXCLUDE (fee lines) | Same |
-| SECURITY BANK | EXCLUDE (fee lines) | Same |
-| LANDBANK OF THE PHILIPPINES, LBP | EXCLUDE (fee lines) | Same |
-| PHILIPPINE NATIONAL BANK, PNB | EXCLUDE (fee lines) | Same |
-| CHINA BANKING, CHINABANK | EXCLUDE (fee lines) | Same |
-| RCBC, RIZAL COMMERCIAL BANKING | EXCLUDE (fee lines) | Same |
-| GCASH, G-XCHANGE (GXI) | EXCLUDE (fee lines) | E-wallet — financial service |
-| MAYA, PAYMAYA | EXCLUDE (fee lines) | E-wallet — financial service |
-| SEABANK | EXCLUDE (fee lines) | Digital bank — financial service |
-| SERVICE CHARGE, BANK FEE, INTEREST | EXCLUDE | Bank charges/interest — exempt |
-
-### 3.2 Philippine government and statutory (exclude)
-
-**Philippine government and statutory**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| BUREAU OF INTERNAL REVENUE, BIR | EXCLUDE | Tax payment |
-| BUREAU OF CUSTOMS, BOC | EXCLUDE | Customs duty |
-| SOCIAL SECURITY SYSTEM, SSS | EXCLUDE | Social insurance |
-| PHILHEALTH | EXCLUDE | Health insurance |
-| PAG-IBIG, HDMF | EXCLUDE | Housing fund |
-| SEC PHILIPPINES | EXCLUDE | Regulatory fee |
-| LGU, BARANGAY, CITY HALL | EXCLUDE | Local government fee |
-
-### 3.3 Philippine utilities (taxable at 12%)
-
-**Philippine utilities**
-
-| Pattern | Treatment | Rate | Notes |
-| --- | --- | --- | --- |
-| MERALCO, MANILA ELECTRIC | Input 12% | 12% | Electricity (Metro Manila) — taxable |
-| CEPALCO (Cagayan de Oro electric) | Input 12% | 12% | Electricity — taxable |
-| VECO (Visayas Electric) | Input 12% | 12% | Electricity — taxable |
-| MANILA WATER | Input 12% | 12% | Water (East Zone) — taxable |
-| MAYNILAD WATER SERVICES | Input 12% | 12% | Water (West Zone) — taxable |
-| PLDT, PHILIPPINE LONG DISTANCE | Input 12% | 12% | Telecom/internet — taxable |
-| GLOBE TELECOM | Input 12% | 12% | Mobile/internet — taxable |
-| SMART COMMUNICATIONS, SMART | Input 12% | 12% | Mobile — taxable |
-| DITO TELECOMMUNITY | Input 12% | 12% | Mobile — taxable |
-| CONVERGE ICT | Input 12% | 12% | Internet — taxable |
-
-### 3.4 Transport and logistics
-
-**Transport and logistics**
-
-| Pattern | Treatment | Rate | Notes |
-| --- | --- | --- | --- |
-| PHILIPPINE AIRLINES, PAL | Check route | 0%/12% | International 0%; domestic 12% |
-| CEBU PACIFIC | Check route | 0%/12% | International 0%; domestic 12% |
-| AIRASIA PHILIPPINES | Check route | 0%/12% | International 0%; domestic 12% |
-| PHILIPPINE NATIONAL RAILWAYS, PNR | Input 12% | 12% | Rail — taxable |
-| LRT, MRT (Metro Rail Transit) | Input 12% | 12% | Mass transit — taxable |
-| GRAB PHILIPPINES | Input 12% | 12% | Ride-hailing — taxable |
-| ANGKAS | Input 12% | 12% | Motorcycle taxi — taxable |
-| LBC EXPRESS | Input 12% | 12% | Courier — taxable |
-| JRS EXPRESS | Input 12% | 12% | Courier — taxable |
-| DHL PHILIPPINES | Input 12% | 12% | Courier — taxable |
-| FEDEX PHILIPPINES | Input 12% | 12% | Courier — taxable |
-| 2GO EXPRESS | Input 12% | 12% | Courier — taxable |
-| NINJA VAN PHILIPPINES | Input 12% | 12% | Courier — taxable |
-| J&T EXPRESS PHILIPPINES | Input 12% | 12% | Courier — taxable |
-
-### 3.5 Food and retail
-
-**Food and retail**
-
-| Pattern | Treatment | Rate | Notes |
-| --- | --- | --- | --- |
-| SM SUPERMARKET, SM MARKETS | Input 12% | 12% | Supermarket — 12% on non-exempt items |
-| ROBINSONS SUPERMARKET | Input 12% | 12% | Supermarket — 12% |
-| PUREGOLD | Input 12% | 12% | Supermarket — 12% |
-| S&R MEMBERSHIP SHOPPING | Input 12% | 12% | Warehouse club — 12% |
-| MERCURY DRUG | Input 12% (medicine) / EXEMPT (prescription) | Mixed | Prescription medicines exempt; OTC/non-medicine 12% |
-| WATSONS PHILIPPINES | Input 12% | 12% | Health/beauty retail — 12% |
-| 7-ELEVEN PHILIPPINES | Input 12% | 12% | Convenience store — 12% |
-| JOLLIBEE (eat-in) | Input 12% | 12% | Restaurant — 12% (food not exempt when eaten in) |
-| MCDONALD'S PHILIPPINES | Input 12% | 12% | Restaurant — 12% |
-
-### 3.6 SaaS — international suppliers (reverse charge since 2 June 2025)
-
-RA 12023 (VAT on Digital Services) applies 12% VAT to digital services consumed in the Philippines. Nonresident DSPs are subject to it from 2 June 2025 (RMC 47-2025, A4 and A17). RA 11976 is the separate Ease of Paying Taxes Act.
-
-Who accounts for the VAT when the seller is a nonresident DSP:
-
-- **Buyer engaged in business, or a government body (B2B):** the buyer withholds 12% and remits it on BIR Form 1600-VT within 10 days after the end of the month of withholding. This applies whether or not the DSP is registered, and whether or not the buyer is VAT-registered. Do not wait for VAT to appear on the invoice. (RR 3-2025 ss.6(B)(1) and 6(C); RMC 47-2025, A13 and A18)
-- **Scope difference:** Tax Code s.114(D), as added by RA 12023, names a 'VAT-registered taxpayer'. RR 3-2025 and RMC 47-2025 extend the buyer's duty to all persons engaged in business and government bodies. This guide follows the regulation. (RA 12023: https://lawphil.net/statutes/repacts/ra2024/ra_12023_2024.html)
-- **Input VAT:** only a VAT-registered buyer claims it, using the filed Form 1600-VT as proof. A non-VAT-registered buyer treats the withheld VAT as part of cost. (RR 3-2025 ss.6(B)(1) and 7(C): https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%203-2025.pdf; RMC 47-2025, A28: https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2047-2025.pdf)
-- **Invoice:** the DSP states the VAT on the invoice or, if it cannot, annotates that the buyer must remit the 12%. RMC 47-2025 illustrates both: a USD 112 VAT-inclusive contract price where the buyer pays USD 100 and remits USD 12, and a USD 100 invoice with the annotation. (RMC 47-2025, A13 and A16)
-- **Buyer not engaged in business (B2C):** the DSP pays the VAT. If the DSP cannot establish the buyer's status after reasonable efforts, it presumes B2C and pays; give the DSP the client's TIN so that the correct treatment applies. (RR 3-2025 s.6(B)(2); RMC 47-2025, A14 and A27)
-- **Full-year contract prepaid without VAT before 2 June 2025:** the DSP, not the buyer, is liable for VAT on services from 2 June 2025. (RMC 47-2025, A29)
-- **Resident DSP (Philippine seller):** normal VAT invoice and normal input VAT, not reverse charge. (RR 3-2025 ss.6(A) and 7(C))
-- **No 12% VAT:** the digital services in RR 3-2025 s.10, and services directly attributable to the registered activity of a qualifying registered business enterprise or to the export activity of an export-oriented enterprise. (RMC 47-2025, A26)
-
-Unconfirmed: RR 14-2025, which amends the RR 3-2025 transitional dates, could not be opened (HTTP 403). The dates above come from RMC 47-2025, issued after it. This guide does not confirm which contracting entity each supplier below uses in the Philippines; check the invoice.
-
-**SaaS — international suppliers**
-
-| Pattern | Treatment if the invoice is from a nonresident | Notes |
-| --- | --- | --- |
-| GOOGLE (Workspace, Ads, Cloud) | Reverse charge 12% on Form 1600-VT | Online advertising and cloud are named digital services |
-| MICROSOFT (365, Azure) | Reverse charge 12% on Form 1600-VT | Same |
-| META, FACEBOOK ADS | Reverse charge 12% on Form 1600-VT | Same |
-| NETFLIX | Reverse charge 12% on Form 1600-VT for a business subscriber | A subscriber not in business pays VAT in the price |
-| ZOOM | Reverse charge 12% on Form 1600-VT | Same as Google |
-| SLACK | Reverse charge 12% on Form 1600-VT | Same as Google |
-| NOTION, OPENAI, ANTHROPIC | Reverse charge 12% on Form 1600-VT | Same as Google |
-| AWS | Reverse charge 12% on Form 1600-VT | Same as Google |
-
-### 3.7 Payment processors (exempt fees)
-
-**Payment processors**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| PAYPAL (transaction fees) | EXCLUDE | Financial service — VAT exempt |
-| STRIPE (transaction fees) | EXCLUDE | Same |
-| GCASH (transaction fees) | EXCLUDE | Same |
-| PAYMONGO (fees) | EXCLUDE | Payment gateway — exempt |
-| DRAGONPAY (fees) | EXCLUDE | Same |
-
-### 3.8 Professional services (VAT-registered)
-
-**Professional services**
-
-| Pattern | Treatment | Rate | Notes |
-| --- | --- | --- | --- |
-| CPA FIRM, ACCOUNTING FIRM | Input 12% | 12% | Professional services — taxable |
-| LAW FIRM, ATTY, ATTORNEY | Input 12% | 12% | Legal services — taxable |
-| NOTARY PUBLIC | Input 12% | 12% | Notarial services — taxable |
-| ADVERTISING AGENCY | Input 12% | 12% | Marketing — taxable |
-
-### 3.9 Internal transfers and exclusions
-
-**Internal transfers and exclusions**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| INTER-ACCOUNT TRANSFER, OWN ACCOUNT | EXCLUDE | Internal movement |
-| LOAN PROCEEDS, LOAN REPAYMENT | EXCLUDE | Loan principal — out of scope |
-| SALARY, PAYROLL | EXCLUDE | Wages — outside VAT scope |
-| DIVIDEND | EXCLUDE | Out of scope |
-| SECURITY DEPOSIT, ADVANCE DEPOSIT | Tier 2 — check | May trigger VAT if applied to taxable supply |
-| ATM WITHDRAWAL, CASH WITHDRAWAL | Tier 2 — ask | Default exclude |
-
-## Section 4 — Worked examples
-
-Six classifications from a hypothetical Manila-based IT consultant. Format: BDO Unibank transaction history.
-
-### Example 1 — Domestic B2B revenue (12%)
-
-**Input line:**
-`04/15/2025  CREDIT  ABC TECH SOLUTIONS INC  REF INV-2025-041  PHP 1,120,000.00  PHP 5,000,000.00`
-
-**Reasoning:**
-Incoming PHP 1,120,000 from a Philippine company for IT consulting. Standard 12% VAT. Gross PHP 1,120,000 includes VAT. Net = PHP 1,000,000 (taxable base) + PHP 120,000 output VAT. A BIR-registered Invoice must be issued. Output VAT on services is declared in the quarter the service is billed (accrual basis under RA 11976 and RR 3-2024), not when payment is received: confirm the date of INV-2025-041. Report on Form 2550Q Part I-A for that quarter.
-
-**Classification:** Output VAT 12% — PHP 120,000. Net sales: PHP 1,000,000.
-
-### Example 2 — Zero-rated export service
-
-**Input line:**
-`04/22/2025  CREDIT  ACME CORPORATION USA  USD 10,000 (PHP 560,000.00)  PHP 5,560,000.00`
-
-**Reasoning:**
-USD receipt from a US company for IT consulting services rendered to a non-resident. Zero-rated if: (1) service rendered in the Philippines; (2) paid by a non-resident in foreign currency; (3) proceeds inwardly remitted through Philippine banking. Report PHP 560,000 on Form 2550Q Part I-B (zero-rated) for the quarter in which the service is billed. Output VAT: PHP 0. Confirm: inward remittance documentation held.
-
-**Classification:** Zero-rated — PHP 560,000. Output VAT: PHP 0.
-
-### Example 3 — Utility expense (12%, input credit)
-
-**Input line:**
-`04/10/2025  DEBIT  MERALCO  April 2025 Electric Bill  -PHP 11,200.00  PHP 4,988,800.00`
-
-**Reasoning:**
-MERALCO electricity bill. Taxable at 12%. Gross PHP 11,200 includes VAT. Net = PHP 10,000 + PHP 1,200 input VAT. MERALCO issues BIR-registered VAT Invoices — input credit of PHP 1,200 claimable. Report on Form 2550Q Part III.
-
-**Classification:** Input VAT 12% — PHP 1,200. Net expense: PHP 10,000.
-
-### Example 4 — International airline (domestic route, 12%)
-
-**Input line:**
-`04/08/2025  DEBIT  CEBU PACIFIC AIR  Manila-Cebu ticket  -PHP 4,480.00  PHP 4,984,320.00`
-
-**Reasoning:**
-Domestic flight (Manila to Cebu) on Cebu Pacific. Domestic air transport is taxable at 12%. Gross PHP 4,480. Net = PHP 4,000 + PHP 480 input VAT. Cebu Pacific issues VAT Invoices for domestic tickets — input credit of PHP 480 claimable if the Invoice is BIR-registered.
-
-**Classification:** Input VAT 12% — PHP 480. Net expense: PHP 4,000.
-
-### Example 5 — Exempt supply received (SSS contribution)
-
-**Input line:**
-`04/25/2025  DEBIT  SOCIAL SECURITY SYSTEM  SSS April 2025  -PHP 4,500.00  PHP 4,979,820.00`
-
-**Reasoning:**
-SSS employer contribution. Government social insurance — EXCLUDE from VAT return entirely. Not a supply of goods or services. No input VAT. This is a payroll-related obligation, not a business expense generating input credit.
-
-**Classification:** EXCLUDE — outside VAT scope. Statutory employer obligation.
-
-### Example 6 — Restaurant (12%, no block in Philippines)
-
-**Input line:**
-`04/12/2025  DEBIT  JOLLIBEE FOODS CORP  Client lunch  -PHP 1,120.00  PHP 4,978,700.00`
-
-**Reasoning:**
-Client lunch at Jollibee. In the Philippines, there is no absolute block on entertainment/meals input VAT (unlike Malta). Restaurant meals are taxable at 12%. If a BIR-registered VAT Invoice is obtained, input VAT of PHP 120 is claimable (PHP 1,120 gross / 1.12 = PHP 1,000 net + PHP 120 VAT). However, BIR scrutinises entertainment claims — ensure business purpose is documented. If no VAT Invoice: no credit.
-
-**Classification:** Input VAT 12% — PHP 120 (if VAT Invoice held). Net expense: PHP 1,000. Flag: confirm BIR-registered VAT Invoice from Jollibee.
-
-### 5.1 Standard rate 12%
-
-- **Standard rate** — 12%
-
-### 5.2 Zero rate — exports and qualifying supplies
-
-- **Zero-rated supplies** — Zero-rated: export of goods; services rendered to non-residents paid in foreign currency (with inward remittance); services to PEZA-registered entities within ecozones; services to BOI-registered enterprises (specific cases); international transport of passengers and cargo. Evidence: export documentation; inward remittance records; PEZA certificate.  _(NIRC Sections 106(A)(2) and 108(B))_
-
-### 5.3 Exempt supplies
-
-- **Exempt supplies** — Agricultural products in original state; educational services; medical/hospital services; literary/musical compositions; housing below PHP 3,600,000 (RR 1-2024 — re-indexed from PHP 3,199,200; next CPI re-index due 2027 per NIRC s.109(P)); lease of residential unit below PHP 15,000/month; life insurance premiums; common carriers below threshold; importation of basic necessities.  _(NIRC Section 109; RR No. 1-2024. Corrected by Jonathan I. Ruiz (CPA, Philippines))_
-
-### 5.4 Invoice requirements
-
-- **Invoice requirements** — A BIR-registered VAT Invoice is required for input credit. Under RA 11976 (EOPT Act), RR 3-2024 and RR 7-2024 a single Invoice now covers sales of both goods and services; references to Sales Invoices or Official Receipts are read as Invoice, and an Official Receipt is no longer the document for a sale of services. Output VAT on services is recognised on billing (accrual basis), not on collection. The transitory rules for unused Official Receipts are in RR 7-2024 and were not read for this guide. The Invoice must contain: TIN of seller and buyer, BIR-registered serial number, date, description, net amount, VAT rate, VAT amount. Electronic invoices allowed via EFPS-registered providers.
-
-### 5.5 Input VAT limitations
-
-- **Input VAT limitations** — Input VAT is not creditable for: entertainment/representation expenses (limited — see Section 6.1); motor vehicles not used exclusively for business; purchases from non-VAT-registered suppliers; purchases without valid VAT Invoices.
-
-### 5.6 Transitional input VAT
-
-- **Transitional input VAT** — Beginning inventory VAT credit available upon VAT registration (2% of inventory value or actual input VAT on goods for sale, whichever is higher).
-
-### 5.7 Filing deadlines
-
-**Filing deadlines**  _(RA 10963 (TRAIN Law) s.37; RR 13-2018; RMC 52-2023. Corrected by Jonathan I. Ruiz (CPA, Philippines))_
-
-| Return | Period | Due date |
-| --- | --- | --- |
-| Form 2550Q (quarterly) — the ONLY mandatory VAT return | Quarterly | 25 days after quarter-end |
-| Form 2550M (monthly) — OPTIONAL since 1 Jan 2023 | Monthly, at the taxpayer's choice (cash-flow smoothing) | No prescribed deadline (RMC 52-2023) |
-| Payment | Same as filing | Same deadline |
-
-### 5.8 Penalties
-
-**Penalties**
-
-| Offence | Penalty |
-| --- | --- |
-| Late filing | PHP 1,000 per return + 25% surcharge |
-| Late payment | 12% interest per annum on unpaid tax |
-| Failure to issue an Invoice | 50% surcharge on transaction + compromise penalty |
-| Fraud/falsification | 50% surcharge + criminal liability |
-
-## Section 6 — Tier 2 catalogue
-
-### 6.1 Entertainment expense input VAT limit
-
-- **Entertainment expense input VAT limit** — **What it shows:** Restaurant, hotel, or entertainment expense claimed as business entertainment. **What's missing:** Whether a BIR-registered VAT Invoice is held and whether expense is within the entertainment deduction limit. **Conservative default:** No input credit (treat as personal if the VAT Invoice is not confirmed). **Question to ask:** "Is there a BIR-registered VAT Invoice for this entertainment expense? Is this within the 0.5% of net sales / 1% of net revenue entertainment ceiling?"
-
-### 6.2 Zero-rating for services to non-residents
-
-- **Zero-rating for services to non-residents** — **What it shows:** Revenue from a foreign client. **What's missing:** Whether payment was received in foreign currency with inward remittance through a Philippine bank. **Conservative default:** 12% standard rate. **Question to ask:** "Was payment received in USD/foreign currency? Was it remitted through a Philippine bank (with bank credit advice)? Is the client a non-resident foreign company?"
-
-### 6.3 PEZA zero-rating
-
-- **PEZA zero-rating** — **What it shows:** Sale to a company that may be PEZA-registered. **What's missing:** PEZA registration certificate and whether the supply is within the ecozone. **Conservative default:** 12% — do not zero-rate without certificate. **Question to ask:** "Can the buyer provide their PEZA Certificate of Registration and authority to zero-rate?"
-
-### 6.4 Digital services — foreign provider VAT status
-
-- **Digital services — foreign provider VAT status** — **What it shows:** Payment to a foreign tech/SaaS company. **What's missing:** Whether the seller is a nonresident DSP and whether Form 1600-VT was filed within 10 days after the month of withholding. Registration status and VAT on the invoice do not decide the buyer's duty (RR 3-2025 s.6(B)(1) and (C)). **Conservative default:** Treat as reverse charge at 12%, and claim input VAT only once the VAT-registered client holds the filed Form 1600-VT (RR 3-2025 s.7(C)). **Question to ask:** "Who is the contracting seller on this invoice? Did you withhold 12% and file Form 1600-VT for that month?"
-
-### 6.5 Motor vehicle expenses
-
-- **Motor vehicle expenses** — **What it shows:** Vehicle purchase, lease, fuel, or maintenance. **What's missing:** Whether vehicle is used exclusively for business. **Conservative default:** 0% input credit. **Question to ask:** "Is this vehicle registered in the company name and used exclusively for business? Personal-use vehicles and mixed-use vehicles have limited input VAT recovery."
-
-## Section 7 — Excel working paper template
-
-```
-PHILIPPINES VAT WORKING PAPER
-Period: ____________  TIN: ____________  RDO: ____________
-
-A. OUTPUT VAT
-  A1. Taxable sales at 12% (net)               ___________
-  A2. Output VAT at 12% (A1 × 12%)             ___________
-  A3. Zero-rated sales (exports/non-resident)  ___________
-  A4. Exempt sales (net)                        ___________
-
-B. INPUT VAT
-  B1. Domestic purchases — 12% (net)           ___________
-  B2. Input VAT at 12% (B1 × 12%)              ___________
-  B3. Importation input VAT                    ___________
-  B4. Total input VAT (B2+B3)                  ___________
-  B5. Disallowed input (blocked items)         ___________
-  B6. Net input VAT (B4 − B5)                  ___________
-
-C. NET VAT PAYABLE
-  C1. Net VAT (A2 − B6)                         ___________
-  C2. Excess credit from prior period           ___________
-  C3. Tax credits (e.g., CWT, advance payments) ___________
-  C4. Net payable / (refund) (C1−C2−C3)         ___________
-
-REVIEWER FLAGS:
-  [ ] BIR-registered VAT Invoices confirmed for all input credits?
-  [ ] Inward remittance documentation for zero-rated services?
-  [ ] PEZA certificates confirmed for zero-rated sales to ecozone?
-  [ ] Form 1600-VT filed for every nonresident digital service purchase?
-  [ ] Motor vehicle input VAT blocked where applicable?
-  [ ] Entertainment ceiling calculated?
-```
-
-## Section 8 — Bank statement reading guide
-
-### Common Philippine bank statement formats
-
-**Common Philippine bank statement formats**
-
-| Bank | Key columns | Date format | Amount |
-| --- | --- | --- | --- |
-| BDO | Date, Reference, Description, Debit, Credit, Balance | MM/DD/YYYY | PHP with 2 decimals |
-| BPI | Date, Transaction Reference, Description, Withdrawal, Deposit, Balance | MM/DD/YYYY | PHP |
-| Metrobank | Date, Description, Debit, Credit, Balance | MM/DD/YYYY | PHP |
-| UnionBank | Date, Description, Debit, Credit, Available Balance | MM/DD/YYYY | PHP |
-| Landbank | Posting Date, Description, Debit, Credit, Running Balance | MM/DD/YYYY | PHP |
-
-### Key Philippine banking terms
-
-**Key Philippine banking terms**
-
-| Term | Meaning | Classification hint |
-| --- | --- | --- |
-| CREDIT / DEPOSIT | Incoming funds | Potential revenue |
-| DEBIT / WITHDRAWAL | Outgoing payment | Potential expense |
-| INWARD REMITTANCE | Foreign currency receipt | Potential zero-rated export |
-| SERVICE CHARGE | Bank fee | Exempt |
-| INTEREST | Bank interest | Exempt |
-| BALANCE | Running balance | Ignore |
-| ATM WITHDRAWAL | Cash withdrawal | Tier 2 — ask |
-| PAYROLL DEBIT | Salary payment | Out of VAT scope |
-
-## Section 9 — Onboarding fallback
-
-If the client provides a bank statement but cannot answer all questions immediately:
-
-1. Classify all transactions using the pattern library (Section 3)
-2. Apply conservative defaults (Section 1)
-3. Mark Tier 2 items as "PENDING — reviewer must confirm"
-4. Generate working paper with flags
-
-```
-PHILIPPINES VAT ONBOARDING — MINIMUM QUESTIONS
-1. TIN (Tax Identification Number) and RDO (Revenue District Office)?
-2. Certificate of Registration (BIR Form 2303) — VAT registered? What is the effective date?
-3. Filing basis: quarterly 2550Q only (mandatory), or also optional monthly 2550M?
-4. Do you have any exports or services to non-resident clients?
-   If yes: was payment received in foreign currency with inward remittance?
-5. Do you have any PEZA-registered customers?
-6. Motor vehicle expenses — are vehicles exclusively for business?
-7. Any international SaaS subscriptions? Do those invoices show 12% Philippine VAT?
-8. Prior period excess input VAT credit carried forward?
-```
-
-## Section 10 — Reference material
-
-### Key legislation
-
-**Key legislation**  _(RA 12023 (VAT on Digital Services Law, Oct 2024). Corrected by Jonathan I. Ruiz (CPA, Philippines))_
-
-| Topic | Reference |
-| --- | --- |
-| VAT on goods | NIRC Section 106 |
-| VAT on services | NIRC Section 108 |
-| Zero-rated sales | NIRC Sections 106(A)(2), 108(B) |
-| Exempt transactions | NIRC Section 109 |
-| Input VAT | NIRC Section 110 |
-| Invoices (replacing Official Receipts) | NIRC Section 237, as amended by RA 11976; RR 3-2024 (BIR digest: https://bir-cdn.bir.gov.ph/BIR/pdf/RR%203-2024%20(final).pdf); RR 7-2024 |
-| Registration threshold | NIRC Section 109(BB) (PHP 3M) |
-| VAT on digital services | R.A. 12023 (VAT on Digital Services Law, signed 2 Oct 2024); RR 3-2025; RMC 47-2025 |
-| Penalties | NIRC Sections 248–249 |
-
-### Known gaps
-
-- PEZA zero-rating complex structures — escalate to CPA
-- Final withholding VAT on government transactions — track separately
-- Percentage tax (non-VAT registered) — separate Form 2551Q; different skill
-- Import VAT (Bureau of Customs process) — coordinate with customs broker
-- RR 14-2025 not read (Section 3.6)
-
-### Self-check before filing
-
-- [ ] BIR-registered VAT Invoices held for all input VAT claimed
-- [ ] Inward remittance documentation for all zero-rated services
-- [ ] PEZA certificates on file for any PEZA zero-rated sales
-- [ ] Reverse charge on nonresident digital services remitted on Form 1600-VT, and input VAT supported by the filed form
-- [ ] Prior period excess credit correctly applied
-- [ ] Entertainment input VAT within the BIR ceiling
+| 31A and 31B | VATable sales exclusive of VAT and the associated output VAT |
+| 32A and 33A | Zero-rated and exempt sales in separate fields |
+| 34B and 37B | Total output VAT and output VAT after the adjustments in fields 35 and 36 |
+| 38B | Input VAT carried forward from the previous quarter |
+| 44A/B, 45A/B and 46A/B | Domestic purchases, nonresident services and imports, with eligible input VAT |
+| 50B, 51B and 60B | Current input VAT, total available input VAT and allowable input VAT after applicable adjustments |
+| 61 and 15 | Net VAT after subtracting allowable input VAT. Carry field 61 to field 15. |
+| 16 to 25 | Credits, payments and penalties in their assigned fields |
+| 26 | Total amount payable or excess credits |
+
+### Worked example
+
+A fictional VAT-registered business bills PHP 100,000 of ordinary taxable domestic services plus PHP 12,000 of VAT. It makes PHP 20,000 of ordinary domestic purchases plus PHP 2,400 of fully eligible input VAT, supported by compliant invoices. Assume the relevant sales and purchases belong to the same quarter and the business has no other adjustments, credits, payments or penalties.
+
+| Working paper item | PHP |
+| --- | ---: |
+| Domestic sales exclusive of VAT, field 31A | 100,000 |
+| Output VAT, fields 31B and 37B in this case | 12,000 |
+| Eligible input VAT, fields 44B and 60B in this case | 2,400 |
+| Net ordinary VAT, fields 61 and 15 | 9,600 |
+| Total payable, field 26 | 9,600 |
+
+In a separate example, if a fully taxable nonresident digital-service charge is PHP 10,000 exclusive of VAT and a VAT-registered business has a confirmed buyer withholding obligation, VAT is PHP 1,200. Reconcile it to the withholding filing for the applicable month. Confirm any input credit separately. [Tax Code ss 108 and 114(D)](https://elibrary.judiciary.gov.ph//thebookshelf//showdocs/2/97876) · [BIR Circular 59-2026, Q3](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2059-2026.pdf#page=2)
+
+## Evidence still required
+
+- Actual registration, VAT status, thresholds, period, electronic invoice category, accepted return version, filing channel and separate attachments.
+- Invoice and payment support, exact import and export treatment, allocation, refunds and special real estate, capital goods, incentive or uncollected-receivable cases.
+- Supplier and buyer status, overseas service classification, special or prepaid contract allocation, withholding receipts and eligibility for credit. Hold case-specific filing for non-VAT buyers or disputed allocation pending written clarification or practitioner determination.
+- Practitioner sign-off on the current amendments.
 
 ### Changelog
 
-**Changelog**
-
 | Version | Date | Change |
 | --- | --- | --- |
-| 1.0 | 2024 | Initial release |
-| 2.0 | April 2026 | Full v2.0 rewrite: pattern library, worked examples, Digital Economy Act note, no inline tier tags |
-| 2.0 | 31 October 2026 | Corrected the digital services citation to RA 12023 and rewrote Section 3.6 and related rules around the reverse charge |
+| 2.2 | 1 December 2026 | Corrected the ordinary 2550Q field map, registration and invoice instructions. Updated the digital service and electronic invoice guidance. |
 | 2.1 | 1 November 2026 | Made Form 2550M optional throughout, with no prescribed deadline; replaced Official Receipts with the single Invoice and accrual-basis output VAT on services (RR 3-2024); corrected the housing exemption threshold in the quick reference to PHP 3,600,000 |
-
-## Prohibitions
-
-- NEVER claim input VAT from a supplier who is not BIR VAT-registered
-- NEVER zero-rate services to non-residents without inward remittance documentation
-- NEVER zero-rate PEZA sales without the buyer's PEZA certificate
-- NEVER claim input VAT from foreign SaaS providers without confirming Philippine VAT registration
-- NEVER apply 12% to exempt supplies (unprocessed agriculture, medical, education, etc.)
-- NEVER present calculations as definitive — direct to a Philippine CPA or BIR-accredited tax practitioner
+| 2.0 | 31 October 2026 | Corrected the digital services citation to RA 12023 and rewrote Section 3.6 and related rules around the reverse charge |
+| 2.0 | April 2026 | Full v2.0 rewrite: pattern library, worked examples, Digital Economy Act note, no inline tier tags |
+| 1.0 | 2024 | Initial release |
 
 ## Disclaimer
 

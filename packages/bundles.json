@@ -1609,6 +1609,7 @@
     "cameroon-income-tax.md",
     "cameroon-payroll.md",
     "cameroon-social-contributions.md",
+    "cameroon-tax-overview.md",
     "cameroon-vat.md",
     "README.md"
    ],
@@ -2320,7 +2321,12 @@
    "files": [
     "intake.md",
     "et-company-formation.md",
+    "et-company-reporting.md",
     "et-corporate-income-tax.md",
+    "et-cross-border.md",
+    "et-property.md",
+    "et-special-regimes.md",
+    "et-tax-compliance.md",
     "et-tax-overview.md",
     "ethiopia-income-tax.md",
     "ethiopia-payroll.md",
@@ -2494,6 +2500,7 @@
    "files": [
     "intake.md",
     "tf-kerguelen-crozet-fishing-duty-reference.md",
+    "tf-tax-overview.md",
     "README.md"
    ],
    "shared": [
@@ -3200,6 +3207,7 @@
    "name": "Ivory Coast",
    "files": [
     "intake.md",
+    "ci-tax-overview.md",
     "ivory-coast-income-tax.md",
     "ivory-coast-payroll.md",
     "ivory-coast-social-contributions.md",
@@ -3400,6 +3408,7 @@
    "name": "Kiribati",
    "files": [
     "intake.md",
+    "ki-tax-system-orientation.md",
     "ki-vat-reference.md",
     "README.md"
    ],
@@ -3694,8 +3703,12 @@
     "mg-corporate-income-tax.md",
     "mg-income-tax.md",
     "mg-payroll-social.md",
+    "mg-property-tax.md",
+    "mg-special-tax-regimes.md",
+    "mg-tax-compliance.md",
     "mg-tax-overview.md",
     "mg-vat-gst.md",
+    "mg-withholding-cross-border.md",
     "README.md"
    ],
    "shared": [
@@ -4114,6 +4127,7 @@
     "mozambique-income-tax.md",
     "mozambique-payroll.md",
     "mozambique-social-contributions.md",
+    "mozambique-tax-overview.md",
     "mozambique-vat.md",
     "README.md"
    ],
@@ -5301,6 +5315,7 @@
     "south-africa-vat.md",
     "za-capital-gains.md",
     "za-income-tax.md",
+    "za-payroll-paye-uif-sdl.md",
     "za-provisional-tax.md",
     "za-tax-residency.md",
     "za-tax-system-orientation.md",
@@ -5309,6 +5324,7 @@
    ],
    "shared": [
     "foundation.md",
+    "payroll-workflow-base.md",
     "transfer-pricing-workflow-base.md",
     "vat-workflow-base.md",
     "workflow-base.md"
@@ -5633,6 +5649,7 @@
     "tanzania-tax-optimization.md",
     "tanzania-vat.md",
     "tanzania-withholding-tax.md",
+    "tz-tax-overview.md",
     "README.md"
    ],
    "shared": [
@@ -5866,6 +5883,7 @@
    "files": [
     "intake.md",
     "tv-npf-contribution-reference.md",
+    "tv-tax-system-orientation.md",
     "README.md"
    ],
    "shared": [

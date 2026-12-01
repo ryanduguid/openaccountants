@@ -1,11 +1,11 @@
 ---
 name: mg-payroll-social
-description: "Source-cited draft: payroll & social contributions for Madagascar (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Madagascar 2026 salary withholding, CNaPS rates and caps, OSTIE contributions and the FMFP levy."
 jurisdiction: MG
 category: payroll
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.3
+tax_year: 2026
+last_updated: 2026-11-30
+version: 1.4
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,21 +13,35 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Madagascar Payroll & Social Contributions
 
-## Madagascar Payroll & Social Contributions
+## Salary withholding in 2026
 
-## Social security and payroll contributions
+Calculate IRSA on taxable salary after eligible employee deductions. Apply the progressive monthly bands, including 25% above MGA 4 million and the MGA 3,000 statutory minimum. The employer or payer withholds before paying the worker and ordinarily remits within the first 15 days of the next month. Eligible synthetic-regime payers may remit once per 2-month period. Residence, other exceptions and the dependant reduction are covered in the salary guide. [CDI, articles 01.03.09, 01.03.16 and 01.03.19][cdi] [CPF, articles I-20–21][cpf] [Personal income tax](mg-income-tax.md)
 
-Payroll in Madagascar combines IRSA salary-tax withholding with social-security contributions to CNAPS (pension/family) and a mandatory occupational health organisation (e.g. OSTIE). The CNaPS and health-organisation rates below come from secondary sources and should be confirmed against the current CNaPS schedules; the IRSA items are read from the Direction Générale des Impôts' consolidated codes for the Loi de finances 2026.
+## Social insurance and health
 
-- **CNAPS employer contribution** — 13% of salary, capped at 8 times the legal minimum wage (SME)  _(Loi sur la Caisse Nationale de Prévoyance Sociale (CNAPS), as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **CNAPS employee contribution** — 1% of salary, capped at 8 times the legal minimum wage (SME) (approx — confirm)  _(Loi sur la Caisse Nationale de Prévoyance Sociale (CNAPS) — https://rivermate.com/guides/madagascar/taxes)_
-- **CNAPS contribution wage cap** — 8 times the legal monthly minimum wage (salaire minimum d'embauche, SME)  _(Loi sur la Caisse Nationale de Prévoyance Sociale (CNAPS), as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Occupational health organisation (OSTIE/AMIT) employer contribution** — 5% of total employee remuneration  _(Code du Travail (Madagascar) — médecine du travail, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Occupational health organisation employee contribution** — 1% of remuneration (approx — confirm)  _(Code du Travail (Madagascar) — médecine du travail — https://rivermate.com/guides/madagascar/taxes)_
-- **PAYE-equivalent withholding** — IRSA is withheld from gross salary by the employer at each payment (progressive 0% to 20% in 2025; a 25% band above MGA 4,000,000 a month applies from 2026; minimum MGA 3,000)  _(Code des impôts 2026, art. 01.03.16 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf ; Code des procédures fiscales 2026, art. I-20 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf)_
-- **IRSA remittance deadline** — Within the first 15 days of the month following the month of withholding; an employer under the synthetic regime may cumulate remittances by two-month period  _(Code des procédures fiscales 2026, art. I-21 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf)_
-- **CNAPS contribution remittance frequency** — Quarterly (approx — confirm)  _(Loi sur la Caisse Nationale de Prévoyance Sociale (CNAPS), as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
-- **Professional training contribution** — Equal to the social-security (CNAPS) contribution amount (approx — confirm)  _(Code du Travail (Madagascar), as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
+The CNaPS general scheme charges 13% to the employer and 1% to the employee on the contributory wage. Its agricultural scheme charges 8% to the employer and 1% to the employee. Domestic staff follow a separate scheme. The salary minimum (SME) is the ordinary floor for declared wages, and its 8-fold amount caps the monthly contributory wage. Follow the schedule for the relevant pay month and verify classification with CNaPS. [CNaPS social insurance guidance, p 89][cnaps] [CNaPS SME history][sme]
+
+| 2026 pay period | General SME and cap (MGA) | Agricultural SME and cap (MGA) |
+| --- | --- | --- |
+| January–February | 262,680 and 2,101,440 | 266,500 and 2,132,000 |
+| March–September | 300,000 and 2,400,000 | 304,300 and 2,434,400 |
+| From 1 October | 315,000 and 2,520,000 | 320,000 and 2,560,000 |
+
+Under the ordinary quarterly timetable, submit the named wage declaration and remit both contributions during the first month after the calendar quarter. Check any scheme-specific timetable or extension. For workers covered by OSTIE, its general scheme levies an employer 5% and employee 1% on its salary and allowance base. Check affiliation and the actual health scheme before applying the rates. [CNaPS social insurance guidance, p 89][cnaps] [OSTIE employer instructions][ostie]
+
+## Employer training contribution
+
+The FMFP contribution is 1% of the gross payroll subject to social contributions, using the applicable wage cap. It is an employer charge. Declare it quarterly alongside the CNaPS declaration using the joint form and follow FMFP's separate payment instructions. Verify the current contribution period, exemption and remittance date before paying. [Decree 2018-1509, article 2][fmfp-decree] [FMFP payment guide][fmfp]
+
+Confirm employee coverage, the wage base, payroll deductions, current notices and the actual filing and payment with the relevant agency and a Malagasy accountant.
+
+[cdi]: https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf
+[cpf]: https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf
+[cnaps]: https://www.cnaps.mg/api/public/documents/164/fichier
+[sme]: https://www.cnaps.mg/historique-sme
+[ostie]: https://ostie.mg/info-adheren
+[fmfp-decree]: https://www.fmfp.mg/wp-content/uploads/2019/03/D2018-1509-VF.pdf
+[fmfp]: https://www.fmfp.mg/guide-de-paiement-de-la-cotisation-du-fmfp/
 
 <!-- openaccountants-cta-block -->
 

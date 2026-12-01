@@ -1,12 +1,11 @@
 ---
 name: sl-corporate-income-tax
-description: "Source-cited draft covering Sierra Leone corporate income tax for 2026, with prior-year comparisons. Explains resident and non-resident company rates, minimum alternate tax, credits, withholding schedules and the 120-day income-tax return rule. Covers the 2026 changes to prescribed return contents, related-party files and transfer-pricing penalties. Use for questions about Sierra Leone corporate tax, NRA company returns, minimum alternate tax, contractor withholding, dividend tax or Finance Act 2026 changes. Sources include the 2017 consolidation and subsequent Finance Acts. Currency units, treaty relief and Gazette filing directions need confirmation. Pending local-accountant review."
+description: "Sierra Leone corporate income tax for 2026 with prior-year comparisons, minimum tax, withholding and ordinary filing."
 jurisdiction: SL
 category: international
 tax_year: 2026
-tax_year_notes: "Rates move between years and the year matters. The resident company rate is 25% up to and including the 2025 year of assessment and 30% under the Finance Act 2026, which is deemed to come into operation from 1 January 2026. Statutory text read here is the Income Tax Act 2000 as amended to Finance Act 2017 (the NRA's consolidation) together with the Finance Acts 2024, 2025 and 2026 as separate instruments."
-version: 0.1
-last_updated: 2026-11-10
+version: 0.2
+last_updated: 2026-11-30
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -104,16 +103,15 @@ _(Finance Act 2024, ss.11(b) and 12(b), and Finance Act 2026, s.14: http://webte
 
 ## 4. Filing
 
-- **120 days after the end of the year**: s.97(1): a taxpayer, or the nominated
-  officer of a partnership or trust, must file a return of income for each year of
-  assessment and arrange to pay any balance *"not later than one hundred and twenty
-  days after the end of the year"*. The previous version had this right and marked it
-  "(approx: confirm)"  _(Income Tax Act 2000 as amended to Finance Act 2017, s.97(1): http://webtestcms.nra.gov.sl/uploads/Income_Tax_Act_2000_as_amended_to_Finance_Act_2017_1_83760e046c.pdf)_
+- **Within 4 months after year-end**: under section 97(1), where the ordinary
+  return is required, the taxpayer or nominated officer files the return and
+  arranges payment of any balance within 4 months after the year of assessment.
+  Check the statutory exceptions and any case-specific notice.
+  [Income Tax Act 2000 as amended to Finance Act 2017, ss 97–98](https://webtestcms.nra.gov.sl/uploads/Income_Tax_Act_2000_as_amended_to_Finance_Act_2017_1_83760e046c.pdf).
 - **Return contents from 2026**: Finance Act 2026 section 8 replaces section
   97(3). Income and transfer-pricing returns must use the format, information
   and filing requirements prescribed by the Commissioner-General and published
-  in the Gazette. The old certified-accounts threshold in the 2017 consolidation
-  is not the current text of section 97(3).
+  in the Gazette. Check any case-specific accounts and certification requirement separately.
 - **Related-party files**: new section 97(6)(d) requires the master file within
   one month after its submission to the parent's residence-country tax authority;
   the local file within two months after the Sierra Leone annual return; and the
@@ -121,9 +119,10 @@ _(Finance Act 2024, ss.11(b) and 12(b), and Finance Act 2026, s.14: http://webte
   Confirm applicable Gazette directions and reporting scope before filing.
   [Finance Act 2026, section 8, printed page 7](http://webtestcms.nra.gov.sl/uploads/The_Finance_Act_2026_121df05d9b.pdf).
 
-Section 8 does not amend the 120-day rule in section 97(1). Its continuation is
-legible on the right-hand page of PDF page 7; the unrelated fee tables on the
-left belong to printed page 42.
+Section 8 preserves the ordinary 4-month rule. The separate 120-day provisions
+for optional PAYE returns concern employees with an underpayment or refund.
+[Finance Act 2020, s 10](https://mof.gov.sl/wp-content/uploads/2020/02/The-Finance-Act-2020.pdf)
+· [Finance Act 2026, s 8](https://webtestcms.nra.gov.sl/uploads/The_Finance_Act_2026_121df05d9b.pdf).
 
 ## 5. Transfer pricing penalties are new
 

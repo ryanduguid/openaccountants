@@ -10,8 +10,12 @@
 3. `mg-corporate-income-tax.md`
 4. `mg-income-tax.md`
 5. `mg-payroll-social.md`
-6. `mg-tax-overview.md`
-7. `mg-vat-gst.md`
+6. `mg-property-tax.md`
+7. `mg-special-tax-regimes.md`
+8. `mg-tax-compliance.md`
+9. `mg-tax-overview.md`
+10. `mg-vat-gst.md`
+11. `mg-withholding-cross-border.md`
 
 ## Shared files this package needs
 

@@ -1,11 +1,11 @@
 ---
 name: mg-vat-gst
-description: "Source-cited draft: vat / gst for Madagascar (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Madagascar VAT for 2026, including ordinary rates, monthly filing and the July rectification."
 jurisdiction: MG
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+tax_year: 2026
+last_updated: 2026-11-30
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,18 +13,31 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Madagascar VAT / GST
 
-## Value-added tax (TVA)
+## Value-added tax (TVA) in 2026
 
-- **Value-added tax (TVA) overview** — Madagascar applies a value-added tax (Taxe sur la Valeur Ajoutée, TVA) at a standard rate of 20%. Registration is mandatory once annual turnover reaches MGA 400 million; returns are filed monthly. The provisions below are read from the consolidated Code des impôts for the Loi de finances 2026, Title VI  _(Code des impôts 2026, art. 06.01.04, 06.01.12 and 06.01.16 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Standard TVA rate** — 20%  _(Code des impôts 2026 (Loi de finances 2026), art. 06.01.12 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Zero rate on exports** — 0% on exports of goods and services  _(Code des impôts 2026 (Loi de finances 2026), art. 06.01.12 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Reduced rate — butane gas** — 10% on imports and sales of butane gas and its containers (customs headings 2711.13 00 and 7311.00 00)  _(Code des impôts 2026 (Loi de finances 2026), art. 06.01.12 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Exempt supplies** — The exemption list in art. 06.01.06 includes school and training fees, services of the health professions, medicines and medical equipment, inputs and equipment for agriculture, and educational books and printed matter  _(Code des impôts 2026 (Loi de finances 2026), art. 06.01.06 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **VAT registration threshold** — 400,000,000 MGA (mandatory at annual turnover excluding tax of MGA 400,000,000 or more); a non-resident provider making taxable supplies in Madagascar is liable whatever its turnover  _(Code des impôts 2026 (Loi de finances 2026), art. 06.01.04 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Filing frequency and deadline** — Monthly return; the tax is computed by the taxpayer for each monthly period, and the return and payment are due by the 15th of the following month  _(Code des procédures fiscales 2026, art. I-104 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf ; Code des impôts 2026, art. 06.01.16 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf ; deadline per https://manao.mg/fr/declaration-mensuelle-tva)_
-- **VAT payable computation** — Output TVA on the period's operations less deductible input TVA, declared on the monthly return  _(Code des impôts 2026 (Loi de finances 2026), art. 06.01.16 and 06.01.17 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **VAT credits and refunds** — Excess input tax is a credit carried forward; refunds may be claimed by free-zone companies, export professionals, approved lessors and any registered business making investments, with the export refund prorated to export turnover  _(Code des impôts 2026 (Loi de finances 2026), art. 06.01.23 and 06.01.24 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Non-resident service providers (reverse charge)** — A provider with no establishment in Madagascar must accredit a local representative; failing that, the recipient of the service computes and remits the TVA on a separate return within the same deadline, and may deduct it under the normal rules if registered  _(Code des impôts 2026 (Loi de finances 2026), art. 06.01.09 bis — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
+Madagascar's standard TVA rate is 20%. The annual turnover test for mandatory registration is at least MGA 400 million excluding TVA. A non-resident making taxable supplies in Madagascar may be liable regardless of turnover. Check the regime change and effective date with the DGI before changing invoices. [CDI, articles 06.01.04 and 06.01.09 bis][cdi] [CPF, articles I-11 bis and I-105][cpf]
+
+| Supply | Rate or treatment |
+| --- | --- |
+| Ordinary taxable supply or import | 20% standard rate |
+| Export of goods or services qualifying under the code | 0% |
+| Specified butane gas and containers | 10%, tariff positions 2711.13 00 and 7311.00 00 |
+| Specified luxury rice | 5% on import and sale under the July amendment, tariff position 1006.30 10 |
+
+Check article 06.01.06 and its annex for exemptions. The July law changes the treatment of bank lending interest, listed products, vehicles and sales of meat. Verify customs classification and the precise first affected transaction around commencement. The July law was promulgated on 16 July 2026, with a legislative register entry on 17 July. Article 22 gives effect on broadcast or posting. [CDI, articles 06.01.06 and 06.01.12][cdi] [July law, articles 2.1 and 22][lfr] [Publication record][journal]
+
+## Monthly return and payment
+
+For ordinary domestic TVA, file and pay by the 15th of the month after the monthly period. File even if there is no payment. Account for taxable and non-taxable operations distinctly. Deduct input TVA only when the purchase and documentary conditions are met. For example, MGA 1 million of standard-rated sales excluding TVA gives MGA 200,000 of output TVA. With MGA 60,000 of allowable input TVA, the balance is MGA 140,000. [CDI, articles 06.01.16–17][cdi] [CPF, article I-104][cpf]
+
+Customs assesses import TVA. For a taxable service from a provider without a Malagasy establishment, check the accredited representative requirement. If there is no representative, the recipient may have to calculate and pay TVA on a separate return under article 06.01.09 bis. Check entitlement and evidence before deducting that amount. Carry forward excess input TVA or check the refund rules in articles 06.01.23–24. [CDI, articles 06.01.09 bis, 06.01.14 and 06.01.23–24][cdi]
+
+Confirm the registration date, import classification, invoice and payment evidence, refunds, electronic filing obligations and actual due dates independently before filing.
+
+[cdi]: https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf
+[cpf]: https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf
+[lfr]: https://www.mef.gov.mg/assets/vendor/ckeditor/plugins/kcfinder/upload/files/2026/lfr/LFR2026%20Ampliation%20SIGNEE%20DATEE.pdf
+[journal]: https://cnlegis.gov.mg/page_find_direct_mots_texte/16
 
 <!-- openaccountants-cta-block -->
 

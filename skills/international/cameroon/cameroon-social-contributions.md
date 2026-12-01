@@ -1,10 +1,10 @@
 ---
 name: cameroon-social-contributions
-description: Use this skill whenever asked about Cameroon (CM) social security contributions (CNPS), payroll-linked levies, or personal income tax on salaries. Trigger on phrases like "CNPS contributions", "Cameroon social security", "how much CNPS do I pay", "pension vieillesse", "prestations familiales", "risques professionnels", "Cameroon payroll tax", "Crédit Foncier CFC", "Fonds National de l'Emploi FNE", "Cameroon PIT", "IRPP Cameroun", "centimes additionnels communaux CAC", "Cameroon PAYE", "Cameroon expat 183 days", or any question about Cameroon employer/employee contribution computation. Also trigger when classifying bank statement transactions that relate to CNPS debits, DGI/impôts payments, CFC or FNE remittances from Afriland, SGBC, BICEC, Ecobank, UBA Cameroon, or other Cameroonian banks. This skill covers CNPS pension/family/occupational-risk rates, the XAF 750,000 monthly ceiling, CFC and FNE payroll levies, the 10%/15%/25%/35% PIT scale (and the 11%/16.5%/27.5%/38.5% effective rates with the 10% CAC surcharge), local council/audiovisual levies, monthly remittance deadlines, registration, penalties, bank statement classification, and edge cases. ALWAYS read this skill before touching any Cameroon payroll or contribution work.
-version: 0.4
+description: Use this skill whenever asked about Cameroon (CM) social security contributions (CNPS), payroll-linked levies, or personal income tax on salaries. Trigger on phrases like "CNPS contributions", "Cameroon social security", "how much CNPS do I pay", "pension vieillesse", "prestations familiales", "risques professionnels", "Cameroon payroll tax", "Crédit Foncier CFC", "Fonds National de l'Emploi FNE", "Cameroon PIT", "IRPP Cameroun", "centimes additionnels communaux CAC", "Cameroon PAYE", "Cameroon expatriate tax domicile", or any question about Cameroon employer/employee contribution computation. Also trigger when classifying bank statement transactions that relate to CNPS debits, DGI/impôts payments, CFC or FNE remittances from Afriland, SGBC, BICEC, Ecobank, UBA Cameroon, or other Cameroonian banks. This skill covers CNPS pension/family/occupational-risk rates, the XAF 750,000 monthly ceiling, CFC and FNE payroll levies, the 10%/15%/25%/35% PIT scale (and the 11%/16.5%/27.5%/38.5% effective rates with the 10% CAC surcharge), local council/audiovisual levies, monthly remittance deadlines, registration, penalties, bank statement classification, and edge cases. ALWAYS read this skill before touching any Cameroon payroll or contribution work.
+version: 0.5
 jurisdiction: CM
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 reviewed_by: Nkinyam Courage Ndasi
 review_status: pending_review
 depends_on:
@@ -16,7 +16,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Cameroon Social Security Contributions (CNPS) & Payroll
 
-## Cameroon Social Security Contributions (CNPS) & Payroll Skill v0.4
+## Cameroon Social Security Contributions (CNPS) & Payroll Skill v0.5
 
 > **Source-cited draft (tier 2), not accountant-reviewed.** On 2026-06-21 Nkinyam Courage Ndasi checked the rates, thresholds and deadlines listed for this guide against the cited authorities; the corrections of that fact check are in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). It was a check of listed facts, not a sign-off on the guide: no reviewer sign-off is recorded in the frontmatter, the guide is not on the roster in `PARTNERS.md`, and `review_status` is `pending_review`. Items the check flagged for clarification remain marked in the text.
 
@@ -108,7 +108,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 - **R-CM-SOC-2 -- Occupational-risk class unknown for a precise employer figure** — Trigger: a precise employer total is requested but the enterprise risk classification (1.75% / 2.50% / 5.00%) is unknown. Message: "Employer occupational-risk rate depends on the enterprise's CNPS risk classification. I will use the minimum 1.75% as a conservative default and flag it; the exact rate must be confirmed against the CNPS notification before filing."
 - **R-CM-SOC-3 -- Self-employed / voluntary insured** — Trigger: the person is a voluntary/self-insured contributor rather than a salaried employee. Message: "Voluntary insured persons contribute 8.40% of declared income to the pension branch [CLEISS], but declared-income rules and eligibility require CNPS confirmation. Escalate to a Cameroon-qualified accountant."  _(CLEISS)_
 - **R-CM-SOC-4 -- Penalty / arrears quantification** — Trigger: client has unpaid CNPS or PIT and asks for the arrears figure. Message: "For PIT and other spontaneous-payment taxes, late declaration or payment carries a 10% per month penalty capped at 30% of the principal plus late interest of 1.5% per month (CGI, Livre des procédures fiscales art. L 106, 2022 consolidated edition); interest on reassessed amounts is capped at 50% (art. L 95 and L 98). CNPS arrears follow CNPS rules, which are not in the CGI [RESEARCH GAP — CNPS penalty schedule not verified]. Do not quantify arrears without official DGI/CNPS statements. Escalate to a Cameroon-qualified accountant."
-- **R-CM-SOC-5 -- Expatriate residence determination** — Trigger: a foreign national's tax status is in question. Message: "A foreign national present > 183 days in a calendar year is tax-domiciled in Cameroon and taxed on worldwide income [secondary summary]. Day counts and treaty relief must be confirmed by a qualified accountant before applying payroll taxes."  _(secondary summary)_
+- **R-CM-SOC-5 — Expatriate residence determination.** Refer actual fiscal domicile and treaty questions for local review. Article 25 considers home or principal stay, non-incidental professional activity and the centre of economic interests. Tax treatment for state agents posted abroad has a separate rule. [2026 General Tax Code art 25](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=58).
 
 ## Section 3 -- Payment pattern library
 
@@ -342,9 +342,9 @@ Flag these for reviewer confirmation when data is ambiguous.
 
 - **T2-3** — Trigger: uncertainty whether the 10% CAC applies to a given PIT computation. Issue: the CAC mechanism is reconciled from MINFI base rates vs the secondary summary effective rates, not stated verbatim on a single official page [RESEARCH GAP]. Action: apply the effective (11/16.5/27.5/38.5) rates by default; flag for reviewer to confirm CAC treatment.
 
-### T2-4 -- Expatriate / 183-day residence
+### T2-4 — Expatriate fiscal domicile
 
-- **T2-4** — Trigger: a foreign national whose day count is near 183. Issue: > 183 days → tax-domiciled, worldwide-income taxation [secondary summary]. Action: flag; confirm residence and treaty relief with a qualified accountant.  _(secondary summary)_
+- **T2-4.** When a foreign national’s tax domicile is unclear, record the domestic connections and relevant treaty before referring the case. Day counts may matter under a treaty. [2026 General Tax Code art 25](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=58).
 
 ### T2-5 -- Salary above the ceiling
 
@@ -370,7 +370,7 @@ INPUT DATA
   Gross monthly salary (XAF):      [____]
   Risk class (1.75/2.50/5.00%):    [____]
   Family regime (gen/agric/educ):  [____]
-  Resident / >183 days:            [YES/NO]
+  Fiscal domicile confirmed:        [YES/NO]
 
 CONTRIBUTION BASES
   Pension/family base (min(gross,750,000)):  XAF [____]
@@ -507,12 +507,14 @@ If the client provides only a bank statement and no other information:
 | --- | --- | --- |
 | Monthly PAYE + CNPS | 15th of following month | MINFI |
 | Employer annual income summary (DIPE / récapitulatif) | 15 March | secondary summary |
-| Annual individual declaration — public/semi-public & seniors | 31 July | secondary summary |
-| Annual individual declaration — private under Large Taxpayers' Unit | 30 September | secondary summary |
-| Annual individual declaration — other individuals | 31 October | secondary summary |
+| Annual income summary for specified senior public figures and public or parapublic employees | 31 July ordinarily | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+| Annual income summary for employees of private taxpayers under the large, medium and specialised units | 30 September | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+| Annual income summary for other individuals | 31 October | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
 | Annual adjustment — Large Taxpayers' Unit | 15 March | secondary summary |
 | Annual adjustment — Medium & Specialized Tax Centres | 15 April | secondary summary |
 | Annual adjustment — Divisional Tax Centres | 15 May | secondary summary |
+
+For the 2025 return, the Ministry of Finance moved the 31 July 2026 deadline for that cohort to 31 August 2026. The extension covered IRPP and property tax (TPF). Check the applicable DGI notices and non-working-day rules for other cases. [DGI 2026 extension notice](https://www.impots.cm/fr/actualites/prorogation-darpp).
 
 ### Penalties
 
@@ -530,8 +532,8 @@ Tax penalties below are confirmed against the CGI, Livre des procédures fiscale
 
 ### Residence / expat
 
-- **183-day residence test** — Foreign national present > 183 days in a calendar year → tax-domiciled  _(secondary summary)_
-- **Worldwide income taxation** — Persons fiscally domiciled in Cameroon are, in principle, taxed on worldwide income  _(secondary summary)_
+- **Fiscal domicile.** Check the home or principal stay, professional activity and centre of economic interests tests. Article 25 has a special rule for certain posted state agents. [2026 General Tax Code art 25](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=58).
+- **Scope.** Those fiscally domiciled in Cameroon are generally taxed on worldwide income. For others, Cameroon-source income is taxable, subject to treaties and statutory exemptions. [2026 General Tax Code art 25](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=58).
 
 ### Test suite
 
@@ -562,7 +564,7 @@ Tax penalties below are confirmed against the CGI, Livre des procédures fiscale
 - **Never assume 7% family rate for agricultural/education** — NEVER assume the 7% family rate for agricultural or private-education employers.
 - **Never present figures as definitive** — NEVER present contribution or PIT figures as definitive — label as estimated and direct the client to official CNPS/DGI statements.
 - **Never quantify arrears/penalties without official statements** — NEVER quantify arrears or penalties without official statements — escalate to a Cameroon-qualified accountant.
-- **Never assume non-residence without confirming 183-day count** — NEVER assume a foreign national is non-resident without confirming the 183-day count.
+- **Confirm tax domicile.** Escalate uncertain cases under the domestic and applicable treaty tests before applying payroll tax.
 
 ## Disclaimer
 

@@ -4,7 +4,7 @@ description: Use this skill whenever asked about Zimbabwe income tax (PAYE, self
 jurisdiction: ZW
 category: international
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -12,7 +12,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # zimbabwe-income-tax
 
-## Zimbabwe Income Tax -- Individual & Self-Employed Skill v0.2
+## Zimbabwe Income Tax -- Individual & Self-Employed Skill v0.3
 
 > **Tier 2 (research-verified).** Figures are drawn from ZIMRA Jan-Dec 2025 PAYE tax tables, ZIMRA corporate/individual rate pages, NSSA contribution schedules, ZIMRA's Final Deduction System year-end note, and reputable secondary sources (Lucent, M&J Consultants). Every figure carries an inline citation or an explicit `[RESEARCH GAP -- reviewer to confirm]` marker. This skill has NOT yet been signed off by a registered Zimbabwean tax practitioner.
 
@@ -31,7 +31,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Tax authority | Zimbabwe Revenue Authority (ZIMRA) -- https://www.zimra.co.zw |
 | Filing portal | TaRMS (Tax and Revenue Management System) |
 | Social security authority | National Social Security Authority (NSSA) -- https://www.nssa.org.zw |
-| Annual filing deadline | 30 April of the following year (ITF1 and ITF12C) -- ZIMRA Public Notice 20 of 2026 (via fingaz.co.zw, 2026-04-18) |
+| Annual filing deadline | Ordinary self-assessment is due 4 months after year-end. For 2025, ZIMRA extended the 30 April 2026 ITF12C and non-FDS ITF1 filing date to 30 May 2026. [ZIMRA Notice 26 of 2026](https://www.zimra.co.zw/public-notices?download=4494%3Apublic-notice-26-of-2026-extension-for-submission-of-income-tax-returns-itf12c-for-tax-year-ended-31-december-2025) |
 | AIDS Levy | 3% of income tax payable (added after tax computed) -- stated on ZIMRA 2025 PAYE tables |
 | Validated by | Pending -- requires sign-off by a registered Zimbabwean tax practitioner |
 | Validation date | Pending |
@@ -39,7 +39,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 ### How the dual-currency system works
 
-Zimbabwe taxes income in the currency it is earned. An employee paid in USD is taxed on the **USD PAYE table**; an employee paid in ZiG/ZWG is taxed on the **ZWG PAYE table**. An employee paid in both currencies has each stream taxed under its own table. The **3% AIDS Levy** is then added to the income tax computed (it is a levy ON the tax, not on income). Source: ZIMRA Jan-Dec 2025 PAYE tax tables.
+For single-currency pay, use the table for USD or ZWG and the pay period. Add the AIDS levy of 3% of tax payable. For mixed remuneration, confirm the applicable aggregation, exchange rate and remittance rules before computing PAYE. [Finance Act, s 4A](https://www.zimra.co.zw/downloads/category/17-acts?download=4235%3Afinance-act-updated-to-1st-dec-2024) · [ZIMRA Notice 8 of 2022](https://www.zimra.co.zw/public-notices?download=1874%3Apublic-notice-8-of-2022-finance-act-no-7-of-2021-major-highlights)
 
 > **ZWG instability note.** The ZiG (introduced April 2024, replacing ZWL) is subject to devaluation, and ZIMRA may revise ZWG bands mid-year by public notice. The USD bands are the more stable reference. Always confirm the current ZWG table against the latest ZIMRA publication before computing in ZiG.
 
@@ -239,7 +239,7 @@ This is the deterministic pre-classifier. When a bank-statement transaction matc
 | Nedbank Zimbabwe | PAYMENT, TRANSFER, FEE | PDF |
 | EcoCash (mobile money) | CASH IN/OUT, MERCHANT PAY, P2P | Statement export; high transaction volume |
 
-- **Currency hygiene** — Never mix USD and ZWG figures in one computation. Each currency runs through its own PAYE table and is reported separately.
+- **Payroll currency.** Use the matching table for a single currency of remuneration. For mixed remuneration, confirm the applicable aggregation, exchange rate and remittance rules before computing PAYE. [Finance Act, s 4A](https://www.zimra.co.zw/downloads/category/17-acts?download=4235%3Afinance-act-updated-to-1st-dec-2024) · [ZIMRA Notice 8 of 2022](https://www.zimra.co.zw/public-notices?download=1874%3Apublic-notice-8-of-2022-finance-act-no-7-of-2021-major-highlights)
 
 ## Section 4 -- Worked Examples
 
@@ -335,7 +335,7 @@ Taxable portion = USD 0.00. Any bonus ABOVE USD 700 is added to taxable earnings
 
 ### 5.1 Selecting the correct PAYE table
 
-- **Selecting the correct PAYE table** — Use the table matching the currency of pay and the pay period (monthly/annual/fortnightly/weekly/daily). USD earnings → USD table; ZWG earnings → ZWG table. Mixed-currency earners have each stream taxed under its own table. Never convert one currency to the other to "combine" income.  _(Income Tax Act [Chapter 23:06]; ZIMRA 2025 PAYE tables)_
+- **Selecting the correct PAYE table.** For single-currency pay, use the relevant year, currency and pay period. For mixed remuneration, confirm the applicable aggregation, exchange rate and remittance rules before computing PAYE. [Finance Act, s 4A](https://www.zimra.co.zw/downloads/category/17-acts?download=4235%3Afinance-act-updated-to-1st-dec-2024) · [ZIMRA Notice 8 of 2022](https://www.zimra.co.zw/public-notices?download=1874%3Apublic-notice-8-of-2022-finance-act-no-7-of-2021-major-highlights)
 
 ### 5.2 The "deduct" method
 
@@ -552,7 +552,7 @@ ONBOARDING QUESTIONS -- ZIMBABWE INCOME TAX
 | AIDS levy (3% of tax) | ZIMRA 2025 PAYE tables; ZIMRA corporate tax rates |
 | Trade/business flat 25% | Finance Act s.14(2b); ZIMRA corporate/business tax rates |
 | Provisional tax (QPDs) | ZIMRA Public Notice 17 of 2025; Lucent QPD guide |
-| Annual filing deadline (30 Apr) | ZIMRA Public Notice 20 of 2026 (via fingaz.co.zw, 2026-04-18) |
+| Ordinary filing and 2025 extension | [ZIMRA self-assessment instructions](https://www.zimra.co.zw/domestic-taxes/corporate/self-assessment-return-notes) · [ZIMRA Notice 26 of 2026](https://www.zimra.co.zw/public-notices?download=4494%3Apublic-notice-26-of-2026-extension-for-submission-of-income-tax-returns-itf12c-for-tax-year-ended-31-december-2025) |
 | Forms ITF1 / ITF12C / ITF12B | ZIMRA filing guidance; PN 23 of 2025 (ITF12C) |
 | Elderly / disability credits | ZIMRA elderly-concession page |
 | VAT registration threshold | ZIMRA VAT registration page |
@@ -568,8 +568,8 @@ ONBOARDING QUESTIONS -- ZIMBABWE INCOME TAX
 | ITF1 | Individual return (non-FDS / multiple-source income) | ZIMRA |
 | ITF12C | Self-assessment return (traders / investors) | ZIMRA PN 23 of 2025 |
 | ITF12B | Provisional (QPD) return | ZIMRA |
-| Annual income-tax return deadline | 30 April following the tax year (year ended 31 Dec 2025 → 30 Apr 2026) | ZIMRA PN 20 of 2026 |
-| PAYE remittance | By the 10th of the following month | ZIMRA |
+| Annual income-tax return deadline | Ordinary ITF12C 4 months after year-end. The 2025 ITF12C and non-FDS ITF1 filing deadline was extended to 30 May 2026. | [ZIMRA Notice 26 of 2026](https://www.zimra.co.zw/public-notices?download=4494%3Apublic-notice-26-of-2026-extension-for-submission-of-income-tax-returns-itf12c-for-tax-year-ended-31-december-2025) |
+| Employer PAYE | File by the 5th and pay by the 10th of the following month | [SI 81 of 2025](https://zimlii.org/akn/zw/act/si/2025/81/eng%402025-08-28/source.pdf) and [ZIMRA Notice 61 of 2026](https://www.zimra.co.zw/public-notices?download=4556%3Apublic-notice-61-of-2026-returns-and-payments-november-2026-due-date-5&start=10) |
 
 ### Penalties and interest
 

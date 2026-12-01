@@ -1,151 +1,53 @@
 ---
 name: ivory-coast-vat
-description: "Source-cited draft for Cote d'Ivoire VAT (TVA) work, including the existing 2025 references to the 18% standard and 9% reduced rates. Trigger on TVA Cote d'Ivoire, DGI returns or transaction classification. Also covers selected original 2014 AUSCGIE decisions, RCCM deposits and audit appointments, 2017 AUDCIF accounting rules and the 2017 professional framework effective from 2018. Later law, full standards and tool editions, sector rules, national procedures and current professional eligibility remain open. Pending qualified local review; no complete reporting coverage or filing readiness."
-version: 2.6
+description: "Côte d’Ivoire VAT (TVA), covering ordinary 2026 rates, invoicing thresholds, periodic returns and payment. Also covers selected original 2014 AUSCGIE decisions, RCCM deposits and audit appointments, 2017 AUDCIF rules and the 2017 professional framework effective from 2018. Pending local review."
+version: 2.7
 jurisdiction: CI
 category: international
-tax_year: 2025
-last_updated: 2026-11-12
+tax_year: 2026
+tax_year_notes: "Current ordinary VAT rules checked in November 2026. The retained company and accounting materials identify their own historical effective periods."
+last_updated: 2026-11-29
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Ivory Coast VAT
+# Côte d’Ivoire VAT
 
-## Section 1 -- Quick reference
+## Taxable supplies and rates
 
-**Quick reference**
+- VAT applies to taxable supplies made by a taxable person and to imports. The ordinary rate is **18%** on the tax-exclusive amount. The **9%** rate applies to listed supplies, including milk other than yoghurt and other dairy products, infant milk and certain infant foods, pasta made entirely from durum wheat semolina and specified other goods. Check the classification and transaction date. [CGI arts 339–344][ci-vat-operations] · [CGI art 359][ci-vat-rates]
+- Qualifying exports of goods and specified export-equivalent services are exempt under arts 356–357. Verify the export evidence and any entitlement to deduct or recover input tax for that transaction. Other exemptions depend on the exact supply, even when suppliers commonly make exempt supplies. [CGI arts 355–357][ci-vat-exemptions] · [CGI arts 363–373][ci-vat-input]
+- Factoring is expressly taxable under art 344 from **5 January 2026**. For the four groups of goods and supplies affected by art 6 of the 2026 fiscal annex, the DGI confirms that Ordinance 2026-03 introduced the 9% rate from **17 January 2026** and says it will not pursue VAT on those transactions for **5–16 January 2026**. The DGI subsequently suspended collection on the specified fertiliser production inputs and packaging from **1 July to 31 December 2026**. A supplier must remit tax it already collected. Check later measures, product eligibility and the current treatment of an individual transaction. [2026 fiscal annex, arts 5–6][ci-vat-annex] · [DGI signed notice of 16 January 2026][ci-vat-january] · [DGI notices 186 and 212][ci-vat-notices]
+- Art 347 states that a person may ordinarily invoice VAT when annual turnover including taxes exceeds **XOF 200,000,001**. Confirm the threshold at that boundary with the DGI. The simplified real income-tax regime can include VAT taxpayers. A taxpayer within an option in art 348 needs to verify its effective date and case-specific conditions. [CGI arts 346–349][ci-vat-persons] · [CGI art 45][ci-vat-rsi]
 
-| Field | Value |
-| --- | --- |
-| Country | Cote d'Ivoire |
-| Standard rate | 18% |
-| Reduced rate | 9% (milk, pasta, specified goods) |
-| Zero rate | 0% (exports, international transport) |
-| Filing portal | https://e-impots.gouv.ci |
-| Authority | Direction Generale des Impots (DGI) |
-| Currency | FCFA (XOF) |
-| Filing frequency | Monthly (reel normal, 10th/15th); Quarterly (simplifie) |
-| Registration threshold | FCFA 500M (reel normal); 200-500M (simplifie) |
-| Primary legislation | CGI, Livre II -- TVA |
-| WAEMU members | Benin, Burkina Faso, Guinea-Bissau, Mali, Niger, Senegal, Togo |
-| Contributor | Open Accounting Skills Registry |
-| Validated by | Pending |
-| Last research update | April 2026 |
+## Returns, payment and documents
 
-## Section 2 -- Required inputs and refusal catalogue
+Taxpayers in the normal or simplified real regime that are subject to VAT generally file and pay by the **15th of the following month**. For DGE or DME taxpayers, use the **10th** for industrial, petroleum and mining businesses, the **15th** for commercial businesses and the **20th** for service businesses. Art 437 allows quarterly statements when the monthly tax due is below **XOF 25,000**. Confirm the applicable filing and payment calendar with the relevant DGI office before using that permission. The DGI gives the ordinary online route as e-Impôts or the taxpayer's local office where applicable. [CGI arts 437–439][ci-vat-file] · [DGI notice 238 of 6 October 2026][ci-vat-notices] · [e-Impôts][ci-vat-portal]
 
-- **Minimum viable input** — Minimum viable -- bank statement. Acceptable from SGCI (Societe Generale CI), BICICI, Ecobank CI, NSIA Banque, BOA CI, or any Ivorian bank.
-- **R-CI-1 -- Investment Code** — Escalate. Specific decree required. (Trigger: company under Code des Investissements.)
+Obtain invoices, contracts and customs documents as applicable. Identify the taxable value, tax point, supplier and place of supply from the documents. Check deduction and any exclusions against arts 363–373. A bank debit alone gives insufficient evidence for VAT recovery. Use the live form and instructions to map the return lines. Verify any filing, payment or registration penalty under the applicable procedures. [CGI arts 350–352][ci-vat-place] · [CGI arts 363–373][ci-vat-input] · [CGI arts 437–439][ci-vat-file]
 
-## Section 3 -- Supplier pattern library
+For cross-border services, establish where the service is performed or used and check the special place-of-supply rules. Verify who must account for VAT, the applicable remote platform regime and whether the customer can deduct tax. Confirm all of those details before claiming a net result. [CGI arts 350–352][ci-vat-place] · [CGI arts 437–439][ci-vat-file]
 
-### 3.1 Ivorian banks (exempt -- exclude)
+## Worked examples
 
-**Ivorian banks (exempt -- exclude)**
+- XOF 20 million before VAT for a domestic standard-rated sale gives VAT of XOF 3.6 million at 18%.
+- XOF 5 million before VAT for qualifying milk at 9% gives VAT of XOF 450,000.
 
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| SGCI, SOCIETE GENERALE CI | EXCLUDE | Exempt financial service |
-| BICICI | EXCLUDE | Same |
-| ECOBANK CI, NSIA BANQUE | EXCLUDE | Same |
-| BOA CI, BRIDGE BANK | EXCLUDE | Same |
+For ordinary income and tax-system coverage, see the [Côte d’Ivoire tax overview](ci-tax-overview.md).
 
-### 3.2 Government
-
-**Government**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| DGI | EXCLUDE | Tax payment |
-| DOUANE | Check for import TVA | TVA recoverable |
-| CNPS | EXCLUDE | Social security |
-
-### 3.3 Utilities
-
-**Utilities**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| CIE, ELECTRICITE | Domestic 18% | Electricity |
-| SODECI | Domestic 18% | Water |
-| MTN CI, ORANGE CI, MOOV | Domestic 18% | Telecoms |
-
-### 3.4 SaaS
-
-**SaaS**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| GOOGLE, MICROSOFT, AWS | Autoliquidation 18% | Non-resident |
-
-## Section 4 -- Worked examples
-
-### Example 1 -- Standard sale at 18%
-
-FCFA 20M net. TVA = FCFA 3.6M. Line 1 = FCFA 20M. Line 6 = FCFA 3.6M.
-
-### Example 2 -- Reduced rate milk at 9%
-
-FCFA 5M processed milk. TVA = FCFA 450K. Line 2 = FCFA 5M. Line 7 = FCFA 450K.
-
-## Section 5 -- Classification rules
-
-- **Classification rules** — 18% standard, 9% reduced (milk, pasta), 0% exports, exempt (basic foodstuffs, financial, medical, education, residential rental, solar equipment, agricultural inputs).
-
-## Section 6 -- VAT return form structure
-
-- **Output lines 1-10** — Lines 1-10 (18% sales, 9% sales, exempt, exports, total, TVA 18%, TVA 9%, autoliquidation, adjustments, total brute).
-- **Input lines 11-17** — Lines 11-17 (local goods, local services, imports, capital goods, autoliquidation input, exclusions, total deductible).
-- **Net lines 18-21** — Lines 18-21 (net, credit reporte, precompte, payable/credit).
-
-## Section 7 -- Reverse charge
-
-- **Non-resident services reverse charge** — Non-resident services: self-assess 18%. Claim input if taxable. Net zero.  _(CGI Art. 344)_
-
-## Section 8 -- Deductibility and blocked input
-
-- **Blocked input items** — Blocked: vehicles < 9 seats, staff accommodation, entertainment/gifts > FCFA 500K/year/recipient, fuel for blocked vehicles, personal use, invoices without NCC.  _(CGI Art. 360-363)_
-- **Prorata rule** — Prorata. Annual recalculation.  _(CGI Art. 359)_
-
-## Section 9 -- Filing, deadlines, and penalties
-
-- **Filing deadlines** — Monthly 10th (large) or 15th (others). Quarterly for simplifie.
-- **Late filing penalty** — 25% surcharge (min FCFA 100K).
-- **Late payment penalty** — 1%/month.
-- **Failure to register penalty** — 100%.
-
-## Section 10 -- Edge cases, test suite, and escalation
-
-EC1 -- SaaS. Autoliquidation 18%. Net zero.
-
-EC2 -- Cocoa export. Zero-rated. Input recoverable.
-
-EC3 -- Motor vehicle blocked.
-
-EC4 -- WAEMU import (Senegal). VAT 18% at Ivorian customs. No intra-community.
-
-EC5 -- Capital goods adjustment. 10yr immovable, 5yr movable. Reviewer flag.
-
-Test 1 -- FCFA 20M sale. TVA FCFA 3.6M.
-
-Test 2 -- FCFA 5M milk at 9%. TVA FCFA 450K.
-
-Test 3 -- French services FCFA 15M. Output 2.7M, input 2.7M. Net zero.
-
-Test 4 -- Rubber export FCFA 100M. Zero-rated.
-
-Test 5 -- Car purchase. Input blocked. Cost = gross.
-
-Out of scope: BIC 25%, PAYE progressive, CNPS contributions.
-
-### Prohibitions
-
-- NEVER confuse zero-rated with exempt
-- NEVER treat WAEMU as intra-community
-- NEVER accept invoices without NCC
-- NEVER compute numbers -- engine handles arithmetic
+[ci-vat-operations]: https://cgici.com/V2026/page-95.html?V=2020276
+[ci-vat-persons]: https://cgici.com/V2026/page-96.html?V=2020276
+[ci-vat-place]: https://cgici.com/V2026/page-97.html?V=2020276
+[ci-vat-exemptions]: https://cgici.com/V2026/page-98.html?V=2020276
+[ci-vat-rates]: https://cgici.com/V2026/page-99.html?V=2020276
+[ci-vat-input]: https://cgici.com/V2026/page-100.html?V=2020276
+[ci-vat-file]: https://cgici.com/V2026/page-133.html?V=2020276
+[ci-vat-rsi]: https://cgici.com/V2026/page-6.html?V=2020276
+[ci-vat-annex]: https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf
+[ci-vat-january]: https://www.fne.dgi.gouv.ci/uploads/communiques/pdf_696e12da46ae5_COMMUNIQUE_TAUX_REDUIT.pdf
+[ci-vat-notices]: https://www.dgi.gouv.ci/#/liste-communiques
+[ci-vat-portal]: https://e-impots.gouv.ci/
 
 ## Annual company reporting under the 2014 AUSCGIE
 

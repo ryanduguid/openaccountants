@@ -4,7 +4,7 @@ description: "Source-cited draft: company formation & entity choice for Gambia (
 jurisdiction: GM
 category: formation
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -26,7 +26,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 - **Incorporation timeline** — Can be completed within a day at the Banjul main office or KMC branch (allow longer for ancillary registrations) (approx — confirm)  _(Single Window Business Registration Act, 2013 (http://lmis.gm/node/86))_
 - **Incorporation cost** — Fixed fee bands based on declared share capital, plus name reservation and registration fees (approx — exact fee schedule published by MoJ Companies Division; confirm)  _(Companies Act, 2013 (https://www.moj.gm/companies-division))_
 - **Annual compliance — annual return** — File an annual return with the Registrar of Companies (approx — confirm filing date and contents)  _(Companies Act, 2013)_
-- **Annual compliance — tax return** — File the corporation tax return with the GRA by 31 March following the tax year  _(Income and Value Added Tax Act (https://www.gra.gm/domestic-faqs))_
+- **Annual compliance — income tax return** — For a company using the calendar year, the ordinary 2025 return and balance were due on 31 March 2026. A company with an approved special tax year ordinarily files and pays within 3 months of that period end. [Income and Value Added Tax Act 2012, section 80](https://assembly.gm/documents/part/66/view) · [Section 86](https://assembly.gm/documents/part/68/view)
 - **Annual compliance — accounts and audit** — Maintain accounting records; audited accounts reduce the minimum turnover tax from 2% to 1% (approx — confirm statutory audit thresholds)  _(Companies Act, 2013 (https://www.gra.gm/domestic-faqs))_
 
 <!-- openaccountants-cta-block -->

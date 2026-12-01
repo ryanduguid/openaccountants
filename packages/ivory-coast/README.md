@@ -6,10 +6,11 @@
 ## What's in this folder
 
 1. `intake.md`
-2. `ivory-coast-income-tax.md`
-3. `ivory-coast-payroll.md`
-4. `ivory-coast-social-contributions.md`
-5. `ivory-coast-vat.md`
+2. `ci-tax-overview.md`
+3. `ivory-coast-income-tax.md`
+4. `ivory-coast-payroll.md`
+5. `ivory-coast-social-contributions.md`
+6. `ivory-coast-vat.md`
 
 ## Shared files this package needs
 

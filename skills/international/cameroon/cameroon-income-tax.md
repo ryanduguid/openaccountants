@@ -1,10 +1,10 @@
 ---
 name: cameroon-income-tax
 description: Use this skill whenever asked about Cameroon personal income tax (IRPP) for salaried or self-employed individuals. Trigger on phrases like "how much income tax do I pay in Cameroon", "IRPP", "impot sur le revenu", "CNPS contributions", "PAYE Cameroon", "IGS", "Impot General Synthetique", "Centre de Gestion Agree", "CGA", "barème IRPP", "Credit Foncier", "FNE", "monthly salary tax Cameroon", "net taxable income", "minimum tax", or any question about filing or computing income tax for a salaried or self-employed client in Cameroon. Also trigger when preparing or reviewing a monthly PAYE return, the annual recapitulative declaration, the DIPE employer summary, computing CNPS social security, or advising on the IGS/actual-earnings turnover regimes. This skill covers the progressive IRPP scale (CAC-inclusive), CNPS branches, Credit Foncier/FNE, council tax and CRTV royalty, the IGS small-business regime, filing deadlines, and penalties. ALWAYS read this skill before touching any Cameroon income tax work.
-version: 0.4
+version: 0.5
 jurisdiction: CM
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 review_status: pending_review
 depends_on:
   - income-tax-workflow-base
@@ -31,10 +31,10 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Social security body | Caisse Nationale de Prevoyance Sociale (CNPS) -- https://www.cnps.cm |
 | Filing portal | DGI online declaration platform (impots.cm) |
 | Monthly PAYE deadline | 15th of the month following salary payment [secondary summary, tax administration] |
-| Annual declaration deadline | 31 July / 30 September / 31 October depending on taxpayer class (see 5.10) [secondary summary] |
+| Annual declaration deadline | By taxpayer class. See section 5.10 for the ordinary dates and the 2025 return extension. |
 | Validated by | Live status: https://openaccountants.com/skills/cameroon-income-tax |
 | Validation date | Live status: https://openaccountants.com/skills/cameroon-income-tax |
-| Skill version | 0.4 |
+| Skill version | 0.5 |
 
 ### IRPP Rate Brackets (2025) -- CAC-inclusive scale
 
@@ -67,7 +67,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 - **Residency scope** — Residents (fiscal domicile in Cameroon) are taxed on worldwide income.  _([secondary summary, income-determination])_
 - **Net salary base** — Net salary base = gross salary, less a standard 30% lump-sum deduction for professional expenses, less mandatory social contributions (CNPS employee portion).  _([secondary summary, income-determination])_
 
-Statutory wording (CGI art. 34, 2022 consolidated edition, the latest full edition the DGI publishes online: https://www.impots.cm/sites/default/files/documents/CGI%202022.pdf): net taxable income is the gross sums paid plus the benefits in kind or in cash granted, less professional expenses computed at a flat 30% and less the contributions paid to the State and to the CNPS for compulsory retirement. The article sets no cap on the 30% deduction and no ordering rule beyond deducting both amounts from the gross. The 2023 to 2025 finance laws were not checked against this article; the Finance Law 2026 explanatory statement (https://www.dgb.cm/wp-content/uploads/2025/12/Expose-des-Motifs_LF-2026_fr.pdf) lists no amendment to it.
+Under article 34, net taxable salary is gross pay and cash or in-kind benefits less the 30% flat deduction for professional expenses and compulsory retirement contributions paid to the State or CNPS. The same wording appears in the DGI’s 2022 and 2026 consolidated editions. [2026 General Tax Code art 34](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=61).
 
 ### Conservative Defaults
 
@@ -234,7 +234,7 @@ Reasoning:
 - Turnover XAF 12,000,000 is below XAF 50,000,000, so the taxpayer falls under the IGS (Impot General Synthetique) synthetic regime, not actual-earnings. [openhubdigital 2025 Finance Law]
 - Worked figure from the authority example: turnover XAF 12,000,000 -> IGS XAF 500,000; as a CGA member the rate is halved to XAF 250,000. [cga.inov.cm IGS 2025 example]
 - IGS is declared and paid quarterly within 15 days of each quarter-end.
-- The IGS was created by Loi n° 2024/020 of 23 December 2024 on local taxation, in force from 1 January 2025, with ten turnover classes. The Finance Law 2026 explanatory statement (https://www.dgb.cm/wp-content/uploads/2025/12/Expose-des-Motifs_LF-2026_fr.pdf, December 2025) records the 2025 annual tariffs of FCFA 1,000,000 for class 9 and FCFA 2,000,000 for class 10, proposes cutting them to FCFA 750,000 and FCFA 1,000,000, sets the annual return date at 15 April and requires a SYSCOHADA-compliant DSF from FCFA 10,000,000 of turnover. [RESEARCH GAP -- reviewer to confirm] the full class table against the text of Loi n° 2024/020, which is not published online; the impots.cm page for the 2025 code (node/1212) returned 404 on 4 October 2026.
+- The IGS was created by Loi n° 2024/020 of 23 December 2024 on local taxation, in force from 1 January 2025, with ten turnover classes. The Finance Law 2026 explanatory statement (https://www.dgb.cm/wp-content/uploads/2025/12/Expose-des-Motifs_LF-2026_fr.pdf, December 2025) records the 2025 annual tariffs of FCFA 1,000,000 for class 9 and FCFA 2,000,000 for class 10, proposes cutting them to FCFA 750,000 and FCFA 1,000,000, sets the annual return date at 15 April and requires a SYSCOHADA-compliant DSF from FCFA 10,000,000 of turnover. [RESEARCH GAP -- reviewer to confirm] the full class table against the text of Loi n° 2024/020, and the measure applicable to the relevant year. See the [official local taxation law](https://prc.cm/files/29/ae/e7/c73db1f4f2890346934bdc4004542897.pdf).
 
 Classification: Annual IGS = XAF 250,000 (CGA-reduced), paid quarterly. Minimum tax does not apply under IGS.
 
@@ -262,13 +262,13 @@ Classification: EXCLUDE.
 
 ### 5.1 Residency and Scope
 
-- **Residency and Scope** — Residents (fiscal domicile in Cameroon) are taxed on worldwide income; non-residents are out of scope for this skill (R-CM-3).  _([secondary summary, income-determination])_
+- **Residency and scope**. Fiscal domicile depends on home or principal stay, professional activity beyond incidental activity, or the centre of economic interests. State officials or agents posted abroad and untaxed there are deemed domiciled in Cameroon. Worldwide income generally applies to those domiciled in Cameroon, with Cameroon-source income taxable for others, subject to treaties and statutory exemptions. Refer non-resident and treaty cases to a qualified practitioner. [2026 General Tax Code art 25](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=58).
 
 ### 5.2 Salary IRPP Base
 
 - **Salary IRPP Base** — Net taxable salary = gross salary - 30% lump-sum professional-expense deduction - mandatory CNPS employee contributions, rounded down to the nearest XAF 1,000, then the progressive scale in Section 1.  _([secondary summary, income-determination; taxes-on-personal-income])_
 
-Statutory basis: CGI art. 34 (2022 consolidated edition): the flat 30% professional expenses and the compulsory CNPS retirement contributions are both deducted from the gross sums paid and benefits granted, with no cap; see the salary income determination note above for the edition checked.
+Statutory basis: the flat 30% expenses and compulsory retirement contributions are deducted from gross pay and benefits. [2026 General Tax Code art 34](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=61).
 
 ### 5.3 Progressive Scale (CAC-inclusive)
 
@@ -350,15 +350,17 @@ The 2025 Finance Law consolidated the prior layered regimes. Thresholds on annua
 | --- | --- | --- |
 | Year-end | 31 December | [secondary summary, tax-administration] |
 | Monthly PAYE return (salary) | Filed and paid by 15th of the month following salary payment; employer withholds and remits | [secondary summary] |
-| Annual recapitulative -- senior citizens + public/semi-public employees | 31 July | [secondary summary] |
-| Annual recapitulative -- private-sector employees (Large Taxpayers Unit + specialised centres) | 30 September | [secondary summary] |
-| Annual recapitulative -- other individual taxpayers | 31 October | [secondary summary] |
+| Annual recapitulative for specified senior public figures and public or parapublic employees | 31 July ordinarily. The 2025 return had a dated extension. | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+| Annual recapitulative for employees of private taxpayers under the large, medium and specialised units | 30 September | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+| Annual recapitulative for other individuals | 31 October | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
 | Employer annual income summary (DIPE / etat recapitulatif) | 15 March | [secondary summary] |
 | Regularisation/balance -- Large Taxpayers' Unit | 15 March | [secondary summary] |
 | Regularisation/balance -- Medium-sized & Specialised Centres | 15 April | [secondary summary] |
 | Regularisation/balance -- Divisional Tax Centres | 15 May | [secondary summary] |
 | IGS (self-employed) | Quarterly, within 15 days of each quarter-end | [cga.inov.cm] |
 | Record retention | 10 years | [secondary summary, tax-administration] |
+
+For the 2025 return, the Ministry of Finance moved the 31 July 2026 deadline for that cohort to 31 August 2026. The extension covered IRPP and property tax (TPF). Check the applicable DGI notices and non-working-day rules for other cases. [DGI 2026 extension notice](https://www.impots.cm/fr/actualites/prorogation-darpp). For current ordinary income and VAT orientation see the [Cameroon tax overview](cameroon-tax-overview.md).
 
 ### 5.11 Penalties
 

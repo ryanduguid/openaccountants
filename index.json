@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2225,
+  "guides": 2242,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -2251,8 +2251,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "ao-vat-gst",
@@ -2265,7 +2265,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "ai-gst",
@@ -2837,7 +2837,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-30"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "au-foreign-income",
@@ -4435,8 +4435,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-29"
   },
   {
    "slug": "bj-income-tax",
@@ -4448,8 +4448,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "bj-payroll-social",
@@ -4461,8 +4461,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-29"
   },
   {
    "slug": "bj-tax-overview",
@@ -4474,8 +4474,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-29"
   },
   {
    "slug": "bj-vat-gst",
@@ -4487,8 +4487,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-29"
   },
   {
    "slug": "bermuda-tax",
@@ -5501,8 +5501,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bf-income-tax",
@@ -5514,8 +5514,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bf-payroll",
@@ -5527,8 +5527,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bf-social-contributions",
@@ -5566,8 +5566,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bf-vat",
@@ -5579,8 +5579,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-company-formation",
@@ -5593,7 +5593,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-corporate-income-tax",
@@ -5606,7 +5606,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-income-tax",
@@ -5619,7 +5619,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-payroll-social",
@@ -5644,8 +5644,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bi-vat-gst",
@@ -5658,7 +5658,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "cambodia-vat",
@@ -5670,8 +5670,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "kh-company-formation",
@@ -5762,7 +5762,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "cameroon-payroll",
@@ -5775,7 +5775,7 @@
    "reviewed_by": "Nkinyam Courage Ndasi",
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "cameroon-social-contributions",
@@ -5788,7 +5788,20 @@
    "reviewed_by": "Nkinyam Courage Ndasi",
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
+  },
+  {
+   "slug": "cameroon-tax-overview",
+   "path": "skills/international/cameroon/cameroon-tax-overview.md",
+   "name": "cameroon-tax-overview",
+   "jurisdiction": "CM",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "cameroon-vat",
@@ -5800,8 +5813,8 @@
    "verified_by": null,
    "reviewed_by": "Nkinyam Courage Ndasi",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-12"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "ab-corporate-tax",
@@ -6476,8 +6489,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "cv-payroll-social",
@@ -6503,7 +6516,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "cv-vat-gst",
@@ -6516,7 +6529,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "bq-abb",
@@ -7178,8 +7191,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "cn-corporate-tax",
@@ -7204,8 +7217,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "cn-formation",
@@ -9479,8 +9492,21 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "et-company-reporting",
+   "path": "skills/international/ethiopia/et-company-reporting.md",
+   "name": "et-company-reporting",
+   "jurisdiction": "ET",
+   "category": "formation",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "et-corporate-income-tax",
@@ -9492,8 +9518,60 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
+  },
+  {
+   "slug": "et-cross-border",
+   "path": "skills/international/ethiopia/et-cross-border.md",
+   "name": "et-cross-border",
+   "jurisdiction": "ET",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "et-property",
+   "path": "skills/international/ethiopia/et-property.md",
+   "name": "et-property",
+   "jurisdiction": "ET",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "et-special-regimes",
+   "path": "skills/international/ethiopia/et-special-regimes.md",
+   "name": "et-special-regimes",
+   "jurisdiction": "ET",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "et-tax-compliance",
+   "path": "skills/international/ethiopia/et-tax-compliance.md",
+   "name": "et-tax-compliance",
+   "jurisdiction": "ET",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "et-tax-overview",
@@ -9505,8 +9583,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ethiopia-income-tax",
@@ -9518,8 +9596,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ethiopia-payroll",
@@ -9531,8 +9609,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ethiopia-social-contributions",
@@ -9544,8 +9622,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ethiopia-vat",
@@ -9557,8 +9635,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "eu-vat-directive",
@@ -10159,6 +10237,19 @@
    "last_updated": "2026-11-02"
   },
   {
+   "slug": "tf-tax-overview",
+   "path": "skills/international/french-southern-territories/tf-tax-overview.md",
+   "name": "tf-tax-overview",
+   "jurisdiction": "TF",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
+  },
+  {
    "slug": "ga-company-formation",
    "path": "skills/international/gabon/ga-company-formation.md",
    "name": "ga-company-formation",
@@ -10234,7 +10325,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "gm-corporate-income-tax",
@@ -10247,7 +10338,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "gm-income-tax",
@@ -10260,7 +10351,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "gm-payroll-social",
@@ -10286,7 +10377,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "gm-vat-gst",
@@ -10299,7 +10390,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "ge-company-formation",
@@ -11716,7 +11807,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "hk-mpf",
@@ -11728,8 +11819,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2024",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "hk-salaries-tax",
@@ -12118,8 +12209,8 @@
    "verified_by": null,
    "reviewed_by": "Mayur Deokar",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "india-payroll",
@@ -12351,9 +12442,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "RILIA PUTRI",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "indonesia-references",
@@ -12678,7 +12769,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ie-tax-system-orientation",
@@ -13162,6 +13253,19 @@
    "last_updated": "2026-11-10"
   },
   {
+   "slug": "ci-tax-overview",
+   "path": "skills/international/ivory-coast/ci-tax-overview.md",
+   "name": "ci-tax-overview",
+   "jurisdiction": "CI",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-29"
+  },
+  {
    "slug": "ivory-coast-income-tax",
    "path": "skills/international/ivory-coast/ivory-coast-income-tax.md",
    "name": "ivory-coast-income-tax",
@@ -13172,7 +13276,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-29"
   },
   {
    "slug": "ivory-coast-payroll",
@@ -13210,8 +13314,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-12"
+   "tax_year": "2026",
+   "last_updated": "2026-11-29"
   },
   {
    "slug": "jamaica-gct",
@@ -14176,6 +14280,19 @@
    "last_updated": "2026-11-10"
   },
   {
+   "slug": "ki-tax-system-orientation",
+   "path": "skills/international/kiribati/ki-tax-system-orientation.md",
+   "name": "ki-tax-system-orientation",
+   "jurisdiction": "KI",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
+  },
+  {
    "slug": "ki-vat-reference",
    "path": "skills/international/kiribati/ki-vat-reference.md",
    "name": "ki-vat-reference",
@@ -14186,7 +14303,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-12"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "kosovo-income-tax",
@@ -14744,8 +14861,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ls-payroll-social",
@@ -14757,8 +14874,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ls-tax-overview",
@@ -15290,8 +15407,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-corporate-income-tax",
@@ -15303,8 +15420,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-income-tax",
@@ -15316,8 +15433,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-payroll-social",
@@ -15329,8 +15446,47 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "mg-property-tax",
+   "path": "skills/international/madagascar/mg-property-tax.md",
+   "name": "mg-property-tax",
+   "jurisdiction": "MG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "mg-special-tax-regimes",
+   "path": "skills/international/madagascar/mg-special-tax-regimes.md",
+   "name": "mg-special-tax-regimes",
+   "jurisdiction": "MG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "mg-tax-compliance",
+   "path": "skills/international/madagascar/mg-tax-compliance.md",
+   "name": "mg-tax-compliance",
+   "jurisdiction": "MG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-tax-overview",
@@ -15342,8 +15498,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "mg-vat-gst",
@@ -15355,8 +15511,21 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
+  },
+  {
+   "slug": "mg-withholding-cross-border",
+   "path": "skills/international/madagascar/mg-withholding-cross-border.md",
+   "name": "mg-withholding-cross-border",
+   "jurisdiction": "MG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "mw-company-formation",
@@ -15459,8 +15628,8 @@
    "verified_by": null,
    "reviewed_by": "MUHAMMAD HANIS MAT HUSSIN, CA-53636",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "my-company-formation",
@@ -15485,8 +15654,8 @@
    "verified_by": null,
    "reviewed_by": "MUHAMMAD HANIS MAT HUSSIN, CA-53636",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "my-epf-socso",
@@ -15667,8 +15836,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ml-income-tax",
@@ -15680,8 +15849,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ml-payroll-social",
@@ -15693,8 +15862,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ml-tax-overview",
@@ -15706,8 +15875,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "ml-vat-gst",
@@ -15719,8 +15888,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "how-to-account-for-rental-income-in-malta",
@@ -16968,7 +17137,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "mozambique-payroll",
@@ -16981,7 +17150,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "mozambique-social-contributions",
@@ -16997,6 +17166,19 @@
    "last_updated": "2026-11-10"
   },
   {
+   "slug": "mozambique-tax-overview",
+   "path": "skills/international/mozambique/mozambique-tax-overview.md",
+   "name": "mozambique-tax-overview",
+   "jurisdiction": "MZ",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
+  },
+  {
    "slug": "mozambique-vat",
    "path": "skills/international/mozambique/mozambique-vat.md",
    "name": "mozambique-vat",
@@ -17007,7 +17189,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "mm-company-formation",
@@ -19489,8 +19671,8 @@
    "verified_by": null,
    "reviewed_by": "Jonathan I. Ruiz, CPA",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "pn-landing-fee-passenger-levy-reference",
@@ -21284,7 +21466,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sl-income-tax",
@@ -21296,8 +21478,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sl-payroll-social",
@@ -21309,8 +21491,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sl-tax-overview",
@@ -21322,8 +21504,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sl-vat-gst",
@@ -21335,8 +21517,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "sg-cpf-medisave",
@@ -21348,8 +21530,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "sg-income-tax",
@@ -21361,8 +21543,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2027",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "sg-tax-residency",
@@ -21439,8 +21621,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "singapore-tax-optimization",
@@ -21898,6 +22080,19 @@
    "last_updated": "2026-11-10"
   },
   {
+   "slug": "za-payroll-paye-uif-sdl",
+   "path": "skills/international/south-africa/za-payroll-paye-uif-sdl.md",
+   "name": "za-payroll-paye-uif-sdl",
+   "jurisdiction": "ZA",
+   "category": "payroll",
+   "tier": 2,
+   "verified_by": "pending",
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2027",
+   "last_updated": "2026-12-01"
+  },
+  {
    "slug": "za-provisional-tax",
    "path": "skills/international/south-africa/za-provisional-tax.md",
    "name": "za-provisional-tax",
@@ -21945,9 +22140,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Werner Britz",
-   "review_status": "current",
+   "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "gs-ordinary-income-tax-reference",
@@ -23064,8 +23259,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "tw-company-formation",
@@ -23271,9 +23466,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Baraka Cassian",
-   "review_status": "current",
+   "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "tanzania-vat",
@@ -23284,9 +23479,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Baraka Cassian",
-   "review_status": "current",
+   "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "tanzania-withholding-tax",
@@ -23300,6 +23495,19 @@
    "review_status": "current",
    "tax_year": "2025",
    "last_updated": "2026-11-10"
+  },
+  {
+   "slug": "tz-tax-overview",
+   "path": "skills/international/tanzania/tz-tax-overview.md",
+   "name": "tz-tax-overview",
+   "jurisdiction": "TZ",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "thailand-references",
@@ -23402,8 +23610,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "tl-company-formation",
@@ -23506,8 +23714,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tg-income-tax",
@@ -23519,8 +23727,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tg-payroll-social",
@@ -23532,8 +23740,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tg-tax-overview",
@@ -23545,8 +23753,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tg-vat-gst",
@@ -23558,8 +23766,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "tk-customs-import-duty-reference",
@@ -24301,6 +24509,19 @@
    "review_status": "pending_review",
    "tax_year": "2022",
    "last_updated": "2026-10-28"
+  },
+  {
+   "slug": "tv-tax-system-orientation",
+   "path": "skills/international/tuvalu/tv-tax-system-orientation.md",
+   "name": "tv-tax-system-orientation",
+   "jurisdiction": "TV",
+   "category": "international",
+   "tier": 2,
+   "verified_by": null,
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "ug-company-formation",
@@ -25457,7 +25678,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-12-01"
   },
   {
    "slug": "vn-company-formation",
@@ -25678,7 +25899,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "zw-income-tax",
@@ -25691,7 +25912,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "zw-payroll-social",
@@ -25704,7 +25925,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-11-30"
   },
   {
    "slug": "zw-tax-overview",
@@ -25716,8 +25937,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-11-28"
   },
   {
    "slug": "au-freelance-intake",

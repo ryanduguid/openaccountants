@@ -1,32 +1,36 @@
 ---
 name: bj-vat-gst
-description: "Source-cited draft: vat / gst for Benin (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Benin VAT in 2026, including the ordinary rate, turnover threshold, monthly filing, imports and digital platform changes."
 jurisdiction: BJ
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+tax_year: 2026
+last_updated: 2026-11-29
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Benin VAT / GST
+# Benin VAT and Imports
 
-## Value Added Tax (TVA)
+## Ordinary VAT in 2026
 
-- **Standard VAT rate** — 18%  _(Code Général des Impôts (Bénin) — TVA (as described at [lloydsbanktrade.com](https://www.lloydsbanktrade.com/en/market-potential/benin/taxes)))_
-- **Reduced VAT rate** — None — Benin applies a single standard rate of 18% (no reduced rate) (approx — confirm no sector-specific reduced rate exists)  _(Code Général des Impôts (Bénin) — TVA)_
-- **Exports** — Zero-rated (0%)  _(Code Général des Impôts (Bénin) — TVA exportations (as described at [lloydsbanktrade.com](https://www.lloydsbanktrade.com/en/market-potential/benin/taxes)))_
-- **Exempt supplies** — Banking and insurance, certain imports, books and newspapers, agricultural activities, domestic gas, electric/hybrid motorcycles, medical and educational services, basic foodstuffs  _(Code Général des Impôts (Bénin) — exonérations TVA (as described at [lloydsbanktrade.com](https://www.lloydsbanktrade.com/en/market-potential/benin/taxes)))_
-- **VAT registration threshold (régime du réel)** — Turnover above XOF 50,000,000 per year (real-regime taxpayers); below this, businesses fall under the simplified regime / TPS and are generally outside VAT (approx — confirm current threshold)  _(Code Général des Impôts (Bénin) — seuil d'assujettissement (as described at [impots.bj](https://www.impots.bj/page/d053b426-d76d-4fd0-a5f8-26cf9b53c517/connaitre-mon-seuil-d-assujettissement-entreprise-1899735329-929714218-1136516901-323020465)))_
-- **Filing frequency** — Monthly VAT return  _(Code Général des Impôts (Bénin) — déclaration TVA (as described at [lloydsbanktrade.com](https://www.lloydsbanktrade.com/en/market-potential/benin/taxes)))_
-- **VAT payment deadline** — By the 10th of the month following the taxable period (approx — confirm)  _(Code Général des Impôts (Bénin) — déclaration TVA)_
-- **Reverse charge on imported services** — VAT on services supplied by a non-resident to a Benin customer is self-assessed by the recipient (reverse charge / TVA pour compte de tiers) (approx — confirm)  _(Code Général des Impôts (Bénin) — TVA sur prestations de non-résidents)_
-- **VAT on foreign digital / e-services** — Benin extends VAT to electronically supplied services and digital platforms supplied to Benin consumers  _(Code Général des Impôts (Bénin) — TVA services numériques (as described at [anrok.com](https://www.anrok.com/vat-software-digital-services/benin)))_
-- **Input VAT recovery** — Registered (real-regime) taxpayers may deduct input VAT on business purchases against output VAT, subject to exclusions  _(Code Général des Impôts (Bénin) — droit à déduction)_
+The standard TVA rate is 18%. Check the statutory exemptions for the supply and the zero-rate conditions for qualifying exports. VAT on goods imports is calculated and paid under customs procedures. Keep the customs declaration, value and IFU details. [2026 CGI, arts 224, 229–231, 241 and 261][cgi]
 
-Benin operates VAT (Taxe sur la Valeur Ajoutée, TVA) under the Code Général des Impôts, within the WAEMU/UEMOA harmonised VAT framework. There is a single standard rate; many essential supplies are exempt and exports are zero-rated.
+Ministerial Order No. 529-c of 3 March 2022 sets the XOF 50 million annual turnover threshold. Article 228 and the order use an inclusive threshold for being subject to VAT. Article 226(3) describes liable non-exempt operations using turnover above the threshold, and article 229(1) generally exempts sales and services when annual turnover excluding VAT does not exceed it, with exceptions. Confirm the payable status at exactly XOF 50 million, public-sector transactions, any option and the actual effective date before invoicing. If the limit is reached during the year, article 226(3) provides for commencement from the first day of the next month. After a fall below it, ordinary obligations continue for 3 consecutive periods. [2026 CGI, arts 225–229][cgi] · [DGI ruling on a turnover decrease][vat-threshold]
+
+## Filing, deductions and non-resident transactions
+
+A monthly filer generally files by the 10th for the preceding month and pays any net VAT with the return. Check the right to deduct based on the transaction, the prescribed evidence and exclusions. For ordinary domestic taxable sales of XOF 1 million excluding VAT, output tax is XOF 180,000 before eligible deductions. [2026 CGI, arts 241, 243–249 and 259][cgi]
+
+The 2026 Finance Law revises article 247(2) on eligible fuel inputs and adds the specified late refund-claim deadline in article 254(1). Confirm the use of fuel, the 90% limit for qualifying construction and public works inputs and the refund conditions. [2026 CGI, arts 247 and 252–256][cgi] · [Finance Law 2026, arts 16–17][lf]
+
+A non-resident taxable person can require a Beninese fiscal representative. Where there is none, article 262 can place liability on the recipient or another person in the billing or collection chain. Separate digital platform registration and payment rules under article 258 and the June 2026 amendments to article 234 can apply. Confirm the place of supply, parties, effective period, import category and exemptions with current authority guidance. [2026 CGI, arts 232–234, 258 and 262][cgi] · [Rectifying Finance Law 2026, art 14][lfr]
+
+[cgi]: https://apisiteweb.impots.bj/media/6adcbd46ab83b_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+[vat-threshold]: https://rescrits.impots.bj/questionreponse.php?nature=TAXE+SUR+CHIFFRE+D%27AFFAIRE&rescrit=Changement+de+re%CC%81gime+en+matie%CC%80re+de+TVA
+[lf]: https://budgetbenin.bj/storage/2025/12/Loi-des-finances-2026.pdf
+[lfr]: https://apisiteweb.impots.bj/media/6adcb8249c4ab_B%C3%A9nin-Loi%20de%20finances%20rectificative%202026.pdf
 
 <!-- openaccountants-cta-block -->
 

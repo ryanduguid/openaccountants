@@ -1,22 +1,24 @@
 ---
 name: tanzania-vat
-description: Use this skill whenever asked to prepare, review, or classify transactions for a Tanzania VAT return. Standard rate 18% (16% reduced for non-VAT-registered B2C electronic payments from Sep 2025). EAC customs union but no common VAT. Withholding VAT 3% goods / 6% services from July 2025. ALWAYS read before handling Tanzania VAT work.
-version: 2.0
+description: Tanzania Mainland VAT returns and classification. Standard rate 18%. Check the implementation notice before using the conditional 16% rate and the July 2026 withholding change before filing.
+version: 2.1
 jurisdiction: TZ
 category: international
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-28
 reviewed_by: Baraka Cassian
-review_status: current
+review_status: pending_review
 tier: 1
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
 # Tanzania VAT
 
-## Tanzania VAT Return Skill v2.0
+## Tanzania VAT Return Skill v2.1
 
 > **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Baraka Cassian** on 2026-06-12; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text.
+>
+> **VAT update pending practitioner review, 28 November 2026.** The 16% implementation and July 2026 withholding updates postdate the June 2026 sign-off.
 
 ## Section 1 -- Quick reference
 
@@ -25,13 +27,13 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Field | Value |
 | --- | --- |
 | Country | Tanzania |
-| Standard rate | 18% (16% reduced for B2C electronic payments to unregistered persons, from Sep 2025) |
+| Standard rate | 18%. Verify the Commissioner General's implementation notice before applying the conditional 16% provision |
 | Zero rate | 0% (exports, agricultural inputs, diplomatic, SEZ) |
 | Filing portal | https://ots.tra.go.tz |
 | Authority | Tanzania Revenue Authority (TRA) |
 | Currency | TZS |
 | Filing frequency | Monthly |
-| Deadline | 20th of the following month, even when the 20th falls on a weekend or public holiday (s.66, as amended by Finance Act 2025) |
+| Deadline | 20th of the following month. Check any applicable date notice. [VAT Act, ss 70 and 71](https://africanlii.org/en/akn/tz/act/2014/5/eng%402026-07-01) |
 | Registration | TZS 200,000,000 annual taxable turnover (Mainland; VAT Act, Cap 148, s.28). Professional service providers (lawyers, accountants and the like) and government entities carrying on economic activities register whatever their turnover (s.28). A non-resident supplying electronic services to Mainland consumers registers under the simplified regime, with no threshold, and charges 18% on B2C supplies (VAT (Registration of Non-Resident Electronic Service Suppliers) Regulations) |
 | Zanzibar (separate regime) | Zanzibar VAT Act, administered by the ZRA: 15% standard rate (18% for banking, postal, telecommunication, insurance and digital services); registration threshold TZS 100,000,000. This guide covers Mainland Tanzania |
 | Withholding VAT | 3% goods / 6% services (from July 2025) |
@@ -39,7 +41,9 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | EAC members | Kenya, Uganda, Rwanda, Burundi, South Sudan, DRC |
 | Contributor | Open Accounting Skills Registry |
 | Validated by | Pending |
-| Last research update | April 2026 |
+| Last research update | November 2026 for the ordinary due date, 16% implementation and withholding changes. Other classifications retain their stated periods |
+
+Section 5(6) commenced on 1 September 2025. It provides for 16% on qualifying Mainland supplies to an unregistered person in Mainland Tanzania who pays by bank or an approved electronic payment system. TRA's notice of 2 September 2025 says application depends on a further notice naming eligible persons and setting out the procedure. Confirm that notice covers the supply and its date before configuring or charging 16%. Section 70(3) requires payment proof. [VAT Act, ss 5(6) and 70(3)](https://africanlii.org/en/akn/tz/act/2014/5/eng%402026-07-01) · [TRA implementation notice](https://www.tra.go.tz/images/uploads/public_notice/english/Effective_Application_of_VAT_Reduced_Rate_of_16%25.pdf)
 
 ## Section 2 -- Required inputs and refusal catalogue
 
@@ -76,7 +80,7 @@ Goods from Kenya TZS 20M. VAT 18% at customs = TZS 3.6M. Recoverable. No intra-c
 
 ## Section 5 -- Classification rules
 
-- **Classification rules** — 18% standard (16% for B2C electronic payments to unregistered, from Sep 2025). 0% exports, agricultural inputs, diplomatic, SEZ. Exempt: unprocessed foodstuffs, financial, medical, education, residential rental, life insurance, public transport, agricultural equipment, water (public utilities), petroleum (fuel levy). Natural gas supplied for conversion to CNG for motor vehicles is exempt from 1 July 2025 to 30 June 2028 (Finance Act 2025).
+- **Classification rules** — 18% standard. Check the implementation notice and statutory conditions before using 16%. 0% exports, agricultural inputs, diplomatic, SEZ. Exempt: unprocessed foodstuffs, financial, medical, education, residential rental, life insurance, public transport, agricultural equipment, water (public utilities), petroleum (fuel levy). Natural gas supplied for conversion to CNG for motor vehicles is exempt from 1 July 2025 to 30 June 2028 (Finance Act 2025).
 
 ## Section 6 -- VAT return form (ITX222.01.E)
 
@@ -89,7 +93,7 @@ Net: C1-C3 (net, credit b/f, net payable).
 ## Section 7 -- Reverse charge, withholding VAT, and imports
 
 - **Reverse charge on imported services** — A registered person accounts for output VAT on services imported from a non-resident only where its exempt supplies are 10% or more of its total supplies; a fully taxable business does not self-assess. Where it applies, the self-assessed 18% is creditable only to the extent the partial-exemption rule in Section 8 allows, so the net cost is the share attributable to exempt supplies.  _(Value Added Tax Act, Cap 148, imported-services provisions and s.70)_
-- **Withholding VAT (from July 2025)** — Designated agents (the Ministry of Finance, government institutions retaining own-source revenue and VAT-registered persons the Commissioner General appoints) withhold 3 percentage points of the 18% on goods (the supplier receives 15%) and 6 points on services (the supplier receives 12%); the agent remits by the 20th of the following month and issues a VAT Withholding Certificate, which the supplier needs to claim the withheld amount as a credit in its return.  _(Value Added Tax Act, Cap 148, as amended by Finance Act 2025)_
+- **Withholding VAT.** Designated agents withhold 3 percentage points of the 18% VAT on goods and 6 percentage points on services. From 1 July 2026, split the taxable value of a mixed supply 3:2 between goods and services for withholding. The agent remits withheld VAT and files its separate withholding statement within 10 days after month end. The supplier needs a valid withholding certificate at the time of filing to subtract that withheld VAT. [VAT Act, ss 5, 70 and 71](https://africanlii.org/en/akn/tz/act/2014/5/eng%402026-07-01) · [Finance Act 2026, ss 2, 91 and 95](https://elibrary.osg.go.tz/items/76001fca-3ffd-4ce4-bf7e-08419024e649/full)
 - **EAC imports** — VAT at border, no intra-community mechanism. Deferment of VAT on imported capital goods ceases from 30 June 2026 (Finance Act 2025 sunset).
 
 ## Section 8 -- Deductibility and blocked input

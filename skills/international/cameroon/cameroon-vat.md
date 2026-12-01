@@ -1,11 +1,11 @@
 ---
 name: cameroon-vat
-description: "Source-cited draft for Cameroon VAT (TVA) work, including the existing 2025 references to 17.5% TVA and the CAC surcharge of 10% of TVA, an effective 19.25%. Trigger on TVA Cameroun, DGI returns or transaction classification. Also covers selected original 2014 AUSCGIE decisions, RCCM deposits and audit appointments, 2017 AUDCIF accounting rules and the 2017 professional framework effective from 2018. Later law, full standards and tool editions, sector rules, national procedures and current professional eligibility remain open. Pending qualified local review; no complete reporting coverage or filing readiness."
-version: 2.6
+description: "Source-cited draft for Cameroon VAT, with ordinary 2026 scope, the 17.5% rate and CAC, actual-earnings thresholds and monthly filing. Also covers selected original 2014 AUSCGIE company decisions, RCCM deposits and audit appointments, 2017 AUDCIF rules and the 2017 professional framework effective from 2018. Pending qualified local review. Later law, complete reporting and filing readiness remain open."
+version: 2.7
 jurisdiction: CM
 category: international
-tax_year: 2025
-last_updated: 2026-11-12
+tax_year: 2026
+last_updated: 2026-11-28
 reviewed_by: Nkinyam Courage Ndasi
 review_status: pending_review
 tier: 2
@@ -18,9 +18,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 ## Section 1 -- Quick reference
 
-**Quick reference table**
-
-**Quick reference table**
+The ordinary 2026 rules below were checked separately against the [2026 General Tax Code](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf). The June 2026 fact check remains recorded above.
 
 | Field | Value |
 | --- | --- |
@@ -29,17 +27,17 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | CAC (municipal surcharge) | 10% of TVA amount (effective 1.75% of base) |
 | Effective total rate | 19.25% |
 | Reduced rate | 11% (social housing, 2026 Finance Law: 10% + 1% CAC) |
-| Zero rate | 0% (exports, international transport) |
-| Filing portal | https://fiscalis.minfi.cm |
+| Zero rate | 0% for exports of taxable products |
+| Filing portal | Confirm the current return and payment channel with the [DGI](https://www.impots.cm/) |
 | Authority | Direction Generale des Impots (DGI) |
 | Currency | FCFA (XAF) |
-| Filing frequency | Monthly (regime reel); Quarterly (simplifie) |
+| Filing frequency | Monthly for actual-earnings taxpayers (*régime du réel*) |
 | Deadline | 15th of following month |
-| Registration threshold | FCFA 100M (regime reel); FCFA 50-100M (simplifie) |
-| Primary legislation | Code General des Impots, Titre III |
+| Ordinary turnover entry points | XAF 50 million excluding tax, or XAF 30 million for liberal professions, both inclusive. Confirm other qualifying categories. |
+| Primary legislation | [General Tax Code arts 93 quater–93 quinquies, 132, 142, 149 and 152](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf) and [Local Taxation Law arts C82–C83](https://prc.cm/files/29/ae/e7/c73db1f4f2890346934bdc4004542897.pdf) |
 | Contributor | Open Accounting Skills Registry |
 | Validated by | Verified by Nkinyam Courage Ndasi (3472800) on 2026-06-21 |
-| Last research update | April 2026 |
+| Ordinary VAT research update | 28 November 2026 |
 
 ## Section 2 -- Required inputs and refusal catalogue
 
@@ -110,9 +108,11 @@ French IT services FCFA 8,000,000. Self-assess TVA FCFA 1,400,000 + CAC FCFA 140
 
 ### 5.2 Reduced rate 11% (social housing, 2026 Finance Law: 10% TVA + 1% CAC)
 
+The reduced rate covers specified social housing sales and mortgage interest for an individual buying a first home with the required DGI clearance, and social housing rented by public or parapublic developers. Confirm the conditions before applying it. [General Tax Code art 142(3)](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=118).
+
 ### 5.3 Zero-rated
 
-Exports, international transport, diplomatic supplies.
+Exports of taxable products qualify for the 0% rate. Check the separate provisions for specific transport and diplomatic transactions. [General Tax Code art 142](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=118).
 
 ### 5.4 Exempt
 
@@ -149,8 +149,9 @@ Blocked (CGI Art. 144-147): vehicles < 9 seats (unless taxi), staff accommodatio
 
 | Regime | Period | Deadline |
 | --- | --- | --- |
-| Regime reel | Monthly | 15th of following month |
-| Simplifie | Quarterly | 15th of month following quarter |
+| Actual earnings (*régime du réel*) | Monthly, including a nil period | 15th of the following month, with payment if due |
+
+The ordinary domestic liability follows art 132. Apply the thresholds, exceptions and 2-year continuation rule in arts 93 quater and 93 quinquies. Public procurement withholding, imports and foreign supply rules need separate checks. [General Tax Code arts 93 quater–93 quinquies](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=80), [art 132](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=114), [arts 149 and 152](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=124).
 
 **Penalties table**
 
@@ -197,8 +198,7 @@ REVIEWER FLAG / ESCALATION REQUIRED
 
 ### Out of scope -- direct tax
 
-- Corporate IS: 33% (including 10% surcharge)
-- PAYE (IRPP): progressive 10%-35%
+- See the [Cameroon tax overview](cameroon-tax-overview.md) for ordinary 2026 company rates and the personal employment-income bands.
 - CNPS: family 7%, work injury 1.75%-5%
 
 ### Prohibitions

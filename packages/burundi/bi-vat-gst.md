@@ -5,8 +5,8 @@ jurisdiction: BI
 category: international
 tax_year: 2026
 tax_year_notes: "Burundi's budget year runs 1 July to 30 June. The thresholds in §2 are set by article 271 of the Loi de Finances 2026/2027 (loi n° 1/10 du 30 juin 2026) and are expressed to apply 'au titre de la gestion budgétaire 2026/2027': they are year-specific and must be re-checked against each Finance Act. The rates in §1 come from the VAT law as revised by loi n° 1/10 du 16 novembre 2020."
-version: 0.1
-last_updated: 2026-11-10
+version: 0.2
+last_updated: 2026-11-28
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -79,6 +79,8 @@ _(Loi de Finances 2026/2027 (loi n° 1/10 du 30 juin 2026), art. 271: https://ww
   _(VAT law, art. 67: https://www.obr.bi/images/LOI_N1_10_DU_16_NOVEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_12_DU_29_JUILLET_2013_PORTANT_REVISION_DE_LA_LOI_N1_02_DU_17_FEVRIER_2009_PORTANT_INSTITUTION_DE_LA_TAXE_SUR_LA_VALEUR_AJOUTEE_TVA_.pdf)_
 
 ## 3. Filing, imports and penalties
+
+For taxpayers using UMUTANGAKORI II, the OBR extended VAT online filing and payment due on 15 October 2026 to 31 October 2026. [OBR October 2026 notice](https://www.obr.bi/images/Francais.png).
 
 - **Monthly returns, by the fifteenth**: returns and payment are due to the
   competent service of the tax administration no later than the **fifteenth day** of

@@ -1,118 +1,47 @@
 ---
 name: bf-income-tax
-description: Burkina Faso Income Tax (IBICA / IBNC) Skill v1.0
+description: "Ordinary tax on commercial and non-commercial profits, turnover regimes, minima and annual filings under Burkina Faso’s initial 2026 tax framework."
 jurisdiction: BF
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+tax_year_notes: "Statutory rules under the initial 2026 Finance Law. Check later enactments and dated extensions before applying to a particular period."
+last_updated: 2026-11-28
+version: 1.1
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Burkina Faso Income Tax (IBICA / IBNC)
+# Burkina Faso individual business income tax (IBICA and IBNC)
 
-## Burkina Faso Income Tax (IBICA / IBNC) Skill v1.0
+Burkina Faso taxes ordinary personal business profits under IBICA (industrial, commercial and agricultural profits) or IBNC (non-commercial profits). The rules below use the General Tax Code as consolidated with the initial 2026 Finance Law. Check later enactments, including Law 039-2026/ALP, before applying SME relief. [General Tax Code, 2026 edition][code] · [Gazette, 30 September 2026, Law 039-2026/ALP listing][supplement]
 
-> AI-drafted from official sources (DGI Burkina Faso consolidated CGI 2023, Loi 058-2017/AN as amended by Loi 029-2022/ALT and Loi 035-2020/AN; Lois de Finances 2024–2025). Pending accountant verification. Confirm article numbers against the current consolidated CGI.
+## Scope and regimes
 
-## Section 1 -- Quick reference
+IBICA applies to profits from trading, industry, crafts, agriculture and other activities in article 1. IBNC applies to liberal professions and other non-commercial income described in articles 28–30. The ordinary business territorial rule covers businesses operated in Burkina Faso and profits allocated to Burkina Faso by a double tax convention. Use the separate IUTS rules for employment income. [General Tax Code, arts 1–5 and 28–32][code] · [Payroll](bf-payroll.md)
 
-**Quick reference table**  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 13, 24-27, 39, 527, 529-536; Loi de finances 2025 checked for no identified changes to these articles](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
+The normal real regime (RNI) generally starts at XOF 50 million of annual turnover excluding tax. The simplified real regime (RSI) generally covers XOF 15 million to below XOF 50 million. Under the 2026 amendment, taxpayers excluded from the micro-enterprise contribution (CME), including liberal professions, fall into RSI when they do not qualify for RNI. The CME generally covers qualifying independent activities below XOF 15 million and has declarative and lump-sum routes. Regime thresholds have part-year, transition and election rules. Both RNI and RSI require accounts under the normal SYSCOHADA system. [General Tax Code, arts 527–535][code] · [2026 Finance Law, art 27][budget]
 
-| Field | Value |
-| --- | --- |
-| Country | Burkina Faso |
-| Currency | FCFA (XOF) |
-| Self-employed (commercial/industrial) tax | IBICA — Impôt sur les bénéfices industriels, commerciaux et agricoles |
-| Freelancer / liberal profession tax | IBNC — Impôt sur les bénéfices des professions non commerciales |
-| Bracket 1 | 10% on net profit 0 to 500,000 FCFA (CGI Art. 13) |
-| Bracket 2 | 20% on 501,000 to 1,000,000 FCFA (CGI Art. 13) |
-| Bracket 3 | 27.5% on profit over 1,000,000 FCFA (CGI Art. 13) |
-| Profit rounding | Taxable profit rounded down to nearest 1,000 FCFA before brackets |
-| Bracket method | Apply rates progressively by tranche/slice; do not apply the top rate to the whole profit |
-| IBNC brackets | Identical 10% / 20% / 27.5% (CGI Art. 39) |
-| CGA reduction | 30% reduction of the impôt sur les bénéfices for approved management-centre (centre de gestion agréé) members (Art. 14 / Art. 39-2) |
-| Regime RNI | Turnover HT >= 50,000,000 FCFA (CGI Art. 527) |
-| Regime RSI | Turnover HT 15,000,000 to < 50,000,000 FCFA (CGI Art. 529) |
-| Regime CME | Turnover < 15,000,000 FCFA (CGI Art. 532–533) |
-| Minimum tax (MFP) rate | 0.5% of turnover HT (CGI Art. 24) |
-| MFP floor — RNI | 1,000,000 FCFA (CGI Art. 24) |
-| MFP floor — RSI | 300,000 FCFA (CGI Art. 24) |
-| MFP new-business exemption | Exempt from MFP for the first financial year (CGI Art. 27) |
-| Annual return deadline (IBICA) | 30 April of the following year (CGI Art. 17) |
-| IBNC payment deadline | Last day of February each year (CGI Art. 39-3, 40) |
-| Late payment penalty | 10% of duties + interest 1% per month (CGI Art. 756) |
-| Authority | Direction Générale des Impôts (DGI) |
-| Primary legislation | CGI (Loi 058-2017/AN) Art. 5–84, 527–538; Lois de Finances 2024–2025 |
-| Contributor | Open Accounting Skills Registry |
-| Validated by | Pending |
-| Last research update | June 2026 |
+## Ordinary profits rates and minima
 
-## Section 2 -- Tax regimes (by annual turnover HT)
+Both ordinary profit taxes use the following marginal bands after rounding taxable profit down to the nearest XOF 1,000. Apply the appropriate deduction, minimum and approved-management-centre rules for the taxpayer. [General Tax Code, arts 13–16 and 39][code]
 
-**Tax regimes table**  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 527, 529, 532-535](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
+| Taxable profit band (XOF) | Marginal rate |
+| --- | ---: |
+| 0–500,000 | 10% |
+| 501,000–1,000,000 | 20% |
+| Above 1,000,000 | 27.5% |
 
-| Regime | Turnover HT | Notes |
-| --- | --- | --- |
-| Réel Normal (RNI) | >= 50,000,000 FCFA | Full accounting; only RNI may invoice TVA |
-| Réel Simplifié (RSI) | 15,000,000 to < 50,000,000 FCFA | Simplified accounting |
-| CME (micro-entreprises) | < 15,000,000 FCFA | Lump-sum contribution; replaces IBICA/IS, MFP, TPA and patente |
+For ordinary IBICA, the MFP is 0.5% of annual turnover excluding tax after rounding the turnover down to the nearest XOF 100,000, subject to RNI and RSI floors of XOF 1 million and XOF 300,000. Credit eligible MFP against IBICA. Check the rules for interim payments and specified businesses. IBNC instead has flat minima, ordinarily XOF 1 million under RNI and XOF 300,000 under RSI, with specific amounts for qualifying nursing practices, maternity clinics and education establishments. Newly created businesses have a first-operating-year minimum exemption under the relevant scheme. [General Tax Code, arts 16, 23–27 and 39][code]
 
-- **Regime downgrade timing** — A taxpayer only moves down a regime after turnover stays below the threshold for 3 consecutive years  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 527 and 529](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **Regime upgrade election** — Election to opt up (CME→RSI→RNI) is made before 1 February, irrevocable for 3 years  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 530 and 535](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **Professions libérales excluded from CME** — Professions libérales are excluded from CME  _([DGI Burkina Faso, Code général des impôts 2023, Art. 534](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
+## Annual results, statements and payment
 
-See [bf-tax-optimization](bf-tax-optimization.md).
+Ordinary IBICA taxpayers file results and pay by 30 April of the following year. IBNC taxpayers file the preceding year's results and pay by the last day of February. Attach the required accounting statements and schedules, including the applicable financial statement visa. Confirm the taxpayer's DGI office, return channel and any dated extension before filing. [General Tax Code, arts 15–21 and 39–40 and DGI order 2025-0148][code] · [Public Services Portal, eSINTAX][esintax]
 
-## Section 3 -- Brackets and minimum tax
-
-**Progressive brackets on net business profit (per-tranche method)**  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 13 and 39](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-
-| Net profit (FCFA) | Rate |
-| --- | --- |
-| 0 to 500,000 | 10% |
-| 501,000 to 1,000,000 | 20% |
-| Over 1,000,000 | 27.5% |
-
-- **Minimum Forfaitaire de Perception (MFP)** — 0.5% of turnover HT (rounded down to nearest 100,000 FCFA), never below 1,000,000 FCFA (RNI) or 300,000 FCFA (RSI)  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 23-24](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **MFP as floor** — The MFP is the floor — tax due is the greater of computed tax and MFP.  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 16 and 24](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **New enterprise MFP exemption** — New enterprises are exempt for their first year  _([DGI Burkina Faso, Code général des impôts 2023, Art. 27](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **CGA member MFP reduction** — CGA members get a 50% MFP reduction  _([DGI Burkina Faso, Code général des impôts 2023, Art. 25(2)](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **MFP payment instalments** — MFP paid in monthly (RNI) or quarterly (RSI) instalments  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 25-26](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-
-## Section 4 -- CME (Contribution des Micro-Entreprises)
-
-- **CME structure** — The CME is a flat annual lump sum (not a % of turnover) determined by class (turnover band) × geographic zone (A = Ouagadougou/Bobo-Dioulasso; B/C/D smaller localities)  _([DGI Burkina Faso, Code général des impôts 2023, Art. 536](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **CME replaces other taxes** — It replaces IBICA/IS, MFP, TPA and the patente  _([DGI Burkina Faso, Code général des impôts 2023, Art. 532](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-
-Example top of grid (Zone A): Class 1 (turnover 13–15M) = 200,000 FCFA/yr; example bottom (Zone D): Class 8 (turnover <= 1.5M) = 2,000 FCFA/yr.
-
-- **CME sub-regimes** — forfait (turnover < 5,000,000 FCFA) and déclaratif (5,000,000 to < 15,000,000 FCFA)  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 533-1 and 533-2](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **CGA member CME reduction** — CGA members get a 25% CME reduction  _([DGI Burkina Faso, Code général des impôts 2023, Art. 197](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-
-## Section 5 -- Deductions and filing
-
-- **Deductible charges conditions** — Charges deductible if booked in the period, incurred in the direct interest of the business, real and supported by sufficient documentation  _(CGI Art. 53)_
-- **Head-office/technical-assistance fee deduction limit** — Head-office/technical-assistance fees deductible within 10% of overheads  _(Art. 62)_
-- **IBICA annual return and payment deadline** — 30 April of the following year  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 15 and 17](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **IBNC deadline** — last day of February  _([DGI Burkina Faso, Code général des impôts 2023, Arts. 39(3) and 40](https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf))_
-- **Late/insufficient payment penalty** — 10% of duties + 1% per month interest  _(Art. 756)_
-- **Late MFP obligations penalty** — 25% / 50%  _(Art. 758)_
-
-## Section 6 -- Prohibitions
-
-- **No personal/family allowances on business income** — NEVER apply personal/family allowances to business income — the brackets apply directly to net profit.
-- **CME eligibility check** — NEVER place a taxpayer in CME if turnover >= 15,000,000 FCFA or if they are a profession libérale.
-- **No TVA for RSI/CME** — NEVER let an RSI/CME taxpayer charge TVA.
-- **No manual computation** — NEVER compute numbers — the engine handles arithmetic.
-- **Confirm article numbers** — Confirm every article number against the current consolidated CGI before filing.
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com).
+[code]: https://dgi.bf/wp-content/uploads/2026/10/CGI-2026-v2.pdf
+[budget]: https://www.finances.gov.bf/fileadmin/user_upload/storage/fichiers/jo-N__01-special_Loi_de_finances_2026.pdf
+[supplement]: https://jobf.gov.bf/newspapers/2026/special/34
+[esintax]: https://service-public.gov.bf/actualites/esintax-declarez-vos-impots-en-ligne
 
 <!-- openaccountants-cta-block -->
 

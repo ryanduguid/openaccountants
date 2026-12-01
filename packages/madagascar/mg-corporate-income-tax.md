@@ -1,11 +1,11 @@
 ---
 name: mg-corporate-income-tax
-description: "Source-cited draft: corporate income tax for Madagascar (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Madagascar business income tax for 2026, including the ordinary rate, minimum, filings and July withholding amendments."
 jurisdiction: MG
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.3
+tax_year: 2026
+last_updated: 2026-11-30
+version: 1.4
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,24 +13,35 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Madagascar Corporate Income Tax
 
-## Corporate income tax (IR) rates and base
+## Ordinary business income tax in 2026
 
-Companies are taxed under the Impôt sur les Revenus (IR). Taxpayers with turnover of MGA 400 million or more fall under the real regime at 20% of profit with a minimum tax; smaller taxpayers pay the turnover-based Impôt Synthétique. The provisions below are read from the consolidated codes that the Direction Générale des Impôts publishes for the Loi de finances 2026; the 2025 code carries the same rates, thresholds and minimums.
+Under the Impôt sur les Revenus (IR), check whether profit and income are realised in Madagascar and whether an exemption or treaty applies. A company can have taxable Malagasy income without a permanent establishment. Ordinary real-regime IR starts at annual turnover or revenue of MGA 400 million. A business with certified accounts and at least MGA 200 million may request IR treatment under article 01.01.13. Check the separate real-regime election, its approval and effective date before changing tax or TVA treatment. [CDI, articles 01.01.02 and 01.01.13][cdi]
 
-- **Standard corporate income tax (IR) rate — real regime** — 20% of taxable profit, rounded down to the nearest thousand ariary  _(Code des impôts 2026 (Loi de finances 2026), art. 01.01.14 I-A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Turnover threshold for the real regime** — Annual turnover or income of MGA 400,000,000 or more, or by option; a business with turnover of MGA 200,000,000 or more and accounts certified by an expert-comptable may request the real regime  _(Code des impôts 2026 (Loi de finances 2026), art. 01.01.13 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Synthetic regime (turnover below MGA 400m) — Impôt Synthétique (IS)** — 5% of turnover, gross income or gains (3% for new members of an approved management centre and for taxpayers newly registered online by their customers, for their first financial years); the tax cannot fall below minimums set by regulation, and start-of-activity advance payments run from MGA 16,000 (farmers, fishers, small miners) to MGA 150,000 (professions and mixed activities)  _(Code des impôts 2026 (Loi de finances 2026), art. 01.02.02, 01.02.04, 01.02.05 and 01.02.06 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Minimum CIT under the real regime — general activities** — MGA 1,000,000 plus 1% of annual turnover excluding tax (petroleum companies: MGA 1,000,000 plus 0.7%; fuel retailers: 0.1% of turnover)  _(Code des impôts 2026 (Loi de finances 2026), art. 01.01.14 I-A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Minimum CIT — agricultural, artisanal, industrial, mining, hotel and tourism activities** — MGA 500,000 plus 1% of annual turnover excluding tax  _(Code des impôts 2026 (Loi de finances 2026), art. 01.01.14 I-A — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Reduced rate — cooperative societies** — 10% IRCM on interest on members' shares and rebates distributed annually to members  _(Code des impôts 2026 (Loi de finances 2026), art. 01.04.04 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Tax base** — Net profit determined from the overall results of operations of every kind; the territorial scope follows art. 01.01.02 (approx — confirm)  _(Code des impôts 2026, art. 01.01.10 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Withholding tax on dividends to non-residents (non-treaty)** — 10%  _(Code des impôts 2026 (Loi de finances 2026), art. 01.01.14 II-B — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Withholding tax on loan interest to non-residents (non-treaty)** — 20% IRCM  _(Code des impôts 2026 (Loi de finances 2026), art. 01.04.04 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **Withholding tax on royalties, management and service fees to non-residents (non-treaty)** — 10%, withheld by the accredited representative or, failing one, by the Malagasy recipient of the service  _(Code des impôts 2026 (Loi de finances 2026), art. 01.01.14 II-A and II-C — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf)_
-- **CIT return filing deadline (31 Dec year-end)** — 15 May of the following year  _(Code des procédures fiscales 2026, art. I-11 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf)_
-- **CIT return filing deadline (30 June year-end)** — 15 November of the same year; other closing dates: the 15th of the fourth month after the close  _(Code des procédures fiscales 2026, art. I-11 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf)_
-- **CIT payment** — Advance payments every two months, due by the 15th of the last month of each period and computed on the previous year's tax; the balance is paid with the return  _(Code des impôts 2026, art. 01.01.15 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf ; Code des procédures fiscales 2026, art. I-11 — https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf)_
-- **Withholding tax remittance deadline** — By the 15th of the month following payment  _(Code Général des Impôts (Madagascar), as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
+The ordinary real-regime rate is 20% of taxable profit rounded down to the nearest MGA 1,000. For ordinary general activities, the usual minimum is MGA 1 million plus 1% of annual turnover excluding tax. The minimum for listed agricultural, artisanal, industrial, mining, hotel and tourism activities starts at MGA 500,000 plus 1%. Check the operation's classification, its existence at 1 January and any special minimum. For example, an ordinary business with MGA 500 million turnover and MGA 80 million taxable profit calculates MGA 16 million at 20%, above the MGA 6 million general minimum. [CDI, article 01.01.14 I-A][cdi]
+
+The ordinary synthetic regime below the threshold charges 5% of turnover, gross receipts or gains subject to its minimum. A separate 3% rate can apply to specified new taxpayers. The July law brings cooperatives within IR regardless of turnover. Check the conditional cooperative exemption independently before calculating liability. [CDI, articles 01.01.03(15) and 01.02.02–06][cdi] [July law, article 2.1][lfr]
+
+## Returns, accounts and payment
+
+| Closing date | IR return and balance |
+| --- | --- |
+| 31 December | 15 May of the next year |
+| 30 June | 15 November of the same year |
+| Another date | 15th of the fourth month after closing |
+
+Ordinary IR advances are calculated on prior-year tax and are paid by the 15th of the last month of each 2-month period. Account for credits before paying the annual balance. The July law expands the attachments required under article 01.01.19, including the balance sheet, both income statement presentations, cash flow and equity statements and supporting schedules. Calendar-year synthetic taxpayers ordinarily declare and pay by the following 31 March. Check different closing dates under I-17 and the July amendments to its advance deadlines. [CDI, articles 01.01.15 and 01.01.19][cdi] [CPF, articles I-11 and I-17][cpf] [July law, articles 2.1–2.2][lfr]
+
+## Payments to non-residents
+
+- Article 01.01.14 II applies a 10% rate to specified non-resident services used or supplied in Madagascar and to qualifying royalties, subject to treaties. Determine the representative or local payer, the source and the applicable remittance cutoff. The service rule uses the period before the 15th after withholding. The royalty rule uses the 15th following the month of payment. [CDI, article 01.01.14 II-A and II-C][cdi]
+- The July law repeals the separate non-resident dividend rule in II-B and amends the capital income base under IRCM. Article 01.04.04 provides a general 20% IRCM rate and a 50% dividend allowance, subject to applicable treaty and calculation rules. The July law also adds II-D for specified non-resident bank and credit institution interest, with a statutory exception. Check payer, instrument, recognised exemptions and operative date before applying these provisions. [CDI, articles 01.01.14 and 01.04.02–04][cdi] [July law, article 2.1][lfr]
+
+The July law makes commencement depend on broadcast or posting. The law was signed on 16 July 2026 and the legislative register dates the publication entry 17 July. Verify the first affected transactions, treaty eligibility, regulated rates and returns with a Malagasy accountant. [July law, article 22][lfr] [Publication record][journal]
+
+[cdi]: https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CDI-LFI%202026.pdf
+[lfr]: https://www.mef.gov.mg/assets/vendor/ckeditor/plugins/kcfinder/upload/files/2026/lfr/LFR2026%20Ampliation%20SIGNEE%20DATEE.pdf
+[cpf]: https://www.impots.mg/explorer?path=/legislation/Codes%20et%20Manuels/CPF-LFI%202026.pdf
+[journal]: https://cnlegis.gov.mg/page_find_direct_mots_texte/16
 
 <!-- openaccountants-cta-block -->
 

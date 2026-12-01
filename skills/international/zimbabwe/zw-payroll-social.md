@@ -4,7 +4,7 @@ description: Use this skill whenever asked about Zimbabwe payroll processing for
 jurisdiction: ZW
 category: payroll
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-11-30
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -12,11 +12,11 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # zimbabwe-payroll
 
-## Zimbabwe Payroll Skill v0.2
+## Zimbabwe Payroll Skill v0.3
 
 > **Verification status:** Tier 2 (research-verified). `verified_by: pending` — this skill has NOT yet been signed off by a registered Zimbabwean tax accountant or ZIMRA-registered tax agent. Every output must be labelled as an estimate and routed to a qualified professional.
 
-> **CRITICAL — Zimbabwe runs a dual-currency payroll system.** Remuneration paid in **USD (foreign currency)** and remuneration paid in **ZiG / ZWG (Zimbabwe Gold, the local currency since April 2024)** are taxed using **two separate PAYE tax tables**. PAYE is remitted to ZIMRA **in the currency in which the income was earned**. You MUST establish the pay currency (or the currency split) before computing anything. The legacy ZWL/RTGS tables are obsolete and must never be used.
+> **Pay currency.** ZIMRA publishes PAYE tables for USD and ZWG. For single-currency remuneration, use the matching table and pay period. For mixed remuneration, confirm the applicable aggregation, exchange rate and remittance rules before computing PAYE. [Finance Act, s 4A](https://www.zimra.co.zw/downloads/category/17-acts?download=4235%3Afinance-act-updated-to-1st-dec-2024) · [ZIMRA Notice 8 of 2022](https://www.zimra.co.zw/public-notices?download=1874%3Apublic-notice-8-of-2022-finance-act-no-7-of-2021-major-highlights)
 
 ## Section 1 — Quick Reference
 
@@ -34,7 +34,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Training levy authority | Zimbabwe Manpower Development Fund (ZIMDEF) |
 | Key levies | PAYE; AIDS Levy (3% of tax); NSSA POBS (9% split); NSSA APWCS (employer, industry-rated); ZIMDEF (1% employer) |
 | Filing portal | TaRMS Self-Service Portal (https://mytaxselfservice.zimra.co.zw) |
-| Monthly PAYE return | Form **P2** |
+| Monthly PAYE return | Form **P2**, due by the **5th of the following month** (SI 81 of 2025) |
 | PAYE remittance deadline | On or before the **10th of the following month** (ZIMRA, PAYE Explained) |
 | Validated by | Pending — requires sign-off by a registered Zimbabwean tax accountant / ZIMRA tax agent |
 | Skill version | 0.2 |
@@ -184,7 +184,7 @@ Low-risk sectors (offices, retail) attract lower rates; high-risk sectors (minin
 | Example — Agriculture grade A1 | USD 80/month (eff. 1 June 2025) | Agriculture NEC CBA **[RESEARCH GAP — reviewer to confirm current grade rates]** |
 | Example — Agriculture grade C2 | USD 159/month (eff. 1 June 2025) | Agriculture NEC CBA **[RESEARCH GAP — reviewer to confirm current grade rates]** |
 
-> **Currency-split rule:** workers are generally paid **65% in USD** and the remainder in ZiG. This split determines which PAYE table applies to each portion of pay. **[RESEARCH GAP — the 65/35 split is a market norm, not a uniform statutory rule; reviewer to confirm the contractual / NEC split for the specific employer.]**
+> **Mixed pay.** Establish the actual contractual currencies and amounts. For mixed remuneration, confirm the applicable aggregation, exchange rate and remittance rules before computing PAYE. [Finance Act, s 4A](https://www.zimra.co.zw/downloads/category/17-acts?download=4235%3Afinance-act-updated-to-1st-dec-2024) · [ZIMRA Notice 8 of 2022](https://www.zimra.co.zw/public-notices?download=1874%3Apublic-notice-8-of-2022-finance-act-no-7-of-2021-major-highlights)
 
 ## Section 6 — Conservative Defaults
 
@@ -195,7 +195,7 @@ When a required input is missing and the user asks you to proceed anyway, apply 
 | Unknown | Conservative default | Why |
 | --- | --- | --- |
 | Pay currency | Treat as **USD** and apply the USD PAYE table | Avoids mis-applying the ZiG threshold; but DO NOT finalise — currency drives everything. Flag hard. |
-| Currency split (USD/ZiG) | Apply PAYE separately to each stated portion; if unknown, treat full pay in the stated currency | Splitting across two tables understates tax if done wrong |
+| Currency split (USD/ZiG) | Check the actual amounts paid in each currency and confirm the applicable mixed-pay rules before calculating tax. | Confirm aggregation, exchange and remittance with ZIMRA or a registered tax agent |
 | NSSA insurable ceiling | Use **USD 700/month** (2024/2025 gazetted level) | Latest confirmed figure; flag that it is gazetted quarterly |
 | APWCS IC rate | Do **not** invent a rate — leave as `[reviewer to supply IC rate]` | No authoritative full schedule exists |
 | Employee NSSA deductibility | Deduct employee POBS before PAYE | Statutorily allowed; omitting it over-withholds tax |
@@ -295,16 +295,14 @@ Apply these classifications **in order**; first match wins. Currency tags (USD /
 - **Net pay:** 40,000 − 1,800 − 9,352.40 = **ZWG 28,847.60**.
 - ZIMRA remittance is made **in ZiG** into the ZIMRA Single Bank Account.
 
-### Example 5 — Split pay (65% USD / 35% ZiG)
+### Example 5 — Mixed USD and ZiG remuneration
 
-- Total gross: **USD 1,000-equivalent**, split 65% USD / 35% ZiG. Apply the relevant PAYE table to each portion. **[RESEARCH GAP — split-pay PAYE mechanics (whether thresholds apply once or per currency) should be confirmed with ZIMRA / a tax agent; conservative approach: apply each currency's table to its own portion and remit each in its own currency.]**
-- **USD portion:** USD 650. Employee NSSA 4.5% × 650 = USD 29.25. Taxable 650 − 29.25 = 620.75 (300.01–1,000 → 25%, deduct 35). PAYE = 620.75 × 0.25 − 35 = 155.19 − 35 = **USD 120.19** (155.1875 → 120.19). AIDS Levy = 120.19 × 0.03 = **USD 3.61** (3.6057 → 3.61).
-- **ZiG portion:** assume ZWG-equivalent of the remaining 35%. Compute on the ZWG monthly table per Section 2c. **[RESEARCH GAP — requires the USD/ZiG exchange rate for the period; reviewer to supply.]**
-- Remit USD PAYE in USD and ZiG PAYE in ZiG. Do **not** net the two currencies.
+An employee is paid partly in USD and partly in ZiG. Hold the case until the applicable aggregation, exchange, contribution and payment rules are confirmed. [Finance Act, s 4A](https://www.zimra.co.zw/downloads/category/17-acts?download=4235%3Afinance-act-updated-to-1st-dec-2024) · [ZIMRA Notice 8 of 2022](https://www.zimra.co.zw/public-notices?download=1874%3Apublic-notice-8-of-2022-finance-act-no-7-of-2021-major-highlights)
+
 
 ## Section 10 — Tier 1 Rules (deterministic — always apply)
 
-- **Tier 1 Rules** — 1. Establish **pay currency** first; select the matching PAYE table (USD = Section 2a/2b; ZiG = Section 2c/2d). Never mix. 2. Deduct the **employee NSSA (POBS) 4.5%** (capped) before applying the PAYE table. 3. Compute PAYE as `income × rate − deduct` from the correct frequency table. 4. Apply **AIDS Levy = PAYE × 3%** after PAYE, never on gross income. 5. Total employee tax withheld = PAYE + AIDS Levy. 6. Employer pays POBS 4.5%, APWCS (industry-rated), and ZIMDEF 1% **separately** — never deducted from the employee. 7. Remit PAYE + AIDS Levy to ZIMRA via **Form P2** by the **10th of the following month**, in the currency earned. 8. Remit NSSA by the 10th; remit ZIMDEF within 30 days of month-end. 9. Never use legacy ZWL/RTGS tables. 10. Label every output as an estimate pending professional sign-off.
+- **Tier 1 Rules** — 1. Confirm the **pay currency** first. Apply these rules to single-currency payroll only, using the matching PAYE table (USD = Section 2a/2b, ZiG = Section 2c/2d). Hold mixed-currency cases under Example 5. 2. Deduct the **employee NSSA (POBS) 4.5%** (capped) before applying the PAYE table. 3. Compute PAYE as `income × rate − deduct` from the correct frequency table. 4. Apply **AIDS Levy = PAYE × 3%** after PAYE, never on gross income. 5. Total employee tax withheld = PAYE + AIDS Levy. 6. Employer pays POBS 4.5%, APWCS (industry-rated), and ZIMDEF 1% **separately** — never deducted from the employee. 7. File the **P2** by the **5th of the following month** and remit PAYE and the AIDS levy by the **10th**. Confirm the remittance currency. 8. Remit NSSA by the 10th; remit ZIMDEF within 30 days of month-end. 9. Never use legacy ZWL/RTGS tables. 10. Label every output as an estimate pending professional sign-off.
 
 ## Section 11 — Tier 2 Catalogue (reviewer judgement required)
 
@@ -375,7 +373,7 @@ Apply these classifications **in order**; first match wins. Currency tags (USD /
 
 | Obligation | Form / channel | Deadline | Source |
 | --- | --- | --- | --- |
-| Monthly PAYE + AIDS Levy | Form **P2** via TaRMS portal | **10th of following month** | ZIMRA, PAYE Explained |
+| Monthly PAYE and AIDS levy | Form **P2** via TaRMS | **File by the 5th and pay by the 10th of the following month** | [SI 81 of 2025](https://zimlii.org/akn/zw/act/si/2025/81/eng%402025-08-28/source.pdf) and [ZIMRA Notice 61 of 2026](https://www.zimra.co.zw/public-notices?download=4556%3Apublic-notice-61-of-2026-returns-and-payments-november-2026-due-date-5&start=10) |
 | NSSA (POBS + APWCS) | NSSA channels | **10th of following month** | NSSA Contributions |
 | ZIMDEF levy | ZIMDEF | **within 30 days after month-end** | ZIMDEF FAQs |
 | Employer registration | ZIMRA (BP number) before operating PAYE | Before first payroll | ZIMRA **[RESEARCH GAP — exact registration-page figures not retrievable]** |
@@ -411,7 +409,7 @@ If the employer is not yet registered with ZIMRA / NSSA / ZIMDEF, stop and tell 
 | R9 | APWCS | Employer-only, industry-rated (e.g. IC 0110 = 1.38%) | NSSA guidance |
 | R10 | ZIMDEF | 1% of leviable wage bill (employer) | ZIMDEF FAQs |
 | R11 | National minimum wage | USD 150/month | SI 186 of 2024 |
-| R12 | PAYE deadline | 10th of following month | ZIMRA PAYE Explained |
+| R12 | PAYE deadlines | File by the 5th and pay by the 10th of the following month | SI 81 of 2025 and ZIMRA Notice 61 of 2026 |
 | R13 | Late-PAYE interest | 10% p.a. | ZIMRA P2 return |
 
 ### Primary source URLs
@@ -447,7 +445,7 @@ Each test recomputed end-to-end. Use these to validate any implementation.
 
 ## PROHIBITIONS
 
-- **Prohibitions list** — - NEVER compute Zimbabwe payroll without first establishing the **pay currency** (USD vs ZiG/ZWG) — the tables are different. - NEVER use the legacy **ZWL / RTGS** tax tables — they are obsolete since the ZiG transition (April 2024). - NEVER apply the AIDS Levy to gross income — it is **3% of PAYE**, computed after PAYE. - NEVER omit the AIDS Levy from any PAYE computation. - NEVER compute employee NSSA above the gazetted insurable-earnings ceiling (USD 700/month, or the current quarter's figure). - NEVER invent an APWCS IC-code rate — leave it for the reviewer to supply from the NSSA assessment. - NEVER net USD and ZiG PAYE together — remit each in the currency the income was earned in. - NEVER deduct employer POBS, APWCS, or ZIMDEF from the employee — they are employer costs. - NEVER miss the P2 PAYE deadline (10th of the following month) — 10% p.a. interest and penalties apply. - NEVER present payroll computations as definitive — always label as estimated and direct to a registered Zimbabwean tax agent / accountant.
+- **Prohibitions list** — - NEVER compute Zimbabwe payroll without first establishing the **pay currency** (USD vs ZiG/ZWG) — the tables are different. - NEVER use the legacy **ZWL / RTGS** tax tables — they are obsolete since the ZiG transition (April 2024). - NEVER apply the AIDS Levy to gross income — it is **3% of PAYE**, computed after PAYE. - NEVER omit the AIDS Levy from any PAYE computation. - NEVER compute employee NSSA above the gazetted insurable-earnings ceiling (USD 700/month, or the current quarter's figure). - NEVER invent an APWCS IC-code rate — leave it for the reviewer to supply from the NSSA assessment. - NEVER net USD and ZiG PAYE together — remit each in the currency the income was earned in. - NEVER deduct employer POBS, APWCS, or ZIMDEF from the employee — they are employer costs. - File the P2 by the 5th and remit PAYE by the 10th of the following month. - NEVER present payroll computations as definitive — always label as estimated and direct to a registered Zimbabwean tax agent / accountant.
 
 ## Disclaimer
 

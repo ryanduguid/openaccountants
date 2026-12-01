@@ -1,11 +1,11 @@
 ---
 name: ethiopia-vat
-description: Use this skill whenever asked to prepare, review, or classify transactions for an Ethiopia VAT return. Standard rate 15%. Turnover Tax abolished under Proclamation 1395/2025. ALWAYS read before handling Ethiopia VAT work.
-version: 2.1
+description: "Ethiopia VAT in 2026, including rates, registration, input credits and monthly filing."
+version: 2.2
 jurisdiction: ET
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-11-30
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,140 +13,27 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Ethiopia VAT
 
-## Section 1 -- Quick reference
+This guide covers ordinary VAT in 2026 under Proclamation 1341/2024, published in Federal Negarit Gazette No. 61 on 21 August 2024, and Regulation 570/2025, published on 17 March 2025. Article 75 of the Proclamation ties commencement to the House's approval. Check a transaction's specific effective date before relying on the 2026 rules for a transition case. [VAT Proclamation 1341/2024, arts 73–75][vat]. [VAT Regulation 570/2025, arts 64–66][vat-reg].
 
-**Quick reference**
+## Classify the supply and the business
 
-| Field | Value |
-| --- | --- |
-| Country | Ethiopia |
-| Standard rate | 15% |
-| Zero rate | 0% (exports, gold to NBE) |
-| Filing portal | https://etax.mor.gov.et |
-| Authority | Ministry of Revenues (MOR) |
-| Currency | ETB (Ethiopian Birr) |
-| Filing frequency | Monthly |
-| Deadline | Last day of following month |
-| Registration threshold | ETB 2,000,000 (Proclamation 1341/2024) |
-| Voluntary registration | ETB 1,000,000-2,000,000 |
-| Turnover Tax | ABOLISHED (Proclamation 1395/2025) |
-| Primary legislation | VAT Proclamation 1341/2024 (replacing 285/2002) |
-| Contributor | Open Accounting Skills Registry |
-| Validated by | Pending |
-| Last research update | April 2026 |
+- Apply 15% to ordinary taxable supplies by a registered person, and check the charge on taxable imports and qualifying reverse-charged supplies. Schedule One lists zero-rated supplies, Schedule Two exempt supplies and Schedule Three exempt imports. Retain evidence that meets the relevant schedule. [Proclamation 1341/2024, arts 3 and 6–11 and Schedules One to Three][vat].
+- The statutory registration threshold is ETB 2 million. Check expected taxable supplies over the next 12 calendar months and actual taxable supplies over a period of 12 months or less. Review the exclusions and related-person rule. Directive 1104/2025 adds tests for Category A, taxpayers keeping books (whether required or voluntary) and aggregate taxable and exempt turnover above ETB 2 million. Apply those tests as well. Classification of a supply as exempt remains governed by the Proclamation. [Proclamation 1341/2024, art 12][vat]. [VAT Registration Directive 1104/2025, art 2][vat-registration].
+- An existing taxpayer brought in by the Directive has 30 days from its effective date to register and collects VAT on taxable supplies from registration. Its effective date depends on registration with the Ministry of Justice and upload to the Ministry of Finance site. Verify both records before dating a transition liability. For voluntary registration use the conditions in arts 13–14 of the Proclamation. [Directive 1104/2025, arts 3–4][vat-registration]. [Proclamation 1341/2024, arts 13–14][vat].
 
-## Section 2 -- Required inputs and refusal catalogue
+## Calculate the return
 
-**Minimum viable** -- bank statement. Acceptable from CBE (Commercial Bank of Ethiopia), Dashen Bank, Awash Bank, Bank of Abyssinia, Wegagen, or any Ethiopian bank.
+1. Identify the supply date, tax base and VAT treatment. Keep a valid tax invoice or customs evidence and reconcile adjustments and credit notes to the underlying supplies. [Proclamation 1341/2024, arts 21–28, 29(5)–(6) and 40–46][vat].
+2. Compute output VAT and claim eligible input VAT for creditable acquisitions. Apportion inputs used partly for taxable and partly for other supplies. Observe the documentary conditions, the late-credit window and disallowances. [Proclamation 1341/2024, arts 29–30][vat].
+3. File for each accounting period even if no net VAT is due. File and pay by the last day of the calendar month after the period. Nehase (August in the English text) and Pagumen form one accounting period. Reconcile VAT on imports and qualifying reverse-charged supplies to the relevant declaration and receipts. [Proclamation 1341/2024, arts 2(1) and 58–59][vat].
 
-- **R-ET-1 -- Investment incentive** — Investment incentive may exempt capital goods imports. Verify certificate. Escalate. (Trigger: EIC certificate holder)
+For an ordinary registered business with ETB 100,000 of net standard-rated sales and ETB 40,000 of net standard-rated purchases entirely eligible for input credit, output VAT is ETB 15,000 and input VAT is ETB 6,000. Net VAT payable is ETB 9,000 before other adjustments. [Proclamation 1341/2024, arts 8 and 29][vat].
 
-## Section 3 -- Supplier pattern library
+Confirm the operative revenue directive and migration dates for fiscal devices, the portal and authority account, the registration transition and specialist cases before filing. Remote supplies, VAT withholding, refunds, capital-goods deferral and import treatment can require separate eligibility and transaction evidence. [Proclamation 1341/2024, arts 6, 28 and 46–56][vat]. [Regulation 570/2025, including art 64][vat-reg].
 
-**Supplier pattern library**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| CBE, COMMERCIAL BANK OF ETHIOPIA | EXCLUDE | Exempt financial |
-| DASHEN BANK | EXCLUDE | Same |
-| AWASH BANK, BANK OF ABYSSINIA | EXCLUDE | Same |
-| WEGAGEN, UNITED BANK | EXCLUDE | Same |
-| MOR, MINISTRY OF REVENUES | EXCLUDE | Tax payment |
-| CUSTOMS, ECC | Check for import VAT |  |
-| PENSION, SOCIAL SECURITY | EXCLUDE |  |
-| EEPCO, EEU | Domestic 15% | Electricity |
-| ETHIO TELECOM | Domestic 15% | Telecoms |
-| GOOGLE, MICROSOFT, AWS | Reverse charge 15% | Non-resident |
-
-## Section 4 -- Worked examples
-
-### Example 1 -- Standard sale
-
-ETB 100,000 net. Output VAT = ETB 15,000 (15%).
-
-### Example 2 -- Purchase from unregistered supplier
-
-Goods ETB 10,000 from market trader. No VAT invoice. Input VAT = 0. Pure cost.
-
-## Section 5 -- Classification rules
-
-- **Standard rate classification** — 15% standard. 0% exports, gold to NBE, diplomatic supplies. Exempt: residential rental, financial services, medical, education, religious, postal, electricity/water/kerosene (domestic), bread/milk, military.
-- **TOT abolished; below-threshold treatment** — TOT abolished. Below-threshold businesses: Category B income tax (2%-9% gross).
-
-## Section 6 -- VAT return form
-
-Output: Boxes 1-8 (15% sales, zero-rated, exempt, total, output VAT, reverse charge output, adjustments, total output).
-
-Input: Boxes 9-15 (local purchases, imports, input local, input imports, reverse charge input, adjustments, total input).
-
-Net: Boxes 16-18 (net, credit b/f, net payable).
-
-## Section 7 -- Reverse charge
-
-- **Non-resident services reverse charge** — Non-resident services: self-assess 15%. Net zero. Proclamation 285/2002 Art. 10.  _(Proclamation 285/2002 Art. 10)_
-- **Import of goods VAT** — Import of goods: VAT at customs. Recoverable if for taxable supplies.
-
-## Section 8 -- Deductibility and blocked input
-
-- **Blocked input categories** — Blocked (Art. 21): entertainment, motor vehicles < 10 seats (unless transport for hire), personal/non-business use, purchases from non-registered suppliers (no valid invoice).  _(Art. 21)_
-- **Cash register receipt threshold for retail** — ETB 500 (Cash register receipts acceptable for retail up to this amount)
-- **Partial exemption apportionment** — Partial exemption: Art. 20(3). Turnover-based apportionment.  _(Art. 20(3))_
-
-## Section 9 -- Filing, deadlines, and penalties
-
-- **Filing frequency and deadline** — Monthly. Last day of the following calendar month — VAT Proclamation No. 1341/2024 art. 58(1), which also requires the return whether or not net VAT is payable (art. 58(2)); payment falls due on the same date (art. 59(1)).
-- **Twelve accounting periods, not thirteen** — Art. 2 aggregates **August and Pagumen** and treats them as one calendar month. Pagumen is the 5- or 6-day thirteenth month of the Ethiopian calendar, so a filing calendar built from thirteen months invents a period that does not exist.
-- **Late filing penalty** — ETB 5,000/month ETB per month
-- **Late payment penalty** — 2%/month % per month
-- **Failure to register penalty** — 100% of tax due
-- **Understatement penalty** — 10%
-
-## Section 10 -- Edge cases, test suite, and escalation
-
-EC1 -- Cloud SaaS. Reverse charge 15%. Net zero.
-
-EC2 -- Unregistered supplier. No input recovery.
-
-EC3 -- Coffee export. Zero-rated. Input recoverable.
-
-EC4 -- Threshold crossed. Must register for VAT.
-
-EC5 -- Construction + WHT. 2% WHT is income tax, not VAT. VAT still 15%.
-
-EC6 -- Investment incentive. Capital goods import may be exempt. Escalate.
-
-EC7 -- Business gifts. Deemed supply. Output 15% on market value.
-
-Test 1 -- ETB 100K sale. Output ETB 15K.
-
-Test 2 -- ETB 50K purchase + ETB 7.5K VAT. Recoverable.
-
-Test 3 -- UK consulting ETB 200K. Output 30K, input 30K. Net zero.
-
-Test 4 -- Flower export ETB 5M. Zero-rated.
-
-Test 5 -- Entertainment ETB 30K + VAT 4.5K. Blocked.
-
-Test 6 -- Unregistered purchase ETB 10K. No input.
-
-Test 7 -- Below threshold ETB 1.5M. Not required to register. Category B tax.
-
-Test 8 -- Sedan ETB 2M + VAT 300K. Blocked.
-
-Out of scope: CIT 30% (mining 25%), PAYE 0%-35%, pension 7%+7%.
-
-### Prohibitions
-
-- NEVER allow input recovery without valid VAT invoice from registered supplier
-- NEVER reference Turnover Tax -- it is abolished
-- NEVER allow recovery on blocked categories
-- NEVER compute numbers -- engine handles arithmetic
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com).
+[vat]: https://www.mofed.gov.et/media/filer_public/af/45/af45af2f-7959-4e8b-b736-9494dda9f017/vat_proclamation_no_1341-2016_with_annex.pdf
+[vat-reg]: https://justice.gov.et/en/law/570-2025-value-added-tax-regulation/
+[vat-registration]: https://www.mofed.gov.et/media/filer_public/be/34/be34d1fd-284a-44c4-9fe8-5df5162504cd/1104_latachamaari_eseete_taakese_selamamazegabe_yawathaa_mamariyaa_quthere_1104_2017_250903_101712.pdf
 
 <!-- openaccountants-cta-block -->
 

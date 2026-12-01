@@ -59,10 +59,10 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | CF | Central African Republic | 6 | 0 |
 | CG | Congo | 6 | 0 |
 | CH | Switzerland | 10 | 0 |
-| CI | Côte d’Ivoire | 4 | 0 |
+| CI | Côte d’Ivoire | 5 | 0 |
 | CK | Cook Islands | 5 | 0 |
 | CL | Chile | 7 | 0 |
-| CM | Cameroon | 4 | 0 |
+| CM | Cameroon | 5 | 0 |
 | CN | China | 14 | 0 |
 | CO | Colombia | 7 | 0 |
 | CR | Costa Rica | 7 | 0 |
@@ -84,7 +84,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | EH | Western Sahara | 1 | 0 |
 | ER | Eritrea | 6 | 0 |
 | ES | Spain | 23 | 0 |
-| ET | Ethiopia | 7 | 0 |
+| ET | Ethiopia | 12 | 0 |
 | FI | Finland | 8 | 0 |
 | FJ | Fiji | 6 | 0 |
 | FK | Falkland Islands (Malvinas) | 3 | 0 |
@@ -132,7 +132,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | KE | Kenya | 14 | 0 |
 | KG | Kyrgyzstan | 7 | 0 |
 | KH | Cambodia | 7 | 0 |
-| KI | Kiribati | 1 | 0 |
+| KI | Kiribati | 2 | 0 |
 | KM | Comoros | 1 | 0 |
 | KN | Saint Kitts and Nevis | 2 | 0 |
 | KP | Democratic People's Republic of Korea | 0 | 0 |
@@ -156,7 +156,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | MD | Republic of Moldova | 9 | 0 |
 | ME | Montenegro | 9 | 0 |
 | MF | Saint Martin (French Part) | 2 | 0 |
-| MG | Madagascar | 6 | 0 |
+| MG | Madagascar | 10 | 0 |
 | MH | Marshall Islands | 1 | 0 |
 | MK | North Macedonia | 9 | 0 |
 | ML | Mali | 6 | 0 |
@@ -173,7 +173,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | MW | Malawi | 6 | 0 |
 | MX | Mexico | 12 | 0 |
 | MY | Malaysia | 9 | 0 |
-| MZ | Mozambique | 4 | 0 |
+| MZ | Mozambique | 5 | 0 |
 | NA | Namibia | 6 | 0 |
 | NC | New Caledonia | 2 | 0 |
 | NE | Niger | 5 | 0 |
@@ -230,7 +230,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | SZ | Eswatini | 6 | 0 |
 | TC | Turks and Caicos Islands | 13 | 0 |
 | TD | Chad | 6 | 0 |
-| TF | French Southern Territories | 1 | 0 |
+| TF | French Southern Territories | 2 | 0 |
 | TG | Togo | 6 | 0 |
 | TH | Thailand | 8 | 0 |
 | TJ | Tajikistan | 7 | 0 |
@@ -241,9 +241,9 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | TO | Tonga | 6 | 0 |
 | TR | Türkiye | 7 | 0 |
 | TT | Trinidad and Tobago | 6 | 0 |
-| TV | Tuvalu | 1 | 0 |
+| TV | Tuvalu | 2 | 0 |
 | TW | Taiwan | 6 | 0 |
-| TZ | United Republic of Tanzania | 6 | 6 |
+| TZ | United Republic of Tanzania | 7 | 6 |
 | UA | Ukraine | 16 | 0 |
 | UG | Uganda | 6 | 0 |
 | UM | United States Minor Outlying Islands | 1 | 0 |
@@ -262,6 +262,6 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | XK | Kosovo | 6 | 0 |
 | YE | Yemen | 0 | 0 |
 | YT | Mayotte | 2 | 0 |
-| ZA | South Africa | 9 | 4 |
+| ZA | South Africa | 10 | 4 |
 | ZM | Zambia | 6 | 0 |
 | ZW | Zimbabwe | 6 | 0 |
