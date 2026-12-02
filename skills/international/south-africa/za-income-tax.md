@@ -1,12 +1,12 @@
 ---
 name: za-income-tax
 description: Use this skill whenever asked about South African income tax for self-employed individuals. Trigger on phrases like "how much tax do I pay", "ITR12", "income tax return", "SARS", "tax brackets", "provisional tax", "IRP6", "rebates", "medical credits", "retirement deduction", "turnover tax", "eFiling", or any question about filing or computing income tax for a self-employed or sole proprietor client in South Africa. ALWAYS read this skill before touching any South African income tax work.
-version: 2.0
+version: 2.1
 jurisdiction: ZA
 category: international
-tax_year: 2026
-tax_year_notes: "2026/27"
-last_updated: 2026-11-10
+tax_year: 2027
+tax_year_notes: "2026 filing and 2027 SARS reference rates"
+last_updated: 2026-12-02
 reviewed_by: Werner Britz
 review_status: pending_review
 tier: 1
@@ -15,7 +15,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # ZA Income Tax
 
-## South African Income Tax -- Self-Employed Skill v2.0
+## South African Income Tax -- Self-Employed Skill v2.1
 
 > **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Werner Britz** on 2026-06-12; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text. On 2026-09-29 the 2026/27 income tax table, the secondary and tertiary rebates and the 65+ tax thresholds were corrected against SARS's published tables, which differ from the Budget-day figures the review recorded (bounds R245,100 not R245,200, R383,100 not R383,000, R887,000 not R887,100, R1,878,600 not R1,878,300; rebates R9,765 and R3,249; thresholds R153,250 and R171,300), the worked example was recomputed, and Section 10 was added from the review's own list of missing rules; `review_status` is therefore `pending_review` until the reviewer confirms the corrected text.
 
@@ -34,18 +34,20 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Currency | ZAR only |
 | Tax year | 1 March -- 28 February |
 | Return form | ITR12 |
-| Filing season (2026 year of assessment, 1 March 2025 -- 28 February 2026) | Auto-assessment notices 1--12 July 2026; manual filing opens 13 July 2026; non-provisional taxpayers file by 23 October 2026; provisional taxpayers and trusts by 22 January 2027. Disagreeing with an auto-assessment does not extend the date (SARS Filing Season 2026 notice) |
-| Provisional tax | IRP6 (1st: 31 Aug, 2nd: last day Feb, 3rd voluntary: 30 Sep) |
+| Filing season (2026 year of assessment, 1 March 2025 to 28 February 2026) | SARS sent auto-assessments on 1 to 12 July 2026 and opened manual filing on 13 July 2026. Ordinary individual return deadlines were 23 October 2026 for non-provisional taxpayers and 22 January 2027 for provisional taxpayers. Check the separate rules for auto-assessment changes, special periods and other taxpayer classes. [Notice 7422 paras 1 and 4](https://www.sars.gov.za/wp-content/uploads/Legal/Legal-LSec-TAdm-PN-2026-03-Notice-7422-GG-54598-Notice-to-submit-returns-for-the-2026-year-of-assessment-30-April-2026.pdf#page=5) and [SARS filing season announcement](https://www.sars.gov.za/latest-news/media-release-sars-rolls-out-phased-filing-season-urges-taxpayers-to-wait-their-turn/) |
+| Provisional tax | File IRP6 twice for the ordinary February year end. File and pay by the last business day at or before 31 August and the last business day of February. A voluntary top-up is ordinarily due by the 30 September effective date. [Fourth Schedule paras 21 and 23A](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) and [SARS payment dates](https://www.sars.gov.za/faq/faq-when-must-provisional-tax-be-paid/) |
 | Primary rebate (2026/27) | R17,820 |
 | Secondary rebate (65+, additional) | R9,765 |
 | Tertiary rebate (75+, additional) | R3,249 |
-| Retirement fund deduction | Contributions, limited to the lesser of: R430,000 for years of assessment commencing on or after 1 March 2026 (R350,000 before); 27.5% of the greater of remuneration or taxable income; and taxable income before any taxable capital gain |
-| Turnover tax | Micro businesses other than personal service providers, taxable turnover up to R2,300,000 from 1 March 2026 |
+| Retirement fund deduction | For the 2026 assessment, section 11F ordinarily limits the deduction by a R350,000 annual cap, a 27.5% test and the taxable income limit before taxable capital gain. For the 2027 assessment, confirm the operative annual cap before applying it. [SARS section 11F explanation](https://www.sars.gov.za/faq/faq-what-are-s11f-annual-allowable-deductions/) and [B34-2026 cl 7](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf#page=8) |
+| Turnover tax | Check registration, qualifying turnover and all Sixth Schedule conditions before applying the taxable-turnover bands. The 2026 assessment used a R1 million qualifying-turnover limit. Confirm the law applicable to 2027 cases. [B34-2026 cl 10, including the prior threshold](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf#page=9) and [SARS turnover tax guide](https://www.sars.gov.za/guide-to-administration-of-turnover-tax/) |
 | Contributor | Open Accountants Community |
 | Validated by | Werner Britz CA(SA), Spurwing CFO |
 | Validation date | May 2026 |
 
-**Progressive tax table (2026/2027 year of assessment, 1 March 2026 -- 28 February 2027)**  _(SARS, Rates of tax for individuals, 2027 year of assessment)_
+Notice 7422 para 2(e) covers resident individuals carrying on trade other than solely as an employee, and nonresidents carrying on such a trade in South Africa, during the 2026 year of assessment. Check the exact filing ground. Paragraph 3(3) concerns filings under para 2(f)(vii) and requires written SARS notice and complete and correct data. Notice 7602 extended the request-for-correction date for qualifying auto-assessments to 23 October 2026. Notice 7958 sets 22 January 2027 for qualifying provisional taxpayers. Retrieve the applicable return and keep the accepted ITR12, payment and assessment. Notice 7422 covers the 2026 assessment only. [Notice 7422 paras 2–6](https://www.sars.gov.za/wp-content/uploads/Legal/Legal-LSec-TAdm-PN-2026-03-Notice-7422-GG-54598-Notice-to-submit-returns-for-the-2026-year-of-assessment-30-April-2026.pdf#page=3) and [SARS notices 7602 and 7958](https://www.sars.gov.za/legal-counsel/secondary-legislation/public-notices/).
+
+**2027 progressive tax table for preparatory calculations, 1 March 2026 to 28 February 2027**  [SARS individual rates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/) and [B34-2026 schedule I para 1](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf#page=15)
 
 | Taxable income (ZAR) | Rate |
 | --- | --- |
@@ -57,9 +59,9 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | 887,001--1,878,600 | R259,783 + 41% above R887,000 |
 | 1,878,601+ | R666,339 + 45% above R1,878,600 |
 
-The 2025/26 table was unchanged from 2024/25 (no inflation adjustment in Budget 2025); the 2026/27 bounds and fixed amounts above are SARS's published figures, which differ from the Budget-day figures the June 2026 review recorded (see the provenance note at the top of this guide).
+The SARS 2027 table supplies the rates and rebates for the preparatory examples below. Act 3 of 2026 published the table for years commencing 1 March 2025. On 2 December 2026 the SARS amendment register and Parliament record still distinguished that Act from introduced Bill B34-2026. Confirm the applicable legal rates and the position for the relevant filing or payment before using these amounts for a case. [Act 3 of 2026 s 2 and schedule I](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-01-Rates-and-Monetary-Amounts-and-Amendment-of-Revenue-Laws-Act-3-of-2026-GG-54446-1-April-2026.pdf) · [B34-2026 progress](https://www.parliament.gov.za/bill/2335584) · [SARS amendment register](https://www.sars.gov.za/legal-counsel/primary-legislation/amendment-acts/).
 
-**Tax thresholds (below = no tax)**  _(SARS, Rates of tax for individuals, 2027)_
+**SARS tax thresholds for the 2027 assessment**  [SARS individual rates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/)
 
 | Age | Threshold |
 | --- | --- |
@@ -67,7 +69,7 @@ The 2025/26 table was unchanged from 2024/25 (no inflation adjustment in Budget 
 | 65--74 | R153,250 |
 | 75+ | R171,300 |
 
-**Medical tax credits (s6A, 2026/2027)**  _(s6A; SARS, Medical scheme fees tax credit rates, 2027)_
+**SARS medical scheme fees tax credits for the 2027 assessment**  [SARS medical tax credit table](https://www.sars.gov.za/tax-rates/medical-tax-credit-rates/) and [B34-2026 cl 4](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf#page=6)
 
 | Member | Monthly |
 | --- | --- |
@@ -75,16 +77,16 @@ The 2025/26 table was unchanged from 2024/25 (no inflation adjustment in Budget 
 | First dependant | R376 (SARS states the two-person figure as R752) |
 | Each additional | R254 |
 
-**Turnover tax table (Sixth Schedule, 2026/2027)**  _(Sixth Schedule; SARS, Turnover tax rates, 2027)_
+**Enacted turnover tax table for registered natural persons, 2026 assessment**  [Act 3 of 2026 schedule I para 8](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-01-Rates-and-Monetary-Amounts-and-Amendment-of-Revenue-Laws-Act-3-of-2026-GG-54446-1-April-2026.pdf#page=16)
 
 | Taxable turnover (ZAR) | Rate |
 | --- | --- |
-| 0--600,000 | 0% |
-| 600,001--950,000 | 1% above R600,000 |
-| 950,001--1,400,000 | R3,500 + 2% above R950,000 |
-| 1,400,001--2,300,000 (the qualifying turnover limit) | R12,500 + 3% above R1,400,000 |
+| 0–335,000 | 0% |
+| 335,001–500,000 | 1% above R335,000 |
+| 500,001–750,000 | R1,650 + 2% above R500,000 |
+| Above 750,000 | R6,650 + 3% above R750,000 |
 
-The bands were re-set from 1 March 2026 (2025/26: 0% to R335,000; 1% to R500,000; R1,650 + 2% to R750,000; R6,650 + 3% above), and the qualifying turnover limit rose from R1,000,000 to R2,300,000 in line with the VAT registration threshold.
+SARS publishes a separate rate table for the period 1 March 2026 to 28 February 2027. For the proposed higher qualifying-turnover limit and new rates, introduced B34-2026 cl 10 and schedule I para 8 specify years commencing from 1 March 2026 for natural persons and years ending from 1 April 2026 for companies. The SARS threshold announcement gives a general 1 April 2026 date. Verify the enacted limits, period and case eligibility before using the 2027 table for a return. [B34-2026](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf) · [SARS rates](https://www.sars.gov.za/tax-rates/turnover-tax/) · [SARS threshold announcement](https://www.sars.gov.za/types-of-tax/turnover-tax/).
 
 **Conservative defaults**
 
@@ -189,7 +191,7 @@ The bands were re-set from 1 March 2026 (2025/26: 0% to R335,000; 1% to R500,000
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| ALLAN GRAY, CORONATION, 10X, SYGNIA, NINETY ONE | s11F deduction: contributions, limited to the lesser of 27.5% of the greater of remuneration or taxable income, R430,000 and taxable income before capital gains | RA contributions |
+| ALLAN GRAY, CORONATION, 10X, SYGNIA, NINETY ONE | Eligible contributions may qualify under s 11F. Confirm the cap for the period and the other limits in Section 5.4. | RA contributions |
 | OLD MUTUAL RA, MOMENTUM RA, LIBERTY RA | Same | RA fund |
 
 ### 3.8 Transport and travel
@@ -239,12 +241,12 @@ The bands were re-set from 1 March 2026 (2025/26: 0% to R335,000; 1% to R500,000
 ### Example 1 -- Standard self-employed, mid-range
 
 **Input:** Age 35, revenue R600,000, expenses R180,000, RA R80,000, medical R3,500/mo (main + 1 dependant), provisional paid R40,000.
-**Computation (2026/27 rates):** Net profit R420,000. s11F limit = 27.5% x R420,000 = R115,500 (within the R430,000 cap), and the RA of R80,000 is below it, so s11F deduction = R80,000. Taxable = R340,000. Tax = R44,118 + 26% x (R340,000 - R245,100 = R94,900) = R44,118 + R24,674 = R68,792. Less primary rebate R17,820 = R50,972. Less medical credit R9,024 (R376 x 2 x 12) = R41,948. Less provisional tax paid R40,000. Payable R1,948.
+**Illustration using the published SARS 2027 table.** Net profit is R420,000. The 27.5% test gives R115,500. The eligible R80,000 contribution is below all the deduction limits, leaving R340,000 of taxable income. Tax before rebates is R68,792. Deduct the R17,820 primary rebate and R9,024 medical credit for 2 covered members over 12 months to get R41,948. Deduct R40,000 in actual provisional payments to get an illustrative R1,948 payable.
 
 ### Example 2 -- Turnover tax
 
-**Input:** Non-professional sole proprietor, turnover R650,000.
-**Computation:** R650,000 turnover falls within 2026/27 bracket R600,001--R950,000 at 1% above R600,000. Tax = 1% x R50,000 = R500.
+**Input.** A registered micro business operated by a natural person has taxable turnover of R650,000 for the 2026 assessment.
+**Computation.** The first R500,000 gives R1,650 and the next R150,000 gives R3,000 at 2%. Turnover tax is R4,650 for the stated 2026 example. [Act 3 of 2026 schedule I para 8](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-01-Rates-and-Monetary-Amounts-and-Amendment-of-Revenue-Laws-Act-3-of-2026-GG-54446-1-April-2026.pdf#page=16).
 
 ### Example 3 -- Entertainment disallowed
 
@@ -252,38 +254,38 @@ The bands were re-set from 1 March 2026 (2025/26: 0% to R335,000; 1% to R500,000
 
 ### Example 4 -- Retirement cap exceeded
 
-**Input:** Taxable income R2,000,000, RA R600,000.
-**Computation:** 27.5% x R2,000,000 = R550,000 but cap R430,000. Deduction = R430,000. Excess R170,000 carries forward.
+**Input.** An ordinary individual in the 2026 assessment has R2,000,000 taxable income before deduction, no capital gains or lump sums and R600,000 of eligible retirement annuity contributions.
+**Computation.** The percentage test gives R550,000. The R350,000 annual cap is the lowest limit, so the deduction is R350,000 and R250,000 carries forward under s 11F. [SARS section 11F explanation](https://www.sars.gov.za/faq/faq-what-are-s11f-annual-allowable-deductions/).
 
 ## Section 5 -- Tier 1 rules (deterministic)
 
 ### 5.1 Progressive rates
 
-- **Progressive rates application** — Apply rate table to taxable income. One table for all individuals regardless of marital status.  _(Income Tax Act, rates schedule.)_
+- **Progressive rates.** Apply the tax scale and rebates for the person's assessment period. The 2027 preparatory examples use the SARS published rates. [SARS individual rates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/).
 
 ### 5.2 Rebates
 
-- **Rebates (2026/27)** — Primary R17,820 (all). Secondary R9,765 (65+, additional: R27,585 in total). Tertiary R3,249 (75+, additional: R30,834 in total). Credits against tax, not deductions from income.  _(s6; SARS, Rates of tax for individuals, 2027)_
+- **Rebates in the SARS 2027 table.** The primary rebate is R17,820. At 65 and above add R9,765, for R27,585 in total. At 75 and above add another R3,249, for R30,834 in total. Deduct the rebates from the calculated tax. [SARS individual rates](https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/).
 
 ### 5.3 Interest exemption
 
-- **Interest exemption** — R23,800 (under 65). R34,500 (65+). Excess is taxable.  _(s10(1)(i))_
+- **Interest exemption.** For a resident individual with qualifying South African-source interest, the exemption is R23,800 below age 65 and R34,500 from age 65 for the 2026 assessment. Treat interest above the applicable exemption under the ordinary income rules. [Income Tax Act s 10(1)(i) and SARS explanation](https://www.sars.gov.za/tax-rates/income-tax/interest-and-dividends/) and [Notice 7422 para 3(1)(b)](https://www.sars.gov.za/wp-content/uploads/Legal/Legal-LSec-TAdm-PN-2026-03-Notice-7422-GG-54598-Notice-to-submit-returns-for-the-2026-year-of-assessment-30-April-2026.pdf#page=4).
 
 ### 5.4 s11F retirement deduction
 
-- **s11F retirement deduction** — Contributions are deductible up to the lesser of: R430,000; 27.5% of the greater of remuneration or taxable income (before this deduction); and taxable income before any taxable capital gain. A contribution below all 3 limits is deducted in full. Excess carries forward or adds to tax-free retirement lump sum (R550,000).  _(s11F; [SARS Guide for Employers iro Employees' Tax 2027](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf); [SARS FAQ](https://www.sars.gov.za/faq/faq-what-are-s11f-annual-allowable-deductions/))_
+- **Section 11F deduction.** For an ordinary full 2026 assessment, take the lowest of eligible contributions, the R350,000 annual cap, 27.5% of the greater of remuneration or taxable income as defined and the taxable income limit before taxable capital gain. Apply the exclusions and order of deductions stated in section 11F and reconcile prior excess contributions. Introduced B34-2026 cl 7 proposes R430,000 for years commencing on or after 1 March 2026. Verify the operative cap before using a 2027 amount. [SARS section 11F explanation](https://www.sars.gov.za/faq/faq-what-are-s11f-annual-allowable-deductions/) and [B34-2026 cl 7](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf#page=8).
 
 ### 5.5 Medical tax credits (s6A)
 
-- **Medical tax credits (s6A)** — Main + first dependant: R376/mo each. Additional: R254/mo. Credit against tax. NOT a deduction from income.  _(s6A)_
+- **Medical scheme fees tax credits in the SARS 2027 table.** Allow R376 a month for 1 covered member, R752 in total for 2 and R254 for each additional dependant where the contributions qualify. Reconcile payments, shared contributions, eligible months and the separate section 6B test. [SARS credit table](https://www.sars.gov.za/tax-rates/medical-tax-credit-rates/) and [SARS employer guide, medical credits](https://www.sars.gov.za/guide-for-employers-in-respect-of-employees-tax-2027/).
 
 ### 5.6 Provisional tax (IRP6)
 
-- **Provisional tax (IRP6)** — Based on estimated current year. 1st: 31 Aug (50%). 2nd: last day Feb (top-up to 100%). 3rd voluntary: 30 Sep. Under-estimation: 20% penalty if < 90% of actual (income < R1M) or 80% (> R1M). From years of assessment commencing on or after 1 March 2026, the basic-amount safe harbour threshold is R1,800,000 (up from R1,000,000).  _(Fourth Schedule)_
+- **Provisional estimates and penalty.** Estimate current-year taxable income, and use the applicable basic amount and actual credits and payments. The enacted Fourth Schedule para 20 uses a R1 million dividing line. Above it the final estimate is tested at 80% of actual taxable income. At or below it, the estimate must be below both 90% of actual taxable income and the applicable basic amount for the ordinary underestimation test. Apply the 20% penalty to a qualifying tax shortfall using the statutory calculation. B33-2026 cl 3 proposes a separate R1.8 million dividing line. Verify assent and commencement before applying it. [Fourth Schedule paras 19–21](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-01-Provisional-Tax-Estimates.pdf) · [SARS penalties guide](https://www.sars.gov.za/guide-to-provisional-tax/#penalties) · [Bill B33-2026](https://www.sars.gov.za/legal-lprep-bills-2026-02-tax-administration-laws-amendment-bill-b33-2026-21-october-2026/).
 
 ### 5.7 Turnover tax
 
-- **Turnover tax** — Elective regime for a micro business with taxable turnover up to R2,300,000 (from 1 March 2026). The exclusion is for personal service providers and professional services as the Sixth Schedule and s 12E define them, not "non-professional services" loosely. It replaces income tax and CGT on the trade (and carries its own rules for dividends paid by a micro business company); it does NOT replace VAT, though a micro business below the VAT threshold would normally not register. No normal deductions are claimed against the turnover.  _(Sixth Schedule; s 12E)_
+- **Turnover tax election.** Confirm an accepted registration and test qualifying turnover, disqualifying activities and the other Sixth Schedule conditions. Determine taxable turnover separately before applying the appropriate published rate period. Check VAT registration and transition independently. Use the prescribed TT03 where applicable and verify filing assistance and proof of acceptance. [SARS turnover tax administration](https://www.sars.gov.za/guide-to-administration-of-turnover-tax/) and [Notice 7422 paras 1 and 6](https://www.sars.gov.za/wp-content/uploads/Legal/Legal-LSec-TAdm-PN-2026-03-Notice-7422-GG-54598-Notice-to-submit-returns-for-the-2026-year-of-assessment-30-April-2026.pdf#page=6).
 
 ### 5.8 Wear-and-tear (s11(e))
 
@@ -299,7 +301,7 @@ The bands were re-set from 1 March 2026 (2025/26: 0% to R335,000; 1% to R500,000
 
 ### 5.11 Record keeping
 
-- **Record keeping** — 5 years from submission. Invoices, receipts, bank statements, logbooks, asset register.  _(TAA s29-32)_
+- **Record keeping.** Keep the return and supporting invoices, receipts, bank statements, logbooks and asset records for 5 years from submission. Section 29 has separate clocks where a required return is outstanding or no return is required. Section 32 can extend retention for an audit, investigation or dispute. [Tax Administration Act ss 29 and 32](https://www.sars.gov.za/wp-content/uploads/Legal/AABC/LAPD-LPrim-Act-2012-01-Tax-Administration-Act-2011.pdf) and [SARS retention guidance](https://www.sars.gov.za/client-segments/record-keeping/).
 
 ## Section 6 -- Tier 2 catalogue
 
@@ -393,7 +395,7 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 
 ### 10.2 Section 18A donations
 
-- **s 18A deduction** — Cash or in-kind donations to an approved Public Benefit Organisation, public institution or conduit PBO are deductible up to 10% of taxable income (taxable income computed after the other deductions, s 11F included, and before s 18A); the excess carries forward. The donor must hold a valid s 18A receipt showing the PBO or PI number, the date, the amount or description, and the confirmation that the donation will be used solely for s 18A purposes. Since 1 March 2023 the PBO files IT3(d) returns and the donations are pre-populated on the donor's ITR12. Bank patterns: GIVENGAIN, BACKABUDDY, a named charity.  _(Income Tax Act s 18A; SARS Guide for Approved PBOs)_
+- **Section 18A donations.** Keep the valid section 18A receipt and verify the recipient's approved status, the deduction base and any carried amount. Act 5 of 2026 s 18 describes the ordinary 10% calculation before a section 18A or section 6quat(1C) deduction and before offsetting the specified balance of assessed loss. Exclude the specified retirement and severance lump sums. Reconcile the receipt to the accepted ITR12. [Act 5 of 2026 s 18](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-03-Taxation-Laws-Amendment-Act-5-of-2026-GG-54448-1-April-2026.pdf#page=20) and [SARS section 18A guidance](https://www.sars.gov.za/businesses-and-employers/tax-exempt-institutions/section-18a-and-it3d-third-party-data/).
 
 ### 10.3 Residential rental income
 
@@ -401,7 +403,7 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 
 ### 10.4 Other income sources, spouse and dependants
 
-- **Ask about every source** — Dividends (Section 10.21), rental (10.3), royalties, annuities, foreign income (10.15 and 10.16), capital gains (10.1) and the sale of a business all enter taxable income. Spouse status affects the medical credits (often combined), donations between spouses (Section 10.17), the primary residence exclusion (one per family unit) and other reliefs.  _(Income Tax Act s 6A, s 56; Eighth Schedule)_
+- **Ask about every source.** Identify dividends, rental, royalties, annuities, foreign income, capital transactions and the sale of a business. Classify each amount and apply the applicable exemption, inclusion, withholding and credit rules. Check spouse and dependant facts for any relief claimed. Refer to Sections 10.1, 10.3 and 10.15–10.21 for screening.
 
 ### 10.5 Pre-trade expenditure (s 11A)
 
@@ -415,11 +417,11 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 ### 10.7 Research and development (s 11D) and energy efficiency (s 12L)
 
 - **s 11D** — 150% deduction (100% plus 50%) for qualifying R&D expenditure, subject to pre-approval by the Department of Science and Innovation; sunset 31 December 2033. Rarely relevant to a typical sole proprietor, valuable for engineering, scientific and software work producing genuinely new technology.  _(Income Tax Act s 11D; SARS IN 50)_
-- **s 12L** — 95 cents per kWh of verified energy savings, on SANEDI certification. A specialist claim for manufacturing and processing operations.  _(Income Tax Act s 12L; Regulations on the allowance for energy efficiency savings)_
+- **Section 12L.** A qualifying taxpayer may deduct 95 cents per verified kilowatt hour or equivalent of eligible energy savings. Verify the certificate and statutory restrictions. The extension operates from 1 January 2026 and covers years of assessment ending before 1 January 2031. [Act 5 of 2026 s 15](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-03-Taxation-Laws-Amendment-Act-5-of-2026-GG-54448-1-April-2026.pdf#page=18) and [SARS Interpretation Note 95, s 12L(2)](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IntR-IN-95-Deduction-for-energy-efficiency-savings.pdf#page=18).
 
 ### 10.8 Small Business Corporations (s 12E), a cross-reference
 
-- **s 12E** — Only a company or close corporation can be a Small Business Corporation: gross income not above R20 million, all shareholders natural persons holding no interests in other companies, not a personal service provider, and not more than 20% of receipts from investment income or personal services. An SBC pays graduated rates and writes off new manufacturing plant at 100%. For the year of assessment ending in the twelve months to 31 March 2027: 0% to R99,000; 7% on the amount above R99,000 to R365,000; R18,620 + 21% above R365,000 to R550,000; R57,470 + 27% above R550,000. A sole proprietor weighing incorporation should weigh these against the 27% company rate and dividends tax.  _(Income Tax Act s 12E; SARS, Companies, trusts and small business corporations, 2027)_
+- **Section 12E.** The small business corporation scale is for qualifying entities under section 12E. A sole trader uses the individual rules. Verify entity eligibility, dates and the applicable scale separately. Use the enacted Act 3 of 2026 schedule I para 5 for its stated period. Confirm the position under Bill B34-2026 before applying the next scale. [Act 3 of 2026](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-01-Rates-and-Monetary-Amounts-and-Amendment-of-Revenue-Laws-Act-3-of-2026-GG-54446-1-April-2026.pdf) and [B34-2026 schedule I para 5](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf#page=16).
 
 ### 10.9 Renewable energy (s 12B) and manufacturing plant (s 12C)
 
@@ -437,7 +439,7 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 ### 10.12 Assessed losses (s 20) and ring-fencing (s 20A)
 
 - **s 20** — An assessed loss from a trade carries forward and is set off against future income from any trade, provided the taxpayer carries on a trade in the year of set-off (s 20(2A)) or an exception applies. The 80%-of-taxable-income limit on set-off (greater of R1 million and 80%) applies to companies for years commencing on or after 1 April 2022, not to natural persons.  _(Income Tax Act s 20)_
-- **s 20A** — Ring-fencing applies to a natural person whose taxable income before the set-off exceeds the top marginal threshold (R1,878,600 for 2026/27) who carries on a suspect trade (farming, animal showing, residential rental, sport, art, racing, gambling, dealing in collectibles, rental of vehicles, aircraft or boats) or a trade that showed losses in three of the last five years: the loss is set off only against future profits of that trade. Important for high-income sole proprietors with side activities.  _(Income Tax Act s 20A)_
+- **Section 20A loss ring-fencing.** For years starting from 1 March 2026, compare taxable income before the section 20 set-off with the amount where the 39% marginal rate begins. Test the statutory conditions for listed trades or repeated losses, including the farming and animal-breeding wording and any available relief. Confirm the applicable scale and facts before offsetting the loss. [Act 5 of 2026 s 19, pp 20 and 22](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-03-Taxation-Laws-Amendment-Act-5-of-2026-GG-54448-1-April-2026.pdf#page=20) and [SARS filing guidance](https://www.sars.gov.za/latest-news/changes-for-filing-season-2026/).
 
 ### 10.13 Pre-paid expenses (s 23H) and contingent liabilities (s 23(e))
 
@@ -458,7 +460,7 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 
 ### 10.17 Donations tax
 
-- **Donations tax** — 20% of the value of property donated, on cumulative donations since 1 March 2018 up to R30 million, and 25% above that. The first R150,000 donated in a year of assessment by a natural person is exempt (raised from R100,000 with effect from 1 March 2026). Donations to a spouse, to an approved PBO and the other s 56 items are exempt; the review notes that Budget 2026 proposed limiting the spouse exemption to a spouse who is resident at the time of the donation, so confirm the current wording of s 56(1)(b). The donor files the IT144 declaration and pays by the end of the month following the month in which the donation takes effect; the donee is jointly liable if the donor does not pay. Transfers to family members or to a trust by a sole proprietor are the usual trigger.  _(Income Tax Act s 54 to s 64; SARS, Donations tax)_
+- **Donations tax.** Check the donor's residence, cumulative taxable donations and the applicable section 56 exemption. The ordinary rates are 20% up to R30 million in cumulative taxable donations since 1 March 2018 and 25% above it. SARS's 2024 guide uses the R100,000 annual natural-person exemption. B34-2026 cl 9 proposes R150,000 for years starting from 1 March 2026, and the current SARS page displays that amount. Confirm the operative exemption and any spouse or PBO relief. Submit the applicable IT144 and pay by the end of the month after the donation takes effect unless SARS allows longer. [SARS donations tax](https://www.sars.gov.za/types-of-tax/donations-tax/) · [SARS 2024 guide](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-DNT-01-G01-Manage-Donations-Tax-External-Guide.pdf) · [B34-2026 cl 9](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf#page=9).
 
 ### 10.18 Estate duty interaction
 
@@ -466,7 +468,7 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 
 ### 10.19 Tax-free investments (s 12T)
 
-- **TFSA** — Contributions of up to R46,000 a year of assessment from 1 March 2026 (R36,000 for 2021 to 2026) and R500,000 over a lifetime; an unused annual limit is forfeited, returns inside the account are exempt, withdrawals do not restore the limits, and contributions above either limit are taxed at 40%. Available to any resident, sole proprietors included.  _(Income Tax Act s 12T; SARS, Tax-free investments)_
+- **Tax-free investments.** The SARS table gives R36,000 for the 2026 assessment and R500,000 in lifetime contributions. It displays R46,000 for 2027, which introduced B34-2026 cl 8 proposes for years starting from 1 March 2026. Confirm the annual limit in force and the aggregated contributions before use. Unused annual allowance falls away, withdrawals do not restore it and the applicable excess contributions trigger 40% normal tax. [SARS tax-free investments](https://www.sars.gov.za/types-of-tax/personal-income-tax/tax-free-investments/) and [B34-2026 cl 8](https://www.parliament.gov.za/storage/app/media/Bills/2026/B34-2026_Rates_and_Monetary_Amounts.pdf#page=9).
 
 ### 10.20 Attribution (s 7 and s 7C)
 
@@ -483,11 +485,11 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 
 ### 10.23 Withholding taxes on payments to non-residents
 
-- **Withholding** — A sole proprietor paying a non-resident may have to withhold and pay over to SARS by the end of the month after payment: 15% on royalties (s 49B, WTR return), 15% on South African-source interest (s 50B, WTI return; exemptions for government, bank and listed debt interest), 15% on payments to foreign entertainers and sportspersons (s 47B), and 7.5%, 10% or 15% of the price when buying immovable property from a non-resident seller (s 35A, withheld by the purchaser or conveyancer), each subject to the applicable DTA.  _(Income Tax Act s 35A, s 47A to s 47K, s 49A to s 49H, s 50A to s 50H)_
+- **Withholding.** Identify payments to nonresidents and check the separate statutory tests, deadlines and any treaty relief for royalties, interest, entertainers or sportspersons. A purchase of South African immovable property from a nonresident seller can trigger section 35A if the price exceeds R2 million. Check seller status, purchaser residence and any directive. The payer generally remits within 14 days after withholding if resident, or 28 days if nonresident. [Income Tax Act ss 35A, 47A–K, 49A–H and 50A–H](https://www.sars.gov.za/legal-counsel/primary-legislation/income-tax-acts/) and [SARS section 35A guide](https://www.sars.gov.za/guide-to-amounts-to-be-withheld-when-a-non-resident-sells-immovable-property-in-south-africa-sa/).
 
 ### 10.24 Trust distributions (s 25B)
 
-- **Trusts** — A beneficiary of a discretionary trust is taxed on income the trust distributes in the year (the conduit principle, s 25B); income the trust retains is taxed in the trust at 45%; capital distributions follow para 80 of the Eighth Schedule; and s 7 can attribute distributed income back to the donor or settlor. Relevant wherever a sole proprietor's family structure involves a trust.  _(Income Tax Act s 25B, s 7; Eighth Schedule para 80)_
+- **Trust distributions.** Check vesting, both residence statuses, the character of the amount and section 7 attribution. Act 17 of 2023 s 29 introduced the resident-beneficiary condition for years starting from 1 March 2024. From 1 March 2026, Act 5 of 2026 s 24 retains that condition for a resident trust and provides a separate nonresident trust branch. Confirm the relevant branch and review any separate Eighth Schedule para 80 treatment. [Act 17 of 2023 s 29](https://www.gov.za/sites/default/files/gcis_document/202312/49894-taxationlawsamendmentact172023.pdf#page=46) and [Act 5 of 2026 s 24](https://www.sars.gov.za/wp-content/uploads/Legal/AmendActs/Legal-LPrim-AA-2026-03-Taxation-Laws-Amendment-Act-5-of-2026-GG-54448-1-April-2026.pdf#page=28).
 
 ## Section 11 -- Reference material
 
@@ -495,10 +497,10 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 
 **Test 1 -- Mid-range (2026/27 rates).** Age 35, R600K revenue, R180K expenses, R80K RA, medical R3,500/mo. Net tax R41,948.
 **Test 2 -- Senior.** Age 68, R200K revenue, R50K expenses, R30K RA. Below threshold. R0 tax.
-**Test 3 -- Turnover tax.** R650K turnover. Tax R500.
-**Test 4 -- RA cap.** R2M taxable, R600K RA. Deduction R430,000. Excess carries forward.
+**Test 3 -- Turnover tax.** Registered micro business, 2026 assessment, R650,000 taxable turnover. Tax R4,650.
+**Test 4 -- RA cap.** Eligible R600,000 contribution, 2026 assessment, ordinary taxable income R2,000,000. Deduction R350,000 and excess R250,000.
 **Test 5 -- Medical credits.** 6 members. R21,216/year credit (R376 x 2 + R254 x 4 = R1,768/mo x 12).
-**Test 6 -- Under-estimation penalty.** R200K estimated, R450K actual. 20% penalty applies if estimate < 90% of actual (for income < R1,800,000 safe harbour threshold).
+**Test 6 -- Underestimation screen.** Final estimate R200,000, actual taxable income R450,000 and valid basic amount R300,000. The estimate falls below the basic amount and the 90% test amount of R405,000. Calculate the penalty on the statutory tax shortfall after supported payments and credits.
 
 ### Edge case registry
 
@@ -506,26 +508,30 @@ The reviewer listed these as missing from the guide. Each is stated as a rule to
 **EC2 -- Turnover tax + professional.** NOT eligible.
 **EC3 -- RA exceeds cap.** Excess carries forward.
 **EC4 -- Home office dual use.** NOT deductible. Where a home office does qualify, flag the CGT consequence on the residence (Section 5.10).
-**EC5 -- Provisional under-estimation.** 20% penalty.
+**EC5 -- Provisional underestimation.** Check the statutory triggers and after-rebate tax shortfall before calculating any penalty.
 **EC6 -- Medical credits large family.** Compute per-member.
 **EC7 -- Foreign income.** ESCALATE.
 **EC8 -- Turnover tax exit mid-year.** Transition rules apply.
 **EC9 -- Entertainment.** Sole proprietor entertainment is tested under s 11(a) and s 23(g); s 23(m) does NOT apply to sole proprietors.
-**EC10 -- Assessed loss.** Carry forward under s 20; SARS may query. Ring-fencing under s 20A applies to a natural person whose taxable income before the set-off exceeds the top marginal threshold (R1,878,600 for 2026/27) and who carries on a suspect trade or one that showed losses in three of the last five years: the loss is then set off only against future profits of that trade (Section 10.12).
+**EC10 -- Assessed loss.** Check section 20 and the applicable section 20A income, loss history, trade and relief tests (Section 10.12).
 
 ### Prohibitions
 
 - NEVER compute without knowing age
 - NEVER apply tax below age-threshold
 - NEVER allow entertainment deductions without evidence of business purpose under s 11(a) and s 23(g)
-- NEVER deduct RA above R430,000 cap
-- NEVER allow turnover tax for professional services
-- NEVER use prior year income for provisional tax (SA uses estimated current year)
+- Verify the applicable section 11F cap and the other deduction limits before claiming retirement contributions.
+- Verify the Sixth Schedule tests, including the specified professional services limits, before applying turnover tax.
+- Estimate current-year income and use the applicable prior assessment to calculate the basic amount.
 - NEVER treat medical credits as income deductions
 - NEVER allow home office for dual-use rooms
 - NEVER claim home office without warning the client of the CGT consequence on disposal of the residence (Eighth Schedule para 47)
 - NEVER allow income tax as a deduction
 - NEVER present calculations as definitive
+
+### Evidence still required
+
+Obtain the taxpayer's income, trade, age, residency, deductions, certificates, elections, provisional payments and accepted filing and assessment. Verify applicable 2027 legislation and the notice for that filing season before applying them. Obtain case-specific evidence for specialist property, withholding, treaty, trust and other reliefs and local practitioner review of these amendments.
 
 ### Sources
 
