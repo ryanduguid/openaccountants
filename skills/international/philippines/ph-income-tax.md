@@ -1,10 +1,10 @@
 ---
 name: ph-income-tax
-description: Use this skill whenever asked about Philippines income tax for self-employed individuals or professionals. Trigger on phrases like "Philippines income tax", "BIR", "Bureau of Internal Revenue", "TRAIN law", "8% flat rate", "graduated tax", "Form 1701", "Form 1701Q", "OSD", "itemized deductions", "self-employed Philippines", "professional tax Philippines", "bir.gov.ph", "quarterly ITR Philippines", or any question about Philippine income tax rates, filing, deductions, or the 8% option. Covers graduated rates, 8% flat rate option, quarterly and annual filing, deductions, and BIR compliance. ALWAYS read this skill before touching any Philippines income tax work.
-version: 1.0
+description: "Prepare 2026 Philippine income tax for self-employed individuals and professionals. Check the graduated rates, 8% election, deductions and quarterly and annual BIR returns."
+version: 1.1
 jurisdiction: PH
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: Jonathan I. Ruiz, CPA
 review_status: pending_review
 depends_on:
@@ -14,282 +14,65 @@ tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# PH Income Tax
+# Philippine Individual Income Tax
 
-## Section 1 -- Quick Reference
+Prepare ordinary calendar-year 2026 income tax for Philippine resident sole proprietors and professionals. Confirm the taxpayer's registered activities, tax types, income categories and elections before selecting the computation or return.
 
-**Quick Reference**
-
-| Field | Value |
+| Review | Status |
 | --- | --- |
-| Country | Philippines (Republic of the Philippines / Republika ng Pilipinas) |
-| Tax | Income Tax |
-| Currency | PHP (Philippine Peso / ₱) only |
-| Tax year | Calendar year (1 January -- 31 December) |
-| Primary legislation | National Internal Revenue Code (NIRC) of 1997, as amended by RA 10963 (TRAIN Law, 2018) |
-| Tax authority | Bureau of Internal Revenue (BIR) |
-| Filing portal | eFPS / eBIRForms (https://www.bir.gov.ph) |
-| Annual filing deadline | 15 April of the following year |
-| Quarterly filing deadline | BIR Form 1701Q: within 45 days after end of quarter (Q1: 15 May, Q2: 15 August, Q3: 15 November) |
 | Validated by | Pending -- requires sign-off by a Philippine CPA |
 | Validation date | Pending |
-| Skill version | 1.0 |
 
-### Graduated Income Tax Rates (from 1 January 2023 onwards)
+## Establish the facts
 
-**Graduated Income Tax Rates (from 1 January 2023 onwards)**
+Reconcile sales invoices and the ledger to bank and cash records. Separate compensation, business or professional income, other non-operating income and separately taxed or exempt items. Reconcile BIR Form 2307 certificates and earlier payments before allowing credits. Obtain the BIR registration and return acknowledgments before treating an election or filing as established. [NIRC ss 24, 32 and 51 as amended by TRAIN](https://lawphil.net/statutes/repacts/ra2017/ra_10963_2017.html) · [BIR Form 1701Q instructions](https://bir-cdn.bir.gov.ph/local/pdf/1701Q%20Guide%20Jan%202018_copy.pdf#page=1)
 
-| Net Taxable Income (₱) | Tax Due |
+## Graduated income tax
+
+The ordinary graduated rates below apply from 1 January 2023 and for calendar year 2026. Apply them to net taxable income. Reconcile allowable credits and earlier instalments separately. [NIRC s 24(A)(2)(a) as amended by TRAIN](https://lawphil.net/statutes/repacts/ra2017/ra_10963_2017.html) · [BIR RR 8-2018](https://bir-cdn.bir.gov.ph/local/pdf/Digest%20RR%208-2018_copy.pdf#page=1)
+
+| Net taxable income, PHP | Income tax |
 | --- | --- |
-| 0 -- 250,000 | 0% |
-| 250,001 -- 400,000 | 15% of excess over ₱250,000 |
-| 400,001 -- 800,000 | ₱22,500 + 20% of excess over ₱400,000 |
-| 800,001 -- 2,000,000 | ₱102,500 + 25% of excess over ₱800,000 |
-| 2,000,001 -- 8,000,000 | ₱402,500 + 30% of excess over ₱2,000,000 |
-| Above 8,000,000 | ₱2,202,500 + 35% of excess over ₱8,000,000 |
+| Up to 250,000 | 0 |
+| Over 250,000 through 400,000 | 15% of excess over 250,000 |
+| Over 400,000 through 800,000 | 22,500 plus 20% of excess over 400,000 |
+| Over 800,000 through 2,000,000 | 102,500 plus 25% of excess over 800,000 |
+| Over 2,000,000 through 8,000,000 | 402,500 plus 30% of excess over 2,000,000 |
+| Over 8,000,000 | 2,202,500 plus 35% of excess over 8,000,000 |
 
-### 8% Flat Rate Option
+Use ordinary eligible itemised deductions or the optional standard deduction (OSD) under NIRC section 34(K), formerly section 34(L) before the Ease of Paying Taxes Act took effect on 22 January 2024. For an eligible individual, OSD is up to 40% of gross sales or receipts. Verify the election in the relevant return. If the filing carries no OSD election, use the itemised route and substantiate each deduction. An OSD election applies for the taxable year. Keep the gross sales or receipts records for either method. [TRAIN, historical NIRC s 34(L)](https://lawphil.net/statutes/repacts/ra2017/ra_10963_2017.html) · [Ease of Paying Taxes Act, s 5](https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html) · [BIR, current s 34(K) locator](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2034-2025%20Annex%20A.pdf#page=1) · [BIR, effective date](https://bir-cdn.bir.gov.ph/BIR/pdf/flyer-eopt.pdf#page=1)
 
-**8% Flat Rate Option**
+## 8% income tax election
 
-| Item | Detail |
-| --- | --- |
-| Rate | 8% of gross sales/receipts and other non-operating income in excess of ₱250,000 |
-| In lieu of | Graduated income tax AND 3% percentage tax |
-| Eligibility | Purely self-employed/professionals; annual gross sales/receipts ≤₱3,000,000; NOT VAT-registered |
-| Election | Must elect each year via BIR Form 1905 or Q1 filing (Form 1701Q) |
-| Default | Graduated income tax (if no election made) |
+For the ordinary 2026 election, confirm that combined gross sales or receipts and other non-operating income are at or below the applicable VAT threshold, PHP 3,000,000 under section 109(CC), and that the individual has eligible registration and activity. The option is unavailable for a VAT-registered taxpayer. Recheck any threshold update, special tax regime or change in status. [NIRC s 24(A)(2) as amended by TRAIN](https://lawphil.net/statutes/repacts/ra2017/ra_10963_2017.html) · [NIRC s 109(CC) as amended by EOPT](https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html) · [BIR RMO 23-2018](https://bir-cdn.bir.gov.ph/local/pdf/RMO_No.%2023-2018_digest.pdf)
 
-### Conservative Defaults
+With a valid election and purely self-employed or professional income, apply 8% to the eligible total above PHP 250,000. For a mixed-income individual who validly elects 8%, apply it to the eligible business or professional total without that PHP 250,000 reduction, and compute compensation at graduated rates. The valid election substitutes for graduated business or professional income tax and section 116 percentage tax. Keep the income base separate from the ordinary VAT registration test. [NIRC s 24(A)(2)(b) and (c)](https://lawphil.net/statutes/repacts/ra2017/ra_10963_2017.html) · [BIR RMO 23-2018](https://bir-cdn.bir.gov.ph/local/pdf/RMO_No.%2023-2018_digest.pdf)
 
-**Conservative Defaults**
+Confirm a valid election for each taxable year. A new registrant follows the registration or first prescribed quarterly return route. An existing taxpayer follows the applicable initial quarterly procedure in RMO 23-2018, including the initial income-tax election when using Form 1905 to end-date the percentage-tax form. Keep the accepted election and registration evidence, and use graduated rates if no valid election was made. An effective election is irrevocable for that taxable year. [BIR RMO 23-2018](https://bir-cdn.bir.gov.ph/local/pdf/RMO_No.%2023-2018_digest.pdf)
 
-| Ambiguity | Default |
-| --- | --- |
-| Unknown tax regime election | Graduated rates (default per BIR) |
-| Unknown deduction method | OSD (40% of gross) |
-| Unknown VAT/percentage tax status | Non-VAT until confirmed |
-| Unknown business-use % | 0% deduction |
+For an ordinary 2026 non-VAT taxpayer whose sales are exempt under section 109(CC) and who remains subject to section 116, apply 3% to gross quarterly sales and use Form 2551Q within 25 days after the end of the taxable quarter. Confirm the sales, exemption, registration and filing route before computing percentage tax. [NIRC ss 109(CC) and 116 as amended by EOPT](https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html) · [BIR RMC 79-2023](https://bir-cdn.bir.gov.ph/local/pdf/RMC%20No.%2079-2023.pdf)
 
-## Section 2 -- Required Inputs and Refusal Catalogue
+## Returns and evidence
 
-### Required Inputs
+The ordinary Form 1701Q deadlines are 15 May, 15 August and 15 November for quarters 1, 2 and 3 respectively. Use the BIR calendar and applicable circulars for the actual dates. Reconcile year-to-date business or professional tax, earlier payments and creditable withholding. For mixed income, reconcile compensation for the annual return. [BIR Form 1701Q](https://www.bir.gov.ph/bir-forms?datasetCode=3381&idTag=BIR1701Q&label=1701Q&tab=Income+Tax+Return&type=TAB+LINK) · [BIR Form 1701Q instructions](https://bir-cdn.bir.gov.ph/local/pdf/1701Q%20Guide%20Jan%202018_copy.pdf#page=1) · [2026 BIR calendar circular](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%20110-2025.pdf)
 
-**Minimum viable** -- bank statement or record of gross sales/receipts for the year, TIN (Tax Identification Number), and confirmation of whether 8% flat rate or graduated rates are elected.
+The ordinary calendar-year annual return is due 15 April of the following year, subject to applicable changes. Check Form 1701 for mixed income or itemised deductions, and Form 1701A for an eligible pure business or professional return using OSD or the 8% option. Confirm the return and electronic route for calendar year 2026 when BIR issues the 2027 filing instructions. [BIR annual return instructions](https://www.bir.gov.ph/bir-forms?datasetCode=3381&idTag=BIR1701&label=1701&tab=Income+Tax+Return&type=TAB+LINK)
 
-**Recommended** -- all sales invoices/official receipts, purchase records, BIR Form 2307 certificates of withholding, prior year ITR (Form 1701/1701A), BIR registration (Form 2303 / Certificate of Registration).
+For calendar year 2025, RMC 20-2026 offered Form 1701-MS as an alternative for eligible micro and small taxpayers. Confirm the conditions and prescribed filing route before relying on that form. The BIR extended the calendar-year 2025 filing, payment and attachments deadline from 15 April to 15 May 2026. Apply the separate eAFS timing clarification to the actual filing date and form. [BIR RMC 20-2026](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%2020-2026.pdf#page=5) · [BIR RMC 30-2026](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2030-2026.pdf#page=1) · [BIR RMC 39-2026](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2039-2026.pdf#page=1)
 
-**Ideal** -- complete books of accounts, general ledger, trial balance, quarterly ITRs (Form 1701Q), percentage tax returns (Form 2551Q), VAT returns (Form 2550Q) if applicable.
+Preserve books and subsidiary records for 5 years under section 235. The ordinary count starts the day after the filing deadline, or from filing if the return was filed later, for the taxable year of the last book entry. Retain invoice, election, return, payment and withholding evidence. Verify any further retention requirement relevant to the case. [NIRC s 235 as amended by EOPT](https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html)
 
-### Refusal Catalogue
+## Worked 2026 amounts
 
-- **R-PH-1 -- Corporation or partnership** — This skill covers sole proprietors and individual professionals only. Corporations file Form 1702. Escalate to a CPA.
-- **R-PH-2 -- VAT-registered taxpayer** — VAT-registered taxpayers have additional obligations (Form 2550Q/2550M) and cannot use the 8% flat rate option. Income tax still applies but filing differs.
-- **R-PH-3 -- Mixed income earner (employment + business)** — Mixed income earners can use the 8% option only on business income, while employment income is taxed at graduated rates. Requires careful computation.
-- **R-PH-4 -- Non-resident alien** — Non-resident aliens have different rules (NRA-ETB or NRA-NETB). Out of scope.
+Assume ordinary individual treatment, no other income or credits and the stated eligibility. Where section 116 applies, compare income tax and that separate tax before any credits.
 
-## Section 3 -- Two Tax Options for Self-Employed
+- An eligible non-VAT freelancer with pure professional income and a valid 8% election has PHP 2,400,000 of eligible receipts. Subtract PHP 250,000 and apply 8%. The income tax is PHP 172,000 and the elected activity has no section 116 charge.
+- With graduated income tax and valid OSD, the freelancer's OSD is PHP 960,000 and taxable income is PHP 1,440,000. Ordinary income tax is PHP 262,500. With PHP 2,400,000 of section 116 gross sales, percentage tax is PHP 72,000 and total tax is PHP 334,500.
+- An eligible non-VAT consultant has PHP 2,400,000 of income and PHP 1,800,000 of allowable itemised deductions after all applicable adjustments, including any deductible business tax. Taxable income is PHP 600,000 and ordinary income tax is PHP 62,500. Section 116 gross sales of PHP 2,400,000 result in PHP 72,000 of percentage tax. The two liabilities total PHP 134,500.
 
-### 3.1 Option 1: Graduated Income Tax
+## Evidence still required
 
-**Option 1: Graduated Income Tax computation steps**
-
-| Step | Description |
-| --- | --- |
-| Gross sales/receipts | Total business revenue |
-| Less: Cost of sales/services | Direct costs |
-| = Gross income |  |
-| Less: Deductions (itemized OR OSD) |  |
-| = Net taxable income | Apply graduated rates |
-
-**Deduction methods**
-
-| Method | Detail |
-| --- | --- |
-| Itemized deductions | Actual business expenses with supporting documentation (receipts, invoices, BIR-registered) |
-| OSD (Optional Standard Deduction) | 40% of gross sales/receipts (no documentation required) |
-
-- **Percentage tax alongside graduated rates** — If graduated rates are elected, the taxpayer is ALSO subject to 3% Percentage Tax (quarterly, Form 2551Q) on gross sales/receipts, unless VAT-registered (12% VAT instead).
-
-### 3.2 Option 2: 8% Flat Rate
-
-**Option 2: 8% Flat Rate computation steps**
-
-| Step | Description |
-| --- | --- |
-| Gross sales/receipts + other non-operating income | Total |
-| Less: ₱250,000 (if purely self-employed) | Exempt threshold |
-| × 8% | Tax due |
-
-- **No deductions or percentage tax** — No deductions allowed. No percentage tax due.
-
-### 3.3 When to Choose 8% vs Graduated
-
-**When to Choose 8% vs Graduated**
-
-| Scenario | Better Option |
-| --- | --- |
-| Low expenses relative to revenue | 8% flat rate |
-| High expenses (>60% of gross) | Graduated with itemized deductions |
-| Moderate expenses, wants simplicity | 8% flat rate |
-| Gross exceeds ₱3,000,000 | Must use graduated (8% not available) |
-| VAT-registered | Must use graduated |
-
-### 3.4 Election Procedure
-
-**Election Procedure**
-
-| Action | Detail |
-| --- | --- |
-| New registration | Check 8% option on BIR Form 1901 |
-| Existing taxpayer switching | File BIR Form 1905 before first quarter, OR indicate on first Q1 filing (Form 1701Q) |
-| Annual renewal | Must elect every year; does not carry over automatically |
-| Exceeding ₱3M threshold | Must switch to graduated + 12% VAT from the month threshold is exceeded |
-
-## Section 4 -- Quarterly and Annual Filing
-
-### 4.1 Quarterly Income Tax Return (Form 1701Q)
-
-**Quarterly Income Tax Return (Form 1701Q)**
-
-| Quarter | Period | Deadline |
-| --- | --- | --- |
-| Q1 | January -- March | 15 May |
-| Q2 | April -- June | 15 August |
-| Q3 | July -- September | 15 November |
-| Q4 | Covered by annual return | -- |
-
-### 4.2 Annual Income Tax Return
-
-**Annual Income Tax Return**
-
-| Form | Who Files | Deadline |
-| --- | --- | --- |
-| Form 1701 | Self-employed / professionals with itemized deductions or mixed income | 15 April |
-| Form 1701A | Self-employed using 8% option or OSD; employees with mixed income from single employer | 15 April |
-
-### 4.3 Percentage Tax (if graduated, non-VAT)
-
-**Percentage Tax (if graduated, non-VAT)**
-
-| Form | Period | Deadline |
-| --- | --- | --- |
-| Form 2551Q | Quarterly | Within 25 days after end of quarter |
-| Rate | 3% of gross sales/receipts |  |
-
-## Section 5 -- Allowable Deductions (Graduated Option)
-
-### 5.1 Itemized Deductions
-
-**Itemized Deductions**
-
-| Category | Treatment |
-| --- | --- |
-| Cost of goods sold / services | Deductible |
-| Salaries and wages (with BIR-registered payroll) | Deductible |
-| Rent (business premises) | Deductible |
-| Utilities (business) | Deductible |
-| Professional fees | Deductible |
-| Depreciation | Per NIRC rules |
-| Bad debts (actually written off) | Deductible |
-| Interest expense (not on tax deficiency) | Deductible, reduced by 20% of interest income |
-| Contributions to pension trust | Deductible |
-| Research and development | Deductible |
-
-### 5.2 Non-Deductible Expenses
-
-**Non-Deductible Expenses**
-
-| Expense | Reason |
-| --- | --- |
-| Personal/family expenses | Not business-related |
-| Capital expenditure | Through depreciation |
-| Income tax | Tax on income |
-| Losses from tax-exempt income | Not deductible |
-| Bribes, kickbacks | Public policy |
-| Entertainment, amusement, recreation | Limited to 0.50% of net revenue (selling) or 1% (service) |
-
-## Section 6 -- Worked Examples
-
-### Example 1 -- 8% Flat Rate
-
-**Input:** Freelance graphic designer. Gross receipts ₱2,400,000. No employees.
-
-**Tax:** (₱2,400,000 - ₱250,000) × 8% = ₱172,000. No percentage tax. No documentation of expenses required.
-
-### Example 2 -- Graduated with OSD
-
-**Input:** Same freelancer, ₱2,400,000 gross.
-
-**OSD:** 40% × ₱2,400,000 = ₱960,000.
-**Net taxable income:** ₱2,400,000 - ₱960,000 = ₱1,440,000.
-**Tax:** ₱102,500 + (₱1,440,000 - ₱800,000) × 25% = ₱102,500 + ₱160,000 = ₱262,500.
-**Plus 3% percentage tax:** ₱2,400,000 × 3% = ₱72,000.
-**Total tax burden:** ₱262,500 + ₱72,000 = ₱334,500.
-
-**Comparison:** 8% flat rate (₱172,000) is significantly better for this taxpayer.
-
-### Example 3 -- Graduated with Itemized Deductions
-
-**Input:** Consultant, gross receipts ₱2,400,000, documented expenses ₱1,800,000.
-
-**Net taxable income:** ₱2,400,000 - ₱1,800,000 = ₱600,000.
-**Tax:** ₱22,500 + (₱600,000 - ₱400,000) × 20% = ₱22,500 + ₱40,000 = ₱62,500.
-**Plus 3% percentage tax:** ₱72,000.
-**Total:** ₱134,500. Better than 8% due to high expenses.
-
-## Section 7 -- Penalties
-
-**Penalties**  _(NIRC ss.248–250, 255; RR 21-2018; RA 11976 (EOPT). Corrected by Jonathan I. Ruiz (CPA, Philippines))_
-
-| Offence | Penalty |
-| --- | --- |
-| Late filing (general) | 25% surcharge on tax due (NIRC s.248). **Micro/small taxpayers** (gross sales <PHP 3M, and PHP 3M–20M) get a REDUCED civil penalty and a 50% interest reduction under the EOPT Act (RA 11976, in force 22 Jan 2024) — confirm the exact reduced figures against the implementing RR before relying on them. |
-| Late payment | 12% interest per annum on unpaid tax (double the 6% BSP legal rate) — NIRC s.249 as amended by TRAIN (RA 10963), per RR 21-2018 |
-| Failure to file the INCOME TAX RETURN | NIRC s.255: fine of not less than PHP 10,000 (no stated cap) plus imprisonment of 1–10 years |
-| Failure to file an INFORMATION RETURN | NIRC s.250: PHP 1,000 per failure, capped at PHP 25,000 per calendar year |
-| Substantial underdeclaration | 50% surcharge |
-| Fraud | 50% surcharge + criminal penalties |
-| Failure to register | PHP 5,000 – PHP 20,000 fine and/or imprisonment |
-
-## Section 8 -- Reference Material
-
-### Key BIR Forms
-
-**Key BIR Forms**
-
-| Form | Purpose |
-| --- | --- |
-| 1701 | Annual ITR -- self-employed/professional (itemized or mixed) |
-| 1701A | Annual ITR -- 8% or OSD |
-| 1701Q | Quarterly ITR |
-| 2551Q | Quarterly Percentage Tax |
-| 1905 | Application for registration update (including 8% election) |
-| 1901 | Initial registration |
-| 2303 | Certificate of Registration |
-
-### Key Legislation
-
-**Key Legislation**
-
-| Topic | Reference |
-| --- | --- |
-| Income tax rates | NIRC Section 24(A), as amended by RA 10963 (TRAIN Law) |
-| 8% option | NIRC Section 24(A)(2)(b); RMO 23-2018 |
-| OSD | NIRC Section 34(L) |
-| Withholding tax | NIRC Section 57; RR 11-2018 |
-| Percentage tax | NIRC Section 116 |
-| Filing | NIRC Section 51; RR 11-2018 |
-
-## Prohibitions
-
-- NEVER allow the 8% option for VAT-registered taxpayers
-- NEVER allow the 8% option if gross sales/receipts exceed ₱3,000,000
-- NEVER claim deductions under the 8% flat rate option
-- NEVER apply 8% flat rate without confirming annual election
-- NEVER ignore the 3% percentage tax obligation for graduated-rate non-VAT taxpayers
-- NEVER forget quarterly filing (Form 1701Q) -- penalties are steep
-- NEVER present calculations as definitive -- always label as estimated
+Obtain the income period, active registration, applicable thresholds, activity and invoice records, election, return and payment acknowledgments and current Philippine CPA review. Check mixed, foreign and other special income, percentage tax and VAT status changes, audit, attachment and eAFS rules, actual credits and any filing or penalty exceptions.
 
 ## Disclaimer
 
