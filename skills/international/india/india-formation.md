@@ -1,12 +1,12 @@
 ---
 name: india-formation
-description: Use this skill whenever asked about forming, incorporating, or registering a company in India. Trigger on phrases like "set up a company in India", "Pvt Ltd India", "private limited company India", "MCA registration", "SPICe+", "Indian company formation", "register a business India", "OPC India", "LLP India", "ROC filing", "DIN", "DSC", or any question about starting a business entity in India. Covers entity types (Pvt Ltd, OPC, LLP, public), registration process via SPICe+, capital requirements, costs, post-formation compliance, and bank account opening. ALWAYS read this skill before advising on Indian company formation.
-version: 1.1
+description: Use this skill whenever asked about forming, incorporating, or registering a company in India. Trigger on phrases like "set up a company in India", "Pvt Ltd India", "private limited company India", "MCA registration", "SPICe+", "Indian company formation", "register a business India", "OPC India", "LLP India", "ROC filing", "DIN", "DSC", or any question about starting a business entity in India. Covers entity types (Pvt Ltd, OPC, LLP, public), registration process via SPICe+, capital, first reporting and compliance, foreign investment screening and bank account opening. ALWAYS read this skill before advising on Indian company formation.
+version: 1.2
 jurisdiction: IN
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: Mayur Deokar
-review_status: current
+review_status: pending_review
 depends_on:
   - company-formation-workflow-base
 category: formation
@@ -16,207 +16,49 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # India Formation
 
-## India Company Formation Skill v1.1
+> **Prior accountant review.** Rates and thresholds were reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06. The sign-off remains recorded in `reviewed_by` and on the roster in `PARTNERS.md`. The amendments below await practitioner review.
 
-> **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text.
+Use this guide for ordinary private companies under the Companies Act 2013 in the 2026-27 period. Confirm the entity type with the founders before preparing filings. Public companies, One Person Companies (OPCs), limited liability partnerships (LLPs) and regulated businesses can face different conditions. Keep the certificate, registry receipts and supporting records with the formation file.
 
-## Section 1 -- Quick Reference
+## Entity and capital
 
-**Quick Reference**
+- **Company formation.** An ordinary private company requires at least 2 subscribers to its memorandum and 2 directors. A public company requires at least 7 subscribers and 3 directors. An OPC can have 1 member and 1 director. Its memorandum names a nominee who has consented. [Companies Act 2013 ss 3 and 149(1)](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf)
+- **OPC eligibility.** From 1 April 2021 an Indian citizen may form an OPC or serve as its nominee whether resident in India or otherwise. The separate company-director requirement still applies where relevant. [Companies (Incorporation) Second Amendment Rules 2021, G.S.R. 91(E)](https://egazette.gov.in/WriteReadData/2021/224872.pdf#page=9)
+- **LLP route.** An LLP is a separate body corporate. It has at least 2 partners and 2 individual designated partners, one resident in India within the meaning of the LLP Act. Use the LLP rules and filings if the founders select that structure. [LLP Act 2008 ss 3, 6 and 7](https://www.indiacode.nic.in/indiacode/handle/123456789/2023?locale=en)
+- **Director in India.** At least 1 director must stay in India for at least 182 days during the company's financial year. Apply the requirement proportionately in the financial year of incorporation. [Companies Act 2013 s 149(3), as substituted from 7 May 2018](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf)
+- **Capital.** The 2015 amendment removed the general ₹1 lakh private-company and ₹5 lakh public-company minimum paid-up capital amounts. Record the authorised and subscribed capital in the memorandum and check any sector-specific minimum separately. [Companies (Amendment) Act 2015 s 2](https://www.indiacode.nic.in/repealedfileopen?rfilename=A2015-21.pdf) and [Companies Act 2013 s 4](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf)
 
-| Field | Value |
-| --- | --- |
-| Country | India (Republic of India) |
-| Currency | INR |
-| Company registrar | Ministry of Corporate Affairs (MCA) / Registrar of Companies (ROC) -- mca.gov.in |
-| Key legislation | Companies Act, 2013; LLP Act, 2008 |
-| Typical formation time | 7--15 working days (SPICe+ online) |
-| Corporate tax rate | 22% + surcharge + cess (~25.17% effective, s 115BAA); 15% + surcharge + cess (~17.16% effective, s 115BAB) only for manufacturing companies set up and registered on or after 1 October 2019 that began manufacturing by 31 March 2024; a company formed now cannot qualify. The 22% rate is an option, not automatic: companies formed now may instead opt for 22% under s 115BAA (from tax year 2026-27, s 200 of the Income-tax Act 2025) by giving up specified deductions and filing the option by the return due date; otherwise the regular company rates apply |
-| Small company (Companies Act s 2(85)) | A private company with paid-up capital ≤ ₹10 crore and turnover ≤ ₹100 crore (thresholds effective 1 December 2025; ₹4 crore and ₹40 crore applied from 15 September 2022 until then). Never a small company, whatever its size: a public company, a holding or subsidiary company, a section 8 company, or a company governed by a special Act (s 2(85) and its proviso). Reliefs: no cash flow statement, CARO 2020 and auditor rotation do not apply, abridged annual return MGT-7A |
-| Skill version | 1.1 |
+## Incorporation and commencement
 
-## Section 2 -- Entity Types Comparison
+- **Reserve the name.** On MCA V3, use SPICe+ Part A for a new company's name. Submit it separately or with Part B. RUN is for changing an existing company name. [MCA SPICe+ V3 FAQs, effective 23 January 2023](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/spiceplus-linked-filings.html)
+- **Submit the incorporation.** SPICe+ Part B is the incorporation application. Use the applicable memorandum, articles and declarations, AGILE-PRO-S and the requested identity and office evidence. The signatories affix their digital signatures, and document formats depend on the subscribers and directors. MCA's standard non-section 8 electronic forms are INC-33 and INC-34. [MCA SPICe+ V3 FAQs, questions 10 and 12 to 14](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/spiceplus-linked-filings.html)
+- **Linked registrations.** MCA lists DIN allotment, PAN and TAN, EPFO and ESIC registration and a bank account request amongst linked services. Apply for GSTIN if required or elected. Confirm the bank's acceptance and the applicable tax and employer obligations for the actual business. [MCA SPICe+ V3 FAQs, questions 4 and 9](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/spiceplus-linked-filings.html)
+- **Certificate and office.** Keep the Registrar's certificate of incorporation and corporate identity number. The company needs a registered office capable of receiving communications within 30 days of incorporation and must furnish verification within 30 days. Check what the accepted incorporation filing already supplied. [Companies Act 2013 ss 7 and 12(1)–(2)](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf)
+- **Commencement for a company with share capital.** For a company within s 10A, a director files INC-20A within 180 days of incorporation, after subscribers pay for their agreed shares. The company must satisfy the registered office verification and declaration requirements before commencing business or exercising borrowing powers. [Companies Act 2013 s 10A and MCA INC-20A instruction kit](https://www.mca.gov.in/content/dam/mca-aem-forms/instructionkits/Instruction%20Kit_INC-20A.pdf)
+- **Share certificates.** Deliver certificates to memorandum subscribers within 2 months of incorporation, subject to the statutory exception. Keep the issuance and payment records with the register of members. [Companies Act 2013 ss 56(4)(a) and 88](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf)
 
-**Entity Types Comparison**
+Check the live MCA fee calculation and state stamp duty before submitting. Retain the fee and duty receipts. Confirm any bank and licence approvals before relying on a start date.
 
-| Feature | Sole Proprietorship | LLP (Limited Liability Partnership) | OPC (One Person Company) | Private Limited (Pvt Ltd) | Public Limited |
-| --- | --- | --- | --- | --- | --- |
-| Legal personality | No | Yes | Yes | Yes | Yes |
-| Liability | Unlimited | Limited to contribution | Limited | Limited | Limited |
-| Min. founders | 1 | 2 designated partners | 1 (+ 1 nominee) | 2 directors + 2 shareholders | 3 directors + 7 shareholders |
-| Min. capital | N/A | No minimum | ₹1 lakh (authorised) | ₹1 lakh (authorised) | ₹5 lakh (paid-up) |
-| Tax treatment | Personal | Partnership tax (30% flat or new regime) | Corporate | Corporate | Corporate |
-| FDI (100% automatic) | N/A | Restricted sectors only | Yes (most sectors) | Yes (most sectors) | Yes |
-| Admin burden | Very low | Low--Medium | Medium | High | Very High |
-| Audit required | If turnover > ₹1 crore | If turnover > ₹40 lakh or contribution > ₹25 lakh | If turnover > ₹2 crore or paid-up > ₹50 lakh | Mandatory | Mandatory |
+## First accounts and returns
 
-**Recommended default:** Private Limited Company (Pvt Ltd) for startups and businesses seeking funding. LLP for professional firms and partnership structures.
+- **Ordinary Board meetings.** Hold the first Board meeting within 30 days of incorporation. The ordinary rule is at least 4 meetings a year with no more than 120 days between consecutive meetings. Apply the separate rule for an eligible OPC, small or dormant company. [Companies Act 2013 s 173(1) and (5)](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf)
+- **First auditor.** For an ordinary non-government company the Board appoints the first auditor within 30 days of registration. Check s 139(6) for the members' appointment route if the Board misses the deadline. [Companies Act 2013 s 139(6)](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf)
+- **Annual general meeting.** A company subject to s 96 holds its first AGM within 9 months after the end of its first financial year and ordinary subsequent AGMs within 6 months after the year end. OPCs are outside the s 96 AGM requirement. Confirm any applicable statutory exception and the first financial year under s 2(41). [Companies Act 2013 ss 2(41) and 96](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf)
+- **Annual return.** The ordinary filing deadline under s 92(4) is 60 days after the AGM or, where no AGM is held, after the date it should have been held. File MGT-7 for the relevant company or MGT-7A for OPCs and small companies from FY 2020-21. Confirm the OPC filing date separately for the relevant year. [Companies Act 2013 s 92(4)](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf) and [Companies (Management and Administration) Amendment Rules 2021, G.S.R. 159(E)](https://egazette.gov.in/WriteReadData/2021/225718.pdf#page=23)
+- **Financial statements.** The ordinary filing period is 30 days after the AGM. Applicable AOC-4 forms depend on the company and statements. An OPC files its adopted financial statements within 180 days after the close of its financial year. Verify the auditor appointment and audit records even for an OPC. [Companies Act 2013 ss 137 and 139](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf) and [MCA compliance filing](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/compliance-filing.html)
+- **Small company.** From 1 December 2025 the thresholds are paid-up capital no more than ₹10 crore and turnover no more than ₹100 crore, using turnover from the immediately preceding financial year's profit and loss account. A public company, holding or subsidiary company, section 8 company or company governed by a special Act is excluded. [Companies Act 2013 s 2(85)](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf) and [G.S.R. 880(E)](https://egazette.gov.in/WriteReadData/2025/268124.pdf#page=2)
+- **Director KYC.** From 31 March 2026 amended rule 12A uses DIR-3 KYC Web for KYC intimation by 30 June following every third consecutive financial year for a person holding a DIN at the relevant 31 March. File changes to a personal mobile number, email or residential address within 30 days of the change with the prescribed fee. Check the holder's DIN, filing history and current MCA instructions before assigning the first deadline under the amended rule. [G.S.R. 943(E), pp 9–10](https://egazette.gov.in/WriteReadData/2025/268970.pdf#page=9)
 
-## Section 3 -- Registration Process
+Prepare separate calendars for income tax, GST, withholding, payroll and contributions based on the company's registrations and facts. Retain the signed financial statements, minutes, filings, receipts and payments for the actual company.
 
-### Step 1: Obtain Digital Signature Certificate (DSC)
+## Foreign ownership and documents
 
-- **DSC requirement** — Class 3 DSC required for each proposed director; Cost: ₹1,000--₹2,000 per person; Issued by licensed Certifying Authorities (e.g., eMudhra, Sify, NSDL); Processing: 1--3 days
+- **Foreign subscribers.** Confirm which SPICe+ attachments apply to each overseas subscriber and director. The authentication and translation route depends on the jurisdiction, document and signatory. Use the foreign-subscriber instructions for the submission and confirm any visa or electronic-form conditions. [MCA SPICe+ V3 FAQs, questions 13 to 15](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/spiceplus-linked-filings.html)
+- **Foreign investment reporting.** Check the applicable foreign ownership route, sectoral restrictions and conditions before accepting funds. For an Indian company issuing equity instruments to a person resident outside India where the issue is reckoned as FDI, file FC-GPR within 30 days of issue. Obtain the applicable approvals and authorised dealer records. [RBI Foreign Exchange Management (Mode of Payment and Reporting of Non-Debt Instruments) Regulations 2019, reg 4(1)](https://rbi.org.in/Scripts/BS_FemaNotifications.aspx?Id=11723) and [RBI returns register](https://rbi.org.in/Scripts/BS_Listofallreturns.aspx?id=2777)
 
-### Step 2: Reserve Company Name (SPICe+ Part A or RUN)
+## Evidence outstanding
 
-- **Name reservation process** — Apply via MCA V3 portal using RUN (Reserve Unique Name) form; Fee: ₹1,000; Can propose up to 2 names; valid for 20 days if approved; Name must include "Private Limited" at the end
-
-### Step 3: File SPICe+ (INC-32) Form
-
-- **SPICe+ integrated form contents** — Integrated form that handles: Incorporation application; DIN (Director Identification Number) allotment (up to 3 directors); PAN and TAN application; GST registration (optional); EPFO (Employees' Provident Fund) registration; ESIC (Employees' State Insurance) registration; Bank account opening request. Attach: MoA (INC-33), AoA (INC-34), declarations, ID/address proofs, registered office proof. Pay government fees + stamp duty online
-
-### Step 4: MCA Processing and Certificate of Incorporation
-
-- **MCA processing** — ROC verifies documents and approves; Certificate of Incorporation (CoI) issued with company PAN, TAN, and CIN; Typically 7--10 working days from filing
-
-### Step 5: Open Bank Account
-
-- **Bank account opening** — CoI triggers bank account opening (applied via AGILE-PRO-S in SPICe+); Deposit initial share capital
-
-### Step 6: Issue Share Certificates
-
-- **Share certificate issuance** — Must be issued within 60 days of incorporation; Maintain statutory registers
-
-## Section 4 -- Capital Requirements
-
-**Capital Requirements**
-
-| Entity Type | Min. Authorised Capital | Min. Paid-Up Capital | Payment Timing | In-Kind Contributions |
-| --- | --- | --- | --- | --- |
-| Pvt Ltd | ₹1 lakh (commonly used) | No statutory minimum paid-up | On or after incorporation | Not permitted at incorporation via SPICe+ (cash subscription only initially) |
-| OPC | ₹1 lakh | No statutory minimum paid-up | On or after incorporation | Same as Pvt Ltd |
-| Public Ltd | ₹5 lakh (paid-up minimum) | ₹5 lakh | On or after incorporation | Permitted (valuation report required) |
-| LLP | No minimum | No minimum | Per LLP agreement | Permitted |
-
-**Note:** There is no statutory minimum paid-up capital for Pvt Ltd since the Companies (Amendment) Act 2015 removed the ₹1 lakh paid-up requirement. However, authorised capital of ₹1 lakh is standard practice as it determines filing fees and stamp duty.
-
-## Section 5 -- Costs Breakdown
-
-**Costs Breakdown**
-
-| Cost Component | Amount (INR) | Notes |
-| --- | --- | --- |
-| DSC (per director, 2 directors) | ₹2,000--₹4,000 | Class 3 digital signature |
-| RUN name reservation | ₹1,000 | Non-refundable |
-| SPICe+ filing fee (up to ₹1 lakh authorised capital) | ₹500 | Scales with authorised capital |
-| SPICe+ filing fee (₹1--₹5 lakh authorised capital) | ₹4,000 |  |
-| INC-22 (registered office) | ₹400 |  |
-| AGILE-PRO-S | ₹600 |  |
-| Stamp duty (MoA + AoA) | ₹200--₹12,600 | Varies dramatically by state |
-| PAN and TAN | ₹0 | Issued via SPICe+ |
-| **Total government fees** | **₹4,700--₹18,600** | Depending on state and capital |
-| Professional fees (CA/CS) | ₹3,000--₹15,000 | Optional; recommended |
-| **Total all-in** | **₹7,700--₹30,000** |  |
-
-### State Stamp Duty Variation (Select States)
-
-**State Stamp Duty Variation (Select States)**
-
-| State | Approximate Stamp Duty (₹1 lakh capital) |
-| --- | --- |
-| Maharashtra | ₹2,500--₹5,000 |
-| Delhi | ₹1,000--₹2,000 |
-| Karnataka | ₹5,000--₹6,000 |
-| Tamil Nadu | ₹3,000--₹4,000 |
-| Jammu & Kashmir | ₹100--₹200 |
-| Madhya Pradesh | ₹10,000--₹12,600 |
-
-### Annual Maintenance
-
-**Annual Maintenance**
-
-| Item | Cost (INR) |
-| --- | --- |
-| ROC annual return (MGT-7A) | ₹200--₹400 |
-| Financial statements filing (AOC-4) | ₹200--₹400 |
-| Income tax return | Included in accountant fees |
-| Accountant / CS fees | ₹15,000--₹50,000/year |
-| Statutory audit (mandatory) | ₹10,000--₹50,000/year |
-| Director KYC (DIR-3 KYC) | Free (if on time); ₹5,000 (if late) |
-
-## Section 6 -- Post-Formation Compliance
-
-**Post-Formation Compliance**
-
-| Obligation | Deadline | Authority |
-| --- | --- | --- |
-| Annual return (MGT-7A) | Within 60 days of AGM | ROC (MCA) |
-| Financial statements (AOC-4) | Within 30 days of AGM | ROC (MCA) |
-| Late filing of AOC-4 or MGT-7A | Additional fee of ₹100 per day of delay, no cap (Companies Act s 403) | ROC (MCA) |
-| AGM (Annual General Meeting) | Within 6 months of financial year-end (first AGM within 9 months of incorporation) | Internal |
-| Board meetings | Minimum 4 per year (gap ≤ 120 days) | Internal |
-| Income tax return | 31 October (if audit required) / 31 July (otherwise) | Income Tax Department |
-| GST returns | Monthly (GSTR-1, GSTR-3B) or quarterly (QRMP) | GST portal |
-| TDS returns | Quarterly | Income Tax Department |
-| DIR-3 KYC (director verification) | 30 September annually | MCA |
-| Statutory audit | Mandatory for all companies | ICAI-registered CA |
-
-### Documents Typically Required
-
-Certificate of Incorporation (CoI)
-MoA and AoA
-PAN card of company
-Board resolution for account opening
-ID and address proof of all directors
-Proof of registered office
-SPICe+ application (bank account request embedded)
-
-### Typical Timeline
-
-3--7 days (with SPICe+ bank integration)
-1--2 weeks (manual process)
-
-### Common Banks
-
-State Bank of India (SBI), HDFC Bank, ICICI Bank, Axis Bank (major)
-Kotak Mahindra, IndusInd (private sector)
-RazorpayX, Open (neo-banking for startups)
-
-## Section 8 -- Foreign Founder Considerations
-
-**Foreign Founder Considerations**
-
-| Question | Answer |
-| --- | --- |
-| Non-resident directors allowed? | Yes, but at least 1 director must be resident in India (stayed in India for ≥182 days in the previous calendar year) |
-| DIN for foreign directors | Obtainable via SPICe+ with passport and foreign address proof |
-| DSC for foreign nationals | Available from Indian Certifying Authorities via video KYC |
-| 100% FDI allowed? | Yes, in most sectors under automatic route; some sectors require government approval |
-| Physical presence required? | Not for incorporation (online via MCA portal); resident director must be physically present in India |
-| Apostille requirements | Foreign documents require apostille + notarised translation |
-| FEMA compliance | FDI inflows must comply with FEMA regulations; FC-GPR filing within 30 days of allotment |
-| Repatriation of profits | Permitted under automatic route for most sectors (subject to transfer pricing) |
-
-## Section 9 -- Common Mistakes and Refusals
-
-- **R-IN-F1 -- No Indian-resident director** — At least one director must have been resident in India for at least 182 days in the preceding calendar year. A company cannot be incorporated without this. Foreign founders must appoint a qualifying resident director.
-- **R-IN-F2 -- Ignoring annual compliance** — Indian companies face heavy penalties for non-filing: ₹100/day for late annual return, disqualification of directors after 3 years of non-filing (s164(2)), and potential strike-off by ROC.  _(s164(2))_
-- **R-IN-F3 -- DIR-3 KYC missed** — Every director must file DIR-3 KYC annually by 30 September. Missing this results in DIN deactivation (₹5,000 penalty to reactivate) and inability to file any MCA forms.
-- **R-IN-F4 -- Shell company formation** — MCA actively identifies and strikes off shell companies under s248. This skill will not assist in forming a company with no genuine business activity. Dormant company status (s455) exists for genuine temporary inactivity.  _(s248; s455)_
-- **R-IN-F5 -- Authorised capital too low** — Starting with ₹1 lakh authorised capital is common, but increasing it later costs ₹15,000+ in fees. If the business plan requires significant capitalisation, advise higher authorised capital upfront.
-
-## Section 10 -- Timeline
-
-**Timeline**
-
-| Step | Duration | Cumulative |
-| --- | --- | --- |
-| Obtain DSC for directors | 1--3 days | Day 1--3 |
-| Reserve name (RUN) | 2--3 days | Day 3--6 |
-| Prepare MoA, AoA, and supporting documents | 2--5 days | Day 5--11 |
-| File SPICe+ on MCA portal | 1 day | Day 6--12 |
-| ROC processing | 5--10 working days | Day 11--22 |
-| Certificate of Incorporation + PAN + TAN | Same as ROC approval | Day 11--22 |
-| Open bank account | 3--7 days | Day 14--29 |
-| GST registration (if applied via AGILE) | 3--7 working days | Day 14--29 |
-| **Ready to trade** |  | **~2--4 weeks** |
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute legal, tax, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional before acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com).
+Obtain the actual founders, nominee and directors' evidence, share allotments and subscription payments, premises proof, registry filings, DIN history, current fee and duty calculations, bank approval, auditor appointment and reporting receipts. Obtain sector and investor-specific permissions, any applicable beneficial ownership filings, company tax and payroll registration evidence and the practitioner's review of these amendments. Confirm specialist capital, form, fee, foreign investment, reporting and commencement exceptions against the operative instruments before including them in a case calculation.
 
 <!-- openaccountants-cta-block -->
 
