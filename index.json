@@ -5749,7 +5749,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-21"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "cameroon-income-tax",
@@ -7269,8 +7269,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "cn-social-insurance",
@@ -12182,9 +12182,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Mayur Deokar",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "india-formation",
@@ -12286,9 +12286,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "RILIA PUTRI",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "id-corporate-tax",
@@ -21609,7 +21609,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-12-02"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "singapore-gst",

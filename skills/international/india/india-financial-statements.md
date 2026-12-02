@@ -3,10 +3,10 @@ name: india-financial-statements
 description: Use this skill when preparing, reviewing, or advising on annual financial statements for an Indian company. Trigger on phrases like "financial statements India", "MCA filing", "AOC-4", "Schedule III", "Ind AS", "Indian Accounting Standards", "Companies Act 2013", "CARO", "statutory audit India", "ROC filing", "small company India", "OPC", "balance sheet format India", or any question about preparing and filing statutory accounts under the Companies Act 2013. Covers Ind AS/AS frameworks, Schedule III formats, size thresholds, required statements, notes, MCA filing, and audit requirements.
 version: 1.0
 jurisdiction: IN
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-03
 reviewed_by: Mayur Deokar
-review_status: current
+review_status: pending_review
 depends_on:
   - financial-statements-workflow-base
 category: financial-statements
@@ -19,6 +19,8 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ## India Financial Statements Skill v1.0
 
 > **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text.
+
+The December 2026 amendments await practitioner review. Apply the framework, filing rules and sector directions for the relevant financial year.
 
 ## Section 1 -- Quick Reference
 
@@ -33,8 +35,8 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Supporting legislation | Companies (Accounts) Rules, 2014; Companies (Audit and Auditors) Rules, 2014 |
 | Accounting standards | Ind AS (Indian Accounting Standards — IFRS-converged) or AS (Accounting Standards) |
 | Financial year | 1 April – 31 March (mandatory for most companies) |
-| Filing deadline | 30 days from AGM (e-Form AOC-4); AGM within 6 months of year-end |
-| Late filing penalty | Additional fee of INR 100 per day of delay |
+| Filing deadline | Ordinarily 30 days from the AGM. For a one-person company (OPC), use 180 days from financial year-end. See Section 9 for the first AGM and the FY 2025-26 filing circular. |
+| Late filing | Check the prescribed additional fee, any period-specific relief and the separate statutory penalty. |
 | Digital filing | MCA21 portal (e-Form AOC-4 / AOC-4 XBRL / AOC-4 CFS) |
 
 ## Section 2 -- Reporting Framework
@@ -43,14 +45,14 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 | Entity type | Applicable standard |
 | --- | --- |
-| Listed companies | Ind AS (mandatory) |
+| Listed companies | Check the Rule 4 listing, group and SME exchange rules and any separate sector framework. |
 | Unlisted companies — net worth ≥ INR 250 crore | Ind AS (mandatory) |
-| Unlisted companies — net worth < INR 250 crore | AS (Indian GAAP) unless voluntarily adopting Ind AS |
-| Banking companies | Ind AS (mandatory from 2019) |
-| Insurance companies | Ind AS (mandatory from 2023) |
-| NBFCs — net worth ≥ INR 250 crore | Ind AS (mandatory) |
-| Small companies (Section 2(85)) | AS (simplified requirements) |
-| One Person Companies (OPC) | AS (simplified) |
+| Unlisted companies — net worth < INR 250 crore | Check group coverage and voluntary Ind AS adoption. Apply AS where neither brings the company into Ind AS. |
+| Banking companies | RBI deferred implementation for scheduled commercial banks covered by its direction until further notice. Check the applicable banking directions. |
+| Insurers | Apply the amended IRDAI framework from the later of Gazette publication and 1 April 2026. Check any approved one-year forbearance. |
+| NBFCs | Apply the separate NBFC roadmap to the entity and group. |
+| Small companies (Section 2(85)) | Check the applicable reporting framework and available exemptions separately. |
+| One Person Companies (OPC) | Check the applicable reporting framework and OPC filing provisions. |
 
 ### Ind AS applicability (phased rollout)
 
@@ -58,9 +60,12 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 | Phase | Companies covered | Effective from |
 | --- | --- | --- |
-| Phase I | Listed + net worth ≥ INR 500 crore | 1 April 2016 |
-| Phase II | Unlisted net worth ≥ INR 250 crore + listed on SME exchange | 1 April 2017 |
-| Others | Voluntary adoption permitted; mandatory if thresholds met | Ongoing |
+| Phase I | Ordinary listed, listing-in-process and unlisted companies at net worth of INR 500 crore or more, and covered group companies | Accounting periods beginning on or after 1 April 2016 |
+| Phase II | Other ordinary listed or listing-in-process companies, unlisted companies at net worth of at least INR 250 crore and below INR 500 crore, and covered group companies | Accounting periods beginning on or after 1 April 2017 |
+| SME exchange | Review the Rule 4 SME exchange exception and any voluntary adoption | Accounting period under review |
+
+- **Ordinary framework.** From 1 April 2016, the first mandatory phase covered ordinary companies with net worth of at least INR 500 crore and qualifying group companies. From 1 April 2017 the next phase covered other listed or listing-in-process companies, ordinary unlisted companies with net worth of at least INR 250 crore and below INR 500 crore and qualifying group companies. Check the prescribed net-worth measurement, group relationships, the SME exchange exception and any prior Ind AS adoption. [Companies (Indian Accounting Standards) Rules, 2015, rule 4](https://thc.nic.in/Central%20Governmental%20Rules/Companies%20%28Indian%20Accounting%20Standards%29%20Rules%2C%202015.pdf) · [Ministry roadmap](https://www.mca.gov.in/Ministry/pdf/PressRelease_06012015.pdf#page=2).
+- **Banking and insurance.** RBI deferred implementation for scheduled commercial banks covered by its direction until further notice. The 2026 IRDAI amendment applies the insurer framework from the later of Gazette publication and 1 April 2026 and allows one year of approved, conditional forbearance. Obtain the applicable approval for the insurer. [RBI direction](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13143) · [IRDAI 2026 regulations, regulations 1 and 6A](https://egazette.gov.in/WriteReadData/2026/271416.pdf#page=59).
 
 ## Section 3 -- Size Thresholds
 
@@ -75,14 +80,11 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 - **Small Company qualification conditions** — Both conditions must be met. Excluded whatever their size: public companies, holding companies and subsidiary companies, Section 8 companies, and companies or bodies corporate governed by special Acts.  _(Section 2(85) and its proviso)_
 
+- **Effective limits.** From 1 December 2025, the prescribed ceilings are paid-up capital of INR 10 crore and turnover of INR 100 crore. Use the turnover in the immediately preceding financial year's profit and loss account and apply the exclusions in section 2(85). [Companies Act 2013, section 2(85)](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf) · [G.S.R. 880(E)](https://egazette.gov.in/WriteReadData/2025/268124.pdf#page=2).
+
 ### One Person Company (OPC) — Section 2(62)
 
-**OPC thresholds**
-
-| Criterion | Threshold |
-| --- | --- |
-| Paid-up share capital | ≤ INR 50 lakh |
-| Turnover | ≤ INR 2 crore |
+- **OPC conversion.** From 1 April 2021 an OPC can continue after crossing the former INR 50 lakh capital or INR 2 crore turnover amounts. Apply the current conversion requirements if it elects to convert. [Companies (Incorporation) Second Amendment Rules, 2021, rule 6](https://egazette.gov.in/WriteReadData/2021/224872.pdf#page=9) · [MCA OPC guidance](https://www.mca.gov.in/content/mca/global/en/help-faq/faqs/company-services/incorporation/one-person-company.html).
 
 ### Implications of Small Company status
 
@@ -91,7 +93,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 - Exempt from auditor rotation requirements
 - Abridged directors' report permitted
 - No requirement for internal financial controls (IFC) reporting by auditor
-- Board meetings: minimum 2 per year (instead of 4)
+- **Board meetings.** Section 173(5) deems a small company compliant if it holds at least one meeting in each half of the calendar year with at least 90 days between the meetings. Check the single-director OPC provision separately. [Companies Act 2013, section 173(5)](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf).
 
 ## Section 4 -- Required Financial Statements
 
@@ -119,9 +121,9 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | 1 | Depreciation | Schedule II to Companies Act prescribes useful lives; component accounting under Ind AS |
 | 2 | Provisions | Ind AS 37 / AS 29; present obligation, probable, reliably estimable |
 | 3 | Employee benefits | Ind AS 19 / AS 15; gratuity (actuarial valuation mandatory); leave encashment |
-| 4 | Expected credit losses | Ind AS 109 (ECL model); AS 4 (incurred loss) for non-Ind AS |
+| 4 | Impairment and expected credit losses | Apply the measurement and disclosure rules of the applicable framework. Use Ind AS 109 for covered financial instruments under Ind AS. |
 | 5 | Inventory | Ind AS 2 / AS 2; lower of cost and NRV; FIFO or weighted average |
-| 6 | Deferred tax | Ind AS 12 / AS 22; temporary differences; effective rate ~25.17% (new regime) or 30%+ |
+| 6 | Deferred tax | Apply Ind AS 12 or AS 22 as appropriate. Establish the enacted rate and the entity's expected tax treatment for the reversal. |
 | 7 | Foreign exchange | Ind AS 21 / AS 11; monetary items at closing rate |
 | 8 | Lease accounting | Ind AS 116 (right-of-use); AS 19 (finance/operating) for non-Ind AS |
 | 9 | Revenue recognition | Ind AS 115 (5-step model); AS 9 for non-Ind AS |
@@ -243,10 +245,10 @@ Note: Ind AS companies use Division II format which presents equity separately a
 | 8 | Employee benefits / gratuity | Required (AS 15) | Required (Ind AS 19 — full actuarial) |
 | 9 | Deferred tax | Required (AS 22) | Required (Ind AS 12) |
 | 10 | Revenue recognition | Simplified (AS 9) | Required (Ind AS 115 — disaggregation) |
-| 11 | Financial instruments | Not applicable | Required (Ind AS 107 — extensive) |
+| 11 | Financial instruments | Check the applicable AS and Schedule III disclosures | Apply Ind AS 107 where required |
 | 12 | Earnings per share | Required (AS 20) — listed only | Required (Ind AS 33) |
 | 13 | Segment reporting | Required (AS 17) — listed | Required (Ind AS 108) — listed |
-| 14 | CSR expenditure | Required (if Section 135 applies) | Required |
+| 14 | CSR expenditure | Required if section 135 applies | Required if section 135 applies |
 
 ## Section 9 -- Filing Requirements
 
@@ -256,32 +258,33 @@ Note: Ind AS companies use Division II format which presents equity separately a
 | --- | --- |
 | Filing authority | MCA (Ministry of Corporate Affairs) via MCA21 portal |
 | Filing form | e-Form AOC-4 (standalone); AOC-4 CFS (consolidated); AOC-4 XBRL (if applicable) |
-| AGM deadline | Within 6 months from financial year-end (i.e., by 30 September for March year-end) |
-| Filing deadline (AOC-4) | Within 30 days from date of AGM |
-| Latest possible date | Approximately 31 October (for March year-end companies) |
-| XBRL filing mandatory for | All listed companies and their Indian subsidiaries; companies with paid-up capital ≥ INR 5 crore or turnover ≥ INR 100 crore; all companies preparing Ind AS financial statements (Companies (Filing of Documents and Forms in XBRL) Rules, 2015, rule 3; an earlier version of this guide said INR 150 crore) |
-| Filing fee | INR 200–600 depending on authorised capital |
-| Additional fee (late filing) | INR 100 per day of delay (no maximum cap) |
-| Digital signature | DSC of director + practicing professional (CA/CS/CMA) |
-| Format | Figures in absolute rupees (not in lakhs/crores) |
+| AGM deadline | For companies required to hold an AGM, ordinarily within 9 months of the first financial year-end and 6 months of later financial year-ends. Check the other section 96 limits and any valid extension. |
+| Financial statement deadline | Ordinarily within 30 days of the AGM. For an OPC, file within 180 days of financial year-end. Check the special rules for unadopted statements or an AGM that was due and did not occur. |
+| XBRL filing mandatory for | Indian-listed companies and their Indian subsidiaries, companies meeting either Rule 3 threshold and companies required to use Ind AS, subject to sector exemptions. |
+| Filing fee | Check the fee schedule for the applicable form and entity. |
+| Additional fee (late filing) | Check the prescribed daily fee and applicable MCA relief. |
+| Digital signature | Use the signatories and professional certification required for the applicable form. |
+| Format | Use the form's prescribed units and the applicable Schedule III presentation. |
+
+- **Filing period.** For a company required to hold an AGM, section 96 generally gives 9 months from the first financial year-end and 6 months from later year-ends. Section 137 generally gives 30 days after the AGM, including an adjourned AGM for filing the adopted statements where applicable. It gives an OPC 180 days from financial year-end. If the AGM was due and did not occur, count from the last date the AGM should have been held and record the reasons. [Companies Act 2013, sections 96 and 137](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf).
+- **FY 2025-26 filing relief.** MCA General Circular 05/2026 permits the specified AOC-4 financial statement forms through 31 December 2026 and MGT-7 or MGT-7A annual returns through 31 January 2027 without additional fees. The AGM continues to follow the statutory timetable. [MCA General Circular 05/2026, paragraphs 2–4](https://www.mca.gov.in/bin/ebook/dms/getdocument?doc=Njk5ODUwMzkx&docCategory=Circulars&type=open).
+- **XBRL.** Rule 3 covers Indian-listed companies and their Indian subsidiaries, companies with at least INR 5 crore in paid-up capital or INR 100 crore turnover, and companies required to use Ind AS. It exempts specified NBFC, housing finance, banking and insurance companies from this XBRL route. Check the prescribed alternative filing. [XBRL Amendment Rules, 2017, rule 3](https://www.mca.gov.in/Ministry/pdf/Scan_XBRL_09112017.pdf#page=6).
 
 ### Non-filing consequences
 
-- Additional fee accumulates daily
-- Directors may be disqualified under Section 164(2) if 3 consecutive years' filings are missed
-- Company may be struck off under Section 248
+- Check the prescribed fee and any section 137 penalty. Three continuous financial years without filing financial statements or annual returns can trigger director disqualification under section 164(2). Check the separate statutory conditions before assessing any strike-off under section 248. [Companies Act 2013, sections 137, 164 and 248](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf).
 
 ## Section 10 -- Audit Requirements
 
 ### Statutory audit (Section 139–147)
 
-- **Statutory audit requirement** — ALL companies incorporated under the Companies Act 2013 must have their financial statements audited by a Chartered Accountant. There is no audit exemption by size in India.  _(Section 139–147)_
+- **Statutory audit.** Apply the company's audit and auditor appointment obligations under sections 139–147. Small-company and OPC status can affect additional reporting, while the statutory audit remains required. [Companies Act 2013, sections 139–147](https://www.indiacode.nic.in/bitstream/123456789/2114/5/A2013-18.pdf).
 
 **Statutory audit table**
 
 | Category | Audit requirement | CARO 2020 applicable? |
 | --- | --- | --- |
-| Listed companies | Mandatory; audit + CARO | Yes |
+| Listed companies | Statutory audit | Check the CARO exemptions |
 | Public companies (non-listed) | Mandatory; audit + CARO | Yes (unless exempt) |
 | Private companies (non-small) | Mandatory; audit + CARO | Yes (unless exempt) |
 | Small companies | Mandatory; audit only | No — CARO exempt |
@@ -290,7 +293,7 @@ Note: Ind AS companies use Division II format which presents equity separately a
 
 ### CARO 2020 exemption for private companies
 
-- **CARO 2020 exemption conditions** — A private company is also exempt from CARO 2020 (in addition to small companies) if it simultaneously meets ALL of: Paid-up capital + reserves ≤ INR 1 crore; Total borrowings ≤ INR 1 crore (from banks/financial institutions); Total revenue ≤ INR 10 crore  _(CARO 2020)_
+- **CARO 2020.** For periods beginning on or after 1 April 2021, check the additional reporting order independently of the audit requirement. The order exempts banking and insurance companies, section 8 companies, OPCs and small companies. The separate private-company exemption requires that it is neither a holding company nor a subsidiary of a public company, paid-up capital plus reserves and surplus are at most INR 1 crore at the balance sheet date, total bank and financial institution borrowings stay at or below INR 1 crore throughout the year and Schedule III revenue including discontinued operations is at most INR 10 crore. Check paragraph 3(xxi) separately for consolidated accounts. [CARO 2020, paragraphs 1–2](https://indiacode.ecourtsindia.com/doc/2ff3773e-e557-4add-9df5-28b3353635b4.pdf#page=6) · [S.O. 4588(E), paragraph 2](https://www.mca.gov.in/Ministry/pdf/CompaniesSecondAmdtOrder_22122020.pdf#page=2).
 
 ### Auditor rotation (Section 139(2))
 
@@ -304,7 +307,7 @@ Note: Ind AS companies use Division II format which presents equity separately a
 
 ### Internal audit (Section 138)
 
-- **Internal audit requirement conditions** — Required if: Listed company; Unlisted public company with: turnover ≥ INR 200 crore OR paid-up capital ≥ INR 50 crore OR loans/borrowings ≥ INR 100 crore OR deposits ≥ INR 25 crore; Private company with: turnover ≥ INR 200 crore OR loans/borrowings ≥ INR 100 crore  _(Section 138)_
+- **Internal audit.** Every listed company must appoint an internal auditor. An unlisted public company qualifies if its paid-up share capital reached INR 50 crore, its turnover reached INR 200 crore or its outstanding deposits reached INR 25 crore at any point in the preceding financial year. The INR 200 crore turnover test also applies to a private company. For either class, outstanding loans or borrowings from banks or public financial institutions above INR 100 crore at any point in the preceding financial year also trigger appointment. If the peak was exactly INR 100 crore and borrowing was the only possible trigger, the wording leaves that boundary unresolved. [Companies (Accounts) Rules 2014, rule 13(1)(a)–(c), Gazette p. 33](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_22_29_00008_201318_1517807327856&filename=OCR27.03.2014.pdf&type=rule#page=33).
 
 ### Auditor qualification
 

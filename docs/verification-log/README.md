@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-03 | [Singapore company formation and regional reporting](2026-12-03-singapore-formation-and-regional-reporting.md) |
 | 2026-12-03 | [Hong Kong MPF contributions and Asian tax systems](2026-12-03-hong-kong-mpf-and-asian-tax-systems.md) |
 | 2026-12-03 | [Hong Kong consumption and regional tax guides](2026-12-03-hong-kong-consumption-and-regional-tax-guides.md) |
 | 2026-11-20 | [Bermuda corporate services tax](2026-11-20-bermuda-corporate-services-tax.md) |

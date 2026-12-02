@@ -9,7 +9,7 @@ tax_year: 2026
 tax_year_notes: "Ordinary rules under the 2023 Law on Taxation and implementing Prakas listed as valid in November 2026."
 audience: [practitioners, business-owners, individuals]
 tier: 2
-last_updated: 2026-11-21
+last_updated: 2026-12-02
 version: 0.1
 review_status: pending_review
 verified_by: pending
@@ -25,11 +25,11 @@ Start by identifying the taxpayer, the income category and the period. Apply the
 
 Tax on Income covers Cambodian and foreign-source income of residents and Cambodian-source income of non-residents. A Cambodian permanent establishment of a non-resident is treated as a resident legal person for its Cambodian-source income. Use the statutory source rules and check any applicable treaty. [Law on Taxation, arts 4, 5 and 33](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e) · [Prakas 578, art 8](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/64a95813-0066-4af4-a414-7b7f7baedc7d)
 
-Tax on Salary covers salary received by residents in Cambodia and abroad. For non-residents, it generally covers employment exercised in Cambodia. Check the exception for qualifying technical assistance and other services paid by a payer without a Cambodian permanent establishment or fixed base, where no such establishment or base bears the salary. [Prakas 575, art 4](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/fb78dfde-8342-4e3c-80e0-84ef81919c70)
+Tax on Salary covers salary received by residents in Cambodia and abroad. For non-residents, it generally covers employment exercised in Cambodia. Check the exception for qualifying technical assistance and other services paid by a payer without a Cambodian permanent establishment or fixed base, where no such establishment or base bears the salary. [Prakas 575, art 5](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/fb78dfde-8342-4e3c-80e0-84ef81919c70#page=4)
 
 ## Residence
 
-Check whether an individual has a residence or principal place of abode in Cambodia. The presence test is more than 182 days in any 12-month period ending in the current tax year. For Tax on Salary, any part of a day counts as a full day, and the presence test is the final criterion when the home tests are inconclusive. A legal person or partnership is resident if established or managed in Cambodia or if its principal place of business is there. [Law on Taxation, art 5](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e) · [Prakas 575, art 4](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/fb78dfde-8342-4e3c-80e0-84ef81919c70)
+Check whether an individual has a residence or principal place of abode in Cambodia. The presence test is more than 182 days in any 12-month period ending in the current tax year. For Tax on Salary, any part of a day counts as a full day, and the presence test is the final criterion when the home tests are inconclusive. A legal person or partnership is resident if established or managed in Cambodia or if its principal place of business is there. [Law on Taxation, art 5](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e) · [Prakas 575, art 5](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/fb78dfde-8342-4e3c-80e0-84ef81919c70#page=4)
 
 ## Taxpayer type
 
@@ -49,7 +49,7 @@ The General Department of Taxation (GDT) administers these taxes under the Minis
 
 ## Worked example
 
-An employee with no established home in Cambodia spends 184 days there across several visits in a 12-month period ending in their current tax year. Count each partial day once. The employee meets the domestic presence test for Tax on Salary, so identify both Cambodian and foreign salary before checking any treaty treatment.
+An employee with no established home in Cambodia spends 184 days there across several visits in a 12-month period ending in their current tax year. Count each partial day once. The employee meets the domestic presence test for Tax on Salary, so identify both Cambodian and foreign salary before checking any treaty treatment. [2023 Law on Taxation, article 5](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/816f7e7b-e4be-4d8f-a789-e587b92dbe2e) and [Prakas 575, article 5, pages 3–4](https://www.tax.gov.kh/u6rhf7ogbi6/gdtstream/fb78dfde-8342-4e3c-80e0-84ef81919c70#page=4).
 
 <!-- openaccountants-cta-block -->
 
