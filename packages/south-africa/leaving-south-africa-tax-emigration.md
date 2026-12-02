@@ -1,183 +1,45 @@
 ---
 name: leaving-south-africa-tax-emigration
-description: South Africa replaced 'financial emigration' with a purely tax-driven exit in 2021, and most leavers still run the old playbook. Ceasing SA tax residency triggers a deemed disposal of your worldwide assets (the exit charge), retirement annuities lock for three uninterrupted years of non-residency, moving money out runs through SARS approval rather than the Reserve Bank, and thousands of expats who never formally ceased are still fully taxable with only the R1.25m foreign-earnings exemption protecting them. This Guide sequences the modern exit.
+description: "South African individual tax residence cessation, section 9H deemed disposal, foreign employment income, retirement fund components, property withholding and SARS transfer and filing records."
 jurisdiction: ZA
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Leaving South Africa: tax emigration, the exit charge, and the three-year locks
+# Leaving South Africa and ceasing tax residence
 
-**Why this corridor needs a guide.** South Africa is a top-ten wealth-outflow country by
-share of its base — to the UK, Australia, the Netherlands, the UAE and the US — and its exit
-rules were rebuilt in 2021 in a way that most emigrants' mental model hasn't caught up with.
-**"Financial emigration" through the Reserve Bank no longer exists.** The modern exit is a
-*tax-residency* event with three moving parts: a **deemed disposal of worldwide assets** on
-the day residency ceases (the exit charge), a **three-year non-residency lock** on retirement
-annuities, and a **SARS-approval gate** (not a SARB one) on moving money out. Meanwhile the
-largest group of all — South Africans abroad who never formally ceased residency — remain
-**fully taxable on worldwide income**, sheltered only by the R1.25m foreign-employment
-exemption they often misread as an exit. This Guide separates the two paths and sequences
-the real one.
 
-**Who it's for.** SA tax residents planning to leave, South Africans already abroad who never
-formalised anything, and their accountants. Figures for the 2025/26 year of assessment.
 
-## Part 2 — Ceasing residency: the tests and the declaration
+Use this guide for an individual's South African obligations in the 2026–27 year of assessment. Identify the residence date from the facts, then work through the tax, retirement and transfer rules separately. Practitioner review of the amendments remains pending.
 
-South Africa's residency has two legs:
+## Determine and report the residence date
 
-1. **Ordinarily resident** — the common-law test: the country of your *real home*, where you
-   would return from wanderings. Breaking it is a facts exercise: family moved, home
-   sold/let long-term, foreign home established, intention documented (visas, one-way
-   tickets, resignation letters, school enrolments).
-2. **Physical presence** — a day-count fallback (91 days in the current and each of the five
-   prior years, 915 aggregate) that catches non-ordinarily-resident stayers; an
-   ordinarily-resident person can't day-count their way out.
-3. **Treaty override** — becoming exclusively treaty-resident elsewhere (e.g. under the
-   SA–UAE or SA–UK treaty tie-breaker) also ceases SA residency for tax purposes — this is
-   the route many Dubai movers use, and SARS examines the substance behind the foreign
-   residence certificate.
+- **Residence tests.** Check whether South Africa is the individual's ordinary home, using the facts about settled intention, family, accommodation and travel. If the individual is outside the ordinary residence test, the domestic presence test requires more than 91 days in the current assessment year, more than 91 in each of the preceding 5 years and more than 915 in total across those 5 years. For a person resident through that test, 330 full consecutive days outside South Africa can deem cessation from the day they stopped being physically present. Check the applicable treaty where both countries claim residence. [SARS tax and non-residents](https://www.sars.gov.za/individuals/tax-during-all-life-stages-and-events/tax-and-non-residents/) and [SARS Interpretation Note 4](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/LAPD-IntR-IN-2012-04-Resident-definition-natural-person-physical-presence.pdf).
+- **Notify SARS.** Capture the established cessation date through RAV01 on eFiling in Income Tax Liability Details, retain supporting records and reconcile the date and disclosure to the applicable ITR12. SARS requests a signed declaration and evidence of the applicable residence route. Confirm source, treaty and assessment treatment for each period. [SARS cessation and reinstatement](https://www.sars.gov.za/individuals/cease-to-be-an-sa-tax-resident-and-reinstatement-of-sa-tax-resident/) and [SARS RAV01 guide](https://www.sars.gov.za/guide-to-complete-the-registration-amendments-and-verification-form-rav01/).
+- **Foreign work while resident.** Section 10(1)(o)(ii) can exempt up to R1.25 million of qualifying foreign employment remuneration for assessment years beginning on or after 1 March 2020. The employee must meet the statutory services test and spend more than 183 full days abroad in a 12-month period, with a continuous absence exceeding 60 full days in that period. Check exclusions, foreign tax credit and treaty evidence separately. [SARS foreign employment income exemption](https://www.sars.gov.za/individuals/tax-during-all-life-stages-and-events/foreign-employment-income-exemption/).
 
-**The declaration is an act, not an inference.** Cessation is declared to SARS — the
-residency-cessation indicator on the return plus the supporting-document process (RAV01
-update, motivation letter, evidence). The **date** matters to the rand: it fixes the exit
-charge valuation, starts the retirement three-year clock, and splits the final year into a
-resident and non-resident period.
+## Assess the exit charge and later South African income
 
----
+- **Section 9H valuation and periods.** For covered assets, use market value on the day immediately before cessation for the deemed disposal. The resident assessment period ends that day, and the subsequent period begins on cessation. The covered assets are deemed reacquired at the relevant market value under South African rules. Retain a valuation and base-cost schedule, including the date and approach for each asset. [SARS comprehensive capital gains tax guide, section 9H](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/LAPD-CGT-G01-Comprehensive-Guide-to-Capital-Gains-Tax.pdf#page=158) and [SARS provisional tax guide](https://www.sars.gov.za/guide-to-provisional-tax/).
+- **Asset exclusions.** Section 9H(4) excludes specified assets, including South African immovable property. Verify any permanent establishment, equity instrument, currency or retirement interest under its own rules. Review the post-cessation tax treatment and the destination country's basis separately. [SARS comprehensive capital gains tax guide, section 9H](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/LAPD-CGT-G01-Comprehensive-Guide-to-Capital-Gains-Tax.pdf#page=158) and [SARS capital gains tax](https://www.sars.gov.za/types-of-tax/capital-gains-tax/).
+- **Worked exit calculation.** An eligible asset worth R650,000 on the day immediately before cessation with a confirmed R550,000 base cost yields a preliminary R100,000 capital gain. Aggregate the actual gains and losses, apply operative exclusions and inclusion rules, and reconcile any tax and payment to the separate assessment periods. [SARS comprehensive capital gains tax guide, section 9H](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/LAPD-CGT-G01-Comprehensive-Guide-to-Capital-Gains-Tax.pdf#page=158).
+- **Later South African income.** Check South African source or deemed source after cessation, including rent, work or director's fees and the statutory rules for asset disposals, dividends, interest and any applicable treaty. Check property-related interests and permanent establishment assets for capital gains exposure even after cessation. [SARS tax and non-residents](https://www.sars.gov.za/individuals/tax-during-all-life-stages-and-events/tax-and-non-residents/) and [SARS capital gains tax](https://www.sars.gov.za/types-of-tax/capital-gains-tax/).
+- **Section 35A withholding.** For covered purchases of South African immovable property from a non-resident with total amounts payable above R2 million, the default rates on the amount payable are 7.5% for an individual seller, 10% for a company and 15% for a trust. R2.4 million paid to an individual seller gives R180,000 withholding in the ordinary case without a directive. Verify any reduction or nil directive, purchaser remittance, and final credit and assessment. [SARS amounts to be withheld under section 35A](https://www.sars.gov.za/guide-to-amounts-to-be-withheld-when-a-non-resident-sells-immovable-property-in-south-africa-sa/).
 
-## Part 3 — The exit charge (section 9H)
+## Check retirement funds and money transfers
 
-On the day **before** cessation, you are deemed to have **disposed of your worldwide assets
-at market value** — CGT on gains never realised in cash. With the 40% inclusion rate and top
-45% marginal rate, the effective bite is up to **18%** of the gain.
+- **Fund components.** Under the rules from 1 September 2024, qualifying cessation withdrawals before retirement from a retirement annuity fund's vested component and from retirement components generally require at least 3 uninterrupted years of non-residence. Savings components follow separate access rules. Check the pension and provident vested-component rules and, for preservation funds, any previously used once-off withdrawal and the 1 March 2021 transition. [SARS cessation tax directive guide](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/IT-AE-33-G01-Tax-directive-Cease-to-be-resident-and-Expiry-of-visas-External-Guide.pdf#page=4) and [SARS international transfer supporting documents](https://www.sars.gov.za/individuals/manage-your-tax-compliance-status/supporting-documents-for-obtaining-approval-international-transfers/).
+- **Fund and directive evidence.** Ask the fund administrator, trustees or insurer to check component balances, uninterrupted residence evidence, the withdrawal event and the required SARS directive before a covered lump sum is paid. Check treaty relief separately for actual pension or annuity payments. [SARS cessation tax directive guide](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/IT-AE-33-G01-Tax-directive-Cease-to-be-resident-and-Expiry-of-visas-External-Guide.pdf#page=6) and [SARS pension and annuity treaty relief](https://www.sars.gov.za/individuals/tax-during-all-life-stages-and-events/tax-and-non-residents/relief-from-south-african-tax-for-pension-and-annuity-income/).
+- **Transfer approval.** The Reserve Bank phased out its old emigration recognition process from 1 March 2021. For an actual non-resident transfer, establish the Authorised Dealer requirements and the appropriate SARS tax compliance status for Approval of International Transfer (AIT) or, where required for an unregistered non-resident, the Manual Letter of Compliance route. Check the type, amount, source, residency, applicable exception and supporting asset and tax records. [SARB Exchange Control Circular 6/2021](https://www.resbank.co.za/content/dam/sarb/what-we-do/financial-surveillance/financial-surveillance-documents/2021/6-2021.pdf) and [SARS international transfers](https://www.sars.gov.za/individuals/manage-your-tax-compliance-status/supporting-documents-for-obtaining-approval-international-transfers/).
+- **Recurring transfers under the current guide.** SARS's 28 August 2026 guide permits covered non-resident directors to make a single annual AIT application for recurring rent or directors' fees. Provide the underlying rental terms and payment frequency or the appointment and withholding evidence, as applicable. Confirm eligibility with the actual Authorised Dealer and SARS records. [SARS update of 28 August 2026](https://www.sars.gov.za/latest-news/updated-guide-to-the-tax-compliance-status-tcs-functionality-on-efiling/).
 
-**Excluded from the deemed disposal** (they stay in the SA net instead):
-- **SA immovable property** — taxed when actually sold, forever, with **section 35A
-  withholding** on the price when a non-resident sells (7.5% individuals / 10% companies /
-  15% trusts, creditable against the final CGT);
-- **cash** (no gain to tax) and rands in the bank;
-- **retirement funds** (their own regime — Part 4).
+## Evidence still required
 
-**Everything else is in**: the offshore share portfolio, the crypto, the foreign holiday
-home, the stake in the private company (SA or foreign). Planning reads:
-
-- **Value everything on the date.** You need a defensible market-value schedule for the
-  private-company stake above all; SARS challenges cheap valuations at exit.
-- **Liquidity beats surprise.** The charge is payable with the cessation-year return; a
-  founder with a large paper gain and no cash should sequence realisations, or the exit
-  itself, around funding it.
-- **The annual exclusion and losses** apply as in any CGT year; harvesting losses into the
-  exit year is legitimate arithmetic.
-- **Timing vs a liquidity event**: ceasing *before* a sale means the post-cessation growth
-  and the sale itself (non-SA assets) escape SA CGT; ceasing *after* means real cash to pay
-  a real bill. Model both; document commercial reasons.
-
----
-
-## Part 4 — The three-year locks and what stays South African
-
-- **Retirement annuities lock for three years.** Since March 2021, RA (and preservation-fund)
-  full withdrawal on emigration requires **three uninterrupted years of non-residency**
-  first. The withdrawal is then taxed on the lump-sum tables (up to 36% at the top). Pension
-  income taken as annuities remains SA-taxed at source, treaty-dependent. Plan the RA as
-  money you'll see in year four, not month one.
-- **Moving money out runs through SARS now.** The old SARB financial-emigration channel is
-  gone; transfers beyond the basic allowances require a **SARS Approval for International
-  Transfer (AIT)** — a tax-compliance clearance interrogating your asset base and residency
-  status. Non-residents keep transferring via AIT with a compliant tax profile; messy filings
-  block the money, which is the system working as designed.
-- **What stays taxable in SA after exit**: SA-source rental and its CGT (with s35A
-  withholding on sale), SA dividends (**20% dividends tax**, treaty-reducible — the SA–UAE
-  treaty takes it to 10%/5% in classic cases), SA interest (15% WHT for non-residents,
-  treaty-dependent, with exemptions), SA employment/board days.
-- **Estate duty narrows but doesn't vanish**: a non-resident's **SA-situated assets** remain
-  in the estate-duty net (20%, 25% above R30m) plus executor mechanics; the emigrated
-  worldwide estate escapes only once residency (for estate-duty purposes, ordinarily
-  resident) has genuinely ended — and SA heirs have their own planning to do.
-
----
-
-## Part 5 — Destination notes our corridor data surfaces
-
-- **ZA→UAE**: the treaty tie-breaker is the exit route, and the substance behind it (home,
-  days, family in Dubai) is what SARS audits. No UAE personal income tax; the SA side of
-  dividends/rent continues per Part 4.
-- **ZA→UK**: arrivals meet the SRT and the new FIG regime (4 years of foreign-income relief
-  for genuinely new arrivals) — sequencing the exit charge and any disposals into the FIG
-  window is the corridor's best trick.
-- **ZA→Australia/Netherlands/US**: full worldwide-tax destinations; the exit-charge step-up
-  logic matters — assets deemed disposed for SA purposes generally enter the new country at
-  historic or arrival values by *their* rules, not automatically at the SA deemed-disposal
-  value; check each side to avoid double-taxing the same gain, and use the treaty.
-
----
-
-## Part 6 — Sequenced checklist
-
-**Before the move**
-1. Choose the path explicitly: exemption (staying resident) or emigration. Write down why.
-2. Build the cessation-date evidence (home, family, intention) and pick the date.
-3. Market-value schedule of worldwide assets for the day before; compute the s9H charge;
-   plan its funding; harvest losses where real.
-4. Decide the SA property's fate (keep = permanent SA filings + s35A on eventual sale).
-5. Map the RA/preservation/pension stack against the three-year clock.
-
-**Cessation year**
-6. Declare cessation to SARS (return indicator + RAV01 + documents); file the split-year
-   return; pay the exit charge.
-7. Update banks/brokers' tax-residency (CRS) truthfully; set up AIT-ready compliance for
-   transfers.
-8. Claim treaty relief at source where it applies (dividends, interest).
-
-**After**
-9. File SA returns only for SA-source items; keep the compliance profile clean — it is the
-   key that unlocks every future transfer.
-10. Diarise the three-year RA date; before any SA property sale, brief the conveyancer on
-    s35A; revisit estate planning on both ends.
-
----
-
-## The trap list
-
-| Trap | Why it bites |
-|---|---|
-| "I financially emigrated through my bank in 2019, I'm done" | That regime is abolished; only a declared tax-residency cessation (with the exit charge) ends worldwide taxation now. |
-| Living abroad for years, never told SARS | Still resident by default: worldwide income assessable, CRS shows SARS the accounts, and the R1.25m exemption covers only foreign *salary*. |
-| Treating R1.25m as "tax-free abroad" | It's an exemption inside continued residency — investment income, bonuses above the cap, and gains are all still SA-taxable on Path A. |
-| No valuation file at cessation | The exit charge keys off day-before market values; an undocumented private-company value invites SARS's own. |
-| Expecting the RA cash on arrival | Three uninterrupted years of non-residency first, then lump-sum tables — plan liquidity without it. |
-| Messy filings + big transfer | AIT clearance is a tax-compliance gate; arrears freeze the money at the worst moment. |
-| Selling SA property as a non-resident, surprised by the price haircut | s35A withholding (7.5%+) comes off the proceeds at transfer; the refund waits for the return. |
-| Assuming emigration ends estate duty | SA-situs assets stay in the 20%/25% net for non-residents; the house you kept is also an estate-duty item. |
-
----
-
-## Sources (primary, verify current figures)
-
-Income Tax Act 58 of 1962: s1 "resident" (ordinarily resident; physical-presence test;
-treaty override), s9H (cessation deemed disposal and exclusions), Eighth Schedule (40%
-inclusion; annual exclusion), s35A (non-resident seller withholding 7.5%/10%/15%),
-s10(1)(o)(ii) (R1.25m foreign employment exemption, 183/60-day tests), dividends tax 20%,
-interest WHT 15%; Taxation Laws Amendment Act 2020 (retirement three-year non-residency
-rule, effective 1 March 2021); SARS Approval for International Transfer (AIT) process
-(replacing SARB financial emigration, 2021/2023 modernisation); Estate Duty Act (20%/25%,
-R30m step; situs rules for non-residents); SA–UAE and SA–UK DTAs (tie-breakers, dividend
-articles); UK FIG regime for the ZA→UK leg.
-
----
-
-*Built for the OpenAccountants migration desk. South Africa's modern exit is honest about
-its price: one valuation day, one charge, three locked years, and a compliance profile that
-becomes your passport for every rand that follows you. The people who suffer on this
-corridor are almost never the ones who declared — they're the ones who assumed leaving was
-something that happened to them. Declare the date, fund the charge, and keep the file clean —
-with a named accountant on each end.*
+Retain the residence and travel facts, valuations, asset and fund details, returns, assessments and payment receipts. Verify the treaty and destination law, special assets, property and retirement classification, transfer permissions, estate treatment, effective legislation and practitioner review for the actual case.
 
 <!-- openaccountants-cta-block -->
 
