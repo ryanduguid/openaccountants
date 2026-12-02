@@ -1,12 +1,12 @@
 ---
 name: india-transfer-pricing
-description: Use this skill whenever asked about India transfer pricing rules, documentation requirements, or CBDT transfer pricing compliance. Trigger on phrases like "transfer pricing India", "Indian TP documentation", "Form 3CEB", "master file India", "local file India", "CbCR India", "APA India", "Section 92", "safe harbour India", "specified domestic transactions", or any question about intercompany pricing for Indian entities.
+description: "India transfer pricing for international and specified domestic transactions. Covers the 1961 Act and Form 3CEB transition, the 2025 Act and notified 2026 Rules, Form 48, local documentation, master file, country-by-country reporting, safe harbour and advance pricing agreements."
 version: 1.0
 jurisdiction: IN
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: Mayur Deokar
-review_status: current
+review_status: pending_review
 depends_on:
   - transfer-pricing-workflow-base
 category: transfer-pricing
@@ -16,209 +16,43 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # India Transfer Pricing
 
-## India Transfer Pricing Skill v1.0
-
 > **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text.
 
-## Section 1 -- Quick Reference
+Mayur Deokar's sign-off applies to the earlier guide. The update for the 2025 Act and notified 2026 Rules awaits current practitioner review.
 
-**Quick Reference**
+## Determine the applicable period and transactions
 
-| Field | Value |
-| --- | --- |
-| Country | India (Republic of India) |
-| Tax authority | Central Board of Direct Taxes (CBDT); Transfer Pricing Officer (TPO) |
-| Key TP legislation | Sections 92-92F, Income Tax Act, 1961; Rules 10A-10E, Income Tax Rules, 1962 |
-| Documentation | Rule 10D (Local File); Rule 10DA (Master File); Section 286/Rule 10DB (CbCR) |
-| Reporting | Section 92E / Form 3CEB (Accountant's Report) |
-| OECD member? | No (but BEPS Inclusive Framework member) |
-| BEPS signatory? | Yes (Inclusive Framework) |
-| Currency | INR |
-| Documentation language | English |
-| Assessment Year (AY) basis | AY = FY + 1 (e.g., FY 2024-25 = AY 2025-26) |
-| Skill version | 1.0 |
+- **Tax period and forms.** Use the Income-tax Act, 1961 and its rules for FY 2025-26 and Assessment Year 2026-27, including the applicable section 92E accountant's report in Form 3CEB. The Income-tax Act, 2025 generally commenced on 1 April 2026, with savings for earlier periods under section 536. For tax year 2026-27 from 1 April 2026, use the applicable 2025 Act provisions as amended and the notified Income-tax Rules, 2026. [Income-tax Act, 2025, sections 1 and 536](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Department forms and AY 2026-27 guidance](https://www.incometax.gov.in/iec/foportal/help/partnership-firm-llp) · [Notified Income-tax Rules, 2026](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
+- **FY 2025-26 filing calendar.** For an ordinary section 92E case in AY 2026-27, furnish Form 3CEB by 31 October 2026 and file the return by 30 November 2026. The report falls one month before the return deadline. Check each applicable extension against the taxpayer, form and period. [Department return deadlines, section 139(1)](https://wm.incometaxindia.gov.in/w/return-of-income-2) · [AY 2026-27 Form 3CEB guidance](https://www.incometax.gov.in/iec/foportal/help/partnership-firm-llp).
+- **Complete the earlier report.** Add the chartered accountant on the filing portal and assign Form 3CEB for the correct assessment year and filing type. The accountant accepts, prepares and submits the digitally signed report. The taxpayer reviews it in the worklist, returns errors for correction and approves and verifies the correct form. Retain the acknowledgement and check the signed report against the return. A pending acceptance still needs action. [Department Form 3CEB FAQs, questions 1–5](https://www.incometax.gov.in/iec/foportal/sites/default/files/2022-10/Click%20here.pdf).
+- **Earlier records and master file.** For AY 2026-27 retain the prescribed Rule 10D documents for 8 years from assessment year end, ordinarily through 31 March 2035. Under Rule 10DA file Form 3CEAA by the applicable return due date. Part A applies even below the detailed thresholds. Where several constituent entities must file and the group designates one, notify that choice in Form 3CEAB 30 days before Form 3CEAA is due. [Department transfer pricing guidance, Rules 10D and 10DA](https://www.incometaxindia.gov.in/transfer-pricing) · [CBDT Notification 3/2020](https://www.incometaxindia.gov.in/documents/20117/6507198/Notification_3_2020.pdf/ea7c694d-c044-50ec-0d82-f3d73484c160?download=true&t=1765369706502&version=1.0).
+- **Earlier country reports.** For reporting years governed by section 286 and Rule 10DB, use Form 3CEAD for the required country report. An Indian resident parent or alternate reporting entity ordinarily has 12 months from reporting year end. Where section 286(1) applies to an Indian constituent with a non-resident parent, notify in Form 3CEAC 2 months before the report deadline. Check local filing under section 286(4), including any exchange failure, alternate filing and special deadline. Use Form 3CEAE to identify a designated local filer when required. [Department Form 3CEAD guidance](https://wm.incometaxindia.gov.in/w/form-3cead) · [Section 286](https://wm.incometaxindia.gov.in/w/section-286-58) · [CBDT Notification 3/2020](https://www.incometaxindia.gov.in/documents/20117/6507198/Notification_3_2020.pdf/ea7c694d-c044-50ec-0d82-f3d73484c160?download=true&t=1765369706502&version=1.0).
+- **Transactions in scope.** For tax year 2026-27, sections 161–164 govern arm's length treatment, associated enterprises, international transactions and specified domestic transactions. Only transactions listed or prescribed under section 164 enter its domestic test, and their aggregate must exceed INR 20 crore in the tax year. Apply the relevant Finance Act 2026 amendments before classifying the parties and transactions. [Income-tax Act, 2025, sections 161–164](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Finance Act, 2026, sections 50–51](https://egazette.gov.in/WriteReadData/2026/271439.pdf).
 
-## Section 2 -- Documentation Requirements
+## Select and apply the arm's length method
 
-### 2.1 Local File (Rule 10D Documentation)
+- **Methods and comparables.** Section 165 and Rules 78–80 apply from tax year 2026-27. Select the most appropriate of the comparable uncontrolled price, resale price, cost plus, profit split, transactional net margin or prescribed other method. Document the transaction features, functions, assets, risks, comparables, data quality and any adjustments. [Income-tax Act, 2025, section 165](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Income-tax Rules, 2026, Rules 78–80](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
+- **Range and mean.** Under Rule 81(6) for tax year 2026-27, the 35th–65th percentile range applies to a qualifying dataset of at least 6 entries under the comparable uncontrolled price, resale price, cost plus or transactional net margin method. For a transaction outside that range, use the dataset median. For multiple-price cases outside the range rule, check the arithmetic mean and any applicable notified tolerance. [Income-tax Rules, 2026, Rule 81](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
 
-**Local File (Rule 10D Documentation)**
+## Documentation and accountant's report
 
-| Item | Detail |
-| --- | --- |
-| Required? | Yes, for all entities with international transactions > INR 1 crore; or SDT > INR 20 crore |
-| Format | Per Rule 10D: description of transactions, FAR analysis, method selection, comparables, financial data |
-| Timing | Contemporaneous; maintained by income tax return due date |
-| Retention | 8 years from end of relevant AY |
+- **Local records.** For tax year 2026-27, Rule 84 generally prescribes transaction, pricing and supporting documents. The detailed Rule 84(1) list does not apply to international transactions with an aggregate book value of INR 1 crore or less, but the taxpayer must substantiate section 161 compliance. Check the separate domestic safe harbour documentation branch. Keep the prescribed records contemporaneous where possible, available by the section 173(d) specified date and for 9 years from the end of the relevant tax year. [Income-tax Act, 2025, sections 171 and 173](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Income-tax Rules, 2026, Rule 84](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
+- **Respond to a documentation notice.** From tax year 2026-27, section 171(2) ordinarily allows 10 days from receipt of the relevant notice. On application, section 171(3) permits a further extension of up to 30 days. Confirm the proper authority, any order under a separate provision and the date actually granted. [Income-tax Act, 2025, section 171](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=234).
+- **Form 48 and return deadlines.** From tax year 2026-27, a person who enters into an international transaction or specified domestic transaction obtains and furnishes the accountant's verified Form 48 under section 172 and Rule 85. The ordinary section 263(1)(c) return deadline for a transfer pricing case is 30 November in the following financial year. The accountant’s report is due one month earlier. For tax year 2026-27, the ordinary dates are 31 October 2027 for Form 48 and 30 November 2027 for the return. Check any extension or case-specific order. The limited documentation exception does not waive Form 48. [Income-tax Act, 2025, sections 172–173](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Finance Act, 2026, section 66](https://egazette.gov.in/WriteReadData/2026/271439.pdf) · [Income-tax Rules, 2026, Rule 85](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf) · [CBDT form mapping](https://www.incometaxindia.gov.in/w/faqs-on-forms-as-per-income-tax-rules-2026-1).
 
-### 2.2 Master File (Form 3CEAA)
+## Group reports
 
-**Master File (Form 3CEAA)**
+- **Master file.** Under section 171(4) and Rule 123 from tax year 2026-27, a constituent entity supplies Form 56 Part A even when the detailed thresholds are unmet. The detailed group information is required where consolidated group revenue exceeds INR 500 crore and either aggregate booked international transactions exceed INR 50 crore or the specified intangible transactions exceed INR 10 crore. Use the relevant accounting year and the applicable return due date. Where several entities must file and the group designates one to do so, notify the designation in Form 57 30 days before Form 56 is due. [Income-tax Act, 2025, section 171(4)](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Income-tax Rules, 2026, Rule 123](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
+- **Country-by-country report.** From tax year 2026-27, section 511 and Rule 124 set the group threshold at consolidated revenue exceeding INR 6,400 crore for the preceding accounting year. For a required resident parent or alternate reporting entity, Form 59 is due within 12 months after the reporting accounting year ends. The applicable Form 58 notification is due 2 months before the report deadline. Test local filing under section 511(4), including reporting and exchange arrangements and any qualifying alternate filing. The ordinary local deadline is also 12 months from year end. For a notified systemic failure use 6 months from the end of the notification month. Use Form 60 for the section 511(5) designation. [Income-tax Act, 2025, section 511](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Income-tax Rules, 2026, Rule 124](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
 
-| Item | Detail |
-| --- | --- |
-| Required? | Yes, if: (a) consolidated group revenue > INR 500 crore AND (b) aggregate international transactions > INR 50 crore OR intangible transactions > INR 10 crore |
-| Filing deadline | 30 November of AY (same as ITR due date for TP cases) |
-| Content | Part A: group information, entity details; Part B: detailed master file per OECD standards |
+## Safe harbour, agreements and default
 
-### 2.3 Accountant's Report (Form 3CEB)
+- **IT services safe harbour.** For tax year 2026-27 and later under the notified Rules, the eligible international IT services branch uses an operating profit margin of at least 15.5% of operating expenses and a first-year aggregate operating revenue cap of INR 2,000 crore for the eligible transactions. Submit Form 49 by the applicable first-year return deadline. A valid option ordinarily covers 5 consecutive tax years, subject to its terms and the withdrawal rules. Apply the separate eligibility and procedure for other transactions. [Income-tax Rules, 2026, Rules 86–91](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
+- **Advance pricing agreements.** For the 2026 Rules route, section 168 permits an agreement for up to 5 consecutive tax years and conditional rollback for up to 4 preceding years. Form 51 is the application and the ordinary fee is INR 20 lakh. The initial request for rollback carries an additional INR 5 lakh fee. Check the agreement, covered transactions and application deadline. [Income-tax Act, 2025, section 168](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Income-tax Rules, 2026, Rules 106, 111 and 113](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf) · [CBDT Form 51 manual](https://www.incometax.gov.in/iec/foportal/newformpage/forms/form51-UM?mobile-app=1).
+- **Annual agreement report.** File a report for each year the agreement covers. Where the 1962 Rules still apply to an earlier year, file Form 3CEF electronically with the Director General of Income Tax (International Taxation). Under the 2026 Rules, file Form 52 with the Principal Chief Commissioner of Income-tax (International Taxation). In both cases, use the later of 30 days after that year’s return due date and 90 days after entering the agreement. Keep the agreement, filing receipt and evidence of compliance. [1962 Rules, Rule 10-O](https://www.incometaxindia.gov.in/documents/20117/6507196/920110000000000180.pdf/a15e4557-3b15-8157-fa67-afded39956ba?t=1763127662607#page=8) · [Department electronic filing guidance, paragraph 14.3.2](https://www.incometaxindia.gov.in/en/transfer-pricing) · [2026 Rules, Rule 113](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=92).
+- **Late report and documentation defaults.** For tax year 2026-27, the amended section 428(d) levies a fee of INR 50,000 for a section 172 report delay up to one month and INR 100,000 thereafter. Finance Act 2026 omitted the original section 447. Sections 442 and 457 separately address documentation, omission, inaccurate information and failures to furnish on demand. Review the applicable provision and actual notice before calculating a penalty. [Finance Act, 2026, sections 96 and 102](https://egazette.gov.in/WriteReadData/2026/271439.pdf) · [Income-tax Act, 2025, sections 442 and 457](https://egazette.gov.in/WriteReadData/2025/265620.pdf).
 
-**Accountant's Report (Form 3CEB)**
-
-| Item | Detail |
-| --- | --- |
-| Required? | Yes, for ALL entities with international transactions or specified domestic transactions (SDT) |
-| Filed by | Independent Chartered Accountant |
-| Deadline | 31 October of AY |
-| Content | Certification that TP documentation maintained; details of each transaction, method, arm's length price |
-
-### 2.4 Country-by-Country Report (Form 3CEAD)
-
-**Country-by-Country Report (Form 3CEAD)**
-
-| Item | Detail |
-| --- | --- |
-| Threshold | Consolidated group revenue > INR 6,400 crore (≈ EUR 750 million) |
-| Filing deadline | 12 months after end of reporting accounting year of UPE |
-| Notification | Form 3CEAC (identifying reporting entity): due 2 months before CbCR deadline |
-| Content | Per OECD Annex III: jurisdiction-wise revenue, profit, tax, employees, assets |
-
-## Section 3 -- Arm's Length Standard
-
-### 3.1 Definition
-
-- **Arm's length price definition** — Income from international transactions with associated enterprises shall be computed with regard to the arm's length price. Section 92B defines "international transaction" broadly.  _(Section 92(1))_
-
-### 3.2 Accepted Methods (Section 92C)
-
-**Accepted Methods (Section 92C)**
-
-| Method | Accepted |
-| --- | --- |
-| Comparable Uncontrolled Price (CUP) | Yes |
-| Resale Price Method (RPM) | Yes |
-| Cost Plus Method (CPM) | Yes |
-| Transactional Net Margin Method (TNMM) | Yes |
-| Profit Split Method (PSM) | Yes |
-| "Other Method" (including DCF) | Yes (sixth method, any method yielding most reliable result) |
-
-### 3.3 Most Appropriate Method
-
-- **Most Appropriate Method** — The most appropriate method considering the nature of transaction, functions/assets/risks, and availability of reliable data must be selected.  _(Rule 10C)_
-
-### 3.4 Range Concept
-
-- **Range Concept** — For datasets with 6+ comparable data points: arm's length range is the 35th to 65th percentile. For fewer than 6: arithmetic mean applies.
-
-## Section 4 -- Filing Obligations
-
-**Filing Obligations**
-
-| Obligation | Detail |
-| --- | --- |
-| Form 3CEB (Accountant's Report) | Annual electronic filing; 31 October |
-| Local File (Rule 10D) | Maintain; provide within 30 days of request |
-| Master File (Form 3CEAA) | Annual electronic filing; 30 November |
-| CbCR notification (Form 3CEAC) | Annual; 2 months before CbCR deadline |
-| CbCR (Form 3CEAD) | Annual; 12 months after UPE's year-end |
-| Income Tax Return | 30 November (for TP cases) |
-
-## Section 5 -- Deadlines
-
-**Deadlines**
-
-| Item | Deadline |
-| --- | --- |
-| Form 3CEB filing | 31 October of AY |
-| Income Tax Return (TP cases) | 30 November of AY |
-| Local File maintenance | By ITR due date (30 November) |
-| Provision on TPO request | Within 30 days |
-| Master File (Form 3CEAA) | 30 November of AY |
-| CbCR notification (Form 3CEAC) | 2 months before CbCR due date |
-| CbCR (Form 3CEAD) | 12 months after end of UPE's reporting year |
-
-## Section 6 -- Penalties
-
-**Penalties**
-
-| Offence | Section | Penalty |
-| --- | --- | --- |
-| Failure to furnish Form 3CEB | 271BA | INR 1,00,000 (INR 1 lakh) |
-| Failure to maintain/furnish TP documentation | 271G | 2% of value of each international/SDT transaction |
-| Failure to report or incorrect reporting | 271AA(1) | 2% of value of each transaction |
-| Failure to furnish Master File | 271AA(2) | INR 5,00,000 (INR 5 lakh) |
-| Failure to furnish CbCR (Form 3CEAD) | 286(6) | INR 5,000/day (up to 1 month); INR 15,000/day beyond 1 month; INR 50,000/day after penalty order |
-| Inaccurate CbCR | 286(7) | INR 5,00,000 |
-| Under-reporting of income (TP adjustment) | 270A | 50% of tax on under-reported income; 200% if misreporting |
-
-## Section 7 -- Advance Pricing Agreements (APA)
-
-**Advance Pricing Agreements (APA)**
-
-| Item | Detail |
-| --- | --- |
-| Availability | Yes (active program since 2012) |
-| Types | Unilateral, Bilateral, Multilateral |
-| Governing legislation | Section 92CC-92CD ITA; Rule 10F-10T |
-| Application | To CBDT; Form 3CED with prescribed fee |
-| Fees | INR 10 lakh (unilateral); INR 20 lakh (bilateral/multilateral) |
-| Duration | 5 years prospective |
-| Rollback | Available for 4 prior AYs (subject to conditions) |
-| Processing time | Unilateral: 12-18 months; Bilateral: 24-48 months |
-| Annual compliance report | Required (Form 3CEF) |
-| Safe Harbour interaction | Separate from APA program |
-
-## Section 8 -- Safe Harbours
-
-India has formal Safe Harbour Rules (Rule 10TD-10TG):
-
-**Safe Harbours table**
-
-| Transaction Type | Safe Harbour Margin/Rate |
-| --- | --- |
-| IT/ITeS services (turnover ≤ INR 200 crore) | Operating profit/operating cost ≥ 17% (to AE) or 17% (non-AE) |
-| IT/ITeS services (turnover > INR 200 crore) | Operating profit/operating cost ≥ 18% |
-| KPO services (turnover ≤ INR 200 crore) | Operating profit/operating cost ≥ 18% |
-| KPO services (turnover > INR 200 crore) | Operating profit/operating cost ≥ 18% |
-| Contract R&D (wholly/partly) | Operating profit/operating cost ≥ 24% |
-| Manufacturing with insignificant risk | Operating profit/operating cost ≥ 12% |
-| Intra-group loans (INR) | 1-year MCLR + 175 bps (capped at INR 100 crore) |
-| Intra-group loans (Foreign currency) | 6-month SOFR + relevant spread |
-| Corporate guarantee | 1% per annum (or 4% for associated enterprises with below investment grade) |
-
-- **Safe Harbour application** — Application via Form 3CEFA; election by ITR due date.
-
-## Section 9 -- Recent Developments
-
-**Recent Developments**
-
-| Date | Development |
-| --- | --- |
-| 2025 | Income-tax Act, 2025 (new code) receives assent; TP framework carried forward |
-| 2026 | Form 3CEB proposed to be replaced by Form 48 (data-rich, machine-readable format) |
-| 2025-26 | New Income-tax Rules, 2026 introduce graded penalties for delayed accountant's reports |
-| 2024 | Safe Harbour Rules updated thresholds and rates |
-| 2024 | Continued high volume of APA completions |
-| Ongoing | India actively participating in BEPS Pillar One/Two discussions |
-| Ongoing | Block assessment scheme introduced from Tax Year 2026-27 |
-| 2021 | CbCR threshold revised to INR 6,400 crore (from INR 5,500 crore) |
-
-## Section 10 -- Interaction with Other Skills
-
-**Interaction with Other Skills**
-
-| Related skill | Interaction |
-| --- | --- |
-| india-corporate-tax | TP adjustments directly affect taxable income under ITA |
-| india-gst | TP adjustments may affect valuation for GST on related-party transactions |
-| india-bookkeeping | Indian accounting records (Ind-AS/Indian GAAP) support TP documentation |
-| Specified Domestic Transactions | SDT rules (Section 92BA) apply TP provisions to certain domestic related-party transactions |
-| Form 3CEB | Gateway filing; triggers TP audit jurisdiction |
-| CbCR | Used by CBDT for risk-based audit selection and case referral to TPO |
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional before filing or acting upon.
+Prepare an inventory of the parties, ownership, covered contracts, pricing methods, tested year and verified figures. Preserve the applicable return and accountant's report, signed approvals or notices, and filing and payment evidence. Use the relevant older rules and notified schedules for earlier periods. Obtain practitioner review for method choice, elections, reassessments, foreign tax and treaty effects and any actual charge.
 
 <!-- openaccountants-cta-block -->
 
