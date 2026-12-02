@@ -1,318 +1,53 @@
 ---
 name: in-professional-tax
-description: Use this skill whenever asked about Indian professional tax (profession tax). Trigger on phrases like "professional tax India", "profession tax", "state professional tax", "Maharashtra professional tax", "Karnataka professional tax", "West Bengal professional tax", "PT registration", "PT return", "Section 16(iii)", "profession tax deduction", or any question about professional tax obligations, rates, registration, or payment in India. This skill covers state-level professional tax rates and slabs for major states, deductibility under Income Tax Act, registration and filing requirements, and employer obligations. ALWAYS read this skill before touching any Indian professional tax work.
-version: "1.0"
+description: "India profession tax for 2026-27: constitutional limit, salary deduction, Maharashtra, Karnataka, West Bengal, Gujarat and Telangana salary schedules and selected registration and filing rules."
+version: "1.1"
 jurisdiction: IN
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: Mayur Deokar
-review_status: current
+review_status: pending_review
 category: international
 tier: 1
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# IN Professional Tax
+# India profession tax
 
-## India Professional Tax -- State-Level Skill v1.0
+Identify the state or local authority, payroll month and taxpayer category before calculating profession tax. The original rates and thresholds review by **Mayur Deokar** on 6 June 2026 remains on record. The 2026–27 legal and filing updates below are pending practitioner review.
 
-> **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text.
+## Constitutional limit and income tax
 
-## Section 1 -- Quick Reference
+- **State or local tax.** Article 276 permits state laws taxing professions, trades, callings and employment. The limit is INR 2,500 per person per year to the state or to any one covered local authority in the state. Verify the competent authority, category, taxable salary or other base, exemption and period. Some local authorities apply their own schedules. [Constitution of India, art 276](https://www.indiacode.nic.in/bitstream/123456789/19150/1/constitution_of_india.pdf#page=167)
+- **Salary deduction through 2025–26.** For the financial year ending 31 March 2026, former section 16(iii) allows the employee's eligible employment tax actually paid where the ordinary regime applies. The section 115BAC regime excludes that deduction. Retain evidence of payment and identify the regime for the return. [Income-tax Act 1961, section 16](https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-16-63) · [Income Tax Department guidance on old and new regimes](https://wm.incometaxindia.gov.in/w/computation-of-tax-for-individual-1)
+- **Salary deduction from 2026–27.** From 1 April 2026, section 19(1), table item 1, allows eligible employment tax actually paid when the ordinary regime applies. Section 202(2)(a)(iv) excludes that item under the default regime. The standard deduction is a separate item. Check the taxpayer's regime, applicable amounts and salary records. [Income-tax Act 2025 as amended, sections 19 and 202](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf)
 
-**Quick Reference**
+## Maharashtra
 
-| Field | Value |
-| --- | --- |
-| Country | India (Republic of India) |
-| Tax | Professional Tax (Profession Tax / PT) |
-| Currency | INR only |
-| Tax year | 1 April 2025 -- 31 March 2026 (FY 2025-26 / AY 2026-27) |
-| Constitutional basis | Article 276 of the Constitution of India |
-| Maximum permissible | ₹2,500 per annum (Constitutional cap per Article 276(2)) |
-| Deductibility | Fully deductible under Section 16(iii) of Income Tax Act, 1961 |
-| Skill version | 1.0 |
+- **Salary schedule.** Under Schedule I entry 1 as amended from 1 April 2023, for male employees the monthly charge is nil through INR 7,500 and INR 175 above INR 7,500 through INR 10,000. Above INR 10,000 it is INR 200 in each month except INR 300 for February. For female employees the charge is nil through INR 25,000 and INR 200 in each month above that threshold except INR 300 for February. Confirm the monthly statutory pay base and exemptions. [Maharashtra GST Department, profession tax rate schedule](https://mahagst.gov.in/public/uploads/menufiles/PT%20Rate%20Schedule%20updated%20upto%2031.03.2025%20%281%29%20%281%29.pdf#page=1)
+- **Registration and enrolment.** Apply sections 4 and 5 to determine who accounts for employee deductions and whether an employer registration certificate (PTRC), a separate enrolment certificate (PTEC), or both are required. Use the applicable portal and records for the taxable employment or profession. [Maharashtra Profession Tax Act, sections 4–5](https://www.mahagst.gov.in/public/uploads/mvatservices/1760346808Maharashtra%20Profession%20Tax%20Act%201975.pdf#page=13) · [Maharashtra GST Department's portal notice](https://www.mahagst.gov.in/public/uploads/notifications/1773478559Relaxation%20in%20Registration%20and%20filing%20of%20returns%20under%20Maharashtra%20Tax%20on%20Trade%2C%20Callings%20and%20Proffesion%20Act-reg.pdf#page=1)
+- **Employer returns.** Check the employer's applicable monthly or annual periodicity. The Department's 2026 circulars report that the 28 February 2026 notification prescribes 15 March for the March monthly return and annual return. The circulars give separate, conditional relief for the 2026 filings. Check the actual period, accepted return and latest relief before using any later deadline. [Maharashtra Profession Tax Rules, rule 11](https://mahagst.gov.in/public/uploads/mvatservices/1760342379Maharashtra%20Profession%20Tax%20Rules%2C%201975%20_OCR.pdf#page=11) · [Trade Circular 02T of 2026](https://www.mahagst.gov.in/public/uploads/notifications/177644111569e2571b8f2cdTrade%20Circular%202T%20of%202026%20dtd.17.04.2026%20regarding%20exemption%20from%20payment%20of%20late%20fee%20u.s.6%283%29%20of%20the%20PT%20Act%20for%20filing%20of%20returns%20of%20March-2026.pdf#page=1)
+- **Enrolled person's payment.** Section 8(2) sets the ordinary annual enrolment payment deadline at 31 March of the same financial year. Revised rates are payable by 31 March of the year of the revision. Check original enrolment, the certificate amount and any active relief. [Maharashtra Profession Tax Act, section 8(2)](https://www.mahagst.gov.in/public/uploads/mvatservices/1760346808Maharashtra%20Profession%20Tax%20Act%201975.pdf#page=17)
 
-### Core Principle
+## Karnataka
 
-Professional Tax is a state-level tax levied by state governments and union territories on individuals earning income through employment, trade, profession, or calling. Each state has its own rates, slabs, and administrative rules. The maximum amount any state can levy is ₹2,500 per annum (Constitutional limit).
+- **Salary schedule.** The 2023 amendment sets the wage threshold at INR 25,000 or more per month from 1 April 2023. From 1 April 2025, Act 33 sets INR 200 for each covered month except INR 300 for February. Check covered pay and any statutory exemption. [Karnataka Gazette, Acts 14 of 2023 and 33 of 2025](https://gst.karnataka.gov.in/Documents/General/ptnotificationact29323.pdf)
+- **Enrolled person's return.** From 1 April 2026, the amended section 10(1) deems an enrolled person who has paid the year's tax to have furnished the return for that year. It also allows notified exemptions for classes of enrolled persons. Confirm status and the actual payment. Apply the employer registration and return rules to a separate employer account. [Karnataka Gazette, Act 22 of 2026, sections 1–2](https://www.gst.karnataka.gov.in/latestupdates/PTRules01426.pdf) · [Karnataka Commercial Taxes Department, profession tax authority](https://www.gst.karnataka.gov.in/Profession.aspx)
 
-### States That Levy Professional Tax
+## Other selected salary schedules
 
-**States That Levy Professional Tax**
+- **West Bengal through September 2026.** Under the earlier schedule, the ordinary monthly tax was nil up to INR 10,000, INR 110 above INR 10,000 through INR 15,000, INR 130 above INR 15,000 through INR 25,000, INR 150 above INR 25,000 through INR 40,000 and INR 200 above INR 40,000. Confirm treatment of the actual earlier pay period. [West Bengal Directorate of Commercial Taxes, preceding schedule](https://comtax.wb.gov.in/Ptax-Schedule-New_%28w.e.f._1-4-2014%29.pdf#page=1)
+- **West Bengal from October 2026.** From 1 October 2026, the substituted schedule sets ordinary monthly salary tax at nil through INR 20,000, INR 100 above INR 20,000 through INR 30,000, INR 140 above INR 30,000 through INR 50,000, INR 170 above INR 50,000 through INR 100,000 and INR 208 above INR 100,000. Check the statutory pay base, exemptions and the period of payment. [Kolkata Gazette, Notification 1607-F.T., Part A entry 1 and commencement](https://www.wikilabour.in/api/gazettes/70/pdf)
+- **Gujarat.** From 1 April 2022, in the schedule for cases where the State Government is the designated authority, monthly salary or wages through INR 12,000 are exempt and wages above INR 12,000 incur INR 200 per month. Check the actual designated authority, statutory monthly wage and any special rule. [Gujarat State Tax Department, designated authority schedule, entry 1](https://commercialtax.gujarat.gov.in/vatwebsite/download/schedule/Rate_of_Profession_Tax.pdf#page=1)
+- **Telangana.** The current schedule for 2026–27 ordinary employment lists no tax through INR 15,000 monthly, INR 150 from INR 15,001 through INR 20,000 and INR 200 above INR 20,000. Verify the applicable pay, dates, category and current remittance route. [Telangana Commercial Taxes Department, First Schedule entry 1](https://tgct.gov.in/tgportal/AllActs/APPT/APPTSchedule.aspx)
 
-| State / UT | Levies PT? | Administering Authority |
-| --- | --- | --- |
-| Maharashtra | Yes | Maharashtra State Tax on Professions, Trades, Callings and Employments Act, 1975 |
-| Karnataka | Yes | Karnataka Tax on Professions, Trades, Callings and Employments Act, 1976 |
-| West Bengal | Yes | West Bengal State Tax on Professions, Trades, Callings and Employments Act, 1979 |
-| Andhra Pradesh | Yes | AP Tax on Professions, Trades, Callings and Employments Act, 1987 |
-| Telangana | Yes | Telangana Tax on Professions, Trades, Callings and Employments Act |
-| Tamil Nadu | Yes | Tamil Nadu Tax on Professions, Trades, Callings and Employments Act |
-| Gujarat | Yes | Gujarat State Tax on Professions, Trades, Callings and Employments Act |
-| Madhya Pradesh | Yes | MP Vritti Kar Adhiniyam, 1995 |
-| Odisha | Yes | Orissa State Tax on Professions, Trades, Callings and Employments Act |
-| Assam | Yes | Assam Professions, Trades, Callings and Employments Taxation Act |
-| Kerala | Yes | Kerala Municipality Act (local bodies levy) |
-| Bihar | Yes | Bihar Tax on Professions, Trades, Callings and Employments Act |
-| Jharkhand | Yes | Jharkhand Tax on Professions Act |
-| Meghalaya | Yes | Meghalaya Professions Tax Act |
-| Tripura | Yes | Tripura Professions Tax Act |
-| Sikkim | Yes | Sikkim Tax on Professions Act |
-| Delhi | No | -- |
-| Rajasthan | No | -- |
-| Uttar Pradesh | No | -- |
-| Haryana | No | -- |
-| Punjab | Yes, as the State Development Tax (₹200/month on persons with taxable income) | Punjab State Development Tax Act, 2018 |
-| Goa | No | -- |
-| Himachal Pradesh | No | -- |
-| Uttarakhand | No | -- |
-| Arunachal Pradesh | No | -- |
+## Worked payroll examples
 
-### Conservative Defaults
+- **Separate full-year cases.** For taxable 2026–27 wages at INR 30,000 each month in Maharashtra or INR 25,000 each month in Karnataka, the ordinary amount in each state is INR 2,500, from 11 months at INR 200 and February at INR 300. For a West Bengal employee on INR 100,001 each month, assume 6 months under the preceding INR 200 band and 6 months under the new INR 208 band. The illustrative total is INR 2,448. All examples assume no other adjustment. [Maharashtra schedule](https://mahagst.gov.in/public/uploads/menufiles/PT%20Rate%20Schedule%20updated%20upto%2031.03.2025%20%281%29%20%281%29.pdf#page=1) · [Karnataka amended schedule](https://gst.karnataka.gov.in/Documents/General/ptnotificationact29323.pdf) · [West Bengal preceding schedule](https://comtax.wb.gov.in/Ptax-Schedule-New_%28w.e.f._1-4-2014%29.pdf#page=1) · [West Bengal new schedule](https://www.wikilabour.in/api/gazettes/70/pdf)
 
-**Conservative Defaults**
+## Evidence still required
 
-| Ambiguity | Default |
-| --- | --- |
-| Unknown state of employment | Do not compute -- confirm state |
-| Unknown gross salary / income slab | Do not compute -- obtain salary details |
-| Unknown whether employer deducts PT | Assume employer deduction (most common for salaried) |
-
-## Section 2 -- State-Wise Rates and Slabs
-
-### 2.1 Maharashtra
-
-**Maharashtra Slabs**
-
-| Monthly Gross Salary/Wages (INR) | Monthly PT | Annual PT |
-| --- | --- | --- |
-| Men: up to ₹7,500 | Nil | Nil |
-| Men: ₹7,501 -- ₹10,000 | ₹175 | ₹2,100 |
-| Men: above ₹10,000 | ₹200 (₹300 for Feb) | ₹2,500 |
-| Women: up to ₹25,000 | Nil | Nil |
-| Women: above ₹25,000 | ₹200 (₹300 for Feb) | ₹2,500 |
-
-- **Women's threshold (2023 amendment)** — The Maharashtra State Tax on Professions, Trades, Callings and Employments (Amendment) Act, 2023 raised the exemption for women employees from ₹10,000 to ₹25,000 of monthly gross salary with effect from 1 April 2023; a woman earning more than ₹25,000 pays ₹200 a month (₹300 in February). The ₹175 slab applies to men only. An earlier version of this guide applied the men's slabs to everyone.  _(Maharashtra PT Act 1975, Schedule I entry 1, as amended in 2023)_
-
-- **February payment note** — The February payment is ₹300 to make the annual total ₹2,500 (11 × ₹200 + 1 × ₹300).
-- **Who pays** — Salaried employees (employer deducts), self-employed professionals and traders (self-assess).
-- **Enrollment (employer)** — Form I (Registration Certificate) -- every employer with PT liability.
-- **Enrollment (self-employed)** — Form II.
-- **Filing** — Monthly payment by employers by the last day of following month.
-
-### 2.2 Karnataka
-
-**Karnataka Slabs**
-
-| Monthly Gross Salary (INR) | Monthly PT |
-| --- | --- |
-| Up to ₹24,999 | Nil |
-| ₹25,000 and above | ₹200 (₹300 for February) |
-
-- **Annual total** — ₹2,500 (11 × ₹200 + ₹300 for February), the Constitutional cap.
-- **Note** — The Karnataka Tax on Professions, Trades, Callings and Employments (Amendment) Act, 2023 raised the threshold from ₹15,000 to ₹25,000 and set the February instalment at ₹300 with effect from 1 April 2023. An earlier version of this guide had ₹2,400 a year.
-- **Filing** — Employer must deposit by the 20th of the following month. Annual return by 30 April.
-
-### 2.3 West Bengal
-
-**West Bengal Slabs**
-
-| Monthly Gross Salary (INR) | Monthly PT |
-| --- | --- |
-| Up to ₹10,000 | Nil |
-| ₹10,001 -- ₹15,000 | ₹110 |
-| ₹15,001 -- ₹25,000 | ₹130 |
-| ₹25,001 -- ₹40,000 | ₹150 |
-| Above ₹40,000 | ₹200 |
-
-- **Annual maximum** — ₹2,500.
-- **Filing** — Monthly by the 21st of following month. Annual return by 31 May.
-
-### 2.4 Andhra Pradesh
-
-**Andhra Pradesh Slabs**
-
-| Half-Yearly Gross Salary (INR) | Half-Yearly PT |
-| --- | --- |
-| Up to ₹15,000/month | Nil |
-| ₹15,001 -- ₹20,000/month | ₹150/month |
-| Above ₹20,000/month | ₹200/month (₹200 × 6 = ₹1,250 per half-year) |
-
-- **Annual maximum** — ₹2,500.
-- **Filing** — Monthly by 10th of following month.
-
-### 2.5 Telangana
-
-**Telangana Slabs**
-
-| Monthly Gross Salary (INR) | Monthly PT |
-| --- | --- |
-| Up to ₹15,000 | Nil |
-| ₹15,001 -- ₹20,000 | ₹150 |
-| Above ₹20,000 | ₹200 |
-
-- **Annual maximum** — ₹2,500.
-
-### 2.6 Tamil Nadu
-
-**Tamil Nadu Slabs**
-
-| Half-Yearly Gross Salary (INR) | Half-Yearly PT |
-| --- | --- |
-| Up to ₹21,000/month | Nil |
-| ₹21,001 -- ₹30,000/month | ₹135/month |
-| ₹30,001 -- ₹45,000/month | ₹315/month |
-| ₹45,001 -- ₹60,000/month | ₹690/month |
-| ₹60,001 -- ₹75,000/month | ₹1,025/month |
-| Above ₹75,000/month | ₹1,250/half-year (₹2,500/year cap) |
-
-- **Annual maximum** — ₹2,500.
-
-### 2.7 Gujarat
-
-**Gujarat Slabs**
-
-| Monthly Gross Salary (INR) | Monthly PT |
-| --- | --- |
-| Up to ₹12,000 | Nil |
-| Above ₹12,000 | ₹200 |
-
-- **Annual total** — ₹2,400 (₹200 × 12).
-- **Consolidated slabs** — Gujarat consolidated its slabs with effect from 1 April 2022: salary up to ₹12,000 a month is exempt and above ₹12,000 pays ₹200 a month. The former ₹80 and ₹150 slabs, which an earlier version of this guide still listed, no longer apply.  _(Gujarat State Tax on Professions, Trades, Callings and Employments Act, 1976, Schedule as amended by the notification of 8 April 2022)_
-
-### 2.8 Madhya Pradesh
-
-**Madhya Pradesh Slabs**
-
-| Monthly Gross Salary (INR) | Monthly PT |
-| --- | --- |
-| Up to ₹18,750 | Nil |
-| ₹18,751 -- ₹25,000 | ₹125 |
-| ₹25,001 -- ₹33,333 | ₹167 (₹2,000/year) |
-| Above ₹33,333 | ₹208 (₹2,500/year) |
-
-- **Annual maximum** — ₹2,500.
-
-## Section 3 -- Deductibility Under Income Tax Act
-
-### Section 16(iii) -- Deduction from Salary Income
-
-**Section 16(iii) Rules**
-
-| Rule | Detail |
-| --- | --- |
-| Section | 16(iii) of the Income Tax Act, 1961 |
-| Deduction basis | Allowed in the year of PAYMENT (not accrual) |
-| Cap | No cap on deduction (but PT itself is capped at ₹2,500/year) |
-| For self-employed | Deductible under Section 37(1) as business expenditure |
-| ITR reporting | Shown as deduction from gross salary in Part B of Form 16 / ITR-1 |
-
-### Impact on Tax Computation
-
-**Impact on Tax Computation**
-
-| Step | Computation |
-| --- | --- |
-| Gross Salary | As per employer records |
-| Less: Standard Deduction | ₹75,000 (FY 2025-26 under new regime; ₹50,000 under old regime) |
-| Less: Professional Tax paid | Up to ₹2,500 (under old regime; included in standard deduction under new regime) |
-| = Income from Salary | Taxable amount |
-
-- **New Tax Regime (Section 115BAC)** — Under the new regime (default from FY 2023-24), the standard deduction of ₹75,000 covers both the standard deduction and profession tax deduction. Separate Section 16(iii) claim may not be additionally available under new regime.  _(Section 115BAC)_
-- **Old Tax Regime** — Professional tax is separately deductible under Section 16(iii) in addition to the ₹50,000 standard deduction.
-
-## Section 4 -- Registration and Compliance
-
-### 4.1 Employer Obligations
-
-**Employer Obligations**
-
-| Obligation | Detail |
-| --- | --- |
-| Registration | Obtain Profession Tax Registration Certificate (RC) from state authority |
-| Deduction | Deduct PT from employee salary monthly as per slab |
-| Deposit | Remit to state government by prescribed due date |
-| Return filing | File periodic return (monthly/quarterly/annually per state) |
-| Penalty for non-deduction | Varies by state (typically interest at 1-2% per month + penalty) |
-
-### 4.2 Self-Employed / Professional Obligations
-
-**Self-Employed / Professional Obligations**
-
-| Obligation | Detail |
-| --- | --- |
-| Enrollment | Obtain Profession Tax Enrollment Certificate (EC) from state authority |
-| Self-assessment | Calculate PT based on gross income/turnover slab |
-| Payment | Pay annually or as prescribed by state |
-| Due date (Maharashtra) | 30 June of each year |
-| Penalty | Interest on late payment + penalty per state rules |
-
-### 4.3 Due Dates by State
-
-**Due Dates by State**
-
-| State | Employer Deposit Due | Return Due |
-| --- | --- | --- |
-| Maharashtra | Last day of following month | Annual: 31 March |
-| Karnataka | 20th of following month | Annual: 30 April |
-| West Bengal | 21st of following month | Annual: 31 May |
-| Andhra Pradesh | 10th of following month | Annual: varies |
-| Gujarat | 15th of following month | Annual: 30 September |
-
-## Section 5 -- Edge Cases
-
-### 5.1 Multiple Employments
-
-- **Multiple Employments** — If an individual has multiple employers in the same state, each employer must deduct PT independently. The maximum combined deduction may exceed ₹2,500/year in practice -- the employee can claim refund of excess from the state authority.
-
-### 5.2 Multi-State Employment
-
-- **Multi-State Employment** — If an individual works in multiple states (e.g., transferred mid-year), PT is payable in each state for the period of employment in that state. Deduction under Section 16(iii) covers total PT paid across all states.
-
-### 5.3 Directors
-
-- **Directors** — Company directors receiving sitting fees or remuneration are liable for PT in the state where the company is registered or where they attend meetings (varies by state).
-
-### 5.4 Freelancers / Gig Workers
-
-- **Freelancers / Gig Workers** — Self-employed professionals (doctors, lawyers, CAs, engineers, consultants) must self-enroll and pay PT in the state where they practice. Threshold varies by state.
-
-### 5.5 Exemptions
-
-Common exemptions across states:
-- Parents/guardians of children with permanent disability (some states)
-- Members of armed forces (some states)
-- Persons above 65 years (some states, e.g., Maharashtra)
-- Badli workers in textile industry (Maharashtra)
-
-## Section 6 -- Filing Requirements Summary
-
-**Filing Requirements Summary**
-
-| Item | Detail |
-| --- | --- |
-| Employer registration | Mandatory if employees earn above state threshold |
-| Form 16 reporting | PT deducted shown in Part B under Section 16(iii) |
-| ITR disclosure | Professional tax appears as deduction from gross salary |
-| Proof required | Salary slip showing deduction; or PT challan (self-employed) |
-| Records retention | 7 years (Income Tax Act record retention period) |
-
-## Section 7 -- Prohibitions
-
-- **NEVER compute without state** — NEVER compute professional tax without knowing the STATE of employment/practice
-- **NEVER exceed cap** — NEVER exceed ₹2,500/year for any state (Constitutional maximum)
-- **NEVER deduct without proof** — NEVER deduct PT under Section 16(iii) without evidence of actual payment
-- **NEVER apply wrong slabs** — NEVER apply one state's slabs to another state's employees
-- **NEVER assume PT in non-levying states** — NEVER assume PT applies in states that do not levy it (Delhi, UP, Rajasthan, Haryana, Goa, Himachal Pradesh, Uttarakhand, Arunachal Pradesh); Punjab levies its State Development Tax of ₹200/month instead
-- **NEVER double-claim** — NEVER double-claim PT deduction under both Section 16(iii) and Section 37(1) for the same amount
-- **NEVER present as definitive** — NEVER present tax calculations as definitive -- always label as estimated
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CA, CMA, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com). Log in to access the latest version, request a professional review from a licensed accountant, and track updates as tax law changes.
+Confirm workplace or practice location, applicable authority, classification, current certificates, period, statutory pay or turnover, exemptions, withholding, filing frequency, accepted return and payment proof. Keep the remaining states and local schedules, multiple employments and moves, directors, professional enrolment categories, exceptions, current Karnataka employer filing and payment periods, other state form deadlines, business deductions and practitioner review open. Use current local primary law for those cases.
 
 <!-- openaccountants-cta-block -->
 
