@@ -2,14 +2,14 @@
 name: za-tax-system-orientation
 description: >
   South African normal tax orientation for territorial scope, residence,
-  taxpayer type, currency, assessment periods, ordinary company income tax and SARS responsibilities.
+  taxpayer type, currency, assessment periods, private company registration, ordinary company income tax and SARS responsibilities.
 jurisdiction: ZA
 category: international
 tax_year: 2027
 tax_year_notes: "Ordinary 2027 year-of-assessment orientation, including the 1 March 2026 change to trust attribution. Verify the provisions for the actual period."
 tier: 2
-last_updated: 2026-12-02
-version: 0.2
+last_updated: 2026-12-03
+version: 0.3
 review_status: pending_review
 verified_by: pending
 depends_on:
@@ -39,6 +39,20 @@ The rand (ZAR or R) is the monetary unit. Section 25D(1) generally translates am
 ## Assessment periods
 
 For individuals the 2027 year of assessment runs from 1 March 2026 to 28 February 2027. A company's income-tax year normally follows its financial year. Confirm any change or special period and use the filing notice and return instructions applicable to the taxpayer. Keep provisional tax and the separate VAT and employer reporting periods on the calendar. [SARS, personal income tax](https://www.sars.gov.za/types-of-tax/personal-income-tax/) · [SARS, company return and financial year-end](https://www.sars.gov.za/guide-to-complete-the-income-tax-return-itr14-for-companies/)
+
+## Registering a private company
+
+These steps apply to an ordinary South African private company under the registration and filing rules checked on 3 December 2026.
+
+- **Private company.** A private company's Memorandum of Incorporation must restrict transfers of its securities and prohibit offers of its securities to the public. It needs at least one incorporator and one director. An eligible individual can act in both roles. [Companies Act 71 of 2008, ss 8, 13 and 66](https://www.justice.gov.za/legislation/acts/2008-071.pdf#page=16) and [CIPC private company guidance](https://www.cipc.co.za/?page_id=1148).
+
+- **Registration.** The incorporators sign the Memorandum of Incorporation and file it with CIPC with the Notice of Incorporation (CoR 14.1). CoR 15.1A is the short standard memorandum for a private company. The company becomes a separate legal person at the date and time of registration shown on its CoR 14.3 certificate. [Companies Act, ss 13, 14 and 19](https://www.justice.gov.za/legislation/acts/2008-071.pdf#page=19), [CIPC notice](https://www.cipc.co.za/wp-content/uploads/Forms/Companies/CoR-14_1.pdf), [standard memorandum](https://www.cipc.co.za/wp-content/uploads/2023/10/CoR15_1A-v1_3.pdf) and [registration certificate](https://www.cipc.co.za/wp-content/uploads/Forms/Companies/CoR14_3.pdf).
+
+- **Company income tax.** After the company registers with CIPC, SARS automatically generates its income tax reference number. Register on SARS eFiling to transact electronically. [SARS registration guidance](https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/registering/).
+
+- **Beneficial ownership.** Submit the company's initial beneficial ownership information to CIPC within 10 business days of incorporation. File an amended declaration within 10 business days of a change to that information. Identify the individuals who ultimately own or control the company and retain the records supporting the declaration. [CIPC beneficial ownership guidance](https://www.cipc.co.za/?page_id=16055).
+
+- **CIPC annual return.** File within 30 business days after each anniversary of incorporation. File the company's securities register with the return. An affected company must also file its register of disclosed beneficial interests. Since 1 July 2024 CIPC requires the ownership filing to be up to date before it accepts the annual return. Check which annual financial statements or financial accountability supplement the company must file. [Companies Regulations, reg 30](https://www.justice.gov.za/legislation/acts/2008-071-reg.pdf#page=17), [2023 amending regulations](https://www.cipc.co.za/wp-content/uploads/2023/05/Companies-amendment-regulations-2023.pdf#page=6) and [CIPC annual return notice](https://www.cipc.co.za/?p=21067).
 
 ## Ordinary company income tax
 
@@ -76,6 +90,8 @@ The South African Revenue Service (SARS) administers national income tax and the
 ## Fictional intake
 
 A South African-incorporated trading company closes its books on 30 June 2026 and receives payments in US dollars. Record domestic and treaty residence, the company's reporting period, the source of the income and the dates the amounts are received or accrue. Verify which s 25D rule applies and retain the exchange-rate evidence before preparing the return.
+
+Confirm the actual incorporators, directors and ownership or control chain, any bespoke memorandum, the CIPC certificate, the applicable register and financial filing, and the CIPC and SARS receipts. Separate the company's income tax return from its CIPC annual return. Obtain South African practitioner review.
 
 <!-- openaccountants-cta-block -->
 

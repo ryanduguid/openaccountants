@@ -6,9 +6,9 @@ description: >
 jurisdiction: MY
 category: international
 tax_year: 2026
-tax_year_notes: "Ordinary Malaysian income-tax rules checked on 21 November 2026 against the current law."
+tax_year_notes: "Ordinary Malaysian income-tax rules checked on 2 December 2026 against the current law."
 tier: 2
-last_updated: 2026-11-21
+last_updated: 2026-12-02
 version: 0.1
 review_status: pending_review
 verified_by: pending
@@ -22,11 +22,11 @@ Load `workflow-base`. Record the taxpayer, where income arose, residence facts a
 
 ## Territorial reach
 
-The Income Tax Act charges income accruing in or derived from Malaysia and income received in Malaysia from abroad, subject to statutory exclusions and exemptions. Identify the activities and statutory source rule for each receipt. Check how and when foreign income was received and whether the taxpayer and income qualify for an exemption. An eligible resident individual's foreign-income exemption has separate conditions and an exception for income from a Malaysian partnership business. Check any applicable treaty and the separate rules for nonresident business and withholding. [Income Tax Act, ss 3–4 and 12–15A](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3345910_BI/Act%2053%20%28Online%202026%29.pdf) · [HASiL individual return notes](https://www.hasil.gov.my/media/brdldjmx/explanatorynotes_b2023_2.pdf) · [Foreign income exemption extension from 2027](https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/2584396/PUA%20451_2024.pdf)
+The Income Tax Act charges income accruing in or derived from Malaysia and income received in Malaysia from abroad, subject to statutory exclusions and exemptions. Identify the activities and statutory source rule for each receipt. Check how and when foreign income was received and whether the taxpayer and income qualify for an exemption. An eligible resident individual's foreign-income exemption has separate conditions and an exception for income from a Malaysian partnership business. The gazetted extension operates from 1 January 2027 and extends the conditional exemption through 31 December 2036. Check any applicable treaty and the separate rules for nonresident business and withholding. [Income Tax Act, ss 3–4 and 12–15A](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3345910_BI/Act%2053%20%28Online%202026%29.pdf) · [HASiL foreign income guidance](https://www.hasil.gov.my/wp-content/uploads/20240620-guidelines-tax-treatment-in-relation-to-income-received-from-abroad-amendment-june-2024.pdf) · [Foreign income exemption extension from 2027](https://lom.agc.gov.my/ilims/upload/portal/akta/outputp/2584396/PUA%20451_2024.pdf)
 
 ## Residence
 
-An individual ordinarily meets the first residence test with at least 182 days in Malaysia in the basis year. Also check the linked period of at least 182 consecutive days in an adjacent year, including allowed temporary absences. Another route applies after at least 90 days in the basis year if the individual met the residence or 90-day condition in at least 3 of the preceding 4 years. A separate route uses residence in each of the preceding 3 basis years and the following basis year. Check the special rule for certain citizens in public service abroad.
+An individual ordinarily meets the first residence test with at least 182 days in Malaysia in the basis year. Also check the linked period of at least 182 consecutive days in an adjacent year, including allowed temporary absences. Another route applies after at least 90 days in the basis year if the individual met the residence or 90-day condition in at least 3 of the preceding 4 years. A separate route uses residence in each of the preceding 3 basis years and the following basis year. Check the special rule for certain citizens in public service abroad. [Income Tax Act, s 7](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3345910_BI/Act%2053%20%28Online%202026%29.pdf)
 
 A trading company or body of persons generally qualifies if management and control of at least one business is exercised in Malaysia at any time during the basis year. For a nontrading entity within section 8(1)(c), check where the directors or other controlling authority manage and control its affairs. Check the separate limited liability partnership and trust provisions. [Income Tax Act, ss 7–8](https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3345910_BI/Act%2053%20%28Online%202026%29.pdf) · [HASiL residence guidance](https://www.hasil.gov.my/en/individu/taraf-mastautin/?isStampsSite=false&lang=en)
 
