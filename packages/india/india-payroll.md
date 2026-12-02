@@ -1,10 +1,11 @@
 ---
 name: india-payroll
-description: Use this skill whenever asked about Indian payroll processing, employee salary calculations, TDS on salary (Section 192), Provident Fund (PF/EPF), Employee State Insurance (ESI), employer cost calculations, CTC breakdowns, net-to-gross or gross-to-net conversions, Indian payslip structure, Form 24Q/Form 138 filings, or any question about computing wages, deductions, or employer obligations in India. Trigger on phrases like "Indian payroll", "TDS on salary", "PF contribution", "ESI contribution", "EPF", "CTC breakdown", "new tax regime India", "old tax regime", "Form 16", "Form 130", "salary structure India", "basic DA HRA", "professional tax", "gratuity", "bonus India", or "minimum wages India".
-version: 1.2
+description: Prepare ordinary Indian private-employer payroll for 2026-27. Estimate salary TDS under section 392, check EPF, EPS and ESI wages and contributions, and reconcile Form 138, Form 130 and monthly social contribution records.
+version: 1.3
 jurisdiction: IN
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+tax_year_notes: 2026-27
+last_updated: 2026-12-02
 reviewed_by: Mayur Deokar
 review_status: pending_review
 depends_on:
@@ -16,411 +17,57 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # India Payroll
 
-## India Payroll Skill v1.2
-
-> **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text. Figures changed on 2026-10-31 for the EPF wage ceiling postdate that sign-off and await review.
+> **Prior review.** Rates and thresholds in the earlier guide were reviewed by **Mayur Deokar** on 2026-06-06. The current amendments await local-accountant review. The earlier credit remains recorded in the frontmatter and roster.
 
-## Section 1 -- Quick Reference
-
-**Quick Reference**
-
-| Field | Value |
-| --- | --- |
-| Country | India (Republic of India) |
-| Currency | INR (Indian Rupee) |
-| Payroll frequency | Monthly (typically paid last working day or 1st of next month) |
-| Tax year (Financial Year) | 1 April -- 31 March (FY 2025-26 = April 2025 to March 2026) |
-| Primary legislation | Income Tax Act 1961 (being replaced by IT Act 2025 from 1 April 2026); Code on Social Security 2020 (PF, ESI and gratuity) and Code on Wages 2019 (wages and bonus), in force 21 November 2025, replacing the EPF & MP Act 1952, ESI Act 1948, Payment of Gratuity Act 1972 and Payment of Bonus Act 1965. Old schemes and rules continue until replaced, so far as consistent with the Codes; section numbers in this guide cite the old Acts (see `in-pf-esi-employer`, transition note) |
-| Tax authority | Central Board of Direct Taxes (CBDT) / Income Tax Department |
-| PF authority | Employees' Provident Fund Organisation (EPFO) |
-| ESI authority | Employees' State Insurance Corporation (ESIC) |
-| Employee PF | 12% of Basic + DA |
-| Employer PF | 12% of Basic + DA (split: 3.67% EPF + 8.33% EPS) |
-| ESI Employee | 0.75% of gross wages |
-| ESI Employer | 3.25% of gross wages |
-| TDS on salary | Progressive slab rates (new regime default) |
-| Minimum wage | State-specific (no single national minimum) |
-| Filing | TDS deposit by 7th; PF/ESI by 15th; Form 24Q/138 quarterly |
-| Skill version | 1.2 |
+Use this guide for ordinary domestic private-employer payroll for tax year 2026-27. Load `payroll-workflow-base` for the working paper. Use `in-pf-esi-employer` alongside the current scheme and authority records when checking employer registration and contribution details. Confirm each employee's pay dates, salary components, work location, tax-regime intimation, employment and contribution records, fund memberships and scheme eligibility. Apply the law and assigned return for the actual period.
 
-## Section 2 -- Income Tax Withholding (TDS on Salary)
+## Salary withholding
 
-### New Tax Regime Slabs -- FY 2025-26 (Default)
+From 1 April 2026 the Income-tax Act 2025 applies. Under section 392, estimate the tax year's salary income and deduct at the average rate at the time of payment. Reconcile prior salary or tax evidence where applicable and correct excess or short deductions during the same tax year. Retain the facts, declarations and calculation for payroll review. [Income-tax Act 2025 ss 1 and 392](https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf/b6240d88-c54c-d2b6-04ee-5703d0bcde4f) · [Income Tax Department TDS compliance](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance)
 
-**New Tax Regime Slabs -- FY 2025-26 (Default)**
+Use the section 202 default regime for the payroll estimate unless the employee has made an applicable alternative-regime intimation. Confirm actual eligibility and the employee's final election separately. The salary standard deduction is up to INR 75,000 under the default regime or up to INR 50,000 under the other regime, limited to salary when lower. [Income-tax Act 2025 ss 19 and 202](https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf/b6240d88-c54c-d2b6-04ee-5703d0bcde4f) · [Income Tax Department tax regime questions](https://www.incometax.gov.in/iec/foportal/help/new-tax-vs-old-tax-regime-faqs)
 
-| Annual Taxable Income (INR) | Rate |
-| --- | --- |
-| Up to 4,00,000 | Nil |
-| 4,00,001 -- 8,00,000 | 5% |
-| 8,00,001 -- 12,00,000 | 10% |
-| 12,00,001 -- 16,00,000 | 15% |
-| 16,00,001 -- 20,00,000 | 20% |
-| 20,00,001 -- 24,00,000 | 25% |
-| Above 24,00,000 | 30% |
+The default marginal rates for ordinary taxable income for tax year 2026-27 are 0% through INR 4 lakh, 5% on the part above INR 4 lakh through INR 8 lakh, 10% through INR 12 lakh, 15% through INR 16 lakh, 20% through INR 20 lakh, 25% through INR 24 lakh and 30% on the excess. For a qualifying resident individual, check the section 156 rebate of up to INR 60,000 at total income up to INR 12 lakh, any marginal relief, other applicable rates and surcharge. Add the 4% health and education cess to the appropriate tax and surcharge after relief. [Income-tax Act 2025 ss 156 and 202](https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf/b6240d88-c54c-d2b6-04ee-5703d0bcde4f) · [Finance Act 2026](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1)
 
-- **Cess** — Plus: 4% Health and Education Cess on total tax.
-- **Rebate under Section 87A** — Income up to INR 12,00,000 is effectively tax-free (rebate of up to INR 60,000).
-- **Standard deduction** — INR 75,000 for salaried employees (new regime).
+For ordinary private employers, the monthly deposit generally falls due 7 days after the month of deduction. For March the ordinary deposit deadline is 30 April. Use the current payment workflow, reconcile accepted challans to deductions and check any exception or extension before reporting a deadline. [Income Tax Department TDS compliance](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance) · [Income-tax Rules 2026](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf)
 
-### Old Tax Regime Slabs -- FY 2025-26 (Optional, Employee Must Opt)
+For salary under the 2025 Act, file quarterly Form 138. The ordinary dates for the April–June, July–September, October–December and January–March quarters are 31 July, 31 October, 31 January and 31 May respectively. Issue Form 130, the salary TDS certificate, by 15 June of the financial year immediately following the tax year of payment and deduction. Check the applicable reporting and certificate rules for earlier periods. [Income Tax Department Form 138 manual](https://www.incometax.gov.in/iec/foportal/newformpage/forms/form138-um) · [Income-tax Rules 2026 r 219](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=163) · [Income-tax Rules 2026 r 215, pp 159–160](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=159)
 
-**Old Tax Regime Slabs -- FY 2025-26 (Optional, Employee Must Opt)**
+### Example for tax year 2026-27
 
-| Annual Taxable Income (INR) | Rate |
-| --- | --- |
-| Up to 2,50,000 | Nil |
-| 2,50,001 -- 5,00,000 | 5% |
-| 5,00,001 -- 10,00,000 | 20% |
-| Above 10,00,000 | 30% |
+Assume an employee receives INR 15,00,000 of annual gross salary and uses the default regime. Assume the full standard deduction, 12 equal payments, no other income, exemptions, relief or credits and no surcharge. Work in whole rupees.
 
-- **Cess** — Plus: 4% Health and Education Cess.
-- **Old regime deductions** — Section 80C (up to 1.5L), 80D (health insurance), HRA, LTA, home loan interest (Section 24b), NPS (80CCD).
+- Taxable salary is INR 15,00,000 − INR 75,000 = INR 14,25,000.
+- Income tax before cess is INR 20,000 + INR 40,000 + INR 33,750 = INR 93,750.
+- Cess is INR 93,750 × 4% = INR 3,750.
+- Annual withholding estimate is INR 93,750 + INR 3,750 = INR 97,500.
+- The equal monthly withholding estimate is INR 97,500 ÷ 12 = INR 8,125.
 
-### TDS Calculation Method
+## Social contributions
 
-**TDS Calculation Method**
+Determine the scheme's wage base from the Code definition and the relevant scheme. Include basic pay, dearness allowance and retaining allowance where applicable. Review the statutory inclusions and exclusions and the excess-allowance addition under the 50% rule against the components actually paid. Distinguish the statutory wage amount, the coverage ceiling and the payslip or cost-to-company total. [Code on Social Security 2020 s 2(88)–(89)](https://www.labour.gov.in/static/uploads/2025/07/b0620548445580767b5c0d18c95c26f7.pdf) · [Ministry of Labour and Employment labour-code questions](https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf)
 
-| Step | Detail |
-| --- | --- |
-| 1. Estimate annual salary | Project total CTC components for the year |
-| 2. Deduct exemptions | Standard deduction; HRA/LTA (old regime only) |
-| 3. Deduct Chapter VIA | 80C, 80D, 80CCD etc. (old regime only) |
-| 4. Apply slab rates | New regime (default) or old regime (if opted) |
-| 5. Deduct rebate u/s 87A | If income ≤ 12L (new) or ≤ 5L (old) |
-| 6. Add 4% cess | On computed tax |
-| 7. Divide by 12 | Monthly TDS = Annual tax / 12 |
+The Chapter III wage ceiling is INR 25,000 per month from 17 September 2026 under S.O. 5109(E), replacing the preceding INR 15,000 amount for this purpose. Check whether the establishment and worker are covered, any continuing or voluntary membership, work in the transition month and applicable scheme rules before setting deductions or dealing with arrears. [Gazette S.O. 5109(E), p 2](https://egazette.gov.in/WriteReadData/2026/276299.pdf#page=2) · [Employees’ Provident Funds Scheme 2026](https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/e-resources/labour-codes/schemes-2026/epf-scheme-2026.pdf)
 
-### Surcharge (Higher Incomes)
+For ordinary covered establishments, S.O. 3582(E) sets a 12% EPF contribution each for employer and employee, with deemed effect from 21 November 2025. Check the listed industry and insolvency exceptions and the applicable wage base before using the rate. [Gazette S.O. 3582(E), p 2](https://egazette.gov.in/WriteReadData/2026/274112.pdf#page=2)
 
-**Surcharge (Higher Incomes)**
+The 2026 pension scheme's membership amendment, effective 17 September 2026, includes an existing EPF member outside EPS whose wages on the new ceiling notification date meet the notified ceiling. Confirm the individual's actual wage, member history and eligible period before changing EPS allocations. [Gazette G.S.R. 847(E), p 2](https://egazette.gov.in/WriteReadData/2026/276595.pdf#page=2)
 
-| Annual Income (INR) | Surcharge |
-| --- | --- |
-| 50L -- 1 Cr | 10% |
-| 1 Cr -- 2 Cr | 15% |
-| 2 Cr -- 5 Cr | 25% |
-| Above 5 Cr | 25% (marginal relief applies) |
+For an eligible member, the ordinary EPS allocation is 8⅓% of applicable wages from the employer's statutory contribution, subject to the applicable notified ceiling and scheme conditions. The 1 July 2026 rate notification specifies effect from 29 June 2026. G.S.R. 890(E), published in October and effective from 17 September 2026, limits the Central Government's separate contribution under paragraph 4(2) to wages up to INR 15,000 a month. Confirm higher-pension or transitional treatment from the scheme records. [Gazette S.O. 3580(E), p 2](https://egazette.gov.in/WriteReadData/2026/274111.pdf#page=2) · [Employees’ Pension Scheme 2026 para 4](https://pdunass.epfo.gov.in/wp-content/uploads/pdunass-documents/research/e-resources/labour-codes/schemes-2026/eps-scheme-2026.pdf) · [Gazette G.S.R. 890(E), p 2](https://egazette.gov.in/WriteReadData/2026/277193.pdf#page=2)
 
-## Section 3 -- Social Security: Employee Deductions
+Under the 2026 central social security rules, ordinary employee state insurance contributions are 3.25% employer and 0.75% employee on applicable wages, rounded up to the next rupee as required by rule 19. The Labour Ministry's clarification lists the INR 21,000 monthly ordinary coverage ceiling and continued contributions through the end of the contribution period when wages cross the ceiling during that period. Check the worker's dates, classification and any exemption. [Social Security (Central) Rules 2026 r 19, pp 159–160](https://www.labour.gov.in/static/uploads/2026/05/49aa9b62c2125499c37399b90e969d67.pdf#page=159) · [Ministry of Labour questions 97, 111 and 124](https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf#page=23)
 
-### Employees' Provident Fund (EPF)
+For an ordinary EPF employer under the 2026 scheme, use electronic challan-cum-return Form VII for employee contributions and remit amounts electronically within 15 days of the end of the month. Confirm any approved alternative or extension. [Employees’ Provident Funds Scheme 2026 paras 24 and 28](https://egazette.gov.in/WriteReadData/2026/273957.pdf#page=79) · [G.S.R. 703(E) corrigendum, p 2](https://egazette.gov.in/WriteReadData/2026/275186.pdf#page=2)
 
-**Employees' Provident Fund (EPF)**
+Under ESIC's final 2026 general regulations published on 21 November 2026, ordinarily file monthly Form 2 on the designated portal within 15 days of month-end for employees whose contributions are due. Ordinarily remit contributions electronically within 15 days of the end of the calendar month in which they fall due. Check the separate deadlines for permanent closure and the contribution-period filing limit. [ESIC General Regulations 2026 regs 16, 18 and 19, p 131](https://egazette.gov.in/WriteReadData/2026/278125.pdf#page=131)
 
-| Parameter | Detail |
-| --- | --- |
-| Employee contribution | 12% of Basic wages + Dearness Allowance (DA) |
-| Wage ceiling for PF | INR 25,000/month from 17 September 2026, INR 15,000 before (S.O. 5109(E), Gazette of India, 17 September 2026); contributions mandatory up to this; voluntary above. See `in-pf-esi-employer` for enrolment and the September 2026 split |
-| Allowances above 50% | No minimum Basic + DA; allowances and other payments, apart from basic pay, DA, retaining allowance, gratuity and retrenchment compensation, above 50% of total remuneration are added back to wages for PF, ESI and gratuity (Ministry of Labour FAQs on Labour Codes, Q4 and Q7); the Codes do not require the salary to be restructured |
-| Applies to | Establishments with 20+ employees (10+ in notified sectors) |
+Record fund membership, assigned employer identifiers, wage and contribution reconciliation and the filing and payment evidence for each worker. Confirm separately billed employer charges and insurance. Obtain current authority guidance for a correction, assessment or arrears issue.
 
-### Employee State Insurance (ESI)
+## Other payroll obligations
 
-**Employee State Insurance (ESI)**
+Check the appropriate central or state rules for the establishment, work location and employee category. Obtain the current minimum-wage notification and classification, scheduled hours and overtime, professional tax, any labour welfare charge and applicable bonus, leave, maternity and gratuity terms. Preserve the relevant time, wage and separation records. This guide leaves case-specific rates, awards, exceptions and authorised action for local review.
 
-| Parameter | Detail |
-| --- | --- |
-| Employee contribution | 0.75% of gross wages |
-| Wage ceiling | INR 21,000/month (INR 25,000 for persons with disability) |
-| Applies to | Establishments with 10+ employees where employee wages ≤ ceiling |
-| Coverage | Medical, sickness, maternity, disability, dependants' benefit |
-
-### Professional Tax (PT)
-
-**Professional Tax (PT)**
-
-| Parameter | Detail |
-| --- | --- |
-| Rate | State-specific (typically INR 150-200/month; max INR 2,500/year) |
-| Applicability | Varies by state (Maharashtra, Karnataka, West Bengal, etc.) |
-| Deducted by | Employer at source |
-| Deposited | To state government monthly (by 15th-21st depending on state) |
-
-## Section 4 -- Social Security: Employer Contributions
-
-### Employer PF Contributions
-
-**Employer PF Contributions**
-
-| Component | Rate | On |
-| --- | --- | --- |
-| EPF (Provident Fund) | 3.67% | Basic + DA |
-| EPS (Pension Scheme) | 8.33% | Basic + DA (max INR 25,000 from 17 September 2026; INR 15,000 before) |
-| EDLI (Life Insurance) | 0.50% | Basic + DA (max INR 25,000 from 17 September 2026; INR 15,000 before) |
-| PF Admin charges | 0.50% | Basic + DA |
-| **Total employer PF burden** | **~13.00%** | On Basic + DA |
-
-### Employer ESI Contribution
-
-**Employer ESI Contribution**
-
-| Parameter | Detail |
-| --- | --- |
-| Rate | 3.25% of gross wages |
-| Wage ceiling | INR 21,000/month |
-| Applies when | Any covered employee earns ≤ INR 21,000/month |
-
-### Employer Total Statutory Cost (Typical)
-
-**Employer Total Statutory Cost (Typical)**
-
-| Component | Rate | Base |
-| --- | --- | --- |
-| EPF + EPS + EDLI + Admin | ~13% | Basic + DA |
-| ESI (if applicable) | 3.25% | Gross wages |
-| Gratuity provision | ~4.81% | Basic + DA (15/26 × salary for each year of service) |
-| Bonus (statutory minimum) | 8.33% | Basic + DA (min) up to 20% (max) |
-| LWF (Labour Welfare Fund) | State-specific | Nominal amount |
-
-## Section 5 -- Minimum Wage and Overtime
-
-### Minimum Wages
-
-India does NOT have a single national minimum wage. Rates are set by:
-
-**Minimum Wages Authority Table**
-
-| Authority | Coverage |
-| --- | --- |
-| Central Government | Scheduled employments (railways, mines, ports) |
-| State Governments | All other employments within the state |
-| Skill classification | Unskilled, Semi-skilled, Skilled, Highly skilled |
-
-### Indicative Minimum Wages (2025-26, Selected States)
-
-**Indicative Minimum Wages (2025-26, Selected States)**
-
-| State | Unskilled (INR/month approx.) | Skilled (INR/month approx.) |
-| --- | --- | --- |
-| Delhi | 17,494 | 19,279 |
-| Maharashtra | 13,500 | 15,500 |
-| Karnataka | 13,500 | 15,800 |
-| Tamil Nadu | 12,500 | 14,000 |
-| West Bengal | 10,000 | 11,500 |
-
-### National Floor Wage (Code on Wages 2019, section 9; amount not yet notified)
-
-- **Proposed floor** — INR 178/day (~INR 4,628/month)
-- **Status** — Not yet notified as of May 2026
-- **State constraint** — States cannot set minimum wages below this floor once notified
-
-### Working Hours and Overtime
-
-**Working Hours and Overtime**
-
-| Parameter | Standard |
-| --- | --- |
-| Standard working hours | 8 hours/day, 48 hours/week |
-| Overtime rate | 2× the ordinary rate of wages |
-| Maximum overtime | Varies by state (Factories Act: limited hours) |
-| Weekly rest | 1 day per week mandatory |
-| Spread-over | Maximum 10.5 hours including rest intervals |
-
-## Section 6 -- Mandatory Benefits
-
-**Mandatory Benefits**
-
-| Benefit | Detail |
-| --- | --- |
-| Earned Leave (EL/PL) | 1 day per 20 days worked (Factories); varies by state Shops & Est. Act |
-| Casual Leave | Typically 7-12 days/year (state-specific) |
-| Sick Leave | Typically 7-12 days/year (state-specific) |
-| Maternity Leave | 26 weeks (first two children); 12 weeks (third+) |
-| Paternity Leave | 15 days (Central Government; private sector varies) |
-| Gratuity | 15 days salary × years of service / 26 (after 5 years) |
-| Statutory Bonus | 8.33% to 20% of Basic + DA (establishments with 20+ employees) |
-| Leave encashment | Unused EL encashable at separation or annually (per policy) |
-| National/Festival holidays | Varies by state (typically 5-10 gazetted holidays) |
-
-### Gratuity Calculation
-
-**Gratuity Calculation**
-
-| Parameter | Detail |
-| --- | --- |
-| Formula | (15 × last drawn salary × years of service) / 26 |
-| Salary for gratuity | Basic + DA |
-| Eligibility | 5 years continuous service (relaxed for death/disability) |
-| Maximum | INR 25,00,000 (tax-free limit; employer may pay more) |
-| Tax treatment | Exempt up to limits under Section 10(10) |
-
-### Statutory Bonus
-
-**Statutory Bonus**
-
-| Parameter | Detail |
-| --- | --- |
-| Minimum bonus | 8.33% of Basic + DA |
-| Maximum bonus | 20% of Basic + DA |
-| Eligibility | Employees with Basic + DA ≤ INR 21,000/month |
-| Calculation base | Capped at INR 7,000/month (or actual if lower) |
-| Payment deadline | Within 8 months of closing of accounting year |
-
-## Section 7 -- Payslip Requirements
-
-Indian employers MUST issue monthly payslips under the Code on Wages 2019 and various state Shops and Establishments Acts. Required elements:
-
-**Payslip Elements**
-
-| Element | Mandatory |
-| --- | --- |
-| Employer name and establishment code | Yes |
-| Employee name, ID, designation | Yes |
-| Pay period (month) | Yes |
-| Basic salary | Yes |
-| Dearness Allowance (DA) | Yes (if applicable) |
-| House Rent Allowance (HRA) | Yes (if applicable) |
-| Special allowances | Yes |
-| Overtime earnings | Yes (if applicable) |
-| Gross salary | Yes |
-| PF employee deduction (12%) | Yes |
-| ESI employee deduction (0.75%) | Yes (if applicable) |
-| Professional Tax | Yes (if applicable) |
-| TDS (income tax) | Yes |
-| Other deductions (LWF, advances, loans) | Yes |
-| Net salary payable | Yes |
-| Employer PF contribution (shown) | Recommended |
-| Leave balance | Recommended |
-| YTD earnings and deductions | Recommended |
-| Bank account details | Common practice |
-
-### CTC (Cost to Company) Structure -- Typical
-
-**CTC (Cost to Company) Structure -- Typical**
-
-| Component | Typical % of CTC |
-| --- | --- |
-| Basic salary | 40-50% |
-| HRA | 40-50% of Basic |
-| Special Allowance | Flexible component |
-| Employer PF | 12% of Basic |
-| Employer ESI (if applicable) | 3.25% of gross |
-| Gratuity (funded) | 4.81% of Basic |
-| Medical insurance (group) | Fixed premium |
-
-## Section 8 -- Filing Obligations
-
-**Filing Obligations**
-
-| Filing | Frequency | Deadline | Authority |
-| --- | --- | --- | --- |
-| TDS deposit (Challan 281) | Monthly | 7th of following month (March: 30 April) | CBDT/IT Department |
-| PF ECR (Electronic Challan cum Return) | Monthly | 15th of following month | EPFO |
-| ESI contribution | Monthly | 15th of following month | ESIC |
-| ESI employee details return | Monthly | 21st of following month | ESIC |
-| Professional Tax | Monthly | State-specific (10th-21st) | State Government |
-| Form 24Q / Form 138 (TDS quarterly return) | Quarterly | 31 Jul / 31 Oct / 31 Jan / 31 May | CBDT |
-| Form 16 / Form 130 (TDS certificate) | Annual | 15 June | To employees |
-| PF Annual Return (Form 6A/3A) | Annual | 25 April | EPFO |
-| ESI Annual Return | Semi-annual | 11 May / 12 November | ESIC |
-
-### Key Filing Details
-
-**Key Filing Details**
-
-| Filing | Detail |
-| --- | --- |
-| Challan 281 (TDS) | Online payment via NSDL/TIN portal; generates BSR code for Form 24Q |
-| ECR (PF) | Upload member-wise file on EPFO Unified Portal; payment via approved banks |
-| Form 24Q → Form 138 | Form 24Q replaced by Form 138 under Income Tax Act 2025 (from FY 2026-27) |
-| Form 16 → Form 130 | Form 16 replaced by Form 130 under IT Act 2025 |
-
-### Penalties
-
-**Penalties**
-
-| Violation | Penalty |
-| --- | --- |
-| Late TDS deposit | 1%/month (from due date to deposit) + 1.5%/month (from deduction to deposit if not deducted on time) |
-| Late TDS return | INR 200/day until filed (max = TDS amount); plus INR 10,000-1,00,000 under Section 271H |
-| Late PF deposit | 12% p.a. interest (EPF Act s 7Q) + damages of 1% per month or part of a month of the arrears, whatever the length of delay, from 14 June 2024 (s 14B; EPF Scheme para 32A as amended by the EPF (Amendment) Scheme 2024, in force from its Gazette publication on 14 June 2024; 5% to 25% p.a. by delay period before that) |
-| Late ESI | 12% p.a. interest + damages up to 25% |
-| Non-issuance of Form 16/130 | Penalty under Section 272A: INR 500/day |
-
-## Section 9 -- Common Payroll Patterns
-
-### Pattern 1: Standard Salaried Employee (CTC INR 10,00,000, New Regime)
-
-```
-Monthly CTC breakdown:
-  Basic salary:                      INR 41,667 (50% of CTC)
-  HRA:                              INR 16,667
-  Special Allowance:                INR 14,583
-  Employer PF (12% of Basic):       INR  5,000
-  Employer ESI (if applicable):     INR      0 (gross > 21,000)
-  Gratuity provision:               INR  2,003
-  Medical insurance:                INR  1,250
-  Monthly CTC:                      INR 83,333
-
-Monthly deductions:
-  Employee PF (12% of Basic):      -INR  5,000
-  Professional Tax:                -INR    200
-  TDS (new regime, ~5.5%):        -INR  3,750
-
-Gross salary (excl employer PF/gratuity): INR 75,000
-Net monthly salary:                 INR ~66,050
-```
-
-### Pattern 2: Employee Below ESI Ceiling (Gross ≤ INR 21,000)
-
-```
-Gross monthly salary:               INR 18,000
-  Basic + DA:                       INR  9,000
-  HRA:                             INR  4,500
-  Other allowances:                INR  4,500
-
-Employee deductions:
-  PF (12% of 9,000):              -INR  1,080
-  ESI (0.75% of 18,000):          -INR    135
-  Professional Tax:                -INR      0 (below threshold in most states)
-  TDS:                             -INR      0 (below taxable threshold)
-Net salary:                         INR 16,785
-
-Employer cost:
-  Gross salary:                     INR 18,000
-+ Employer PF (13% of 9,000):     +INR  1,170
-+ Employer ESI (3.25%):           +INR    585
-+ Gratuity provision:             +INR    433
-= Total employer cost:             INR ~20,188
-```
-
-### Pattern 3: TDS Calculation (New Regime, Annual Income INR 15,00,000)
-
-```
-Gross salary:                       INR 15,00,000
-- Standard deduction:              -INR    75,000
-= Taxable income:                   INR 14,25,000
-
-Tax calculation:
-  0 -- 4,00,000:      NIL          =        0
-  4,00,001 -- 8,00,000: 5%         =   20,000
-  8,00,001 -- 12,00,000: 10%       =   40,000
-  12,00,001 -- 14,25,000: 15%      =   33,750
-  Total tax:                        INR  93,750
-+ Cess 4%:                         +INR   3,750
-= Total annual TDS:                 INR  97,500
-  Monthly TDS:                      INR   8,125
-```
-
-## Section 10 -- Interaction with Other Skills
-
-**Interaction with Other Skills**
-
-| Skill | Interaction |
-| --- | --- |
-| india-einvoice | No direct interaction (e-invoicing is GST/B2B; payroll is separate) |
-| payroll-workflow-base | General payroll processing workflow; India-specific overrides in this skill |
-
-### India-Specific Payroll Considerations
-
-- **New Labour Codes**: The four codes (Wages, Social Security, Industrial Relations, OSH) became effective 21 November 2025 (PIB release 2192463). Old rules and schemes continue until new ones are notified, only so far as they are in line with the Codes (Ministry of Labour FAQs on Labour Codes, Q1). Key impact: allowances and other payments, apart from basic pay, DA, retaining allowance, gratuity and retrenchment compensation, above 50% of total remuneration are added back to wages for PF, ESI and gratuity (Ministry of Labour FAQs on Labour Codes, Q4 and Q7); the Codes do not require the salary to be restructured, which can increase PF and gratuity costs.
-- **Dual tax regime**: Default is new regime (Section 115BAC). Employee must explicitly opt for old regime. Employer MUST compute TDS per new regime if no declaration received.
-- **State variations**: Minimum wages, Professional Tax rates, Shops & Establishments Act rules, and LWF contributions all vary by state. ALWAYS identify the employee's state of employment.
-- **PF wage ceiling**: Statutory ceiling is INR 25,000/month for mandatory PF from 17 September 2026 (S.O. 5109(E)); INR 15,000 before. Employees excluded until then with PF wages up to INR 25,000 must be enrolled from that date. Many employers contribute on actual Basic (above ceiling) voluntarily or per company policy.
-- **ESI expansion**: Under new Labour Codes, ESI coverage expanded to all geographic areas. Previously, only notified areas were covered.
-- **Income Tax Act 2025**: Takes effect from 1 April 2026 (FY 2026-27). Form 24Q → Form 138; Form 16 → Form 130. Same slab rates expected; procedural/section number changes.
-- **Arrears/bonus**: When arrears or bonuses are paid, TDS must be computed on total projected annual income including such payments. Relief under Section 89 may apply.
+Reconcile the working paper to gross pay, each authorised deduction, net pay, the employer's own liabilities and the general ledger. Match payslips, payment evidence and submitted returns to the payroll period. Record the approval and any unresolved item before finalising the run.
 
 ## Disclaimer
 

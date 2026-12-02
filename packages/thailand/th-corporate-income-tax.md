@@ -1,11 +1,11 @@
 ---
 name: th-corporate-income-tax
-description: "Source-cited draft: corporate income tax for Thailand (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: Prepare Thailand corporate income tax for 2026, including standard and SME calculations, half-year and annual returns, nonresident withholding and screening for multinational top-up tax. Local-accountant review is pending.
 jurisdiction: TH
 category: international
-tax_year: 2025
-last_updated: 2026-11-11
-version: 1.4
+tax_year: 2026
+last_updated: 2026-12-02
+version: 1.5
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,28 +13,46 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Thailand Corporate Income Tax
 
-## Corporate income tax rates and base
+Use this guide for ordinary 2026 preparation. Obtain the entity and accounting-period details, trial balance and financial statements, the prior returns, paid-up capital and sales ledgers, tax adjustments, withholding certificates and payment receipts. Keep assumptions and unresolved items in the working paper for local-accountant review.
 
-- **Tax on worldwide/Thai-source profit** — Companies incorporated in Thailand are taxed on worldwide net profit; foreign companies are taxed on Thai-source profit. The standard rate is 20%, with reduced rates for qualifying SMEs.
-- **Standard corporate income tax rate** — 20% of net profit  _(Revenue Department, Corporate Income Tax guide, part 5 Tax Rates — https://www.rd.go.th/english/6044.html ; Revenue Code, Chapter 3 Part 3 (ss 65 to 76), Revenue Department English translation, s 67 and the Income Tax Rates Schedule — https://www.rd.go.th/english/37764.html)_
-- **Tax base (Thai company)** — Net profit of the accounting period from worldwide sources, computed on the accrual basis under s. 65 and the conditions in ss. 65 bis and 65 ter  _(Revenue Code (Revenue Department English translation), s. 65 — https://www.rd.go.th/english/37764.html#section65)_
-- **Tax base (foreign company)** — Net profit from business carried on in Thailand (Thai-source profit)  _(Revenue Code (Revenue Department English translation), s. 66 para 2 — https://www.rd.go.th/english/37764.html#section66)_
-- **SME rate — net profit THB 0 – 300,000** — 0% (exempt) for a company or juristic partnership with paid-up capital not exceeding THB 5 million and income not exceeding THB 30 million, for accounting periods starting on or after 1 January 2013  _(Royal Decree issued under the Revenue Code regarding tax rate reduction and exemption (No. 530) B.E. 2554, as amended by Nos 555, 564 and 583, Revenue Department English translation, s 7(2) — https://www.rd.go.th/fileadmin/user_upload/kormor/eng/RD_530.pdf ; Revenue Department, Corporate Income Tax guide, part 5 Tax Rates — https://www.rd.go.th/english/6044.html)_
-- **SME rate — net profit THB 300,001 – 3,000,000** — 15%, for accounting periods starting on or after 1 January 2015  _(Royal Decree issued under the Revenue Code regarding tax rate reduction and exemption (No. 530) B.E. 2554, as amended by Nos 555, 564 and 583, Revenue Department English translation, s 6(3) — https://www.rd.go.th/fileadmin/user_upload/kormor/eng/RD_530.pdf ; Revenue Department, Corporate Income Tax guide, part 5 Tax Rates — https://www.rd.go.th/english/6044.html)_
-- **SME rate — net profit over THB 3,000,000** — 20%  _(Royal Decree issued under the Revenue Code regarding tax rate reduction and exemption (No. 530) B.E. 2554, as amended by Nos 555, 564 and 583, Revenue Department English translation, s 6(3) — https://www.rd.go.th/fileadmin/user_upload/kormor/eng/RD_530.pdf ; Revenue Department, Corporate Income Tax guide, part 5 Tax Rates — https://www.rd.go.th/english/6044.html)_
-- **SME qualification test** — Paid-up capital not exceeding THB 5 million on the last day of the accounting period AND income from sales of goods and services not exceeding THB 30 million in the accounting period  _(Royal Decree issued under the Revenue Code regarding tax rate reduction and exemption (No. 530) B.E. 2554, as amended by Nos 555, 564 and 583, Revenue Department English translation, ss 6 and 8 — https://www.rd.go.th/fileadmin/user_upload/kormor/eng/RD_530.pdf ; Revenue Department, Tax for Small and Medium Enterprises — https://www.rd.go.th/fileadmin/download/Tax-for-SMEs.pdf)_
-- **Withholding tax on dividends (to Thai company/individual)** — 10% (s. 50(2)(e) for payments to individuals)  _(Revenue Code (Revenue Department English translation), s. 50(2)(e) — https://www.rd.go.th/english/37749.html#section50)_
-- **Withholding tax on dividends (to non-resident)** — 10% (may be reduced by tax treaty)  _(Revenue Code (Revenue Department English translation), s. 70 — https://www.rd.go.th/english/37764.html#section70)_
-- **Withholding tax on interest (to non-resident)** — 15% (may be reduced by tax treaty)  _(Revenue Code (Revenue Department English translation), s. 70 — https://www.rd.go.th/english/37764.html#section70)_
-- **Withholding tax on royalties (to non-resident)** — 15% (may be reduced by tax treaty)  _(Revenue Code (Revenue Department English translation), s. 70 — https://www.rd.go.th/english/37764.html#section70)_
-- **Withholding tax on service and professional fees (to non-resident)** — **15%** under Section 70 on service income, professional services and property rentals (assessable income under s. 40(2) to (6)) paid from or in Thailand to a foreign company not carrying on business in Thailand. Treaty relief may reduce it  _(Revenue Code (Revenue Department English translation), s. 70 — https://www.rd.go.th/english/37764.html#section70)_
-- **Withholding tax on professional and service fees (domestic)** — **3%** where a Thai payer pays a service or professional fee — lawyers, consultants, engineers, accountants, auditors — to a resident  _(Revenue Code (Revenue Department English translation), s. 3 tredecim; Revenue Department withholding orders — https://www.rd.go.th/english/37695.html)_
-- **Withholding tax on rent (domestic)** — **5%** on rent for office space, land, buildings or equipment paid to a resident  _(Revenue Code (Revenue Department English translation), s. 3 tredecim; Revenue Department withholding orders — https://www.rd.go.th/english/37695.html)_
-- **Withholding tax on advertising fees (domestic)** — **2%**  _(Revenue Code (Revenue Department English translation), s. 3 tredecim; Revenue Department withholding orders — https://www.rd.go.th/english/37695.html)_
-- **Withholding tax on transport (domestic)** — **1%** on payments to a transport company or private transport operator  _(Revenue Code (Revenue Department English translation), s. 3 tredecim; Revenue Department withholding orders — https://www.rd.go.th/english/37695.html)_
-- **Where these rates come from, and what to confirm** — The dividend, interest and royalty figures were taken from a secondary practitioner summary, and s. 70 is the charging section for payments to a foreign company. The four domestic heads rest on s. 3 tredecim and the Revenue Department's withholding orders; their percentages come from Thai practitioner sources that agree with each other. Confirm each rate against the current withholding order before a payment is made  _(Revenue Code (Revenue Department English translation), s. 3 tredecim and s. 70 — https://www.rd.go.th/english/37695.html)_
-- **Annual CIT return deadline (PND.50)** — Within 150 days from the last day of the accounting period, with payment (s. 68)  _(Revenue Code (Revenue Department English translation), s. 68 — https://www.rd.go.th/english/37764.html#section68)_
-- **Half-year CIT return (PND.51)** — Within 2 months from the last day of the first six months of the accounting period, paying half the tax on the estimated annual net profit; listed companies, banks and finance companies pay on actual half-year profit (s. 67 bis)  _(Revenue Code (Revenue Department English translation), s. 67 bis — https://www.rd.go.th/english/37764.html#section67bis)_
+## Rates and net profit
+
+Compute a Thai-incorporated company's net profit for the accounting period on its domestic and foreign business under sections 65, 65 bis and 65 ter. A foreign company carrying on business in Thailand generally computes tax on the profit from its Thai business under section 66. Confirm any special gross-receipts basis, establishment or treaty rules separately. [Thai Revenue Code ss 65, 65 bis, 65 ter, 66 and 67](https://www.rd.go.th/5939.html)
+
+The ordinary corporate rate is 20% of net profit for accounting periods beginning on or after 1 January 2016. Reconcile the accounting result to the statutory tax base, allowable deductions and applicable adjustments. [Revenue Code Amendment Act No. 42 ss 2–3](https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/p42.pdf) · [Revenue Code income tax rate schedule (2)(a)](https://www.rd.go.th/5938.html)
+
+For the ordinary SME bands, qualifying companies and juristic partnerships must have no more than THB 5 million paid-up capital on the last day of each applicable accounting period and no more than THB 30 million of sales and service revenue in each such period. Section 8 tests periods beginning from 1 January 2012 onward. Use the entity's history to check both thresholds. [Royal Decree No. 530 ss 6–8, consolidated text](https://www.rd.go.th/28271.html) · [Revenue Department 2026 P.N.D. 51 instructions, p 4](https://www.rd.go.th/fileadmin/tax_pdf/cit/2569/Ins51_060569.pdf#page=4)
+
+For a qualifying SME in 2026, the first THB 300,000 of net profit is exempt. The portion above THB 300,000 through THB 3 million is taxed at 15% and the portion above THB 3 million at 20%. Use the dated decrees for earlier periods and verify any special relief separately. [Royal Decree No. 530 ss 6–8, consolidated text](https://www.rd.go.th/28271.html) · [Revenue Department 2026 P.N.D. 51 instructions, p 4](https://www.rd.go.th/fileadmin/tax_pdf/cit/2569/Ins51_060569.pdf#page=4)
+
+## Half-year and annual returns
+
+For the ordinary P.N.D. 51 estimated-profit route, calculate tax on half the estimated annual net profit. The statutory filing and payment deadline is within 2 months of the end of the first 6 months of the accounting period. Use the actual six-month profit route for the entities and cases in section 67 bis(2). Confirm the first or final period rules for a period shorter than 12 months. [Thai Revenue Code s 67 bis](https://www.rd.go.th/5939.html) · [Revenue Department 2026 P.N.D. 51 instructions, pp 1 and 3–4](https://www.rd.go.th/fileadmin/tax_pdf/cit/2569/Ins51_060569.pdf)
+
+Under section 67 ter, an ordinary estimated-profit filer that understates annual net profit by more than 25% without reasonable cause can owe a 20% surcharge on the tax shortfall. The failure-to-file and actual-profit provisions also have their own triggers. Record the estimate and supporting assumptions when preparing P.N.D. 51. [Thai Revenue Code s 67 ter](https://www.rd.go.th/5939.html) · [Revenue Department P.N.D. 51 questions](https://www.rd.go.th/60577.html)
+
+File and pay the ordinary annual P.N.D. 50 within 150 days from the end of the accounting period. Reconcile actual net profit, the half-year tax credit and eligible withholding credits. Confirm the applicable financial statements, certification, required attachments, filing route and payment evidence. [Thai Revenue Code ss 67 bis, 68 and 69](https://www.rd.go.th/5939.html) · [Revenue Department P.N.D. 50 questions](https://www.rd.go.th/60362.html)
+
+The generally applicable electronic extension adds 8 days for eligible filings and payments whose original due date falls from 1 February 2024 to 31 January 2027. For later original deadlines confirm any new extension and the actual Revenue Department calendar date. [Finance Ministry Notice No. 7 as amended by No. 8](https://rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet7A.pdf)
+
+### Worked example
+
+Assume a fictional standalone company is eligible for the ordinary SME bands, uses the estimated-profit route and has both estimated and actual annual net profit of THB 4,200,000. Assume timely half-year payment and no other credits or relief. This uses sections 67 bis and 68 and the SME bands cited above.
+
+- Half the estimated annual profit is THB 4,200,000 ÷ 2 = THB 2,100,000.
+- The half-year tax is THB 1,800,000 × 15% = THB 270,000 after the THB 300,000 exemption.
+- For the annual return, THB 2,700,000 at 15% gives THB 405,000. THB 1,200,000 at 20% gives THB 240,000. Gross tax is THB 645,000.
+- The annual balance after the verified half-year credit in the example is THB 645,000 − THB 270,000 = THB 375,000.
+
+## Withholding on payments
+
+Section 70 applies to specified section 40(2)–(6) income paid from or in Thailand to a foreign company or juristic partnership that does not carry on business in Thailand. The domestic schedule sets 15% for ordinary covered income and 10% for the section 40(4)(b) category, which includes dividends. Check payment character, business presence and treaty eligibility before choosing a rate. [Thai Revenue Code s 40](https://www.rd.go.th/5937.html) · [Thai Revenue Code s 70](https://www.rd.go.th/5939.html) · [Revenue Code income tax rate schedule (2)(b)–(c)](https://www.rd.go.th/5938.html)
+
+For an ordinary section 70 payment, the payer generally withholds and files P.N.D. 54 within 7 days after the end of the month of payment. Confirm the payment, evidence of eligibility, recipient and the due date for the actual route. Separate foreign operators' Thai profit remittances under section 70 bis have different conditions. [Thai Revenue Code ss 70 and 70 bis](https://www.rd.go.th/5939.html) · [Revenue Department P.N.D. 54 instructions, p 2](https://www.rd.go.th/fileadmin/tax_pdf/cit/2564/291264CIT54.pdf#page=2)
+
+For domestic payments, classify the payer, recipient and payment under the operative order. Use the specific clauses for rent, professional or contract services, advertising and transport. For covered payments settled through the prescribed e-withholding route, the amended order continues the 1% rate through 31 December 2027. A separate classification is required for each clause and channel. [Revenue Department Order T.P. 4/2528 as amended by T.P. 371/2569](https://www.rd.go.th/3479.html)
+
+Hold the actual returns, clocks, receipts, capital and revenue history, deduction treatment, specialist incentives, payment type, taxpayer and treaty evidence for local review. The following section sets out separate screening and reporting obligations for large multinational groups.
 
 ## Top-up tax for multinational groups
 
