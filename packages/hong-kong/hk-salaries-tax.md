@@ -1,10 +1,10 @@
 ---
 name: hk-salaries-tax
-description: Use this skill whenever asked about Hong Kong salaries tax. Trigger on phrases like "Hong Kong tax", "salaries tax", "BIR60", "IRD", "net chargeable income", "standard rate", "progressive rate HK", "personal allowance Hong Kong", "provisional tax HK", "tax return Hong Kong", or any question about computing, filing, or planning salaries tax for an individual in Hong Kong. This skill covers progressive and standard rate calculations, allowances, deductions, provisional tax, and BIR60 filing. ALWAYS read this skill before advising on Hong Kong salaries tax.
-version: 1.1
+description: "Prepare ordinary Hong Kong salaries tax and BIR60 for 2025/26 and check the 2026/27 provisional assessment. Apply the two tax computations, allowances and deductions for each assessment year."
+version: 1.2
 jurisdiction: HK
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 review_status: pending_review
 depends_on:
   - income-tax-workflow-base
@@ -13,321 +13,78 @@ tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# HK Salaries Tax
+# Hong Kong Salaries Tax
 
-## Hong Kong Salaries Tax -- Skill v1.1
+Use this guide for an ordinary employee preparing the 2025/26 final return and checking the 2026/27 provisional assessment. A Hong Kong year of assessment runs from 1 April to 31 March. Identify the year, source of employment and applicable notices before calculating tax. [IRD BIR60 notes](https://www.ird.gov.hk/eng/tax/ind_ctr.htm)
 
-## Section 1 -- Quick Reference
-
-**Quick Reference**
-
-**Quick Reference**
-
-| Field | Value |
+| Review | Status |
 | --- | --- |
-| Country / Territory | Hong Kong SAR, China |
-| Tax | Salaries Tax (薪俸稅) |
-| Currency | HKD (Hong Kong Dollar) only |
-| Year of Assessment | 1 April -- 31 March (2024/25 = 1 Apr 2024 -- 31 Mar 2025) |
-| Primary legislation | Inland Revenue Ordinance (IRO), Cap. 112 |
-| Tax authority | Inland Revenue Department (IRD) |
-| Filing portal | ird.gov.hk / eTAX (etax.ird.gov.hk) |
-| Filing deadline | 1 month from BIR60 issue (usually June/July); eTAX: 1 extra month |
 | Validated by | Pending — requires sign-off by a Hong Kong CPA or tax representative |
-| Skill version | 1.1 |
 
-### Tax Calculation Method
+## Income and deductions
 
-- **Salaries tax method** — Salaries tax is the LOWER of: 1. Progressive rates on Net Chargeable Income (after deductions AND allowances) 2. Standard rate on Net Income (after deductions but BEFORE allowances)
+Salaries tax under section 8 of the Inland Revenue Ordinance applies to income arising in or derived from Hong Kong from an office, employment or pension. Reconcile salary, bonuses, commission and other employment benefits to employer statements, including IR56B where issued. Check the period and treatment of share awards, termination or retirement payments and any reimbursement before including or excluding it. [IRD employee income guidance](https://www.ird.gov.hk/eng/tax/ere_inc.htm)
 
-### Progressive Tax Rates (2024/25 onwards)
+Where an employer or associated corporation provides a residence that gives rise to assessable rental value, the usual residential unit rate is 10%. The 4% or 8% rate depends on the number of rooms supplied in a hotel, hostel or boarding house. Apply the rate to the relevant employment income after allowable outgoings and expenses, excluding self-education expenses from that reduction. Confirm rent paid by the employee, reimbursements and the applicable accommodation treatment. [IRD housing benefits](https://www.ird.gov.hk/eng/tax/ere_house.htm)
 
-**Progressive Tax Rates (2024/25 onwards)**
+For 2025/26 and 2026/27, the ordinary annual maximum is HKD 18,000 for eligible mandatory retirement contributions and HKD 100,000 for qualifying self-education. The maximum for eligible VHIS premiums is HKD 8,000 per insured person. The combined cap for qualifying deferred annuity premiums and tax-deductible MPF voluntary contributions is HKD 60,000. The eligible elderly residential care ceiling is HKD 100,000 for 2025/26 and HKD 110,000 from 2026/27. Use amounts paid and the eligibility and allocation rules for each deduction. [IRD rates and deductions table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf)
 
-| Net Chargeable Income Band (HK$) | Rate | Tax in Band | Cumulative Tax |
-| --- | --- | --- | --- |
-| First 50,000 | 2% | 1,000 | 1,000 |
-| Next 50,000 | 6% | 3,000 | 4,000 |
-| Next 50,000 | 10% | 5,000 | 9,000 |
-| Next 50,000 | 14% | 7,000 | 16,000 |
-| Remainder | 17% | — | — |
+For an ordinary employee, approved charitable donations must total at least HKD 100. The deduction is capped at 35% of income after allowable expenses and depreciation allowances. Verify eligible recipients and receipts. [IRD BIR60 salaries tax guidance](https://itp.etax.ird.gov.hk/fe/pw/ntp/static/itp/en_us/st.htm)
 
-### Standard Rate (2024/25 onwards -- Two-Tiered)
+For both years, the ordinary domestic rent and home loan interest deductions each have a basic ceiling of HKD 100,000 under their separate rules. The domestic rent rules ordinarily require a written and stamped qualifying tenancy, with a statutory route for government lettings. Apportion the ceiling for the tenancy period and confirm joint tenants or spouse allocation, employer housing, property ownership and any enhanced ceiling. Home loan interest relief is limited to 20 eligible years of assessment from the 2017/18 extension. Verify earlier claims and loan and property eligibility. [IRD rates and deductions table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf) · [IRD domestic rent questions](https://www.ird.gov.hk/eng/faq/domestic_rent.htm) · [IRD home loan interest questions](https://www.ird.gov.hk/eng/faq/hli_basic.htm)
 
-**Standard Rate (2024/25 onwards -- Two-Tiered)**
+## Allowances and computation
 
-| Net Income (HK$) | Rate |
-| --- | --- |
-| First 5,000,000 | 15% |
-| Exceeding 5,000,000 | 16% |
+Use the allowances for the year being assessed. The May 2026 legislation revised specified allowances from 2026/27. The values below are for eligible claims. Verify the relationship, residence, maintenance and other conditions before using an allowance. [IRD 2026-27 budget measures](https://www.ird.gov.hk/eng/faq/budget2026_27.htm) · [IRD rates and deductions table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf)
 
-### Personal Allowances (2024/25 to 2026/27)
+| Allowance | 2025/26, HKD | From 2026/27, HKD |
+| --- | ---: | ---: |
+| Basic | 132,000 | 145,000 |
+| Married person | 264,000 | 290,000 |
+| Child, each of the first 9 | 130,000 | 140,000 |
+| Single parent | 132,000 | 145,000 |
+| Dependent brother or sister | 37,500 | 37,500 |
+| Dependent parent or grandparent aged 60 or above, ordinary amount | 50,000 | 55,000 |
+| Dependent parent or grandparent aged 55 to 59, ordinary amount | 25,000 | 27,500 |
+| Personal disability | 75,000 | 75,000 |
+| Disabled dependant, each | 75,000 | 75,000 |
 
-**Personal Allowances (2024/25 to 2026/27)**
+For a qualifying dependant living with the taxpayer continuously throughout the year, the additional dependent parent or grandparent allowance equals the applicable ordinary amount. Check the separate rules for an eligible dependant under the Disability Allowance Scheme. [IRD 2026-27 budget measures](https://www.ird.gov.hk/eng/faq/budget2026_27.htm)
 
-| Allowance | 2024/25 and 2025/26 (HK$) | From 2026/27 (HK$) |
-| --- | --- | --- |
-| Basic allowance | 132,000 | 145,000 |
-| Married person's allowance | 264,000 | 290,000 |
-| Child allowance (each child) | 130,000 | 140,000 |
-| Child allowance -- newborn (additional) | 130,000 (year of birth) | 140,000 in each of the first 2 years (children born on or after 1 April 2025) |
-| Dependent parent/grandparent (aged 60+) | 50,000 | 55,000 |
-| Dependent parent/grandparent (aged 60+, living together) | 100,000 | 110,000 |
-| Dependent parent/grandparent (aged 55--59) | 25,000 | 27,500 |
-| Dependent parent/grandparent (aged 55--59, living together) | 50,000 | 55,000 |
-| Dependent brother/sister allowance | 37,500 | 37,500 (no change announced) |
-| Single parent allowance | 132,000 | 145,000 |
-| Disabled dependant allowance | 75,000 | 75,000 (no change announced) |
-| Personal disability allowance | 75,000 | 75,000 (no change announced) |
+The additional child allowance was HKD 130,000 for a qualifying birth in 2025/26. From 2026/27 the May 2026 changes allow the additional HKD 140,000 in the first 2 years for qualifying children under 2 at the end of the assessment year. In 2026/27 that can include a child born on or after 1 April 2025. Check who claims the allowance and the birth date. [IRD 2026-27 budget measures](https://www.ird.gov.hk/eng/faq/budget2026_27.htm)
 
-Source: IRD, 2026-27 Budget FAQ (2025/26 and 2026/27 columns; passed 13 May 2026, gazetted 22 May 2026): https://www.ird.gov.hk/eng/faq/budget2026_27.htm
+Calculate net income after allowable deductions and net chargeable income after allowances. Apply progressive rates of 2%, 6%, 10% and 14% to the first 4 bands of HKD 50,000 of net chargeable income and 17% to the balance. For 2025/26 and 2026/27, the standard calculation uses 15% of the first HKD 5 million of net income and 16% above that. Before applicable reductions, use the lower calculation. [IRD rates and deductions table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf)
 
-### Conservative Defaults
+Apply the enacted 100% reduction up to HKD 3,000 to final salaries tax for 2025/26. Calculate 2026/27 provisional salaries tax separately using the rules for that year. For earlier assessments, use the reduction and cap for the relevant year. [IRD 2026-27 budget measures](https://www.ird.gov.hk/eng/faq/budget2026_27.htm) · [IRD rates and deductions table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf)
 
-**Conservative Defaults**
+Salaried spouses ordinarily receive separate assessments. Consider a joint salaries tax election where both spouses have Hong Kong assessable salaries and one has qualifying unused allowances or deductions. When one spouse has no income chargeable to salaries tax, check the married person's allowance route. Check personal assessment separately if other sources of taxable income or losses affect the case. [IRD joint and personal assessment guide](https://www.ird.gov.hk/eng/pdf/ind_jae.pdf) · [IRD personal assessment questions](https://www.ird.gov.hk/eng/faq/pa.htm)
 
-| Ambiguity | Default |
-| --- | --- |
-| Unknown marital status | Apply basic allowance (HK$132,000 to 2025/26; HK$145,000 from 2026/27) only |
-| Unknown whether children qualify | Do not claim child allowance |
-| Unknown dependent parent arrangement | Do not claim additional allowance for living together |
-| MPF deduction cap | Apply HK$18,000 cap per employee |
-| Unknown whether progressive or standard rate lower | Calculate both; apply lower |
-| Tax reduction year | Apply the reduction for the year assessed: 2024/25 100%, ceiling HK$1,500; 2025/26 100%, ceiling HK$3,000. Do not assume one for 2026/27 |
+## Worked calculations for 2025/26
 
-### 2.1 Charge to Salaries Tax (IRO Sec. 8)
+Use HKD and assume the income, age, allowance and deduction facts are verified. The earnings in the examples are wholly within Hong Kong salaries tax. The figures show final assessed tax before reconciling payments and the next provisional assessment.
 
-- **Charge to salaries tax** — Salaries tax is charged on every person in respect of income arising in or derived from Hong Kong from: Office or employment; Pension; Lump sum payments in connection with services rendered in Hong Kong  _(IRO Sec. 8)_
+- A single employee has salary of HKD 600,000, bonus of HKD 50,000 and allowable mandatory MPF contributions of HKD 18,000. After the HKD 132,000 basic allowance, net chargeable income is HKD 500,000.
+- Progressive tax on that amount is HKD 67,000. Standard tax on HKD 632,000 is HKD 94,800. The lower amount, reduced by HKD 3,000, leaves final tax of HKD 64,000.
+- An employee has annual salary of HKD 1,200,000, a spouse with no income chargeable to salaries tax and 2 qualifying children above the age for the additional allowance. Deduct eligible mandatory MPF of HKD 18,000 and allowances of HKD 264,000 and HKD 260,000. Net chargeable income is HKD 658,000.
+- Progressive tax on that amount is HKD 93,860. Standard tax on HKD 1,182,000 is HKD 177,300. The lower amount, reduced by HKD 3,000, leaves final tax of HKD 90,860.
 
-### 2.2 Assessable Income
+## Return, assessment and payment
 
-**Assessable Income**
+Report employment income and claims in BIR60, including the required supplements. The ordinary 2025/26 bulk return issued on 4 May 2026 had a 4 June 2026 deadline for most individuals. Electronic filing through the Individual Tax Portal received an automatic extension of 1 month for this return year. Verify the notice, return route, accepted filing and any separate deadline for a sole proprietor or represented case. [IRD BIR60 filing instructions](https://www.ird.gov.hk/eng/tax/ind_ctr.htm) · [IRD announcement of the 2025/26 bulk issue](https://www.ird.gov.hk/eng/ppr/archives/26050404.htm)
 
-| Component | Treatment |
-| --- | --- |
-| Salary, wages, commission | Fully assessable |
-| Bonus (discretionary or contractual) | Fully assessable |
-| Leave pay, end-of-contract gratuity | Fully assessable (time-apportioned if partly HK service) |
-| Housing benefit (provided by employer) | Add rental value: 10% of net income (4% if hotel, 8% if hostel) |
-| Share options/awards | Assessable at exercise/vesting (gain = market value - cost) |
-| Employer MPF contributions | NOT assessable (exempt under IRO Sec. 8(1A)) |
-| Reimbursed expenses (wholly business) | NOT assessable if solely for business |
-| Education benefit for children | Assessable as perquisite |
-| Severance / long service payment | Exempt up to statutory entitlement |
+Reconcile final tax and prior provisional credit against the assessment and the next provisional charge. Follow the dates and amounts on the demand note. For a lower-income holdover under section 63E, compare estimated net chargeable income for the provisional period with the applicable prior or estimated amount. For the usual 2026/27 preceding-year comparison, it must be below 90% of the prior year's net chargeable income. Check other holdover grounds, the actual basis and the authority's decision. [IRD demand notes](https://www.ird.gov.hk/eng/tax/ind_dn.htm) · [IRD provisional tax holdover questions](https://www.ird.gov.hk/eng/faq/hpt.htm)
 
-### 2.3 Deductions (IRO Sec. 12)
+Submit a written provisional tax holdover application by the later of 28 days before the relevant tax due date and 14 days after the date on which the payment notice was issued. Supply the calculation and supporting facts. Where the demand note has 2 instalments, check the deadline for the instalment concerned. [IRD provisional tax holdover questions](https://www.ird.gov.hk/eng/faq/hpt.htm)
 
-**Deductions (IRO Sec. 12)**  _(IRO Sec. 12)_
+For an ordinary assessment objection, lodge written grounds within 1 month after the date of the notice of assessment. Pay by the notice dates unless the Commissioner orders a holdover. Accounts in arrears may incur an initial 5% surcharge and a further 10% on the amount still unpaid 6 months after the due date, including unpaid earlier surcharge. Verify the amount, notice, grounds and applicable review or appeal route. [IRD objections and holdovers](https://www.ird.gov.hk/eng/pdf/dipn06.pdf) · [IRD tax in dispute](https://www.ird.gov.hk/eng/tax/bus_ptd.htm) · [IRD instalment questions](https://www.ird.gov.hk/eng/faq/ins.htm)
 
-| Deduction | Limit (2024/25) |
-| --- | --- |
-| Self-education expenses | HK$100,000 |
-| MPF mandatory contributions (employee) | HK$18,000 |
-| Approved charitable donations | 35% of assessable income |
-| Elderly residential care expenses | HK$100,000 (HK$110,000 from 2026/27) |
-| Home loan interest | HK$100,000 (max 20 years of assessment) |
-| Qualifying premiums (VHIS) | HK$8,000 per insured person |
-| Qualifying annuity premiums (QDAP) | HK$60,000 |
-| MPF voluntary contributions (TVC) | HK$60,000 |
-| Domestic rent deduction | HK$100,000 |
+## Evidence still required
 
-- **QDAP + TVC combined cap** — QDAP + TVC deduction combined cap = HK$60,000.  _(IRO Sec. 12)_
-
-### 2.4 Rental Value of Quarters (IRO Sec. 9)
-
-- **Rental value of quarters** — If employer provides housing: Rental value = 10% of net income (after other deductions) for a house/flat; 8% for a service occupancy (hostel); 4% for hotel/boarding house; If employer pays rent (not provides quarters): assessable as Place of Residence benefit, but capped at rent paid or 10% rental value, whichever lower  _(IRO Sec. 9)_
-
-### 3.1 Progressive Rate Calculation
-
-- **Progressive rate calculation worksheet** — A. ASSESSABLE INCOME A1. Salary / wages / commission                      ___________ A2. Bonus / allowances                               ___________ A3. Rental value of quarters (10% of net)            ___________ A4. Share option gains                               ___________ A5. Other perquisites                                ___________ A6. Total Assessable Income                          ___________ B. DEDUCTIONS (Section 12) B1. MPF mandatory contributions (max $18,000)        ___________ B2. Self-education expenses (max $100,000)           ___________ B3. Charitable donations (max 35% of A6)             ___________ B4. Home loan interest (max $100,000)                ___________ B5. QDAP + TVC (combined max $60,000)                ___________ B6. VHIS premiums (max $8,000 per person)            ___________ B7. Domestic rent (max $100,000)                     ___________ B8. Total Deductions                                 ___________ C. NET INCOME (A6 - B8)                                 ___________ [Used for standard rate calculation] D. ALLOWANCES D1. Basic / Married                                  ___________ D2. Child allowances                                 ___________ D3. Dependent parent/grandparent                     ___________ D4. Other allowances                                 ___________ D5. Total Allowances                                 ___________ E. NET CHARGEABLE INCOME (C - D5)                       ___________ [Used for progressive rate calculation] F. TAX COMPUTATION F1. Progressive tax on E                             ___________ F2. Standard rate tax on C (15% on first $5M, 16% excess) ___________ F3. Tax payable = LOWER of F1 and F2                 ___________ G. TAX REDUCTION (2024/25) G1. 100% reduction, capped at $1,500                 ___________ H. FINAL TAX (F3 - G1)                                  ___________ I. PROVISIONAL TAX I1. Less: provisional tax already paid for 2024/25   ___________ I2. Plus: provisional tax for 2025/26                ___________ I3. NET AMOUNT PAYABLE                               ___________
-
-### 3.2 Worked Example -- Single Employee
-
-**Worked Example -- Single Employee**
-
-| Item | Amount (HK$) |
-| --- | --- |
-| Annual salary | 600,000 |
-| Bonus | 50,000 |
-| Total assessable income | 650,000 |
-| Less: MPF mandatory (capped) | (18,000) |
-| Net income | 632,000 |
-| Less: Basic allowance | (132,000) |
-| Net chargeable income | 500,000 |
-
-Progressive tax:
-- First 50,000 × 2% = 1,000
-- Next 50,000 × 6% = 3,000
-- Next 50,000 × 10% = 5,000
-- Next 50,000 × 14% = 7,000
-- Remaining 300,000 × 17% = 51,000
-- Total progressive = **67,000**
-
-Standard rate: 632,000 × 15% = **94,800**
-
-Tax payable = lower = **HK$67,000**
-Less 2024/25 reduction (100%, max $1,500): **HK$65,500**
-
-### 3.3 Worked Example -- Married with Children
-
-**Worked Example -- Married with Children**
-
-| Item | Amount (HK$) |
-| --- | --- |
-| Annual salary | 1,200,000 |
-| Total assessable income | 1,200,000 |
-| Less: MPF mandatory (capped) | (18,000) |
-| Net income | 1,182,000 |
-| Less: Married allowance | (264,000) |
-| Less: 2 children | (260,000) |
-| Net chargeable income | 658,000 |
-
-Progressive tax:
-- First 200,000 at bands = 16,000
-- Remaining 458,000 × 17% = 77,860
-- Total progressive = **93,860**
-
-Standard rate: 1,182,000 × 15% = **177,300**
-
-Tax payable = lower = **HK$93,860**
-Less 2024/25 reduction: **HK$92,360**
-
-### 4.1 BIR60 (Tax Return -- Individuals)
-
-**BIR60 (Tax Return -- Individuals)**
-
-| Item | Detail |
-| --- | --- |
-| Form | BIR60 (個別人士報稅表) |
-| Issue date | Usually first working day of May |
-| Filing deadline (paper) | 1 month from date of issue (usually early June) |
-| Filing deadline (eTAX) | 1 additional month (usually early July) |
-| Extension | Automatic if filed via eTAX; further extension with tax representative |
-| Singed by | Taxpayer (paper) or digital certificate/eTAX password (online) |
-
-### 4.2 Provisional Salaries Tax (IRO Sec. 63E)
-
-**Provisional Salaries Tax (IRO Sec. 63E)**  _(IRO Sec. 63E)_
-
-| Rule | Detail |
-| --- | --- |
-| Basis | Estimated at 100% of current year final tax |
-| Payment | In two instalments (75% + 25%) |
-| First instalment | Usually January |
-| Second instalment | Usually April |
-| Holdover | Can apply if income expected to drop >10% or allowances increase |
-| Holdover deadline | 28 days before first instalment due or 14 days before second |
-
-### 4.3 Objection and Appeal
-
-**Objection and Appeal**
-
-| Step | Deadline |
-| --- | --- |
-| Objection to assessment | Within 1 month of Notice of Assessment |
-| Form | Written notice to Assessor stating grounds |
-| Appeal to Board of Review | Within 1 month of Commissioner's determination |
-| Appeal to Court | Within 1 month of Board's determination |
-
-### 5.1 Non-Hong Kong Employment (Sec. 8(1A)(b))
-
-- **Non-Hong Kong employment** — If employment is exercised partly outside Hong Kong: Income is time-apportioned (HK days / total days); Only HK-sourced portion is assessable; "60-day rule": visits totalling ≤60 days in a year = exempt  _(IRO Sec. 8(1A)(b))_
-
-### 5.2 Lump Sum Payments (Sec. 11D)
-
-- **Lump sum payments** — Gratuity, severance: assessable if connected to HK employment; Retirement scheme lump sum: exempt if from recognised scheme and meets conditions; Golden handshake: fully assessable  _(IRO Sec. 11D)_
-
-### 5.3 Personal Assessment (IRO Sec. 41)
-
-- **Personal Assessment** — Individuals may elect Personal Assessment to: Set off business losses against salaries income; Claim home loan interest deduction; Pool married couple's income for progressive rates. Requirements: Hong Kong permanent resident OR temporary resident for full year; Married couple must both elect if one does; May be beneficial when one spouse has losses/low income  _(IRO Sec. 41)_
-
-### 5.4 Joint Assessment vs Separate Taxation (Married Couples)
-
-**Joint Assessment vs Separate Taxation (Married Couples)**
-
-| Method | When Beneficial |
-| --- | --- |
-| Joint assessment | One spouse has low/no income; unused allowances transfer |
-| Separate taxation | Both spouses have high income; standard rate applies separately |
-| Personal assessment (joint) | Business losses to offset; mortgage interest claim |
-
-### 5.5 Domestic Rent Deduction (from 2022/23)
-
-**Domestic Rent Deduction (from 2022/23)**
-
-| Rule | Detail |
-| --- | --- |
-| Cap | HK$100,000 per year |
-| Condition | Taxpayer not provided with quarters by employer |
-| Condition | Property not owned by taxpayer or connected person |
-| Condition | Tenancy agreement registered with Rating and Valuation Department |
-| Married | Each spouse claims up to $100,000 if separate tenancies; or total $200,000 if joint assessment |
-
-### 5.6 Tax Reduction History (Recent Years)
-
-**Tax Reduction History (Recent Years)**
-
-| Year of Assessment | Reduction | Ceiling |
-| --- | --- | --- |
-| 2022/23 | 100% | HK$6,000 |
-| 2023/24 | 100% | HK$3,000 |
-| 2024/25 | 100% | HK$1,500 |
-| 2025/26 | 100% | HK$3,000 (enacted; gazetted 22 May 2026) |
-
-Source for 2025/26: IRD, 2026-27 Budget FAQ: https://www.ird.gov.hk/eng/faq/budget2026_27.htm
-
-## Section 6 -- Penalties and Surcharges
-
-**Penalties and Surcharges**  _(IRO Sec. 80(2))_
-
-| Offence | Penalty |
-| --- | --- |
-| Late filing without reasonable excuse | Up to HK$10,000 + 3× tax undercharged (IRO Sec. 80(2)) |
-| Failure to notify chargeability | Fine up to HK$10,000 + 3× tax undercharged |
-| Incorrect return | Fine up to HK$10,000 + 3× tax undercharged; or on conviction HK$50,000 + imprisonment |
-| Late payment surcharge | 5% immediately on overdue amount; additional 10% after 6 months |
-| Fraud or wilful evasion | Fine up to HK$50,000 + 3× tax + imprisonment up to 3 years |
-
-## Section 7 -- Key Dates Calendar
-
-**Key Dates Calendar**
-
-| Date | Event |
-| --- | --- |
-| 1 April | Start of Year of Assessment |
-| Early May | BIR60 issued by IRD |
-| Early June | Filing deadline (paper) |
-| Early July | Filing deadline (eTAX) |
-| Oct--Nov | Notice of Assessment issued |
-| January | First instalment of provisional tax due |
-| 31 March | End of Year of Assessment |
-| April | Second instalment of provisional tax due |
-
-## Section 8 -- Reference Material
-
-**Reference Material**
-
-| Topic | Reference |
-| --- | --- |
-| Charge to salaries tax | IRO Sec. 8 |
-| Assessable income | IRO Sec. 9 |
-| Deductions | IRO Sec. 12, 12AA, 12B, 12BA, 16AA, 26I, 26J |
-| Allowances | IRO Sec. 28--33 |
-| Progressive rates | IRO Schedule 2 |
-| Standard rate | IRO Sec. 12B / Schedule 2 |
-| Provisional tax | IRO Sec. 63--63J |
-| Personal assessment | IRO Sec. 41--43 |
-| Domestic rent deduction | IRO Sec. 26J |
-| Two-tiered standard rate | Inland Revenue (Amendment) (Taxation Proposals Relating to 2024-25 Budget) Ordinance |
-| IRD official site | ird.gov.hk |
-| eTAX portal | etax.ird.gov.hk |
-| Salaries Tax computation guide | DIPN No. 9 (Rev. 2024) |
+Verify the taxpayer's employment and source, foreign duties and relief, actual allowances, deductions and employer records, accepted BIR60 and assessment or holdover decisions. Check separate tests for rental value, qualifying tenancies, home loan interest, multiple employment, awards, termination, relocation, treaty and personal assessment cases. Obtain local practitioner review before relying on an amended calculation.
 
 ## Disclaimer
 
 This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a Hong Kong CPA, tax representative, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com). Log in to access the latest version, request a professional review from a licensed accountant, and track updates as tax law changes.
 
 <!-- openaccountants-cta-block -->
 

@@ -67,7 +67,6 @@ skills/international/germany::children
 skills/international/germany::pension
 skills/international/honduras::ihss em
 skills/international/honduras::ihss ivm
-skills/international/hong-kong::remainder
 skills/international/ireland::above eur
 skills/international/ireland::jan sep
 skills/international/ireland::oct dec
