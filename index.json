@@ -7282,8 +7282,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "cn-stamp-tax",
@@ -11858,8 +11858,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "hong-kong-tax",
@@ -12065,9 +12065,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Mayur Deokar",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "in-income-tax",
@@ -12326,8 +12326,8 @@
    "verified_by": null,
    "reviewed_by": "RILIA PUTRI",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "id-freelance-intake",
