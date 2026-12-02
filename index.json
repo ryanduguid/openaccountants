@@ -5683,8 +5683,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "kh-corporate-income-tax",
@@ -7204,8 +7204,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "cn-fapiao-einvoice",
@@ -12365,8 +12365,8 @@
    "verified_by": null,
    "reviewed_by": "RILIA PUTRI",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "id-pph-final-umkm",
@@ -25690,8 +25690,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "vn-corporate-income-tax",
