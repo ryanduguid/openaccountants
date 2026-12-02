@@ -1,89 +1,43 @@
 ---
 name: sg-zero-cgt
-description: "Use this skill when asked about capital gains in Singapore. Trigger on: \"CGT Singapore\", \"capital gains Singapore\", \"sell shares Singapore\", \"Singapore no capital gains tax\", \"investment gains Singapore\", \"crypto tax Singapore\", \"Singapore property gains\", \"dispose assets Singapore\". Singapore has no capital gains tax — this skill confirms that and explains the trading income boundary."
-version: 1.0
+description: "Singapore treatment of individual disposal gains, property trading and residential seller's stamp duty with primary sources and pending practitioner review."
+version: 1.1
 jurisdiction: SG
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 review_status: pending_review
 category: international
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# SG Zero Cgt
+# Singapore disposal gains and residential seller's stamp duty
 
-## Section 1 — Quick Reference
+## Determine whether a gain is income
 
-**Section 1 — Quick Reference**
+- **Ordinary personal investments.** Singapore generally leaves an individual's capital gains from the sale of real property in Singapore, shares and other personal financial instruments outside income tax. IRAS includes digital tokens in its guidance on personal financial investments. Check the character of each transaction. [IRAS gains from property, shares and financial instruments](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments)
+- **Trading income.** Gains from trade, business, profession or vocation fall under section 10(1)(a). For a property sale, consider transaction frequency, the reasons for buying and selling, the ability to hold the property over the long term and the actual holding period. Examine the facts together and retain purchase, financing and disposal records. [Income Tax Act 1947, s 10(1)(a)](https://sso.agc.gov.sg/Act/ITA1947?ProvIds=pr10-) and [IRAS property trading factors](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments)
+- **Property gain reporting.** IRAS directs individuals to declare taxable property gains under 'Other Income' in the return. An individual can omit a property gain that is capital and outside the charge. Verify the actual facts and return. [IRAS gains from property, shares and financial instruments](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments)
+- **Foreign asset disposal by an entity.** Section 10L can bring qualifying foreign disposal gains of a seller entity in a relevant group into charge when the gains are received in Singapore. It applies to qualifying disposals on or after 1 January 2024. Verify the entity, asset, receipt, exceptions and economic substance before deciding an actual case. [Income Tax Act 1947, s 10L](https://sso.agc.gov.sg/Act/ITA1947?ProvIds=pr10L-) and [IRAS foreign disposal gains guide](https://www.iras.gov.sg/docs/default-source/e-tax/tax-treatment-of-gains-or-losses-from-the-sale-of-foreign-assets.pdf?sfvrsn=a0e0458b_15)
 
-| Field | Value |
-| --- | --- |
-| Country | Singapore |
-| Capital gains tax | **NONE** — Singapore does not levy CGT |
-| Applicable to | Residents and non-residents |
-| Key risk | Gains re-characterised as trading income |
-| Primary legislation | Income Tax Act 1947, s.10(1) |
-| Verified by | Pending — Singapore tax adviser sign-off required |
+## Check residential seller's stamp duty
 
-## Section 2 — Singapore Has No CGT
+- **Relevant dates.** For an ordinary residential sale, determine the acquisition and disposal dates from the legally relevant agreement, normally acceptance of an applicable option to purchase or the sale and purchase agreement. Apply the SSD schedule for the acquisition date. Obtain the deed, agreements and any evidence of a special transfer or change of use. [IRAS residential seller's stamp duty, sections B–D](https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-%28ssd%29-for-residential-property)
+- **11 March 2017 to 3 July 2025 acquisitions.** The ordinary residential SSD rates for the first, second and third years are 12%, 8% and 4%, respectively. IRAS Example 2 shows the three-year cut-off on the acquisition anniversary. [Stamp Duties (Section 22A) (Amendment) Order 2025, para 2](https://assets.egazette.gov.sg/2025/Legislative%20Supplements/Subsidiary%20Legislation%20Supplement/481.pdf) and [IRAS residential seller's stamp duty, section D](https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-%28ssd%29-for-residential-property)
+- **Acquisitions from 4 July 2025.** The ordinary residential SSD rates for the first, second, third and fourth years are 16%, 12%, 8% and 4%, respectively. IRAS Example 3 shows that the ordinary charge ends on the fourth acquisition anniversary. [Gazette S 480/2025, First Schedule, art 3(bj)](https://assets.egazette.gov.sg/2025/Legislative%20Supplements/Subsidiary%20Legislation%20Supplement/480.pdf#page=2), [Gazette S 481/2025](https://assets.egazette.gov.sg/2025/Legislative%20Supplements/Subsidiary%20Legislation%20Supplement/481.pdf) and [IRAS residential seller's stamp duty, Example 3](https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-%28ssd%29-for-residential-property)
+- **Base and rounding.** Apply the rate to the higher of the sale price or market value for a wholly residential property and round the duty down to the whole dollar. Check any mixed-use valuation or exemption separately. [IRAS residential seller's stamp duty, section D](https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-%28ssd%29-for-residential-property)
+- **Pay and keep the receipt.** Stamp and pay through myTax Portal. Use the ordinary 14 days after execution in Singapore or 30 days after receipt in Singapore for a document executed overseas. Confirm the date, any special rule and the payment receipt. [IRAS property stamp duty timing and payment](https://www.iras.gov.sg/taxes/stamp-duty/for-property/basics-of-stamp-duty-for-property/learning-the-basics-for-properties)
 
-Singapore does **not** levy capital gains tax. Gains from the disposal of:
-- Shares (Singapore or foreign companies)
-- Real property
-- Bonds and securities
-- Crypto assets
-- Business assets
+## Worked residential amounts
 
-…are **not subject to tax in Singapore**, provided they are capital in nature.
+Apply the current schedule to these illustrative facts. Both transactions concern an ordinary wholly residential property acquired on 1 August 2025. The dates shown are the relevant agreement dates and each example assumes no exemption or remission. [IRAS residential seller's stamp duty](https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-%28ssd%29-for-residential-property)
 
-This applies to both residents and non-residents with Singapore assets.
+- **First-year sale.** A 1 June 2026 sale for SGD 1,500,000 has a market value of SGD 1,480,000. Duty at 16% on SGD 1,500,000 is SGD 240,000. [IRAS residential seller's stamp duty, section D](https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-%28ssd%29-for-residential-property)
+- **Fourth-year sale.** A 1 October 2028 agreement falls in year 4. On a duty base of SGD 1,600,000, the 4% duty is SGD 64,000. Applying the current schedule, the four-year period ends on 1 August 2029. [IRAS residential seller's stamp duty, section D and Example 3](https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller%27s-stamp-duty-%28ssd%29-for-residential-property)
 
-- **No capital gains tax in Singapore** — Singapore does not levy capital gains tax; gains from disposal of shares, real property, bonds/securities, crypto assets, and business assets are not subject to tax in Singapore, provided they are capital in nature. Applies to both residents and non-residents with Singapore assets.  _(Income Tax Act 1947, s.10(1))_
+## Evidence still required
 
-## Section 3 — The Trading Income Boundary
-
-The risk is that gains are re-characterised as **income from a trade**, which IS taxed under s.10(1)(a).
-
-The IRAS applies the "badges of trade" to determine whether activity is trading:
-- Frequency of transactions
-- Similarity to the taxpayer's normal business
-- Length of holding period
-- Financing structure (leveraged purchases suggest trading)
-- Whether the asset was modified/developed before sale
-
-- **Trading income re-characterisation risk** — Gains may be re-characterised as income from a trade, which is taxed under s.10(1)(a).  _(Income Tax Act 1947, s.10(1)(a))_
-- **Badges of trade** — Factors IRAS applies to determine whether activity is trading: frequency of transactions; similarity to the taxpayer's normal business; length of holding period; financing structure (leveraged purchases suggest trading); whether the asset was modified/developed before sale.  _(Income Tax Act 1947, s.10(1)(a))_
-
-**IRAS treatment by scenario**
-
-| Scenario | IRAS treatment |
-| --- | --- |
-| Long-term investor selling after years of holding | Capital — not taxed |
-| Active trader buying/selling shares frequently | Trading income — taxed |
-| Property developer selling units | Trading income — taxed |
-| Passive investor selling investment property (long held) | Capital — generally not taxed |
-| Frequent property flipping | Trading income — taxed |
-
-## Section 4 — Specific Asset Classes
-
-**Shares**: generally capital. IRAS has confirmed that gains from disposal of shares are not taxable for most investors. High-frequency share trading may be re-classified as trading income.
-
-**Real property**: depends on facts. IRAS has a property disposal questionnaire. Generally, gains on investment property held long-term are not taxed. Developers' gains are trading income.
-
-**Crypto assets**: IRAS guidance (2020) treats crypto as a digital payment token. Gains from long-term investment in crypto: generally not taxed. Crypto trading as a business: taxed.
-
-- **Shares — treatment** — Shares are generally capital. IRAS has confirmed that gains from disposal of shares are not taxable for most investors. High-frequency share trading may be re-classified as trading income.  _(Income Tax Act 1947, s.10(1))_
-- **Real property — treatment** — Depends on facts. IRAS has a property disposal questionnaire. Generally, gains on investment property held long-term are not taxed. Developers' gains are trading income.  _(Income Tax Act 1947, s.10(1))_
-- **Crypto assets — treatment** — IRAS guidance (2020) treats crypto as a digital payment token. Gains from long-term investment in crypto: generally not taxed. Crypto trading as a business: taxed.  _(IRAS guidance (2020))_
-
-## Section 5 — Sources
-
-- Income Tax Act 1947, s.10(1)
-- IRAS e-Tax Guide: Ascertainment of Income from the Business of Making Investments
-- IRAS: iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not
-
-> **Working paper only.** The trading vs capital distinction is fact-specific. High-frequency activity warrants specific advice.
+Verify the capital or trade character, source and person, the actual transaction dates and agreed price, valuation, property use, stamp duty status and return. Check commercial and industrial property, indirect equity transfers, trusts, remissions, earlier acquisition bands, cross-border entity regimes and specialist business asset or token treatment separately. Singapore practitioner review remains pending.
 
 <!-- openaccountants-cta-block -->
 
