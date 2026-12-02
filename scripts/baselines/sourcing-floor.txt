@@ -365,9 +365,6 @@ skills/international/iceland/iceland-social-contributions.md::rate table without
 skills/international/iceland/iceland-social-contributions.md::rate table without a tax-authority or statute citation: | Field | Value | / | Country | Iceland (Ísland / Republic of Iceland) |
 skills/international/iceland/iceland-vat.md::rate table without a tax-authority or statute citation: | Pattern | Treatment | Field | Notes | / | ORKUVEITA REYKJAVIKUR, OR | Domestic 24% or 11% | J | Electricity/hot water — hot water at 11% |
 skills/international/iceland/iceland-vat.md::rate table without a tax-authority or statute citation: | Pattern | Treatment | Notes | / | STRÆTO, STRÆTÓ | Domestic 24% | Public bus |
-skills/international/india/india-crypto-tax.md::rate table without a tax-authority or statute citation: | Classification Question | Answer | / | Is crypto a capital asset in India? | The government treats income from VDA transfer under a special regime (S.115BBH) separate from the regular capital gains provisions |
-skills/international/india/india-crypto-tax.md::rate table without a tax-authority or statute citation: | Component | Rate | Source | / | Base tax on VDA transfer income | 30% | S. 115BBH(1)(a) |
-skills/international/india/india-crypto-tax.md::rate table without a tax-authority or statute citation: | Total Income | Surcharge Rate | Effective VDA Tax Rate | / | Up to ₹50 lakh | Nil | 31.20% |
 skills/international/india/india-tax-optimization.md::rate table without a tax-authority or statute citation: | Asset Block | Rate (WDV) | / | Buildings (factory) | 10% |
 skills/international/india/india-tax-optimization.md::rate table without a tax-authority or statute citation: | Taxable Income (₹) | Rate | / | 0 – 2,50,000 | 0% |
 skills/international/india/india-tax-optimization.md::rate table without a tax-authority or statute citation: | Taxable Income (₹) | Rate | / | 0 – 4,00,000 | 0% |

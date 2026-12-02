@@ -1,12 +1,12 @@
 ---
 name: india-crypto-tax
-description: Use this skill whenever asked about India cryptocurrency or virtual digital asset (VDA) taxation. Trigger on phrases like "crypto tax India", "Bitcoin India tax", "VDA tax", "Section 115BBH", "194S TDS crypto", "crypto TDS India", "virtual digital asset India", "crypto income India", "NFT tax India", "mining tax India", "staking tax India", "WazirX tax", "CoinDCX tax", "crypto loss India", "Schedule VDA", "ITR crypto", "30% crypto tax India", "1% TDS crypto", or any question about the income tax, TDS, or reporting treatment of cryptocurrency, tokens, NFTs, or virtual digital assets under Indian tax law. Covers Finance Act 2022 amendments (Sections 115BBH, 194S, 2(47A)), the no-loss-offset rule, ITR Schedule VDA, and advance tax obligations. ALWAYS read this skill before touching any India crypto work.
-version: 1.0
+description: Apply Indian income-tax, withholding and filing rules to ordinary cryptocurrency, NFT and other virtual digital asset transfers. Covers section 115BBH, section 194S, section 194, section 393, Schedule VDA and the applicable taxpayer and reporting periods.
+version: 1.1
 jurisdiction: IN
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: Mayur Deokar
-review_status: current
+review_status: pending_review
 depends_on:
   - in-income-tax
 category: crypto
@@ -16,430 +16,59 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # India Crypto Tax
 
-## India Crypto / Virtual Digital Assets Tax Skill v1.0
+Use this guide for ordinary income from the transfer of virtual digital assets and related withholding in India. Establish the applicable law, transaction, residence and period before computing tax.
 
 > **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **Mayur Deokar** on 2026-06-06; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text.
 
-## Section 1 — Quick Reference
-
-**Quick Reference table**
-
-| Field | Value |
+| Review record | Recorded status |
 | --- | --- |
-| Country | India (Republic of India) |
-| Tax | Income Tax on Virtual Digital Assets (VDA) |
-| Currency | INR (Indian Rupee) — all values in INR |
-| Tax year (Assessment Year) | Financial Year 1 April – 31 March (FY 2025-26 = 1 Apr 2025 – 31 Mar 2026; AY 2026-27) |
-| Primary legislation | Income Tax Act, 1961: Section 2(47A) (VDA definition), Section 115BBH (flat 30% tax), Section 194S (1% TDS); Finance Act, 2022 (amendments effective 1 April 2022 / 1 July 2022) |
-| Replacement under ITA 2025 | Income-tax Act, 2025: Section 393(1) Sl. No. 8(vi) replaces Section 194S for TDS |
-| Tax authority | Central Board of Direct Taxes (CBDT); Income Tax Department |
-| Filing portal | incometax.gov.in (e-filing portal) |
-| Tax rate on VDA gains | Flat 30% (plus 4% health & education cess = effective 31.2%) |
-| Surcharge | Applicable based on total income slab (10%–37%) on the 30% |
-| TDS rate | 1% on consideration for transfer of VDA (Section 194S) |
-| TDS threshold | ₹10,000 (general) / ₹50,000 (specified persons — individuals/HUF with turnover ≤ ₹1 crore or profession receipts ≤ ₹50 lakh) |
-| Loss offset | NOT PERMITTED — crypto losses cannot be set off against ANY income |
-| Loss carry-forward | NOT PERMITTED |
-| Reporting form | ITR-2 or ITR-3 with Schedule VDA |
-| Filing deadline | 31 July of the assessment year (31 July 2026 for FY 2025-26); 31 October for audit cases |
 | Validated by | Pending — requires sign-off by an Indian Chartered Accountant |
-| Skill version | 1.0 |
 
-### VDA Definition (Section 2(47A) / Income-tax Act, 2025 S. 2(57))
+## Virtual digital assets and transfer income
 
-**VDA Definition table**
+- **Choose the Act for the period.** Use the Income-tax Act, 1961 for FY 2025-26 and AY 2026-27. Use the Income-tax Act, 2025 for tax years from 1 April 2026. Identify the separate credit or payment date for withholding and apply the relevant transition. [Income Tax Department TDS transition guidance](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance) and [enacted Income-tax Act, 2025](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=1).
 
-| Category | Included |
-| --- | --- |
-| (a) Cryptographic tokens | Any information, code, number, or token generated through cryptographic means providing a digital representation of value — includes BTC, ETH, SOL, etc. |
-| (b) NFTs | Non-fungible tokens or any token of similar nature |
-| (c) Central Government notified | Any other digital asset the Central Government may notify |
-| Excluded | Indian currency, foreign currency, CBDCs (Digital Rupee) |
+- **Virtual digital assets.** For tax years from 1 April 2026, section 2(111) includes qualifying electronic representations of value, NFTs, notified assets and certain ledger-based crypto-assets. Check the exclusions and actual rights and technical characteristics for the asset. For FY 2025-26 apply section 2(47A) and notifications for that period. [Income-tax Act, 2025, section 2(111)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=25) and [Income Tax Department VDA guidance](https://www.incometaxindia.gov.in/documents/20117/42998/Taxation-of-Virtual-Digital-Asset-VDA_2026-01-06_06-43-57_cfe04a_en.pdf/153706c8-7b5c-77d4-fc56-624c50ece1b0).
 
-### Conservative Defaults
+- **Income on transfer.** The special rate is 30% on qualifying VDA transfer income before applicable surcharge and cess. Apply section 115BBH for FY 2025-26 and section 194(1) table row 4 for tax years from 1 April 2026. Calculate the actual surcharge and cess for the taxpayer's period and regime. [Department guidance for the earlier Act](https://www.incometaxindia.gov.in/documents/20117/42998/Taxation-of-Virtual-Digital-Asset-VDA_2026-01-06_06-43-57_cfe04a_en.pdf/153706c8-7b5c-77d4-fc56-624c50ece1b0) and [Income-tax Act, 2025, section 194](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=255).
 
-**Conservative Defaults table**
+- **Cost and losses.** Under the transfer-income provisions, deduct only the supported cost of acquisition, if any. Exclude other expenditure and allowances. Calculate each taxable gain separately. Losses from another head of income cannot reduce taxable VDA transfer income. The provisions disallow set-off and carry-forward of the transfer loss. Check the supporting cost and the applicable return instructions. [Income-tax Act, 2025, section 194(1) table row 4](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=255) and [Income Tax Department guidance on section 115BBH](https://www.incometaxindia.gov.in/documents/20117/42998/Taxation-of-Virtual-Digital-Asset-VDA_2026-01-06_06-43-57_cfe04a_en.pdf/153706c8-7b5c-77d4-fc56-624c50ece1b0).
 
-| Ambiguity | Default |
-| --- | --- |
-| Unknown cost of acquisition | Zero (maximises gain) — STOP if material |
-| Unknown whether business or investment | Treat as transfer of VDA under 115BBH (30% flat) |
-| Unknown whether mining income or business income | Treat as "income from other sources" (still taxable) |
-| Unknown FMV at receipt | Use exchange price at time of transaction |
-| Gift of VDA — unknown value | Obtain FMV; if ≥ ₹50,000, taxable in hands of recipient |
+- **Transfer and separate receipts.** Section 194(2)(n) applies the section 2(109) definition of transfer to VDAs from tax year 2026-27. Review actual dispositions and exchanges, including a transfer for non-cash consideration. Determine any separately taxable receipt, cost and later transfer independently for gifts, airdrops, mining, staking, lending and other arrangements. [Income-tax Act, 2025, sections 2(109) and 194(2)(n)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=256).
 
-## Section 2 — Classification Rules
+## Tax deducted at source
 
-### The 115BBH Regime — No Capital vs Income Distinction
+- **Ordinary resident-payee withholding.** Deduct 1% of the consideration on a covered payment to a resident, at the earlier of credit or payment. Apply section 194S for the relevant event under the earlier Act and section 393(1) table row 8(vi) from 1 April 2026. Work from the payer, residency and aggregate consideration. [Income Tax Department section 194S guidance](https://www.incometaxindia.gov.in/w/tds-on-payment-for-the-transfer-of-virtual-digital-assets-vdas-) and [Income-tax Act, 2025, section 393](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=474).
 
-- **115BBH flat rate scope** — Unlike most jurisdictions, India does not distinguish between capital gains and income for crypto taxation. Section 115BBH applies a flat 30% tax on any income arising from the transfer of a VDA, regardless of: Holding period (no short-term vs long-term distinction); Frequency of trading; Whether taxpayer is an investor or trader; Whether gain is revenue or capital in nature
+- **Withholding thresholds.** Under section 393(4) table row 12, the ordinary withholding exception applies when total consideration for the tax year does not exceed INR 50,000 for the specified individual or HUF payer. Check the prior-year ceilings of INR 1 crore for business or INR 50 lakh for profession, or the separate case where the payer lacks business or professional income. The threshold for other payers is INR 10,000. [Income-tax Act, 2025, section 393(4)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=490).
 
-**Classification Question table**
+- **Non-cash consideration.** For a covered transfer paid wholly in kind or with insufficient cash to meet the tax deduction, confirm the tax has been paid before releasing the consideration. Check the actual withholding party in exchange cases and the applicable guidance. [Income-tax Act, 2025, section 393](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=474) and [CBDT Circular 13 of 2022](https://www.incometaxindia.gov.in/documents/20117/6507196/Circular-No-13-2022.pdf/1af47e65-a4cd-7521-4ddf-0bab57d65c4f).
 
-| Classification Question | Answer |
-| --- | --- |
-| Is crypto a capital asset in India? | The government treats income from VDA transfer under a special regime (S.115BBH) separate from the regular capital gains provisions |
-| Does holding period matter? | NO — flat 30% regardless of holding period |
-| Does trader vs investor distinction matter? | NO — flat 30% in either case |
-| Can crypto be treated as business income? | Only mining/staking/providing services may be classified as business income or income from other sources; the transfer gain is always 30% under 115BBH |
+- **Combined remittance and statement.** For an eligible specified payer, use Form 26QE for the earlier route and Form 141 for the applicable VDA withholding from 1 April 2026. The ordinary statement is due within 30 days after the end of the deduction month. Confirm the separate procedure for another payer, exchange arrangement or correction. [Income Tax Department Form 141 guide](https://www.incometaxindia.gov.in/documents/d/guest/fn-141).
 
-### What constitutes a "transfer" under 115BBH
+## Annual returns and reporting
 
-- **transfer definition** — Sale of VDA for fiat (INR or foreign currency); Exchange of one VDA for another VDA (crypto-to-crypto swap); Use of VDA as payment for goods or services; Gift of VDA (except to specified relatives under Section 56); Any disposal or alienation of VDA
+- **Income return and credit.** For AY 2026-27, an individual or HUF using these forms uses ITR-2 where there is no income from business or profession and ITR-3 where there is such income. In Schedule VDA, record each transfer, its acquisition and transfer dates, the applicable income head, acquisition cost and consideration. Enter nil in the income column for a loss row and carry the positive income to the applicable schedule. Match gross withholding to the taxpayer's tax statement and certificates. Confirm the actual form and deadline for tax year 2026-27 separately. [Notified ITR-2, Schedule VDA](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.46_2026.pdf#page=14) and [notified ITR-3, Schedule VDA](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification_No_47_2026.pdf#page=35).
 
-## Section 3 — Rate Table
+- **Reporting entities.** Section 509 requires a prescribed crypto-asset reporting entity to furnish the required statement and correct applicable defects or inaccuracies. Verify whether the entity, transaction, statement and period are covered under the actual rules. Keep this requirement separate from the individual income-tax return. [Income-tax Act, 2025, section 509](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=568).
 
-### Tax on Transfer of VDA (Section 115BBH)
+- **Reporting penalties.** The enacted Finance Act, 2026 substituted section 446 from 1 April 2026. The authority may impose INR 200 per day for failure to furnish a required section 509 statement within the prescribed period. It may impose INR 50,000 for the specified uncorrected inaccuracy or failure of due diligence. Verify actual applicability, notices and correction evidence. [Finance Act, 2026, section 101](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=61).
 
-**Tax on Transfer of VDA table**
+Review the ordinary advance-tax rules in `in-advance-tax` for the taxpayer's year. Reconcile sale proceeds, statutory deductions, withholding and actual payments. Keep transaction-level records, including dates, units, acquisition evidence, payment or exchange value and ledger references.
 
-| Component | Rate | Source |
-| --- | --- | --- |
-| Base tax on VDA transfer income | 30% | S. 115BBH(1)(a) |
-| Health & Education Cess | 4% on tax | S. 136C |
-| Effective rate (before surcharge) | 31.20% | — |
+## Worked examples
 
-### Surcharge (based on total income including VDA)
+### Purchase and sale
 
-**Surcharge table**
+- **Purchase in FY 2024-25 and sale in FY 2025-26.** Assume a resident individual purchased a VDA for INR 2,000,000 in January 2025, sold it for INR 5,000,000 in September 2025 and paid a separate INR 5,000 sale fee. Deduct the documented acquisition cost once. The sale fee gives no further deduction. Transfer income is INR 3,000,000. The 30% component is INR 900,000 before surcharge and cess. Assuming no surcharge, the 4% health and education cess brings this to INR 936,000 before withholding credits. A payer withholding 1% of INR 5,000,000 withholds INR 50,000. Match the credit to the return before reducing the balance. [Income Tax Department guidance on sections 115BBH and 194S](https://www.incometaxindia.gov.in/documents/20117/42998/Taxation-of-Virtual-Digital-Asset-VDA_2026-01-06_06-43-57_cfe04a_en.pdf/153706c8-7b5c-77d4-fc56-624c50ece1b0) and [AY 2026-27 cess](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1).
 
-| Total Income | Surcharge Rate | Effective VDA Tax Rate |
-| --- | --- | --- |
-| Up to ₹50 lakh | Nil | 31.20% |
-| ₹50 lakh – ₹1 crore | 10% | 34.32% |
-| ₹1 crore – ₹2 crore | 15% | 35.88% |
-| ₹2 crore – ₹5 crore | 25% | 39.00% |
-| Above ₹5 crore | 37% | 42.74% |
+### Gains and losses in the same year
 
-Note: Marginal relief applies at surcharge thresholds.
+- **Separate gain and loss in FY 2025-26.** Assume a supported INR 300,000 gain on one VDA transfer and an INR 300,000 loss on another. Section 115BBH prevents setting the loss against the gain or carrying it forward. The 30% component is INR 90,000 before surcharge and cess. Assess any separately received token on its own facts. [Income-tax Act, 1961, section 115BBH](https://www.incometaxindia.gov.in/documents/20117/11892059/Section%2B-%2B115BBH_en_310100.pdf/585c890f-88ac-6c4e-e3d1-53c40b59b6f6#page=1).
 
-### TDS on Transfer of VDA (Section 194S)
+## Evidence still required
 
-**TDS on Transfer of VDA table**
-
-| Element | Detail |
-| --- | --- |
-| Rate | 1% of consideration |
-| Threshold (general) | ₹10,000 aggregate in a financial year |
-| Threshold (specified persons) | ₹50,000 aggregate (individual/HUF with business turnover ≤ ₹1 crore or profession receipts ≤ ₹50 lakh in preceding year) |
-| Who deducts | Buyer of VDA / exchange platform |
-| When | At time of credit or payment, whichever is earlier |
-| TDS on crypto-to-crypto | Both parties may be liable (buyer of each VDA in the swap) |
-| Form | Form 26QE (now Form 141 under ITA 2025) |
-| Deposit deadline | Within 30 days from end of month of deduction |
-
-## Section 4 — Cost Basis
-
-### Permitted Deductions
-
-**Permitted Deductions table**
-
-| Deductible | Permitted? | Detail |
-| --- | --- | --- |
-| Cost of acquisition | YES | Purchase price of the VDA only |
-| Cost of improvement | NO | Explicitly disallowed under S.115BBH(2)(a) |
-| Transfer expenses | NO | Exchange fees, gas fees — NOT deductible |
-| Any other deduction | NO | No deduction under any section of the Act |
-| Depreciation | NO | Not applicable |
-
-**This is the harshest cost basis regime globally.** Only the original purchase price can be deducted — no fees, no commissions, no gas costs.
-
-### Cost Basis Methods
-
-India does not prescribe FIFO/LIFO/average cost for individuals. The Act simply refers to "cost of acquisition." In practice:
-
-**Cost Basis Methods table**
-
-| Method | Status |
-| --- | --- |
-| FIFO | Commonly used by exchanges and software |
-| Average cost | Acceptable in practice |
-| Specific identification | Acceptable if documented |
-| LIFO | Not standard; no prohibition |
-
-The key constraint is that **only cost of acquisition** matters — method of identifying which lot was sold is secondary.
-
-### Zero-Cost Scenarios
-
-**Zero-Cost Scenarios table**
-
-| Scenario | Cost of Acquisition |
-| --- | --- |
-| Mined tokens | ₹0 (no cost of acquisition; full value is gain) |
-| Staking rewards received | ₹0 (if not purchased) |
-| Airdrop tokens | ₹0 |
-| Hard fork tokens | ₹0 |
-| Gifted VDA (below ₹50,000) | Cost to the previous owner (for computing S.115BBH gain on subsequent transfer) |
-
-## Section 5 — DeFi, Staking, Mining, and Airdrops
-
-### 5.1 Mining
-
-**Mining table**
-
-| Aspect | Treatment |
-| --- | --- |
-| Receipt of mined tokens | Taxable as "income from other sources" or "business income" at applicable slab rates |
-| Cost basis of mined tokens | FMV at time of mining (if taxed as income on receipt) becomes the cost of acquisition for future transfer |
-| Subsequent transfer | 30% flat tax under S.115BBH on (proceeds – cost of acquisition) |
-
-**Note:** There is ambiguity on whether mining income is taxed at slab rates (as other income) AND THEN the transfer gain is separately taxed at 30%. Conservative approach: tax as income on receipt, then 30% on disposal gain from that FMV cost basis.
-
-### 5.2 Staking
-
-**Staking table**
-
-| Aspect | Treatment |
-| --- | --- |
-| Staking rewards received | Income from other sources at FMV on receipt — taxed at slab rates |
-| Cost basis of staking rewards | FMV at receipt date |
-| Subsequent transfer of staked tokens | 30% under S.115BBH |
-
-### 5.3 Airdrops
-
-**Airdrops table**
-
-| Scenario | Treatment |
-| --- | --- |
-| Airdrop requiring action | Income at FMV on receipt; slab rates |
-| Unsolicited airdrop | Potentially taxable as income under Section 56(2)(x) if value > ₹50,000 |
-| Transfer of airdropped tokens | 30% under S.115BBH; cost of acquisition = ₹0 or FMV if already taxed as income |
-
-### 5.4 DeFi Lending/Yield
-
-**DeFi Lending/Yield table**
-
-| Activity | Treatment |
-| --- | --- |
-| Interest/yield from DeFi protocols | Income from other sources; taxed at slab rates |
-| LP token receipt (deposit into pool) | May constitute transfer of VDA — 30% on any gain |
-| LP token withdrawal | Transfer — 30% on gain |
-| Impermanent loss | No explicit relief; loss on VDA transfer cannot offset anything |
-
-### 5.5 Hard Forks
-
-**Hard Forks table**
-
-| Scenario | Treatment |
-| --- | --- |
-| New tokens from hard fork | Cost of acquisition = ₹0 |
-| Transfer of forked tokens | 30% on full proceeds (zero cost basis) |
-| Original tokens | Cost basis unchanged |
-
-## Section 6 — NFT Treatment
-
-NFTs are explicitly included in the VDA definition under Section 2(47A)(b).
-
-**NFT Treatment table**
-
-| Event | Treatment |
-| --- | --- |
-| Purchase of NFT | Acquisition — record cost |
-| Sale of NFT | Transfer of VDA — 30% flat tax on gain under S.115BBH |
-| Creation and sale (artist) | If business income: slab rates; if transfer of VDA: 30% |
-| Royalty on secondary sale | Income from other sources; slab rates |
-| NFT-for-NFT swap | Transfer of VDA on both sides — 30% on each gain |
-| Gift of NFT (value > ₹50,000) | Taxable in hands of recipient under S.56(2)(x) |
-| NFT becomes worthless | Loss — cannot be offset or carried forward |
-
-## Section 7 — Reporting Requirements
-
-### 7.1 ITR Forms
-
-**ITR Forms table**
-
-| Taxpayer Type | Applicable ITR | Schedule |
-| --- | --- | --- |
-| Individual with salary + VDA income | ITR-2 | Schedule VDA |
-| Individual/HUF with business income + VDA | ITR-3 | Schedule VDA |
-| Company | ITR-6 | Schedule VDA |
-
-### 7.2 Schedule VDA (Virtual Digital Asset)
-
-Schedule VDA requires the following for each VDA transaction:
-
-**Schedule VDA fields table**
-
-| Field | Detail |
-| --- | --- |
-| Type of VDA | Cryptocurrency, NFT, other |
-| Date of transfer | DD/MM/YYYY |
-| Date of acquisition | DD/MM/YYYY |
-| Head of income | Income from transfer of VDA |
-| Cost of acquisition | In INR |
-| Consideration received | In INR |
-| Income from transfer | Gain (consideration – cost) |
-
-### 7.3 TDS Reporting
-
-**TDS Reporting table**
-
-| Form | Purpose | Deadline |
-| --- | --- | --- |
-| Form 26QE / Form 141 | TDS on VDA transfer | Within 30 days from end of month |
-| Form 26AS / AIS | Annual Information Statement — reflects TDS deducted | Available on e-filing portal |
-| Form 67 | For claiming foreign tax credit (if VDA traded on foreign exchange and tax paid abroad) | Before filing ITR |
-
-### 7.4 Key Deadlines
-
-**Key Deadlines table**
-
-| Deadline | Date (FY 2025-26 / AY 2026-27) |
-| --- | --- |
-| Advance tax — 1st instalment | 15 June 2025 (15% of total estimated tax) |
-| Advance tax — 2nd instalment | 15 September 2025 (45% cumulative) |
-| Advance tax — 3rd instalment | 15 December 2025 (75% cumulative) |
-| Advance tax — 4th instalment | 15 March 2026 (100%) |
-| ITR filing deadline (non-audit) | 31 July 2026 |
-| ITR filing deadline (audit cases) | 31 October 2026 |
-| Belated return | 31 December 2026 |
-
-## Section 8 — Loss Offset and Carry-Forward Rules
-
-### The absolute prohibition on loss utilisation
-
-**Loss prohibition table**
-
-| Rule | Detail | Authority |
-| --- | --- | --- |
-| Loss offset against other income | **NOT PERMITTED** | S. 115BBH(2)(b) |
-| Loss offset against other VDA gains | **NOT PERMITTED** — loss from one VDA cannot offset gain from another VDA | S. 115BBH(2)(b) |
-| Loss carry-forward | **NOT PERMITTED** | S. 115BBH(2)(b) |
-| Loss from other heads against VDA income | **NOT PERMITTED** — losses from any other head cannot reduce VDA income | S. 115BBH(1)(a) read with S.115BBH(2) |
-| Infrastructure/business expenses | **NOT DEDUCTIBLE** against VDA transfer income | S. 115BBH(2)(a) |
-
-**This is the most restrictive loss regime in any major jurisdiction.** If you lose ₹5 lakh on BTC and gain ₹5 lakh on ETH in the same year, you pay 30% on ₹5 lakh (the ETH gain) with no offset for the BTC loss.
-
-### Example of the no-offset rule
-
-```
-BTC: Bought ₹10,00,000, Sold ₹5,00,000 → Loss: (₹5,00,000) — CANNOT USE
-ETH: Bought ₹3,00,000, Sold ₹8,00,000 → Gain: ₹5,00,000
-
-Tax = 30% × ₹5,00,000 = ₹1,50,000 + 4% cess = ₹1,56,000
-The ₹5,00,000 BTC loss is permanently lost.
-```
-
-## Section 9 — Anti-Avoidance Rules
-
-### 9.1 No Wash Sale Rule (but irrelevant)
-
-- **wash sale irrelevance** — India has no specific wash sale rule for crypto. However, this is irrelevant because: Losses cannot be offset against anything anyway (S.115BBH(2)(b)); There is no benefit to crystallising a loss since it cannot be used  _(S.115BBH(2)(b))_
-
-### 9.2 Anti-Avoidance Provisions
-
-**Anti-Avoidance Provisions table**
-
-| Provision | Effect |
-| --- | --- |
-| General Anti-Avoidance Rule (GAAR) — Chapter X-A | Applies to impermissible avoidance arrangements; can recharacterise VDA transactions |
-| Section 56(2)(x) — Gift taxation | VDA received without consideration or for inadequate consideration (>₹50,000) is taxable as income of the recipient |
-| Benami Transactions | Holding VDA in another person's name is covered under the Benami Transactions (Prohibition) Act |
-| Transfer pricing | Applicable to international VDA transactions between related parties |
-
-### 9.3 TDS as Anti-Avoidance
-
-- **TDS dual purpose** — The 1% TDS under Section 194S serves a dual purpose: Revenue collection at source; Creating an audit trail — every VDA transfer is tracked via Form 26AS/AIS
-
-## Section 10 — Worked Examples
-
-### Example 1 — Simple BTC Sale
-
-**Input:** Indian resident individual. Bought 1 BTC at ₹20,00,000 in January 2025. Sold 1 BTC at ₹50,00,000 in September 2025. Exchange fee: ₹5,000 (NOT deductible). Total other income: ₹8,00,000.
-
-**Computation:**
-```
-Consideration:            ₹50,00,000
-Cost of acquisition:      ₹20,00,000
-Income from VDA transfer: ₹30,00,000
-
-Tax on VDA: 30% × ₹30,00,000 = ₹9,00,000
-Cess: 4% × ₹9,00,000       = ₹36,000
-Total VDA tax:                ₹9,36,000
-
-Surcharge: Total income = ₹8,00,000 + ₹30,00,000 = ₹38,00,000
-  Below ₹50 lakh → Nil surcharge
-
-TDS already deducted by exchange: 1% × ₹50,00,000 = ₹50,000
-  (creditable against total tax liability)
-
-Net VDA tax payable: ₹9,36,000 – ₹50,000 = ₹8,86,000
-Exchange fee of ₹5,000 is NOT deductible.
-```
-
-### Example 2 — Multiple VDAs, No Loss Offset
-
-**Input:** Indian resident. FY 2025-26 transactions:
-- Sold SOL: Cost ₹2,00,000, Proceeds ₹5,00,000, Gain ₹3,00,000
-- Sold DOGE: Cost ₹4,00,000, Proceeds ₹1,00,000, Loss (₹3,00,000)
-- Received 0.1 ETH staking reward: FMV ₹25,000
-
-**Computation:**
-```
-SOL gain: ₹3,00,000 → Tax: 30% = ₹90,000
-DOGE loss: (₹3,00,000) → CANNOT offset against SOL gain
-Staking income: ₹25,000 → Taxed at applicable slab rate (not 30%)
-
-VDA transfer tax: ₹90,000 + 4% cess = ₹93,600
-Staking income tax: at slab rate on ₹25,000
-
-Total: ₹93,600 + slab tax on ₹25,000
-The DOGE loss of ₹3,00,000 is permanently lost.
-```
-
-### Example 3 — Gift of VDA
-
-**Input:** A receives 0.5 BTC as gift from a friend (non-relative). FMV at time of gift: ₹15,00,000. A later sells for ₹20,00,000.
-
-**Computation:**
-```
-Gift taxation (S. 56(2)(x)):
-  FMV of gift: ₹15,00,000 (exceeds ₹50,000)
-  Taxable as income from other sources: ₹15,00,000
-  Tax: at applicable slab rate
-
-On subsequent transfer (S. 115BBH):
-  Proceeds: ₹20,00,000
-  Cost of acquisition: ₹0 (cost to previous owner for gifts from
-    non-relatives — or FMV if S.49 applies)
-  Gain: ₹20,00,000
-  Tax: 30% × ₹20,00,000 = ₹6,00,000 + cess
-
-Note: There is potential double taxation on the FMV amount.
-Escalate gift of VDA cases to a Chartered Accountant.
-```
-
-## Self-Checks
-
-- [ ] Has the 30% flat rate (plus cess and surcharge) been applied to ALL VDA transfer income?
-- [ ] Have losses been correctly excluded from any offset (no inter-VDA, no inter-head offset)?
-- [ ] Is only the cost of acquisition deducted — no fees, commissions, or improvement costs?
-- [ ] Has 1% TDS been accounted for (either by exchange or buyer in P2P)?
-- [ ] Is Schedule VDA completed for every VDA transaction?
-- [ ] Has staking/mining income been separately classified under "income from other sources"?
-- [ ] Have advance tax obligations been considered (15 June, 15 Sep, 15 Dec, 15 Mar)?
-- [ ] Is the correct ITR form used (ITR-2 or ITR-3)?
-- [ ] Have gifts of VDA been checked against the ₹50,000 threshold under S.56(2)(x)?
-- [ ] Has TDS credit been verified in Form 26AS / AIS?
-
-## PROHIBITIONS
-
-- NEVER offset crypto losses against any income — it is explicitly prohibited under S.115BBH(2)(b)
-- NEVER deduct exchange fees, gas fees, or any cost other than cost of acquisition
-- NEVER apply capital gains exemptions (like S.54, S.54F) to VDA income
-- NEVER treat VDA differently based on holding period — there is no LTCG/STCG distinction for VDA
-- NEVER ignore the 1% TDS obligation on VDA transfers
-- NEVER assume mining/staking income falls under the 30% regime — it is typically "income from other sources" at slab rates
-- NEVER apply loss carry-forward for VDA — it does not exist
-- NEVER ignore advance tax obligations for VDA income
-- NEVER treat transfers between own wallets as taxable transfers
-- NEVER present crypto tax positions as definitive — always label as estimated and flag for professional review
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com). Log in to access the latest version, request a professional review from a licensed accountant, and track updates as tax law changes.
+Confirm the asset, actual rights, dates and consideration, residence and source, payer class, exchange role, wallet ownership, acquisition evidence and valuation. Hold non-resident, non-cash and token receipt cases, gifts, mining, NFTs with unusual rights, pooled lending, income character, fee capitalisation, withholding credit and any reporting-entity obligation until the actual facts and rules are established. Check applicable return and advance-tax forecasts and obtain practitioner review.
 
 <!-- openaccountants-cta-block -->
 
