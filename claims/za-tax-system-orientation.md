@@ -1,6 +1,18 @@
 # Claims for `za-tax-system-orientation`
 
-Checked 2 December 2026. Local practitioner review remains pending.
+Company tax checked 2 December 2026 and private company registration checked 3 December 2026. Local practitioner review remains pending.
+
+## Private company registration and CIPC returns
+
+> - **Private company.** A private company's Memorandum of Incorporation must restrict transfers of its securities and prohibit offers of its securities to the public. It needs at least one incorporator and one director. An eligible individual can act in both roles. [Companies Act 71 of 2008, ss 8, 13 and 66](https://www.justice.gov.za/legislation/acts/2008-071.pdf#page=16) and [CIPC private company guidance](https://www.cipc.co.za/?page_id=1148).
+
+> - **Registration.** The incorporators sign the Memorandum of Incorporation and file it with CIPC with the Notice of Incorporation (CoR 14.1). CoR 15.1A is the short standard memorandum for a private company. The company becomes a separate legal person at the date and time of registration shown on its CoR 14.3 certificate. [Companies Act, ss 13, 14 and 19](https://www.justice.gov.za/legislation/acts/2008-071.pdf#page=19), [CIPC notice](https://www.cipc.co.za/wp-content/uploads/Forms/Companies/CoR-14_1.pdf), [standard memorandum](https://www.cipc.co.za/wp-content/uploads/2023/10/CoR15_1A-v1_3.pdf) and [registration certificate](https://www.cipc.co.za/wp-content/uploads/Forms/Companies/CoR14_3.pdf).
+
+> - **Company income tax.** After the company registers with CIPC, SARS automatically generates its income tax reference number. Register on SARS eFiling to transact electronically. [SARS registration guidance](https://www.sars.gov.za/businesses-and-employers/small-businesses-taxpayers/starting-a-business-and-tax/registering/).
+
+> - **Beneficial ownership.** Submit the company's initial beneficial ownership information to CIPC within 10 business days of incorporation. File an amended declaration within 10 business days of a change to that information. Identify the individuals who ultimately own or control the company and retain the records supporting the declaration. [CIPC beneficial ownership guidance](https://www.cipc.co.za/?page_id=16055).
+
+> - **CIPC annual return.** File within 30 business days after each anniversary of incorporation. File the company's securities register with the return. An affected company must also file its register of disclosed beneficial interests. Since 1 July 2024 CIPC requires the ownership filing to be up to date before it accepts the annual return. Check which annual financial statements or financial accountability supplement the company must file. [Companies Regulations, reg 30](https://www.justice.gov.za/legislation/acts/2008-071-reg.pdf#page=17), [2023 amending regulations](https://www.cipc.co.za/wp-content/uploads/2023/05/Companies-amendment-regulations-2023.pdf#page=6) and [CIPC annual return notice](https://www.cipc.co.za/?p=21067).
 
 ## Ordinary company tax and section 12E
 
@@ -41,5 +53,7 @@ Checked 2 December 2026. Local practitioner review remains pending.
 > - **Ordinary cash dividend.** A gross dividend of R50,000 paid in October 2026 with no exemption or reduced rate gives R10,000 withheld and R40,000 paid to the beneficial owner. The withholding agent remits the R10,000 by 30 November 2026 under the ordinary timetable. [SARS dividends tax](https://www.sars.gov.za/types-of-tax/dividends-tax/).
 
 ## Evidence still required
+
+Confirm the actual incorporators, directors and ownership or control chain, any bespoke memorandum, the CIPC certificate, the applicable register and financial filing, and the CIPC and SARS receipts. Separate the company's income tax return from its CIPC annual return. Obtain South African practitioner review.
 
 Obtain the enacted 2027 SBC schedule and final application dates. Confirm the company's classification, gross income and ownership tests, trade history, eligible assessed loss and actual provisional and annual returns for the year. Check the relevant source, beneficial owner, declaration, treaty, payment and form evidence for a real distribution and the distinct in-specie route. Obtain the governing provisions for group, exempt, mining, special economic zone, insurance and nonresident cases before applying the ordinary model. Local practitioner review remains pending.

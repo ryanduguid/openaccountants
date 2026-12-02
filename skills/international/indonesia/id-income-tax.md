@@ -1,478 +1,68 @@
 ---
 name: id-income-tax
-description: Use this skill whenever asked about Indonesian individual income tax — PPh Orang Pribadi. Trigger on phrases like "PPh OP", "pajak penghasilan orang pribadi", "how much income tax do I pay in Indonesia", "Indonesian tax brackets", "PTKP", "penghasilan tidak kena pajak", "NPWP", "non-NPWP surcharge", "SPT Tahunan 1770", "UU HPP", "IDR income tax", or any question about computing or filing personal income tax for an Indonesian resident or on Indonesia-source income. Covers the UU HPP Art. 17 progressive brackets (5% / 15% / 25% / 30% / 35%), PTKP by family status, the Art. 21(5a) non-NPWP surcharge, PKP rounding, and annual return filing. ALWAYS read this skill before touching any Indonesian personal income tax work.
-version: "0.2"
+description: "Indonesia resident individual income tax (PPh Orang Pribadi). Covers Article 17 rates and rounding, PTKP and family status, records and ordinary books, NPPN, the UMKM boundary, verified credits and instalments and Coretax annual returns."
+version: "0.3"
 jurisdiction: ID
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: RILIA PUTRI
-review_status: current
+review_status: pending_review
 category: international
 tier: 1
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Indonesia Individual Income Tax (PPh Orang Pribadi)
-
-## Indonesia Individual Income Tax — PPh Orang Pribadi Skill v1.1
+# Indonesia individual income tax (PPh Orang Pribadi)
 
 > **Accountant-reviewed.** Rates and thresholds reviewed against the cited authorities by **RILIA PUTRI** on 2026-06-03; the sign-off is recorded in the frontmatter (`reviewed_by`) and on the roster in `PARTNERS.md`. The verified figures are stated in the sections below with their sources (the separate "Verified rates & thresholds" list that carried them was folded into the body on 2026-09-29). Items the review flagged for clarification are excluded from that sign-off and remain marked in the text.
 
-## Section 1 — Quick Reference
-
-**Quick Reference**
-
-| Field | Value |
+| Attribution | Record |
 | --- | --- |
-| Country | Indonesia (Republik Indonesia) |
-| Tax | Pajak Penghasilan Orang Pribadi (PPh OP) — individual income tax |
-| Currency | IDR (Indonesian Rupiah) only |
-| Tax year | Calendar year (1 January – 31 December) |
-| Primary legislation | UU No. 7/2021 (Harmonisasi Peraturan Perpajakan / "UU HPP"), amending UU No. 36/2008 (PPh) |
-| NPPN regulation | KEP-536/PJ./2000 (Norma Penghitungan Penghasilan Neto) — verify against any superseding PER/DJP issuance |
-| UMKM Final 0.5% | PP No. 55/2022 (see `id-pph-final-umkm`) |
-| Tax authority | Direktorat Jenderal Pajak (DJP), Ministry of Finance |
-| Filing portal | Coretax DJP (https://coretaxdjp.pajak.go.id) — replaced DJP Online for tax year 2025 onward |
-| Annual SPT filing deadline | 31 March of the following year (individuals) |
-| Payment instrument | Surat Setoran Elektronik via kode billing → bank/post |
-| NPWP format | NIK 16-digit (effective 1 July 2024 per PMK 112/2022 for Indonesian citizens) |
 | Validated by | Pending — requires sign-off by a registered Indonesian Konsultan Pajak |
 | Validation date | Verified by RILIA PUTRI (11.D43411) on 2026-06-03 |
-| Skill version | 1.1 |
 
-### Article 17 Progressive Brackets (UU HPP, effective 2022+)
+Use this guide for the ordinary resident individual return for tax year 2026. Establish residence, family status, income sources, regime, identifiers and filing history. These amendments await current practitioner review.
 
-**Article 17 Progressive Brackets**
+## Residence, household and progressive tax
 
-| Penghasilan Kena Pajak (annual taxable income, IDR) | Rate | Cumulative tax at top of band |
+- **Income base.** Under Income Tax Law articles 2 and 4, an ordinary resident generally accounts for Indonesian and foreign income. Separate receipts subject to final tax, excluded income and any special residence or treaty treatment before combining ordinary net income. Reconcile employment and business income, eligible deductions, supporting records and evidenced prior losses. [Income Tax Law, articles 2, 4 and 6](https://jdih.kemenkeu.go.id/api/download/fulltext/2008/36tahun2008uu.htm) and [DJP Coretax income classifications](https://www.pajak.go.id/id/coretaxpedia/penghasilan-dalam-pelaporan-spt-tahunan-pph).
+- **Article 17 rates and rounding.** From tax year 2022, round taxable income down to the nearest IDR 1,000. Apply 5% to the first IDR 60 million, 15% to the next slice through IDR 250 million, 25% through IDR 500 million, 30% through IDR 5 billion and 35% to the excess. [Law 7/2021, article 3 amending Income Tax Law article 17](https://jdih.kemenkeu.go.id/api/download/a9faab97-aca7-4f87-9fdc-faa8123d1454/7TAHUN2021UU.pdf) and [DJP individual tax computation](https://stats.pajak.go.id/index.php/id/mekanisme-penghitungan-pajak-penghasilan-orang-pribadi).
+
+| Annual taxable income slice | Rate | Cumulative tax at top of slice |
 | --- | --- | --- |
-| 0 – 60,000,000 | 5% | IDR 3,000,000 |
-| 60,000,001 – 250,000,000 | 15% | IDR 31,500,000 |
-| 250,000,001 – 500,000,000 | 25% | IDR 94,000,000 |
-| 500,000,001 – 5,000,000,000 | 30% | IDR 1,444,000,000 |
-| > 5,000,000,000 | 35% | — |
+| First IDR 60,000,000 | 5% | IDR 3,000,000 |
+| Over IDR 60,000,000 through IDR 250,000,000 | 15% | IDR 31,500,000 |
+| Over IDR 250,000,000 through IDR 500,000,000 | 25% | IDR 94,000,000 |
+| Over IDR 500,000,000 through IDR 5,000,000,000 | 30% | IDR 1,444,000,000 |
+| Over IDR 5,000,000,000 | 35% | — |
 
-- **Non-NPWP surcharge (PPh 21 withholding only)** — an extra 20% on the withheld amount where the recipient has not furnished an NPWP. The surcharge does not apply at the annual SPT level — it is a withholding mechanism only.
+- **Personal allowance (PTKP).** From tax year 2016, the base is IDR 54,000,000, with IDR 4,500,000 for marriage and IDR 4,500,000 for each of up to 3 eligible dependants. Combined spousal income can add a further IDR 54,000,000 under the statutory conditions. Apply the family facts at the start of the tax year or applicable part-year and verify full support and eligible relationships. Lineal relatives by blood or marriage and adopted children can qualify. [PMK 101/PMK.010/2016, articles 1 and 3](https://pajak.go.id/id/peraturan/QZdnJbPdY4-101-pmk-010-2016) and [DJP household guide, PTKP table](https://www.pajak.go.id/media/panduan-duk-wanita-kawin-versi-20260721-f7d998ee#page=10).
 
-### PTKP (Penghasilan Tidak Kena Pajak) Annual Table
+| Eligible dependants | Single (TK) | Married (K) | Married with combined spousal income (K/I) |
+| ---: | ---: | ---: | ---: |
+| 0 | IDR 54,000,000 | IDR 58,500,000 | IDR 112,500,000 |
+| 1 | IDR 58,500,000 | IDR 63,000,000 | IDR 117,000,000 |
+| 2 | IDR 63,000,000 | IDR 67,500,000 | IDR 121,500,000 |
+| 3 | IDR 67,500,000 | IDR 72,000,000 | IDR 126,000,000 |
 
-- **Base/uplift structure** — Base: TK/0 = IDR 54,000,000. Marriage uplift: + IDR 4,500,000 (status K/*). Dependents (tanggungan): + IDR 4,500,000 each, maximum 3. Spouse-with-separate-income combined return ("PH" / penghasilan istri digabung) adds a further IDR 54,000,000 (status K/I/*).
+- **Spousal income.** Apply article 8 to the family and verify the one-employer employment exception and whether the income relates to a business or independent work of the spouse or family. For qualifying separation-of-property or elected-separate cases, combine net income to compute the tax, then allocate the tax proportionately between the spouses' separate returns. Check legal separation independently. [Income Tax Law, article 8](https://jdih.kemenkeu.go.id/api/download/fulltext/2008/36tahun2008uu.htm) and [DJP separate spouse returns guidance](https://pajak.go.id/id/coretaxpedia/pelaporan-spt-suami-istri-pisah-npwp).
 
-**PTKP Annual Table**
+## Choose the business-income basis
 
-| Status code | Description | PTKP (IDR) |
-| --- | --- | --- |
-| TK/0 | Single, no dependents | 54,000,000 |
-| TK/1 | Single, 1 dependent | 58,500,000 |
-| TK/2 | Single, 2 dependents | 63,000,000 |
-| TK/3 | Single, 3 dependents | 67,500,000 |
-| K/0 | Married, no dependents | 58,500,000 |
-| K/1 | Married, 1 dependent | 63,000,000 |
-| K/2 | Married, 2 dependents | 67,500,000 |
-| K/3 | Married, 3 dependents | 72,000,000 |
-| K/I/0 | Married, combined-income, no dependents | 112,500,000 |
-| K/I/1 | Married, combined-income, 1 dependent | 117,000,000 |
-| K/I/2 | Married, combined-income, 2 dependents | 121,500,000 |
-| K/I/3 | Married, combined-income, 3 dependents | 126,000,000 |
+- **Ordinary books.** Calculate net income from documented books with allowable costs and statutory adjustments. Article 6(2) generally permits a verified fiscal loss to be offset from the following tax year for up to 5 consecutive years. Track each loss, assessment and year of use separately. Verify a deduction's scope, including any mixed private use, before applying it. [Income Tax Law, articles 6 and 9](https://jdih.kemenkeu.go.id/api/download/fulltext/2008/36tahun2008uu.htm) and [Law 7/2021, article 3](https://jdih.kemenkeu.go.id/api/download/a9faab97-aca7-4f87-9fdc-faa8123d1454/7TAHUN2021UU.pdf).
+- **Norma Penghitungan Penghasilan Neto (NPPN).** For 2026, check the gross turnover test of strictly below IDR 4.8 billion for qualifying business or independent work, the records requirement and timely notification through Coretax. The ordinary notification window is the first 3 months of the tax year. DJP describes a separate deadline for newly registered taxpayers. Apply the supported percentage for each activity and location to its gross income. Without a timely valid notification use the applicable ordinary-books rule, subject to any separate final regime. [DJP 2026 NPPN notice](https://www.pajak.go.id/id/pengumuman/penyampaian-pemberitahuan-nppn-melalui-coretax-djp-tahun-pajak-2026), [PER-17/PJ/2015, articles 2 and 4](https://www.pajak.go.id/sites/default/files/2019-03/PER%20-%2017.PJ_.2015.pdf) and [DJP registration guidance for professions](https://pajak.go.id/id/wajib-pajak/pribadi/profesi/pendaftaran/gambaran-umum-pendaftaran).
+- **Small-business final tax.** Where the facts may support the separate 0.5% UMKM regime, apply the amended eligibility, income type, annual turnover, family and related-entity tests and transition from 22 April 2026. The special regime has a different turnover basis from the progressive income and allowance calculation. Use the dedicated id-pph-final-umkm guide. [PP 20/2026 amending PP 55/2022, articles I and II](https://pajak.go.id/id/peraturan/2v3qBj01rD-20-tahun-2026).
 
-- **Dependent definition** — Blood relative or in-law in a straight line, plus adopted child, fully maintained by the taxpayer, with no separate income. Maximum 3.  _(UU PPh Art. 7(1))_
+## Reconcile tax and file
 
-### SPT Tahunan Form Selection
+- **Foreign income and credit.** From tax year 2018, determine the allowable article 24 credit under PMK 192/2018 by income type and country or jurisdiction. Check the treaty, actual foreign tax and Indonesian limitation, retaining acceptable evidence and verifying the reporting year and currency. Do not assume a credit for losses or an amount levied contrary to the applicable treaty. [PMK 192/PMK.03/2018, articles 2–7 and 9–10](https://www.pajak.go.id/sites/default/files/2025-05/Regulation%20of%20MoF%20192%202018%20-%20Treaty.pdf) and [Ministry of Finance register](https://jdih.kemenkeu.go.id/dok/192-pmk-03-2018).
+- **Instalments and settlement.** Under article 25 the ordinary monthly base is prior-year tax after qualifying articles 21, 22, 23 and 24 credits, divided by 12 or by the applicable number of months in a part-year. Verify special cases and keep the payment evidence. For the current annual balance, reconcile allowable withholding, foreign credits and article 25 payments to determine an article 29 amount payable or an article 28A overpayment. Settle article 29 before filing. The now-ordinary article 25 payment deadline is the following month's 15th, subject to the applicable rules. [Income Tax Law, articles 25, 28A and 29](https://jdih.kemenkeu.go.id/api/download/fulltext/2008/36tahun2008uu.htm) and [DJP Coretax payment calendar](https://www.pajak.go.id/id/coretaxpedia/batas-waktu-pelaporan-pembayaran).
+- **Coretax return.** Use the main annual individual return and relevant attachments for tax year 2025 onward. Confirm the applicable NIK or assigned NPWP, signature authority, slips, business records, assets and liabilities, family information and net income disclosure. Reconcile any pre-filled amounts and retain the electronic receipt. The ordinary annual filing period is 3 months from year end. Corrections submitted from 1 October 2026 for tax year 2025 onward may require the revised Annex G and article 80A procedure. [PER-11/PJ/2025, article 83 and Annex G](https://www.pajak.go.id/id/peraturan/v10R4cRjbl), [DJP annual filing deadlines](https://www.pajak.go.id/id/batas-waktu-lapor), [PER-12/PJ/2026](https://pajak.go.id/id/peraturan/yNdK4DJlB8-per-12-pj-2026) and [DJP November 2026 registration FAQs](https://stats.pajak.go.id/id/kenali-coretax/daftar/faq).
+- **Worked NPPN example.** Assume a resident freelancer in 2026 with timely NPPN notification, IDR 600,000,000 gross fees, a case-specific verified 50% coefficient, a single status with no dependants, IDR 12,500,000 allowable withholding and IDR 8,000,000 documented instalments. Net income is IDR 300,000,000 and taxable income after IDR 54,000,000 PTKP is IDR 246,000,000. Tax is IDR 3,000,000 plus IDR 27,900,000, or IDR 30,900,000. Settlement is IDR 10,400,000. With ordinary books and independently verified expenses of IDR 350,000,000, the alternative net income is IDR 250,000,000, taxable income is IDR 196,000,000 and gross tax is IDR 23,400,000. Treat the 50% as an example input and verify the rate for the actual activity. [Law 7/2021, article 3](https://jdih.kemenkeu.go.id/api/download/a9faab97-aca7-4f87-9fdc-faa8123d1454/7TAHUN2021UU.pdf), [PMK 101/2016](https://pajak.go.id/id/peraturan/QZdnJbPdY4-101-pmk-010-2016) and [DJP 2026 NPPN notice](https://www.pajak.go.id/id/pengumuman/penyampaian-pemberitahuan-nppn-melalui-coretax-djp-tahun-pajak-2026).
 
-**SPT Tahunan Form Selection**
+## Evidence still required
 
-| Form | Who files | Notes |
-| --- | --- | --- |
-| SPT Tahunan PPh Orang Pribadi (single form, tax year 2025 onward) | Every individual (PER-11/PJ/2025 Art. 83); business and pekerjaan bebas income goes in Lampiran 3 | Required for the scope of this skill; employee-only returns are out of scope — see `id-payroll-pph21` |
-| 1770 (tax year 2024 and earlier) | Individuals with business income or pekerjaan bebas (self-employed professionals) | Legacy form |
-| 1770 S (tax year 2024 and earlier) | Employees with annual gross income > IDR 60,000,000 from one or more employers (no business income) | Legacy; out of scope |
-| 1770 SS (tax year 2024 and earlier) | Employees with annual gross income ≤ IDR 60,000,000, one employer, no business income | Legacy; out of scope |
-
-### Conservative Defaults
-
-**Conservative Defaults**
-
-| Ambiguity | Default |
-| --- | --- |
-| Unknown PTKP status | TK/0 (lowest PTKP, highest tax) |
-| Unknown regime election (UMKM vs NPPN vs pembukuan) | Progressive with pembukuan (real books) unless documented NPPN notification or UMKM Final election exists |
-| NPPN coefficient uncertainty for a KLU code | Use the higher coefficient in the published range; flag for reviewer |
-| Mixed personal/business expense | 0% deductible until apportionment evidence provided |
-| Asset useful life unknown | Group I, 4 years (25%) — most conservative for the taxpayer (fastest deduction) only when supported; otherwise group as advised by reviewer |
-| Spouse income treatment | Default separate (KK / PH split) — reviewer confirms combined election |
-| Foreign tax credit (PPh 24) | Limit to the lower of foreign tax paid and Indonesian tax on the same income |
-
-## Section 2 — Required Inputs and Refusal Catalogue
-
-### Required Inputs
-
-**Minimum viable** — confirmation of (a) residency for the full tax year, (b) PTKP family status, (c) regime election (UMKM Final / NPPN / pembukuan), (d) at least one of: (i) bank statements covering the calendar year, (ii) general ledger / pembukuan extract, or (iii) gross revenue figure plus KLU code for NPPN.
-
-**Recommended** — bukti potong PPh 21/22/23 received during the year; PPh 25 monthly instalment receipts; foreign withholding certificates for PPh 24 credit; NPWP/NIK confirmation; KLU code from prior-year SPT or DGT registration; spouse NPWP and income disclosure if married.
-
-**Ideal** — complete trial balance, asset register with acquisition dates and groups, full set of bukti potong, prior-year SPT 1770 with carry-forward losses (if any), e-Bupot output, Coretax DJP login confirmation, foreign-source income breakdown by country.
-
-**Refusal if minimum is missing — SOFT WARN.** No regime election + no documents = hard stop. Documents but no PTKP status = hard stop (rate computation impossible). Regime documented but data unsupported = proceed with reviewer warning that the SPT was produced from a single source and that bukti potong must be verified.
-
-### Refusal Catalogue
-
-- **R-ID-IT-1** — PTKP status unknown. "PTKP family status drives the entire tax computation. Cannot compute without confirmation of marital status, number of dependents, and (if married) whether spouse income is combined or separate. Please confirm before proceeding."
-- **R-ID-IT-2** — UMKM Final 0.5% regime client. "If the client has elected the UMKM Final 0.5% regime under PP 55/2022 and remains within the eligibility window, route to `id-pph-final-umkm`. This skill covers progressive PPh OP only."
-- **R-ID-IT-3** — Employee-only client (no business income). "Pure employees file the single SPT Tahunan PPh OP from tax year 2025 (1770S or 1770SS for 2024 and earlier) based on PPh 21 withholding. Use `id-payroll-pph21` for withholding computation and the appropriate employee-return guidance. This skill covers individuals with business income or pekerjaan bebas."
-- **R-ID-IT-4** — Corporate (PPh Badan) return. "PT, CV, koperasi, yayasan and other entities file SPT 1771 under different rules. Out of scope. Escalate to a corporate tax practitioner."
-- **R-ID-IT-5** — Partial-year resident or dual-resident. "Dual residency, mid-year migration, and split-year computations require treaty analysis. Out of scope. Escalate to a registered Konsultan Pajak."
-- **R-ID-IT-6** — Property / capital gains / final-tax categories. "Land and building transfers (PPh Final 2.5%), share disposals on IDX, government securities interest, lottery, and other PPh Final categories are reported separately on the annual return (Lampiran 2 from tax year 2025) but not computed here. Flag for reviewer."
-- **R-ID-IT-7** — Arrears, audit, or STP/SKP enforcement. "Outstanding tax assessments (SKP/STP), ongoing audit (pemeriksaan), or objection (keberatan) proceedings carry penalty interest (currently published monthly by the Minister of Finance) and may have suspensive effects. Do not advise. Escalate immediately."
-- **R-ID-IT-8** — VAT (PPN) return requested. "This skill covers PPh OP only. For PPN preparation use `indonesia-vat`."
-- **R-ID-IT-9** — Payroll withholding for employees of the taxpayer. "Use `id-payroll-pph21` for PPh 21 and BPJS on employees. This skill handles only the taxpayer's own annual return."
-
-## Section 3 — Tier 1 Rules: Article 17 Progressive Computation
-
-### 3.1 Computation flow
-
-- **Computation flow** — Gross income from all sources (worldwide for residents) – Allowable expenses (if pembukuan) OR (Gross income × NPPN%) → Net income (if NPPN) = Penghasilan Neto (net income) – Zakat / mandatory religious donation (if paid through BAZNAS or accredited body, UU PPh Art. 9(1)g) – Carry-forward losses (max 5 years, pembukuan only) – PTKP (per family status table) = Penghasilan Kena Pajak (PKP) — rounded DOWN to nearest IDR 1,000 × Article 17 progressive rates = PPh Terutang (tax payable) – PPh 21 withheld (bukti potong from any employer / payer) – PPh 22 prepaid (import / certain transactions) – PPh 23 withheld (services, rents, royalties received) – PPh 24 foreign tax credit (capped, see Section 8) – PPh 25 monthly instalments paid during the year = PPh 29 (final settlement payable) OR PPh 28A (refund)
-
-### 3.2 Rounding
-
-- **Rounding** — Penghasilan Kena Pajak is rounded down to the nearest IDR 1,000. Tax payable is reported in whole IDR.  _(UU PPh Art. 17(4))_
-
-### 3.3 Worldwide income
-
-- **Worldwide income** — A resident (subjek pajak dalam negeri) is taxed on worldwide income. Foreign income is grossed up (add back foreign withholding to the IDR-converted gross), then PPh 24 credit is applied subject to the per-country limit in Section 8.
-
-### 3.4 Spouse income — combined vs separate
-
-- **Default combined** — UU PPh Art. 8 default: spouse income is combined with the husband's return unless one of three exceptions applies: Spouses are legally separated (HB — hidup berpisah); Spouses elect separate filing in writing (PH — pisah harta); Wife elects to exercise her own tax rights and obligations (MT — memilih terpisah).  _(UU PPh Art. 8)_
-- **Combined vs separate treatment** — If combined (KK), PTKP uses status K/I/*. If separate, each spouse files using TK/* status with their own income; PTKP for dependents is allocated by agreement (default to the husband).
-
-### 3.5 Carry-forward losses
-
-- **Carry-forward losses** — Pembukuan only. Tax losses carry forward 5 years. NPPN and UMKM Final users cannot use loss carry-forward — they are deemed-profit regimes.  _(UU PPh Art. 6(2))_
-
-## Section 4 — PTKP Detail and Worked Application
-
-- **PTKP determination timing** — PTKP status is determined as at 1 January of the tax year. Marriage, birth of a child, or addition of a maintained relative during the year do not increase PTKP for that year — they take effect from 1 January of the following tax year.  _(UU PPh Art. 7(2))_
-
-### 4.1 Combined status mechanics (K/I/*)
-
-- **K/I mechanics** — Status K/I means the husband's return aggregates the wife's net income and applies a combined PTKP of IDR 54,000,000 (taxpayer) + IDR 4,500,000 (married) + IDR 54,000,000 (wife) + IDR 4,500,000 per dependent. The 1770 form has a dedicated worksheet for combined computation.
-
-### 4.2 Dependent eligibility
-
-- **Dependent eligibility** — Blood relative or in-law in a straight line (parents, grandparents, children, grandchildren, siblings of either spouse). Adopted child counts. Must be fully maintained by the taxpayer and have no separate income source. Maximum 3 dependents, regardless of how many qualify in fact.
-
-### 4.3 Worked PTKP examples
-
-**Worked PTKP examples**
-
-| Scenario | Status | PTKP (IDR) |
-| --- | --- | --- |
-| Single freelancer, no dependents | TK/0 | 54,000,000 |
-| Single freelancer supporting elderly mother | TK/1 | 58,500,000 |
-| Married consultant, spouse has separate employment, separate filing | TK/0 (each spouse) | 54,000,000 each |
-| Married consultant, spouse not working, 2 children | K/2 | 67,500,000 |
-| Married consultant, spouse separately employed, combined return, 1 child | K/I/1 | 117,000,000 |
-| Single parent (widowed), 3 children | TK/3 | 67,500,000 (Indonesia has no separate "single parent" rate; widow is single for PTKP) |
-
-## Section 5 — Regime Choice Decision Matrix
-
-A self-employed Orang Pribadi has three mutually exclusive regimes for business / pekerjaan bebas income. The choice has large consequences and is governed by gross turnover (peredaran bruto) and election deadlines.
-
-### 5.1 Comparison table
-
-**Regime comparison table**
-
-| Feature | UMKM Final 0.5% (PP 55/2022) | Progressive + NPPN | Progressive + Pembukuan |
-| --- | --- | --- | --- |
-| Eligibility | Gross turnover ≤ IDR 4.8B in prior year | Gross turnover < IDR 4.8B + notify DJP within 3 months of tax year start | Mandatory if turnover > IDR 4.8B OR voluntary at any turnover |
-| Tax base | Gross monthly turnover | Gross turnover × NPPN% | Net profit per accrual books |
-| Rate | 0.5% (final) | Article 17 progressive | Article 17 progressive |
-| PTKP applies? | No (final tax) | Yes | Yes |
-| Deductions? | None | Deemed by NPPN coefficient | Actual, subject to UU PPh Art. 6/9 |
-| Capital allowances? | No | Embedded in NPPN | Yes, asset groups I–IV |
-| Loss carry-forward? | No | No | Yes, 5 years |
-| Monthly obligation | Final 0.5% setoran each month | PPh 25 instalment | PPh 25 instalment |
-| Bookkeeping | Pencatatan (simple records) | Pencatatan only | Full pembukuan (accrual) |
-| Time limit | None for individuals and PT Perorangan: PP 20/2026 (in force 22 April 2026) deleted PP 55/2022 Art. 59; a koperasi has 4 years; CV, firma, ordinary PT and BUMDes can no longer enter the regime, and one registered before 22 April 2026 keeps it only until its old window ends (3 years PT, 4 years CV/firma/BUMDes; PP 20/2026 Art. II(e)) | None (per-year election) | None |
-| Reference skill | `id-pph-final-umkm` | This skill, Section 6 | This skill |
-
-### 5.2 Decision flow
-
-- **Decision flow** — 1. Is current-year gross turnover > IDR 4.8B? → Must use Pembukuan. Skip to Section 7. 2. Has client elected UMKM Final 0.5% and is still eligible (turnover ≤ IDR 4.8B counting the individual's, their spouse's and every PT Perorangan they founded together — PP 55/2022 Art. 57(2)(e) as amended by PP 20/2026; not pekerjaan bebas; no time limit for individuals since PP 20/2026)? → Route to `id-pph-final-umkm`. Stop. 3. Did client notify DJP of NPPN election within 3 months of the tax year (i.e. by 31 March of the tax year)? → NPPN is available. Compare NPPN vs Pembukuan; the client may use NPPN. 4. No NPPN notification on file and not UMKM Final? → Pembukuan is mandatory by default (UU PPh Art. 14(2)).  _(UU PPh Art. 14(2))_
-
-### 5.3 When NPPN typically wins
-
-- **When NPPN typically wins** — NPPN tends to favour the client when actual deductible expenses are below the NPPN coefficient, when bookkeeping is impractical, or when documentation of expenses is weak. Pembukuan typically wins when real margins are tight (actual expenses > NPPN coefficient) or when significant capital allowances and loss carry-forwards are available.
-
-### 5.4 Switching regimes
-
-- **Switching regimes** — UMKM Final to Progressive: triggered when turnover > IDR 4.8B in the prior year (the individual 7-year window was removed by PP 20/2026). NPPN to Pembukuan: voluntary at any year boundary; once on Pembukuan, return to NPPN requires fresh notification within the 3-month window. Pembukuan to NPPN: requires the 3-month notification AND turnover must be < IDR 4.8B in the prior year.
-
-## Section 6 — NPPN (Norma Penghitungan Penghasilan Neto)
-
-### 6.1 Definition and source
-
-- **NPPN definition and source** — NPPN is the deemed-net-income regime under UU PPh Art. 14. Under NPPN, net income is computed as a fixed percentage of gross turnover; no actual deductions are taken. The current coefficient table is published in KEP-536/PJ./2000 (Direktur Jenderal Pajak). The table is organised by KLU (Klasifikasi Lapangan Usaha) industry code and by city tier (10 provincial capitals, other provincial capitals, other locations).  _(UU PPh Art. 14)_
-
-> **Note.** KEP-536/PJ./2000 remains the operative NPPN coefficient source as of the cut-off for this skill version. DJP has signalled intent to publish a refreshed coefficient list; **TBC — verify with Indonesian accountant** that KEP-536 is still the controlling instrument for the tax year being prepared, and that the client's specific KLU code coefficient has not been amended by subsequent PER/DJP.
-
-### 6.2 Eligibility requirements
-
-- **NPPN eligibility requirements** — Individual taxpayer (Orang Pribadi) only — corporate taxpayers cannot use NPPN. Gross turnover in the prior tax year < IDR 4,800,000,000. Written notification (pemberitahuan) to the Kantor Pelayanan Pajak (KPP) within 3 months from the start of the tax year (i.e. by 31 March). Without timely notification, NPPN is unavailable for that year. Maintain pencatatan (simple income/expense records) for at least the gross-turnover side.
-
-### 6.3 Mechanics
-
-- **NPPN mechanics** — Penghasilan Neto (NPPN) = Peredaran Bruto × NPPN% (per KLU + city tier) The resulting net income then flows through the standard progressive computation (less PTKP, zakat, no loss carry-forward). If the taxpayer has multiple business activities under different KLU codes, NPPN is applied per activity and totalled.
-
-### 6.4 Sample KLU coefficient ranges
-
-**Sample KLU coefficient ranges**
-
-| Activity family (illustrative) | Typical NPPN range | Notes |
-| --- | --- | --- |
-| Retail trade (perdagangan eceran) | ~25% – 35% net of gross | Lower margins; coefficients reflect typical mark-up |
-| Wholesale trade | ~15% – 25% |  |
-| Restaurants and food service | ~20% – 30% |  |
-| Professional services (legal, accounting, consulting) | ~50% | Higher deemed margin because cost base is mainly labour |
-| Independent medical practice | ~50% |  |
-| Online sellers / e-commerce | ~25% – 35% | Treat under the relevant trade KLU |
-| Authors, artists, performers (pekerjaan bebas) | ~50% |  |
-| Transport (passenger or goods) | ~20% – 30% | Capital-intensive |
-| Construction services | ~25% – 35% | Note: some construction services have separate PPh Final regimes — verify |
-| Agriculture / fisheries | ~15% – 20% |  |
-
-For any specific filing, the reviewer must extract the exact percentage for the registered KLU code from KEP-536/PJ./2000 or its current replacement.
-
-### 6.5 Pekerjaan bebas (independent personal services)
-
-- **Pekerjaan bebas definition** — UU PPh Art. 1(2) distinguishes business from pekerjaan bebas (independent personal services — doctors, lawyers, notaries, consultants, architects, accountants, authors, athletes, artists). Both can use NPPN. Pekerjaan bebas coefficients are concentrated around 50%.  _(UU PPh Art. 1(2))_
-
-## Section 7 — SPT Tahunan 1770 Family
-
-### 7.1 Form selection
-
-**Form selection**
-
-| Form | Business income? | Employment income | Other income | Notes |
-| --- | --- | --- | --- | --- |
-| SPT Tahunan PPh OP (tax year 2025 onward) | Any | Any | Any | **Default for this skill**: one form for every individual (PER-11/PJ/2025) |
-| 1770 (to tax year 2024) | Yes (business or pekerjaan bebas) | May coexist | May coexist | Legacy form |
-| 1770 S (to tax year 2024) | No | Yes, > IDR 60M gross | May include investment, rental | Legacy; out of scope |
-| 1770 SS (to tax year 2024) | No | Yes, ≤ IDR 60M, single employer | None | Legacy; out of scope |
-
-From tax year 2025 the return is one main form with 5 attachments (PER-11/PJ/2025 Art. 83 and Lampiran G, as summarised by DDTC News; the regulation text was not read): Lampiran 1 (year-end assets and debts, dependants, net domestic employment income, list of bukti potong); Lampiran 2 (income under final PPh, non-taxable income, net foreign income); Lampiran 3 (business and pekerjaan bebas: 3A-1 to 3A-3 financial-statement reconciliation for trading, services and manufacturing, 3A-4 net income from records under NPPN, 3B gross turnover recap, 3C fiscal depreciation and amortisation, 3D specific expenses); Lampiran 4 (next year's PPh 25 and the taxpayer's and spouse's PPh payable); Lampiran 5 (loss compensation and deductions). Every individual completes Lampiran 1 Part A (assets) and Part C (dependants); the main-form answers decide the rest (for example 3B Part A for UMKM Final 0.5% users). Sections 7.2 and 7.3 describe the legacy 1770 layout; map its content to these attachments.
-
-### 7.2 Form 1770 structure (high level)
-
-**Form 1770 structure**
-
-| Section | Lampiran | Content |
-| --- | --- | --- |
-| Induk (main form) | — | Identitas, calculation summary, PPh 29/28A determination, signature |
-| Lampiran I | I-A | Net income from business / pekerjaan bebas — pembukuan |
-|  | I-B | Net income from business / pekerjaan bebas — NPPN (coefficient × gross) |
-|  | I-C | Net income from employment (if any) |
-|  | I-D | Other net income (sewa, royalti, hadiah non-final, etc.) |
-| Lampiran II | — | List of credits: PPh 21, 22, 23, 24, 25 with bukti potong references |
-| Lampiran III | — | Income subject to PPh Final and tax-exempt income (informational) |
-| Lampiran IV | — | Asset (harta) and liability (kewajiban) at year-end, dependents (tanggungan) |
-
-For tax year 2024 and earlier, all four lampiran plus the induk were mandatory for 1770. From tax year 2025 Coretax uses the single form described in 7.1.
-
-### 7.3 Asset and liability disclosure (Lampiran IV)
-
-- **Asset and liability disclosure** — All assets held at year-end (including overseas) must be listed at acquisition cost in IDR, with acquisition year. Liabilities are listed at outstanding balance. Failure to disclose foreign assets can trigger penalty under UU PPh Art. 18 anti-avoidance and historic Tax Amnesty (UU 11/2016 / 7/2021) tracking rules.  _(UU PPh Art. 18)_
-
-## Section 8 — Tax Credits and Final Settlement (PPh 29)
-
-### 8.1 PPh 21 credit
-
-- **PPh 21 credit** — Withholding by employers (UU PPh Art. 21) and by payers of fees to certain individual service providers. The 1721-A1 (or equivalent bukti potong) is the supporting document. Bukti potong PPh 21 are now issued electronically via e-Bupot 21/26.  _(UU PPh Art. 21)_
-
-### 8.2 PPh 22 credit
-
-- **PPh 22 credit** — Withholding on certain transactions: imports, sales to government bodies (bendaharawan), purchase of certain commodities. Supported by bukti pungut PPh 22. Cross-check to the Pemberitahuan Impor Barang (PIB) for import-side PPh 22.
-
-### 8.3 PPh 23 credit
-
-- **PPh 23 credit** — Domestic withholding on services rendered to corporate payers, rent on assets other than land/buildings, royalties, dividends to certain recipients, prizes/awards. Rate is generally 2% on services or 15% on royalties/interest/dividends. Supported by bukti potong PPh 23 (e-Bupot Unifikasi).
-
-### 8.4 PPh 24 foreign tax credit
-
-- **PPh 24 foreign tax credit** — UU PPh Art. 24: credit allowed for foreign income tax actually paid, capped per-country (per-country limitation method, "ordinary credit"). Cap = (foreign net income / total net income) × total Indonesian tax. Excess is not carried forward.  _(UU PPh Art. 24)_
-
-Documentation: foreign tax authority statement or equivalent proof. Coretax has a dedicated PPh 24 worksheet referencing the foreign jurisdiction code.
-
-### 8.5 PPh 25 monthly instalments
-
-- **PPh 25 monthly instalments** — Monthly prepayment computed as 1/12 × prior year PPh 29 (subject to PMK 215/PMK.03/2018 adjustments for new businesses, OP Pengusaha Tertentu, and certain re-computations). Paid by the 15th of the following month, reported on SPT Masa PPh 25.  _(PMK 215/PMK.03/2018)_
-
-### 8.6 PPh 29 / 28A settlement
-
-- **PPh 29 / 28A settlement** — PPh terutang (Article 17 on PKP) – Σ PPh 21 + 22 + 23 + 24 (cap) + 25 = PPh 29 (payable) if positive OR PPh 28A (refund) if negative
-- **Payment mechanics** — PPh 29 must be paid before the SPT is filed (deadline 31 March). The setoran is made via kode billing (Surat Setoran Elektronik) on Coretax DJP or DJP Online, then settled at an authorised bank/post or via virtual account.
-- **PPh 28A refund audit risk** — PPh 28A refund triggers a tax-audit (pemeriksaan untuk restitusi) unless the taxpayer opts for the pre-payment offset under UU KUP Art. 17B/17C. Refund processing time is up to 12 months and almost always triggers an audit — flag for reviewer.  _(UU KUP Art. 17B/17C)_
-
-## Section 9 — Worked Example: Freelancer Using NPPN
-
-**Facts.**
-- Taxpayer: Andi, single, no dependents (TK/0).
-- Independent IT consultant (pekerjaan bebas) operating in Jakarta.
-- 2025 gross fees received: IDR 600,000,000.
-- KLU coefficient: assume **50%** (illustrative for professional services). Reviewer must confirm exact KLU code.
-- PPh 21 withheld by corporate clients during the year: IDR 12,500,000 (per e-Bupot).
-- PPh 25 instalments paid in 2025: IDR 8,000,000.
-- No zakat, no foreign income, no carry-forward loss (NPPN regime).
-- NPPN notification filed on time on 12 February 2025.
-
-**Computation (NPPN)**
-
-| Step | Description | IDR |
-| --- | --- | --- |
-| 1 | Peredaran bruto (gross fees) | 600,000,000 |
-| 2 | Penghasilan neto = 600,000,000 × 50% | 300,000,000 |
-| 3 | Less PTKP (TK/0) | (54,000,000) |
-| 4 | Penghasilan Kena Pajak (rounded down to IDR 1,000) | 246,000,000 |
-| 5 | Article 17 progressive tax: 5% × 60,000,000 = 3,000,000; plus 15% × (246,000,000 − 60,000,000) = 15% × 186,000,000 = 27,900,000 | 30,900,000 |
-| 6 | Less PPh 21 withheld | (12,500,000) |
-| 7 | Less PPh 25 instalments | (8,000,000) |
-| 8 | PPh 29 final settlement payable by 31 March 2026 | **10,400,000** |
-
-**Reviewer notes.**
-- Confirm KLU code and NPPN coefficient against KEP-536/PJ./2000 (or its replacement) before signing.
-- Confirm NPPN notification was filed within 3 months from 1 January 2025.
-- 2026 PPh 25 = PPh 29 / 12 = IDR 866,667/month (subject to adjustment under PMK 215/2018 if facts change).
-- Lampiran IV must list at-year-end assets (laptop, motorbike, savings, etc.) at cost.
-
-**Alternative computation — Pembukuan**
-
-| Step | Description | IDR |
-| --- | --- | --- |
-| 1 | Gross fees | 600,000,000 |
-| 2 | Less actual deductible expenses | (350,000,000) |
-| 3 | Penghasilan neto | 250,000,000 |
-| 4 | Less PTKP (TK/0) | (54,000,000) |
-| 5 | PKP | 196,000,000 |
-| 6 | Tax: 5% × 60,000,000 + 15% × 136,000,000 = 3,000,000 + 20,400,000 | 23,400,000 |
-
-Pembukuan would have been ~IDR 7,500,000 cheaper. The choice is not just about regime mechanics — it depends on real margin vs the KLU coefficient.
-
-## Section 10 — Filing and Payment Mechanics
-
-### 10.1 Coretax DJP
-
-- **Coretax DJP filing** — From tax year 2025 onward, the SPT Tahunan PPh OP is filed through Coretax DJP (https://coretaxdjp.pajak.go.id), which replaced the legacy DJP Online / e-Filing flow. Authentication uses NPWP/NIK + password + token (2FA via registered email or authenticator app). Key Coretax workflow steps: 1. Login → "Layanan Wajib Pajak" → "SPT Tahunan". 2. Select the tax year; from tax year 2025 there is one individual return (PER-11/PJ/2025), with attachments driven by the main-form answers (section 7.1). 3. Pre-population: Coretax pulls bukti potong from e-Bupot Unifikasi, e-Bupot 21/26, and PPh 25 records. Reviewer must reconcile against client's records. 4. Complete the attachments the main form calls for, then the main form. 5. Generate PPh 29 kode billing if payable. Pay via authorised channel (bank, post office, virtual account, fintech). 6. Submit SPT. Receive BPE (Bukti Penerimaan Elektronik) — keep as proof of filing.
-
-### 10.2 Deadlines
-
-**Deadlines**
-
-| Item | Deadline | Source |
-| --- | --- | --- |
-| SPT Tahunan PPh OP (single form from tax year 2025; 1770/1770S/1770SS to 2024) | 31 March of following year | UU KUP Art. 3(3)(b) |
-| PPh 29 payment | Before SPT is filed (i.e. by 31 March) | UU KUP Art. 9(2)(c) |
-| PPh 25 monthly instalment payment | 15th of following month | PMK 242/PMK.03/2014 |
-| PPh 25 monthly reporting (where required) | Automatic via payment system |  |
-| NPPN election notification | Within 3 months of start of tax year (i.e. by 31 March of tax year) | UU PPh Art. 14(2) |
-| SPT extension | Up to 2 months — written request to KPP before 31 March deadline | UU KUP Art. 3(4) |
-
-### 10.3 Late filing and late payment penalties
-
-**Late filing and late payment penalties**
-
-| Breach | Sanction |
-| --- | --- |
-| Late SPT filing (individual) | IDR 100,000 administrative fine (UU KUP Art. 7) |
-| Late PPh 29 payment | Monthly interest at the MoF-published rate (currently set monthly per UU HPP Art. 14(3) — verify rate for the relevant month) — calculated per month of delay, capped at 24 months |
-| Underpayment found in audit | 2% per month interest, max 24 months, plus possible administrative sanctions under UU KUP Art. 13 |
-| Failure to file after warning (teguran) | SKPKB jabatan plus 50% surcharge under UU KUP Art. 13(3) |
-| Criminal — wilful failure / falsification | UU KUP Art. 38–39 — escalate to Konsultan Pajak immediately |
-
-The MoF interest rate is published monthly and depends on the type of breach (between roughly 5% and 25% per annum equivalent). **TBC — verify the prevailing monthly rate for the tax year being filed.**
-
-### 10.4 NPWP / NIK integration
-
-- **NPWP / NIK integration** — Since 1 July 2024 (PMK 112/2022), the 16-digit NIK is the NPWP for Indonesian citizens. Foreign-national taxpayers continue to receive a 15-digit NPWP. Coretax accepts either. Bukti potong from 2024 onward should already carry the NIK-as-NPWP — reconcile any legacy 15-digit references against the client's current identity.  _(PMK 112/2022)_
-
-## Section 11 — Conservative Defaults
-
-**Conservative Defaults**
-
-| Situation | Conservative default | Rationale |
-| --- | --- | --- |
-| PTKP status uncertain | TK/0 | Lowest PTKP, highest tax; cannot under-assess |
-| Regime election undocumented | Pembukuan | NPPN requires affirmative notification; UMKM Final requires affirmative election |
-| KLU coefficient at the high end of a range | Use the higher number | Higher net income, more tax |
-| Mixed personal/business expense, no apportionment | Exclude entirely from deductions | Aligns with Art. 9 non-deductible list |
-| Foreign tax paid without official certificate | Disallow PPh 24 credit | Documentation requirement |
-| Year-end asset with unknown acquisition cost | Use lower of estimate and reviewer-supplied figure for Lampiran IV; never invent | Disclosure integrity |
-| Bukti potong missing | Do not claim credit; flag and request from payer | Anti-double-credit |
-| Carry-forward loss in NPPN year | Disallow | NPPN is final-deemed, no loss carry |
-| Married couple — combined vs separate election unclear | Separate (TK/* each) | Cannot impose combined election without affirmative spouse consent |
-| 1770 vs 1770S — borderline (small side-gig), tax year 2024 and earlier only | Use 1770 if any pekerjaan bebas income exists | Captures business income properly |
-
-## Section 12 — Sources
-
-### Primary legislation
-
-- **UU No. 36/2008** — Pajak Penghasilan (Income Tax Act), as last amended.
-- **UU No. 7/2021** — Harmonisasi Peraturan Perpajakan ("UU HPP") — established the current Article 17 progressive brackets effective tax year 2022 onward.
-- **UU No. 6/1983** as amended by **UU No. 7/2021** — Ketentuan Umum dan Tata Cara Perpajakan (KUP — general tax procedure).
-
-### NPPN
-
-- **KEP-536/PJ./2000** — Norma Penghitungan Penghasilan Neto coefficient table by KLU and city tier. Operative reference; **TBC — verify whether replaced by current PER/DJP**.
-
-### UMKM Final 0.5%
-
-- **PP No. 55/2022** — Penyesuaian Pengaturan di Bidang Pajak Penghasilan; covers the 0.5% final regime; its 7-year individual window was removed by PP 20/2026. Handled in `id-pph-final-umkm` (not this skill).
-
-### Withholding regimes
-
-- **PMK 168/2023** — TER (Tarif Efektif Rata-rata) for PPh 21 (employee withholding).
-- **PP No. 58/2023** — TER categories. Handled in `id-payroll-pph21`.
-- **PMK 215/PMK.03/2018** — PPh 25 instalment computation for individuals, including OP Pengusaha Tertentu.
-- **PMK 242/PMK.03/2014** — payment and reporting mechanics.
-
-### NPWP / NIK integration
-
-- **PMK No. 112/PMK.03/2022** — implementation of NIK as NPWP for individuals.
-
-### Filing infrastructure
-
-- **Direktorat Jenderal Pajak (DJP)** — https://www.pajak.go.id
-- **Coretax DJP portal** — https://coretaxdjp.pajak.go.id
-- **e-Bupot Unifikasi / e-Bupot 21-26** — DJP withholding-certificate issuance systems.
-
-### Cross-references within this package
-
-- `id-payroll-pph21.md` — PPh 21 employee withholding, TER tables, BPJS.
-- `indonesia-vat.md` — PPN treatment of taxable supplies and reverse charge.
-- `id-pph-final-umkm.md` — UMKM Final 0.5% PP 55/2022 regime.
-- `foundation.md` — workflow architecture and conservative-defaults principle.
-- `intake.md` — onboarding question flow.
-- `references.md` — source repository and verified-link index.
-
-## PROHIBITIONS
-
-- NEVER apply Article 17 brackets without confirming PTKP family status (R-ID-IT-1).
-- NEVER allow NPPN deemed-income treatment without confirming the 3-month notification was filed.
-- NEVER apply UMKM Final 0.5% logic in this skill — route to `id-pph-final-umkm`.
-- NEVER claim PPh 24 foreign tax credit beyond the per-country cap.
-- NEVER include UMKM-Final income in the Article 17 progressive computation (it is already taxed finally).
-- NEVER round PKP up — UU PPh Art. 17(4) requires rounding down to IDR 1,000.
-- NEVER allow carry-forward loss in an NPPN year.
-- NEVER omit the asset and liability disclosure (Lampiran 1 from tax year 2025; Lampiran IV on Form 1770 before).
-- NEVER treat the NIK-as-NPWP transition as optional for Indonesian citizens post-1 July 2024.
-- NEVER present a refund (PPh 28A) without flagging the audit-on-restitution risk.
-- NEVER invent or guess an NPPN coefficient — if unsure, mark "TBC — verify with Indonesian accountant" and stop.
-- NEVER file or instruct filing — this skill produces a working paper for review by a registered Indonesian Konsultan Pajak only.
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a registered Indonesian Konsultan Pajak (or equivalent licensed practitioner) before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com). Log in to access the latest version, request a professional review from a licensed accountant, and track updates as tax law changes.
+Confirm residence and treaty treatment, household status, qualifying expenses and losses, NPPN coefficient and notice, final-tax classification, actual credits and payments, past and current filing codes and receipts, and the applicable deadline or correction. Hold unresolved withholding identity, sanctions, case-specific foreign income and current practitioner review.
 
 <!-- openaccountants-cta-block -->
 
