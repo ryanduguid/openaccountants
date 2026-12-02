@@ -600,7 +600,6 @@ skills/international/slovenia/slovenia-vat-return.md::rate table without a tax-a
 skills/international/slovenia/slovenia-vat-return.md::rate table without a tax-authority or statute citation: | Rate | Category | Legislation | / | 22% | Standard rate -- most goods and services | ZDDV-1 Art. 41(1) |
 skills/international/slovenia/slovenia-vat-return.md::rate table without a tax-authority or statute citation: | Rate | Field | Notes | / | 22% | Field 11/12 | Standard-rated |
 skills/international/slovenia/slovenia-vat-return.md::rate table without a tax-authority or statute citation: | VAT Rate | Category | Input Field | Notes | / | 22% | Overhead/services | Field 31 | Standard domestic |
-skills/international/south-africa/south-africa-transfer-pricing.md::rate table without a tax-authority or statute citation: | Behaviour | Standard Case | Obstructive/Repeat | / | Substantial understatement | 10% | 20% |
 skills/international/south-korea/kr-social-insurance.md::rate table without a tax-authority or statute citation: | Item | Value | / | NHIS premium rate (nominal) | 7.09% |
 skills/international/south-korea/south-korea-crypto-tax.md::rate table without a tax-authority or statute citation: | Component | Rate | / | National other income tax | 20% |
 skills/international/south-korea/south-korea-crypto-tax.md::rate table without a tax-authority or statute citation: | Taxable Amount (₩) | Rate | Cumulative Deduction | / | Up to 100M | 10% | — |
