@@ -4,7 +4,7 @@ description: "Source-cited orientation to Indonesian residence, income tax, VAT 
 version: 1.0
 jurisdiction: ID
 tax_year: 2026
-last_updated: 2026-11-21
+last_updated: 2026-12-02
 review_status: pending_review
 category: international
 tier: 2

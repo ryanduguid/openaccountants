@@ -9,7 +9,7 @@ tax_year: 2026
 tax_year_notes: "Ordinary income-tax rules checked against 2026 legislation. The 2025 personal income tax law generally commenced on 1 July 2026. Its rules on residents' employment and business income apply from the 2026 tax period."
 audience: [practitioners, business-owners, individuals]
 tier: 2
-last_updated: 2026-11-21
+last_updated: 2026-12-02
 version: 0.1
 review_status: pending_review
 verified_by: pending
@@ -49,7 +49,7 @@ The Tax Department (Cục Thuế) is part of the Ministry of Finance. It operate
 
 ## Worked example
 
-A consultant first arrives on 1 September and spends 120 days in Viet Nam before the end of that calendar year. They spend another 63 days there in the remainder of the first 12 months from arrival. The total is 183 days. Use the first 12 consecutive months for their first PIT finalisation and check the treaty before determining the tax on income from abroad.
+A consultant first arrives on 1 September and spends 120 days in Viet Nam before the end of that calendar year. They spend another 63 days there in the remainder of the first 12 months from arrival. The total is 183 days. Use the first 12 consecutive months for their first PIT finalisation and check the treaty before determining the tax on income from abroad. [Decree 253/2026, articles 4–5](https://vanban.chinhphu.vn/?docid=218684&pageid=27160&typegroupid=4) and [Decree 252/2026, article 9](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-252-2026-nd-cp-huong-dan-thi-hanh-luat-quan-ly-thue-119260715155021635.htm).
 
 <!-- openaccountants-cta-block -->
 

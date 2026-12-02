@@ -4,7 +4,7 @@ description: "Source-cited orientation to mainland China’s 2026 income tax, re
 version: 1.0
 jurisdiction: CN
 tax_year: 2026
-last_updated: 2026-11-21
+last_updated: 2026-12-02
 review_status: pending_review
 category: international
 tier: 2
@@ -25,7 +25,7 @@ Amounts are in renminbi (CNY). This guide applies to mainland China. Check any o
 ## VAT
 
 - **Rate and method.** The VAT Law and State Council implementing regulation commenced on 1 January 2026. Ordinary rates are 13% for most goods and specified services, 9% for listed categories such as transport and construction, and 6% for other taxable services and intangibles unless another rule applies. The statutory simplified levy rate is 3%, with separate concessions. Check the applicable method, recoverable input tax, exemptions and zero-rating using the actual supply. [VAT Law, arts. 10–16 and 38](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [State Council Decree No. 826](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)
-- **Specified services supplied by individuals.** From 1 November 2026 a mainland unit paying an individual for a service listed in Announcement No. 28, such as software or consulting, may have to withhold VAT and associated levies under the measures. The first filing period opens 1 December 2026. Check the scope and thresholds before treating the payer as liable. [MOF and STA Announcement No. 28 of 2026](https://tianjin.chinatax.gov.cn/11200000000/0300/030004/03000418/20260907101101261.shtml) · [STA November guidance](https://www.chinatax.gov.cn/chinatax/c102414/c5253526/5253526/files/%E5%A2%83%E5%86%85%E5%8D%95%E4%BD%8D%E4%BB%A3%E6%89%A3%E4%BB%A3%E7%BC%B4%E8%87%AA%E7%84%B6%E4%BA%BA%E5%A2%9E%E5%80%BC%E7%A8%8E%E6%94%BF%E7%AD%96%E5%8D%B3%E9%97%AE%E5%8D%B3%E7%AD%94-20261113161625338.pdf)
+- **Specified services supplied by individuals.** From 1 November 2026 a mainland unit paying an individual for a service listed in Announcement No. 28, such as software or consulting, may have to withhold VAT and associated levies under the measures. The first filing period opened on 1 December 2026. Check the scope and thresholds before treating the payer as liable. [MOF and STA Announcement No. 28 of 2026](https://tianjin.chinatax.gov.cn/11200000000/0300/030004/03000418/20260907101101261.shtml) · [STA Announcement No. 19 of 2026](https://tianjin.chinatax.gov.cn/11200000000/0300/030004/03000418/20260907102835012.shtml) · [STA November guidance](https://www.chinatax.gov.cn/chinatax/c102414/c5253526/5253526/files/%E5%A2%83%E5%86%85%E5%8D%95%E4%BD%8D%E4%BB%A3%E6%89%A3%E4%BB%A3%E7%BC%B4%E8%87%AA%E7%84%B6%E4%BA%BA%E5%A2%9E%E5%80%BC%E7%A8%8E%E6%94%BF%E7%AD%96%E5%8D%B3%E9%97%AE%E5%8D%B3%E7%AD%94-20261113161625338.pdf)
 
 <!-- openaccountants-cta-block -->
 

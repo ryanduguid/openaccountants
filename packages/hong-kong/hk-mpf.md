@@ -1,10 +1,10 @@
 ---
 name: hk-mpf
 description: Use this skill whenever asked about Hong Kong Mandatory Provident Fund (MPF) contributions. Trigger on phrases like "MPF", "Mandatory Provident Fund", "強積金", "employer contribution Hong Kong", "employee contribution HK", "MPF self-employed", "TVC", "voluntary contributions", "MPF cap", "relevant income MPF", "MPFA", or any question about MPF contribution rates, caps, voluntary contributions, tax deductions, and self-employed obligations. ALWAYS read this skill before advising on MPF matters.
-version: 1.2
+version: 1.3
 jurisdiction: HK
 tax_year: 2026
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 review_status: pending_review
 depends_on:
   - hk-salaries-tax
@@ -61,6 +61,46 @@ From 2019/20, qualifying tax-deductible MPF voluntary contributions and qualifyi
 
 From 1 May 2025, employer mandatory MPF benefits generally cannot offset the post-transition portion of statutory severance or long service pay. In a straddling employment, confirm the separate pre-transition portion. Employer voluntary benefits and some other amounts have separate offsetting rules. Obtain an individual calculation for an actual termination. [Labour Department transition and offset rules](https://www.labour.gov.hk/eng/news/aoa.htm)
 
+## Ending self-employment
+
+When self-employment ends during a contribution period, notify the eMPF Platform of the exact cessation date and pay the final mandatory contribution by the next contribution day. Multiply the contribution due for a full period by the days self-employed in that period divided by all days in the period. For an April 2026 monthly payer with a month-end contribution day, HKD 1,000 for the full month and self-employment through 15 April, the last payment is HKD 500 by 30 April. [MPFA termination guidance, self-employed final contribution](https://www.mpfa.org.hk/en/mpf-system/enrolment-and-termination/terminating-mpf-accounts).
+
+## Exemptions and other schemes
+
+In December 2026, check the statutory exemptions for domestic work in the employer's household, self-employed hawkers, members of statutory pension or provident schemes and members of occupational schemes with an MPF exemption certificate. Staff of the European Commission's European Union Office in Hong Kong are also exempt. Check actual membership and duties. Ordinary coverage runs from age 18 until age 65. [MPFA coverage and exempt persons](https://www.mpfa.org.hk/en/mpf-system/mpf-coverage).
+
+For an employee entering Hong Kong for work under section 11 of the Immigration Ordinance, the exemption covers permission to stay for no more than 13 months or membership of a retirement scheme outside Hong Kong. If an extension takes the total permitted stay over 13 months and the employee has no other exemption, enrol within 60 days after the first 13 months. Check the visa type, dates and any overseas scheme membership. [MPFA coverage and examples for employees from outside Hong Kong](https://www.mpfa.org.hk/en/mpf-system/mpf-coverage).
+
+The 2026–27 government estimates fund Comprehensive Social Security Assistance and the Social Security Allowance through the non-contributory welfare system. Neither programme creates an employee, employer or self-employed contribution to collect. An employer separately needs employees' compensation insurance for its employees under section 40 of the Employees' Compensation Ordinance, including part-time and temporary staff. [Government estimates, Head 170, programme 2](https://www.budget.gov.hk/2026/eng/pdf/head170.pdf#page=5) and [Labour Department insurance guidance](https://www.labour.gov.hk/eng/faq/cap282a_whole.htm).
+
+## Regular employees paid other than monthly
+
+For a regular employee paid daily, weekly or twice a month in December 2026, multiply HKD 280 and HKD 1,000 by the number of calendar days in the wage period to obtain the minimum and maximum relevant income. Below the minimum the employer pays 5% and the employee contributes zero. From the minimum both pay 5%, capped at 5% of the period maximum. For an established employee earning HKD 8,400 in a 7-day wage period, the limits are HKD 1,960 and HKD 7,000 and each contributes HKD 350. [MPFA non-monthly contribution table](https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/employees).
+
+For ongoing regular employment, the ordinary remittance date is the 10th of the month after the month in which the wage period ends, including weekly wage periods. Apply the current contribution calendar and any statutory extension. Keep the first-remittance and employee contribution-holiday rules separate. If the wage period exceeds one month, the employee's 30-day holiday also covers the remainder of the calendar month in which day 30 falls. [MPFA employer handbook, page 34, archived 22 January 2026](https://web.archive.org/web/20260122093212/https://www.mpfa.org.hk/en/-/media/files/information-centre/publications/mpf-booklets-and-publications/employer/en/er_handbook_eng.pdf#page=34), [current MPFA contribution calendar](https://www.mpfa.org.hk/en/contribution-day) and [MPFA contribution holidays](https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/employees).
+
+For a regular employee who stays at least 60 days, the first remittance for a weekly or other non-monthly wage period uses the later of two month ends. Compare the month in which the wage period ends with the month in which day 60 of employment falls. Pay by the 10th day after the later month ends, subject to the statutory contribution-day adjustments. For a wage period ending in April 2026 with day 60 in May, the ordinary contribution day is 10 June. A period ending in June is ordinarily payable by 10 July. Apply the employee’s contribution holiday separately from the employer’s payment deadline. [MPFA Guidelines IV.8, effective 26 June 2024, paragraphs 10–11](https://www.mpfa.org.hk/en/-/media/files/information-centre/legislation-and-regulations/guidelines/current-version/part-iv/iv-8/iv_8-2024-6.pdf#page=3).
+
+## Construction and catering casual employees
+
+In these industries, daily engagements and fixed engagements shorter than 60 days have a separate enrolment and contribution route. Coverage can start on the first day and the ordinary employee contribution holiday does not apply. An employer can use an Industry Scheme or a Master Trust Scheme. The following daily bands apply to casual employees in an Industry Scheme. Regular employees in an Industry Scheme and casual employees in a Master Trust Scheme use the applicable percentage and income thresholds. [MPFA Industry Schemes](https://www.mpfa.org.hk/en/mpf-system/types-of-mpf-schemes/industry-schemes), [Legislative Council brief, contribution methods](https://www.legco.gov.hk/yr10-11/english/subleg/brief/118_brf.pdf) and [MPFA enrolment guidelines](https://www.mpfa.org.hk/en/-/media/files/information-centre/legislation-and-regulations/guidelines/current-version/part-iv/iv-9/iv_9-2024-6.pdf).
+
+For a daily-rated casual employee, select the band for each day's relevant income and add the contributions for the wage period. For other casual employees in an Industry Scheme, divide period income by working days, select the band and multiply by working days. A non-daily-rated worker earning HKD 2,400 over 4 working days averages HKD 600, so HKD 120 is due from each side. The following HKD amounts apply per working day in December 2026. [MPFA contribution scale and calculation](https://www.mpfa.org.hk/en/mpf-system/types-of-mpf-schemes/industry-schemes).
+
+| Daily relevant income (HKD) | Employer (HKD) | Employee (HKD) |
+| --- | ---: | ---: |
+| Under 280 | 10 | 0 |
+| 280 to under 350 | 15 | 15 |
+| 350 to under 450 | 20 | 20 |
+| 450 to under 550 | 25 | 25 |
+| 550 to under 650 | 30 | 30 |
+| 650 to under 750 | 35 | 35 |
+| 750 to under 850 | 40 | 40 |
+| 850 to under 950 | 45 | 45 |
+| 950 or more | 50 | 50 |
+
+Under the Industry Scheme agreement, remit either on the next working day after pay day, excluding Saturday, or by the 10th day after the contribution period ends. For casual employees outside an Industry Scheme, payment falls on the 10th day after the later of the relevant period end and the period end containing the 10th day of employment. If employment ends before day 10, pay by the 10th day after the first period ends. Check the official calendar for any applicable extension. [MPFA Guidelines IV.9, paragraphs 10–17](https://www.mpfa.org.hk/en/-/media/files/information-centre/legislation-and-regulations/guidelines/current-version/part-iv/iv-9/iv_9-2024-6.pdf#page=3).
+
 ## Worked contributions
 
 These examples assume ordinary coverage, an existing employment where applicable and no contribution holiday or correction. [MPFA employee contribution table](https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/employees) · [MPFA self-employed contribution table](https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/self-employed-persons)
@@ -73,12 +113,13 @@ These examples assume ordinary coverage, an existing employment where applicable
 | Self-employed HKD 100,000 yearly | HKD 5,000. |
 | Self-employed HKD 400,000 yearly | HKD 18,000. |
 
-Check the actual enrolment, exemption, relevant income, period, payroll ledger, eMPF statement and payment receipt. For a departing employee, verify the termination date, accepted eMPF notice and final records. Confirm non-monthly or industry schedules, cross-border cases, enforcement, credits, benefits or withdrawals, actual severance offsets, tax deductions and practitioner validation separately.
+Obtain the employment dates, duties, age, permit and overseas scheme membership, working and calendar days, scheme and payroll records, actual earnings, enrolment, contribution statements, notices and receipts. Check exemptions, enforcement and any changes in force for the applicable period. Individual benefit claims, deductions, severance offsets, account transfers and current practitioner validation remain open.
 
 ### Changelog
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.3 | 3 December 2026 | Checked exemptions, non-monthly and casual employee scales and statutory payment periods |
 | 1.2 | 2 December 2026 | Verified current thresholds, separated enrolment and remittance timing and checked the self-employed and tax deduction rules |
 
 ## Disclaimer
