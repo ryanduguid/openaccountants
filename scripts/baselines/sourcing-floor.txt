@@ -370,13 +370,6 @@ skills/international/iceland/iceland-vat.md::rate table without a tax-authority 
 skills/international/india/india-crypto-tax.md::rate table without a tax-authority or statute citation: | Classification Question | Answer | / | Is crypto a capital asset in India? | The government treats income from VDA transfer under a special regime (S.115BBH) separate from the regular capital gains provisions |
 skills/international/india/india-crypto-tax.md::rate table without a tax-authority or statute citation: | Component | Rate | Source | / | Base tax on VDA transfer income | 30% | S. 115BBH(1)(a) |
 skills/international/india/india-crypto-tax.md::rate table without a tax-authority or statute citation: | Total Income | Surcharge Rate | Effective VDA Tax Rate | / | Up to ₹50 lakh | Nil | 31.20% |
-skills/international/india/india-payroll.md::rate table without a tax-authority or statute citation: | Annual Income (INR) | Surcharge | / | 50L -- 1 Cr | 10% |
-skills/international/india/india-payroll.md::rate table without a tax-authority or statute citation: | Annual Taxable Income (INR) | Rate | / | Up to 2,50,000 | Nil |
-skills/international/india/india-payroll.md::rate table without a tax-authority or statute citation: | Annual Taxable Income (INR) | Rate | / | Up to 4,00,000 | Nil |
-skills/international/india/india-payroll.md::rate table without a tax-authority or statute citation: | Component | Rate | Base | / | EPF + EPS + EDLI + Admin | ~13% | Basic + DA |
-skills/international/india/india-payroll.md::rate table without a tax-authority or statute citation: | Component | Rate | On | / | EPF (Provident Fund) | 3.67% | Basic + DA |
-skills/international/india/india-payroll.md::rate table without a tax-authority or statute citation: | Component | Typical % of CTC | / | Basic salary | 40-50% |
-skills/international/india/india-payroll.md::rate table without a tax-authority or statute citation: | Violation | Penalty | / | Late TDS deposit | 1%/month (from due date to deposit) + 1.5%/month (from deduction to deposit if not deducted on time) |
 skills/international/india/india-tax-optimization.md::rate table without a tax-authority or statute citation: | Asset Block | Rate (WDV) | / | Buildings (factory) | 10% |
 skills/international/india/india-tax-optimization.md::rate table without a tax-authority or statute citation: | Taxable Income (₹) | Rate | / | 0 – 2,50,000 | 0% |
 skills/international/india/india-tax-optimization.md::rate table without a tax-authority or statute citation: | Taxable Income (₹) | Rate | / | 0 – 4,00,000 | 0% |
