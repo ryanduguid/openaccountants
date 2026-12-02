@@ -1,35 +1,47 @@
 ---
 name: hk-company-formation
-description: "Source-cited draft: company formation & entity choice for Hong Kong (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Source-cited draft: company formation & entity choice for Hong Kong (2026) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
 jurisdiction: HK
 category: formation
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+tax_year: 2026
+last_updated: 2026-12-02
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Hong Kong Company Formation & Entity Choice
+# Hong Kong company formation and first reporting
 
-## Company formation and annual compliance
+Use this guide for an ordinary local private company limited by shares in 2026. Confirm the company's activity, ownership and licence requirements before choosing the entity. A company limited by guarantee, a registered non-Hong Kong company, a re-domiciled company and a recognised investment vehicle can have different requirements.
 
-The most common vehicle is a private company limited by shares incorporated under the Companies Ordinance (Cap. 622) and administered by the Companies Registry, with a separate Business Registration Certificate required from the IRD. Incorporation is fast and there is no minimum capital requirement.
+## Incorporation
 
-- **Common entity type** — Private company limited by shares (most common); also public limited company, company limited by guarantee, sole proprietorship, partnership, and branch/representative office of a foreign company  _([Companies Ordinance (Cap. 622)](https://www.cr.gov.hk/))_
-- **Minimum share capital** — No minimum — commonly incorporated with HKD 1 / 1 share (no par value regime)  _([Companies Ordinance (Cap. 622)](https://www.cr.gov.hk/))_
-- **Minimum directors** — At least 1 director; a private company must have at least one director who is a natural person  _([Companies Ordinance (Cap. 622)](https://www.cr.gov.hk/))_
-- **Minimum shareholders** — At least 1 shareholder (private company limited by shares may be wholly foreign-owned)  _(Companies Ordinance (Cap. 622))_
-- **Company secretary** — Mandatory — must be a Hong Kong resident individual or a Hong Kong body corporate (cannot be the sole director)  _([Companies Ordinance (Cap. 622)](https://www.cr.gov.hk/))_
-- **Registered office** — A Hong Kong registered office address is required  _(Companies Ordinance (Cap. 622))_
-- **Business Registration Certificate** — Required from the IRD within 1 month of commencing business; obtained simultaneously with incorporation via one-stop registration  _([Business Registration Ordinance (Cap. 310)](https://www.ird.gov.hk/eng/tax/bre.htm))_
-- **Incorporation timeline** — Electronic incorporation is typically processed within ~1 business day; paper filings around 4 working days (approx — confirm)  _([Companies Ordinance (Cap. 622)](https://www.cr.gov.hk/))_
-- **Incorporation fee (Companies Registry)** — Company incorporation fee approx HKD 1,720 (electronic); plus Business Registration levy/fee (varies, ~HKD 2,200 for a 1-year certificate) (approx — confirm)  _([Companies (Fees) Regulation (Cap. 622K)](https://www.cr.gov.hk/))_
-- **Annual Return (NAR1)** — Private company must file an Annual Return (Form NAR1) with the Companies Registry within 42 days of the anniversary of incorporation  _([Companies Ordinance (Cap. 622), section 662](https://www.cr.gov.hk/))_
-- **Business Registration renewal** — Business Registration Certificate must be renewed annually (or every 3 years if a 3-year certificate is held)  _([Business Registration Ordinance (Cap. 310)](https://www.ird.gov.hk/eng/tax/bre.htm))_
-- **Annual audit** — Every Hong Kong company (with very limited dormant exceptions) must prepare audited financial statements by a HK CPA (practising) for the directors and for the profits tax return  _([Companies Ordinance (Cap. 622), Part 9](https://www.cr.gov.hk/))_
-- **Significant Controllers Register (SCR)** — Companies must keep a Significant Controllers Register at their registered office / a HK location and make it available to law enforcement  _([Companies Ordinance (Cap. 622), Part 12 Division 2A](https://www.cr.gov.hk/))_
+- **Founder members and share capital.** Form a local company limited by shares with at least 1 founder member and state its share capital and initial shareholdings in the articles. The Companies Ordinance sets no general minimum paid-up capital for this entity. The no-par share regime took effect on 3 March 2014. Check any capital requirements for the proposed licensed activity. [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm) and [Companies Registry no-par regime](https://www.cr.gov.hk/en/legislation/companies-ordinance/cap622/keychanges/nopar.htm).
+- **Directors.** Appoint at least 1 natural-person director. A director need not be a Hong Kong resident under the ordinary Companies Ordinance rules. Confirm the appointee's consent and eligibility. [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm).
+- **Company secretary and office.** Appoint a company secretary and maintain a Hong Kong registered office. An individual secretary must ordinarily reside in Hong Kong. A corporate secretary needs a registered or principal office in Hong Kong. A sole director cannot also serve as secretary. A private company also cannot appoint a corporate secretary if the same person is sole director of both companies. [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm).
+- **One-stop application.** Submit Form NNC1, the articles of association, notice IRBR1 and both sets of prescribed fees to the Companies Registry. Use the same submission channel for the company and business registration documents. Keep the Certificate of Incorporation and the Business Registration Certificate. [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm) and [Inland Revenue Department one-stop FAQ](https://www.ird.gov.hk/eng/faq/osbrq.htm).
+- **Companies Registry fee.** From 1 October 2020, the ordinary incorporation application fee for a local company with share capital is HK$1,545 for electronic filing and HK$1,720 for hard copy. Apply the separate business registration fee and levy below. [Companies Registry External Circular 4/2020](https://www.cr.gov.hk/en/publications/docs/ec4-2020-e.pdf#page=4) and [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm).
+- **Business registration fee and levy.** For the applicable period 1 April 2026 to 31 March 2027, the ordinary 1-year certificate costs HK$2,350, comprising a HK$2,200 fee and HK$150 levy. The 3-year certificate costs HK$6,170, comprising a HK$5,720 fee and HK$450 levy. Use the date of the incorporation submission for the first certificate's fee. The certificate starts on incorporation. For renewal, use the commencement date of the renewal certificate. [Inland Revenue Department Business Registration Fee and Levy Table, p. 1](https://www.ird.gov.hk/eng/pdf/brfee_table.pdf#page=1).
+- **Business commencement.** A local company incorporated via the one-stop service must separately notify the Business Registration Office within 1 month after it commences business. Keep the actual activity, commencement date, address and notification evidence. [Inland Revenue Department one-stop FAQ](https://www.ird.gov.hk/eng/faq/osbrq.htm).
+
+## Company reporting and records
+
+- **Annual company return.** For an ordinary local private company, deliver Form NAR1 within 42 days after each anniversary of incorporation. There is no NAR1 for the year of incorporation. The on-time registration fee is HK$105. Keep proof of delivery and file required separate changes to officers and company particulars. Check dormancy and late fees separately. [Companies Registry annual return](https://www.cr.gov.hk/en/compliance/annual-return/private-company.htm) and [Companies Registry compliance FAQ](https://www.cr.gov.hk/en/faq/faq-compliance.htm).
+- **Financial reporting and audit.** Prepare the financial statements for the company's financial year under section 379. An ordinary active local company must have its financial statements audited, including when it qualifies for simplified reporting. Check section 5 dormant status and the section 447 exemption separately. Take the filing period and attachments for any profits tax return from the separate Inland Revenue Department requirements. [Companies Registry accounts and audit FAQ](https://www.cr.gov.hk/en/faq/companies-ordinance/co-account-audit.htm) and [Companies Ordinance section 447](https://www.cr.gov.hk/en/companies_ordinance/docs/part9-e.pdf#page=97).
+- **Annual general meeting.** For an ordinary private company that is not a subsidiary of a public company and must hold a meeting, plan for it within 9 months after the accounting reference period ends. Check the separate first period longer than 12 months, a shortened period and the available statutory exceptions or dispensation before scheduling. [Companies Registry meetings and records guidance](https://www.cr.gov.hk/en/legislation/companies-ordinance/cap622/keychanges/cap622/meet-res-co-record.htm) and [Companies Ordinance sections 610–612](https://www.cr.gov.hk/en/companies_ordinance/docs/part12-e.pdf#page=40).
+- **Significant controllers.** The regime began on 1 March 2018. An ordinary local private company takes reasonable steps to identify its registrable controllers, keeps the register at its registered office or another place in Hong Kong and appoints an eligible designated representative. For a new company using another address, notify the Registry in Form NR2 within 15 days of first keeping the register there or the applicable change. More than 25% of shares or voting rights is one control route. Check the other statutory control tests, indirect holdings and register entries. [Companies Registry significant controllers guidance](https://www.cr.gov.hk/en/legislation/scr/overview.htm) and [Companies Registry register FAQ](https://www.cr.gov.hk/en/legislation/scr/faq.htm).
+- **Controller changes.** Enter confirmed changes for a registrable person within 7 days after all the relevant particulars have been confirmed. For a registrable legal entity, check the 7-day clock that starts when the company learns of the particular. Preserve the notices, confirmation and register-entry dates. [Companies Registry register guideline, section 6.4](https://www.cr.gov.hk/en/publications/docs/Guidelines_scr_e.pdf#page=18) and [Companies (Amendment) Ordinance 2018](https://www.cr.gov.hk/en/publications/docs/es1201822053-e.pdf#page=14).
+
+## Worked checks
+
+- **Electronic incorporation.** For an ordinary application submitted on 2 December 2026 with a 1-year certificate, HK$1,545 plus HK$2,350 gives HK$3,895 in government charges. [Companies Registry External Circular 4/2020](https://www.cr.gov.hk/en/publications/docs/ec4-2020-e.pdf#page=4) and [Inland Revenue Department fee and levy table](https://www.ird.gov.hk/eng/pdf/brfee_table.pdf#page=1).
+- **Paper incorporation.** For the same application delivered in hard copy, HK$1,720 plus HK$2,350 gives HK$4,070 in government charges. [Companies Registry External Circular 4/2020](https://www.cr.gov.hk/en/publications/docs/ec4-2020-e.pdf#page=4) and [Inland Revenue Department fee and levy table](https://www.ird.gov.hk/eng/pdf/brfee_table.pdf#page=1).
+- **Ordinary first annual return.** A private company incorporated on 1 July 2025 has its first anniversary on 1 July 2026. The 42-day filing period ends on 12 August 2026. Check actual delivery and any legally applicable calendar adjustment. [Companies Registry annual return filing calculator](https://www.cr.gov.hk/en/compliance/annual-return/calculator.htm).
+
+## Evidence for the actual case
+
+Obtain the proposed articles, founder and officer details, consents, registered office, certificates, payment and commencement records, first accounting period, audit, annual return and significant-controller records. Confirm any prescribed licence, dormant status, later fee period, unusual control or overseas structure separately. Local practitioner review remains pending.
 
 <!-- openaccountants-cta-block -->
 
