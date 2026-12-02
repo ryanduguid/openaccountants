@@ -5709,8 +5709,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "kh-payroll-social",
@@ -11871,8 +11871,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "hu-income-tax",
@@ -21570,7 +21570,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-21"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "sg-zero-cgt",
@@ -23585,7 +23585,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-21"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "thailand-pit",

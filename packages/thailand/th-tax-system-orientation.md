@@ -8,7 +8,7 @@ category: international
 tax_year: 2026
 tax_year_notes: "Ordinary Thai income-tax rules checked on 21 November 2026 against the current law."
 tier: 2
-last_updated: 2026-11-21
+last_updated: 2026-12-02
 version: 0.1
 review_status: pending_review
 verified_by: pending
@@ -22,13 +22,13 @@ Load `workflow-base`. Record the taxpayer, where income arose, residence facts a
 
 ## Territorial reach
 
-Thailand taxes assessable income from work or business in Thailand, a Thai employer's business or property in Thailand, including amounts paid abroad. An individual's assessable foreign income earned from 1 January 2024 whilst Thai resident generally comes into charge when remitted to Thailand, including in a later tax year. Record residence in the year of earning and the amounts and dates of remittances. Check the exception for foreign income earned before 2024, applicable exemptions and treaty relief.
+Thailand taxes assessable income from work or business in Thailand, a Thai employer's business or property in Thailand, including amounts paid abroad. An individual's assessable foreign income earned from 1 January 2024 whilst Thai resident generally comes into charge when remitted to Thailand, including in a later tax year. Record residence in the year of earning and the amounts and dates of remittances. Check the exception for foreign income earned before 2024, applicable exemptions and treaty relief. [Revenue Code, s 41](https://www.rd.go.th/5937.html) · [Revenue Department guidance on orders P.161 and P.162](https://www.rd.go.th/fileadmin/download/news/question_p161_162.pdf)
 
 A Thai-incorporated company or juristic partnership generally accounts for business income from Thailand and abroad. A foreign company or juristic partnership carrying on business in Thailand is assessed on the profits of that business under the Thai rules. Check any deemed local business presence and separate withholding on specified Thai payments to foreign entities. [Revenue Code, ss 40–41](https://www.rd.go.th/5937.html) · [Corporate provisions, ss 65–76](https://www.rd.go.th/5939.html) · [Revenue Department guidance on orders P.161 and P.162](https://www.rd.go.th/fileadmin/download/news/question_p161_162.pdf)
 
 ## Residence
 
-An individual is Thai resident for a tax year once their days in Thailand total at least 180 in that calendar year. Add separate stays in the same year. Apply the definition in the Revenue Code and check the treaty's residence rules separately.
+An individual is Thai resident for a tax year once their days in Thailand total at least 180 in that calendar year. Add separate stays in the same year. Apply the definition in the Revenue Code and check the treaty's residence rules separately. [Revenue Code, s 41](https://www.rd.go.th/5937.html)
 
 For ordinary corporate income tax, identify a company or juristic partnership formed under Thai law or under foreign law. In the latter case, check whether it carries on business in Thailand, including relevant agency or representative arrangements. Check any specific treaty's residence and permanent establishment tests. [Revenue Code, s 41](https://www.rd.go.th/5937.html) · [Revenue Code, ss 66 and 76 bis](https://www.rd.go.th/5939.html) · [Revenue Department foreign income guidance](https://www.rd.go.th/fileadmin/user_upload/porphor/GuideTaxFromAbroad_EN.pdf)
 

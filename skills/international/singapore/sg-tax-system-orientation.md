@@ -8,7 +8,7 @@ category: international
 tax_year: 2026
 tax_year_notes: "Income Tax Act as checked on 21 November 2026. Match each provision to the year of assessment and the related basis period."
 tier: 2
-last_updated: 2026-11-21
+last_updated: 2026-12-02
 version: 0.1
 review_status: pending_review
 verified_by: pending
