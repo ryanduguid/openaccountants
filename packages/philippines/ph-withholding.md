@@ -1,10 +1,10 @@
 ---
 name: ph-withholding
-description: Use this skill whenever asked about Philippines withholding tax, especially Expanded Withholding Tax (EWT) on professional fees and other payments. Trigger on phrases like "EWT Philippines", "expanded withholding tax", "creditable withholding tax", "BIR Form 2307", "final withholding tax", "Form 1601-EQ", "Form 1604-E", "withholding on professional fees", "5% 10% 15% withholding", "tax withheld at source Philippines", or any question about Philippine withholding tax rates, certificates, or remittance. Covers EWT rates, final withholding tax, BIR Forms 2307/1601-EQ/1604-E, and compliance. ALWAYS read this skill before advising on Philippine withholding taxes.
-version: 1.0
+description: "Ordinary Philippine domestic withholding for 2026, including professional fees, Forms 2307, 0619-E, 1601-EQ and 1604-E and selected final taxes. Pending local-accountant review."
+version: 1.1
 jurisdiction: PH
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: Jonathan I. Ruiz, CPA
 review_status: pending_review
 depends_on:
@@ -14,266 +14,50 @@ tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# PH Withholding
+# Philippines withholding tax
 
-## Philippines Withholding Tax Skill v1.0
+Use this guide for ordinary Philippine domestic withholding and remittance in 2026. Determine the payee's taxpayer status, the payor's withholding obligation, the income category and the transaction date before applying a rate. Verify the live filing calendar and any case-specific extension.
 
-## Section 1 -- Quick Reference
+## Creditable withholding
 
-**Quick Reference**
+- **Income and credit.** Where a payment is subject to expanded withholding tax (EWT), the recipient reports the gross taxable income and reconciles the tax withheld as an income tax credit. Confirm the credit and any excess under the applicable return and refund rules. [National Internal Revenue Code, ss 57–58](https://lawphil.net/statutes/repacts/ra1997/ra_8424_1997.html) · [BIR RR 4-2024, withholding and reporting](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%204-2024%20%28final%29.pdf)
+- **When to withhold.** From the 2024 Ease of Paying Taxes (EOPT) change, liability arises when income becomes payable. Apply the earlier of the payor's applicable accrual or entry as an expense or asset and issue of the seller's invoice or other adequate document supporting the payable. [EOPT Act, s 9](https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html) · [BIR RMC 5-2025, quoting RR 4-2024 s 7](https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%205-2025.pdf#page=7)
+- **Individual professional fees.** The ordinary rate is 5% on covered fees when current-year gross income is at most PHP 3 million and the applicable declaration and registration copy are on file. Apply 10% if the requirements are unmet or the threshold is exceeded. Submit Annex B-1 to multiple income payors or Annex B-2 to a lone payor, with the registration certificate, by 15 January or before the initial payment, as applicable. [BIR RR 11-2018, amended s 2.57.2(A), pp 4 and 7–8](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=7)
+- **Lone payor exception.** An individual earning below PHP 250,000 from a sole income payor may qualify for no EWT under the applicable declaration and registration procedure. Use Annex B-2 and verify the facts and exact threshold treatment before using the exception. [BIR RR 11-2018, amended ss 2.57.3 and 2.57.5](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=16) · [BIR RMC 50-2018, sole payor cases](https://bir-cdn.bir.gov.ph/local/pdf/RMC%20No%2050-2018.pdf#page=10)
+- **Non-individual professional fees.** The ordinary rate is 10% on covered fees if projected current-year gross income is at most PHP 720,000, with notarised Annex B-3 and the registration certificate submitted by 15 January or before initial payment as applicable. The 15% rate applies above that threshold or where the declaration requirements are unmet. [BIR RR 11-2018, amended s 2.57.2(A), pp 4 and 8](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=8)
+- **Payor declaration.** The withholding agent submits Annex C and the list of payees with the relevant declarations and registration copies by 31 January or by the 15th day of the following month for a new payee submission, as applicable. Retain the payee declarations and registration copies. [BIR RR 11-2018, amended s 2.57.2(A), p 8](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=8)
+- **Ordinary business rentals.** Gross rent for continued use of covered real property is subject to 5%. For covered personal property used in business, where the same lessee's cumulative gross rent to the same lessor exceeds or is reasonably expected to exceed PHP 10,000 in the year, apply 5% to the whole covered amount. Check the title, equity and financial lease exceptions. [BIR RR 11-2018, amended s 2.57.2(B), p 8](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=8)
+- **Specified contractors.** Gross payments to covered contractor categories are subject to 2%. Match the actual services to the regulation's descriptions before withholding. [BIR RR 11-2018, amended s 2.57.2(C), pp 9–10](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=9)
 
-| Field | Value |
-| --- | --- |
-| Country | Philippines |
-| Tax | Withholding Tax (Creditable and Final) |
-| Currency | PHP (₱) only |
-| Tax year | Calendar year |
-| Primary legislation | NIRC Sections 57-58, as amended; RR 2-98, as amended by RR 11-2018 and RR 14-2023 |
-| Tax authority | Bureau of Internal Revenue (BIR) |
-| Validated by | Pending |
-| Validation date | Pending |
-| Skill version | 1.0 |
+## Certificates and payment
 
-### Key Distinction
-
-**Key Distinction**
-
-| Type | Treatment |
-| --- | --- |
-| Creditable Withholding Tax (CWT / EWT) | Withheld tax is creditable against final income tax liability; payee reports gross income and claims credit |
-| Final Withholding Tax (FWT) | Tax withheld constitutes the full and final tax; payee does NOT report this income in the ITR |
-
-## Section 2 -- Expanded Withholding Tax (EWT) on Professional Fees
-
-### 2.1 Rates -- Individual Payees
-
-**Rates -- Individual Payees**
-
-| Annual Gross Income of Payee | EWT Rate |
-| --- | --- |
-| ≤₱3,000,000 | 5% |
-| >₱3,000,000 | 10% |
-
-### 2.2 Rates -- Non-Individual (Corporate) Payees
-
-**Rates -- Non-Individual (Corporate) Payees**
-
-| Annual Gross Income of Payee | EWT Rate |
-| --- | --- |
-| ≤₱720,000 | 10% |
-| >₱720,000 | 15% |
-
-### 2.3 Applying the Lower Rate
-
-To apply the lower EWT rate (5% for individuals, 10% for corporates):
-
-**Requirements table**
-
-| Requirement | Detail |
-| --- | --- |
-| Sworn Declaration | Payee must submit Annex B-1 (multiple payors), B-2 (single payor), or B-3 (non-individual) |
-| With COR | Attach copy of BIR Certificate of Registration (Form 2303) |
-| Deadline | By 15 January of each year, or before first payment for new engagements |
-| Default if not submitted | Higher rate applies (10% for individuals, 15% for corporates) |
-
-### 2.4 Covered Professionals
-
-EWT on professional fees applies to licensed professionals under PRC and Supreme Court, including:
-- CPAs, lawyers, engineers, architects, doctors
-- Real estate service practitioners (RESP)
-- Professional entertainers, athletes
-- Management and technical consultants
-- Insurance agents and adjusters
-- Bookkeeping agents
-- Directors of corporations (not employees)
-- Independent sales representatives and marketing agents
-
-## Section 3 -- Other Common EWT Rates
-
-**Other Common EWT Rates**
-
-| Payment Type | Rate |
-| --- | --- |
-| Rentals -- real property | 5% |
-| Rentals -- personal property (≥₱10,000) | 5% |
-| Income payments to contractors/subcontractors | 2% |
-| Income payments by top withholding agents (goods) | 1% |
-| Income payments by top withholding agents (services) | 2% |
-| Commission payments to agents | 5%/10% (individual) |
-| Interest on deposits and deposit substitutes | 20% (final) |
-| Royalties | 20% (final) |
-| Prizes (>₱10,000) | 20% (final) |
-| Dividends (from domestic corp to individual) | 10% (final) |
-
-## Section 4 -- BIR Form 2307 (Certificate of Creditable Tax Withheld at Source)
-
-### 4.1 Purpose
-
-- **Form 2307 Purpose** — Form 2307 is the certificate issued by the withholding agent (payor) to the payee, documenting the tax withheld. The payee uses this to claim creditable withholding tax against their income tax liability.
-
-### 4.2 Key Information on Form 2307
-
-**Key Information on Form 2307**
-
-| Field | Content |
-| --- | --- |
-| Withholding Agent TIN | Payor's Tax Identification Number |
-| Payee TIN | Recipient's Tax Identification Number |
-| Period covered | Quarter/year of the payments |
-| Income payment | Gross amount paid |
-| Tax withheld | Amount withheld at the applicable EWT rate |
-| ATC (Alphanumeric Tax Code) | Identifies the type of income and applicable rate |
-
-### 4.3 Common ATCs for Professional Fees
-
-**Common ATCs for Professional Fees**
-
-| ATC | Description | Rate |
-| --- | --- | --- |
-| WI100 | Professional fees -- individual (≤₱3M) | 5% |
-| WI010 | Professional fees -- individual (>₱3M) | 10% |
-| WC100 | Professional fees -- corporate (≤₱720K) | 10% |
-| WC010 | Professional fees -- corporate (>₱720K) | 15% |
-
-### 4.4 Importance for Payees
-
-- Form 2307 is ESSENTIAL for claiming tax credits on the annual ITR
-- Without Form 2307, the withholding tax paid cannot be credited
-- Payees should collect Form 2307 from all payors every quarter
-- Attach all Forms 2307 to the annual ITR (Form 1701/1701A)
-
-## Section 5 -- Remittance by Withholding Agents
-
-### 5.1 Quarterly Remittance
-
-**Quarterly Remittance**
-
-| Form | Purpose | Deadline |
-| --- | --- | --- |
-| Form 1601-EQ | Quarterly Remittance Return of Creditable Income Taxes Withheld (Expanded) | Last day of the month following the close of the quarter |
-| Attachments | Quarterly Alphalist of Payees (QAP) | Filed with Form 1601-EQ |
-
-### 5.2 Monthly Remittance
-
-**Monthly Remittance**
-
-| Form | Purpose | Deadline |
-| --- | --- | --- |
-| Form 0619-E | Monthly Remittance Return of Creditable Income Taxes Withheld (Expanded) | 10th day of the following month (for months 1 and 2 of each quarter) |
-
-### 5.3 Annual Information Return
+- **BIR Form 2307.** The withholding agent gives the payee the creditable withholding certificate within 20 days after the close of the payee's taxable quarter or on request with the payment. Reconcile the income amount, period, tax identification details, applicable tax code and withheld amount against ledgers and returns. Use the actual form and code for the payment category. [BIR RR 11-2018, s 5](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=20) · [BIR RR 3-2002, amended s 2.58(B)](https://bir-cdn.bir.gov.ph/BIR/pdf/2431rr03_02.pdf#page=2)
+- **Monthly and quarterly EWT.** For the first 2 months in each calendar quarter use Form 0619-E. The ordinary non-eFPS date is the 10th day of the next month. Check the industry-based eFPS schedule, which reaches the 15th. File Form 1601-EQ and the Quarterly Alphalist of Payees and account for earlier remittances by the last day of the month after quarter end. [BIR RR 11-2018, s 5](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=20) · [BIR Form 0619-E](https://efps.bir.gov.ph/efps-war/EFPSWeb_war/forms2018Version/0619E/0619e_guidelines.html) · [BIR Form 1601-EQ](https://efps.bir.gov.ph/efps-war/EFPSWeb_war/forms2018Version/1601EQ/1601eq_guidelines.html)
 
 **Annual Information Return**  _(BIR guidance on Form 1604-E. Corrected by Jonathan I. Ruiz (CPA, Philippines))_
 
-| Form | Purpose | Deadline |
-| --- | --- | --- |
-| Form 1604-E | Annual Information Return of Creditable Income Taxes Withheld (Expanded) | **On or before 1 March** of the following year (NOT 31 January — that is the 1604-C / 1604-F deadline) |
-| Attachments | Annual Alphalist of Payees | Filed with Form 1604-E |
-
-## Section 6 -- Final Withholding Tax (FWT)
-
-- **FWT nature** — Final withholding tax is withheld at source and constitutes the full tax on the income. The payee does NOT include this income in the regular ITR.
-
-### 6.1 Common FWT Rates
-
-**Common FWT Rates**
-
-| Income Type | Rate |
-| --- | --- |
-| Interest on bank deposits (PHP) | 20% |
-| Interest on long-term deposits (>5 years) | Exempt |
-| Royalties (books, literary, musical) | 10% |
-| Royalties (other) | 20% |
-| Prizes (>₱10,000) | 20% |
-| PCSO/lotto winnings (>₱10,000) | 20% |
-| Dividends from domestic corporation | 10% |
-| Capital gains on sale of shares (not traded) | 15% |
-| Capital gains tax on real property | 6% |
-
-### 6.2 FWT Forms
-
-**FWT Forms**
-
-| Form | Purpose | Deadline |
-| --- | --- | --- |
-| Form 1601-FQ | Quarterly Final Withholding Tax | Last day of month following quarter end |
-| Form 1604-F | Annual Final Withholding Tax | 31 January of following year |
-
-## Section 7 -- Worked Examples
-
-### Example 1 -- Professional Fee with EWT
-
-**Situation:** CPA bills client ₱100,000 for consulting. CPA's annual gross receipts are under ₱3M and sworn declaration has been submitted.
-
-**Withholding:** ₱100,000 × 5% = ₱5,000 withheld. Client pays ₱95,000 net and issues Form 2307 for ₱5,000.
-
-**CPA's ITR:** Reports ₱100,000 gross income. Claims ₱5,000 creditable tax.
-
-### Example 2 -- No Sworn Declaration Submitted
-
-**Situation:** Same CPA, but did not submit Annex B-1.
-
-**Withholding:** Higher rate applies: ₱100,000 × 10% = ₱10,000. Client pays ₱90,000 net.
-
-### Example 3 -- Corporate Payee
-
-**Situation:** Accounting firm (corporation) bills ₱500,000. Annual gross >₱720,000.
-
-**Withholding:** ₱500,000 × 15% = ₱75,000 withheld.
-
-## Section 8 -- Penalties
-
+- **Annual EWT information return.** File Form 1604-E and the applicable annual payee lists by 1 March of the following year. Apply the separate final withholding or compensation return rules where relevant. [BIR Form 1604-E, instructions p 2](https://bir-cdn.bir.gov.ph/local/pdf/1604E%20Jan%202018%20ENCS%20Final2.pdf#page=2)
 **Penalties**  _(NIRC ss.248–250, 255; RR 21-2018. Corrected by Jonathan I. Ruiz (CPA, Philippines))_
 
-| Offence | Penalty |
+- **Information and remittance penalties.** For ordinary 2026 cases, Form 1604-E is an information return. Subject to notice, demand and the s 250 exception for reasonable cause without wilful neglect, the ordinary penalty is PHP 1,000 per failure, capped at PHP 25,000 per calendar year. For qualifying micro and small taxpayers RR 6-2024 applies PHP 500 per failure and a PHP 12,500 calendar-year cap. Form 1601-EQ is a remittance return. Where the statutory conditions apply, assess the ordinary 25% surcharge under s 248 and interest under the s 249 framework as amended by TRAIN. Qualifying micro and small taxpayers have a 10% ordinary surcharge and half the ordinary interest under the applicable provisions. Assess wilful conduct separately under ss 248(B) and 255. [Tax Code, ss 248–250 and 255](https://lawphil.net/statutes/repacts/ra1997/ra_8424_1997.html) · [TRAIN Act, s 75](https://lawphil.net/statutes/repacts/ra2017/ra_10963_2017.html) · [EOPT Act, s 45](https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html) · [BIR RR 6-2024](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%206-2024%20%28final%29.pdf)
+
+## Selected final withholding for individuals
+
+- **Separate final tax.** Where final withholding applies, the amount satisfies the income tax on that payment. Keep the classification, certificate and any separate disclosure requirements distinct from the ordinary return liability and creditable withholding. [Tax Code, ss 24 and 57](https://lawphil.net/statutes/repacts/ra1997/ra_8424_1997.html) · [BIR RR 11-2018, s 5](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=20)
+- **Covered domestic passive income from 1 July 2025.** For an ordinary resident citizen, the amended rules apply 20% to covered bank deposit and similar yields and 20% to covered passive royalties. Books, other literary works and musical compositions qualify for the 10% royalty rate. Cash and property dividends from a domestic corporation ordinarily bear 10%. [CMEPA, s 4, amended s 24(B)](https://lawphil.net/statutes/repacts/ra2025/ra_12214_2025.html) · [BIR RR 21-2025 digest](https://bir-cdn.bir.gov.ph/BIR/pdf/RR%20No.%2021-2025%20Digest.pdf)
+- **Older instrument transition.** Preserve the former preferential or exempt treatment during the remaining maturity of a qualifying instrument issued or transacted before 1 July 2025. Verify the actual issue or transaction date, maturity and previous treatment. [CMEPA, s 28](https://lawphil.net/statutes/repacts/ra2025/ra_12214_2025.html)
+- **Separate remittance routes.** Ordinary final withholding uses Form 0619-F for the first 2 months of the quarter and Form 1601-FQ by the last day of the following month after quarter end. Form 1604-F is normally due by 31 January of the following year. Check the separate routes for bank interest and fringe benefits. [BIR RR 11-2018, s 5](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=20)
+
+## Worked amounts
+
+- **Individual with the declaration.** For a covered PHP 100,000 fee with a valid Annex B-1 and current-year gross income of PHP 2 million, a withholding agent deducts PHP 5,000 at 5% and pays PHP 95,000, ignoring other taxes. The payee reports PHP 100,000 gross and reconciles the PHP 5,000 against Form 2307. [BIR RR 11-2018, amended s 2.57.2(A)](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=7)
+- **Individual without the declaration.** On the same covered PHP 100,000 fee without the required declaration at payment, the agent withholds PHP 10,000 at 10% and pays PHP 90,000, ignoring other taxes. [BIR RR 11-2018, amended s 2.57.2(A)](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=7)
+- **Corporate payee.** A covered PHP 500,000 fee when current-year gross income exceeds PHP 720,000 attracts PHP 75,000 withholding at 15%. Net payment before other taxes is PHP 425,000. [BIR RR 11-2018, amended s 2.57.2(A)](https://bir-cdn.bir.gov.ph/local/pdf/RR%20No.%2011-2018.pdf#page=8)
+
+| Local validation | Record |
 | --- | --- |
-| Failure to withhold | Withholding agent liable for the amount not withheld + 25% surcharge + 12% interest per annum |
-| Failure to remit | 25% surcharge + 12% interest per annum (NIRC s.249 as amended by TRAIN; RR 21-2018 — the old 20% has not applied since 2018) |
-| Failure to issue Form 2307 | Fine PHP 1,000 per failure |
-| Failure to file Form 1604-E (an INFORMATION return) | NIRC s.250: PHP 1,000 per failure, capped at PHP 25,000 per calendar year |
-| Failure to file Form 1601-EQ (a REMITTANCE return, tax due) | Ordinary failure-to-file exposure: 25% surcharge + 12% interest on the unremitted tax, plus potential NIRC s.255 criminal liability for wilful non-filing — NOT a flat PHP 1,000 |
-| Late filing | 25% surcharge on tax due |
-
-## Section 9 -- Reference Material
-
-### Key BIR Issuances
-
-**Key BIR Issuances**
-
-| Issuance | Topic |
-| --- | --- |
-| RR 2-98 | Original withholding tax regulations |
-| RR 11-2018 | TRAIN Law amendments to withholding |
-| RR 14-2023 | Further amendments |
-| RMO 23-2018 | Guidelines on 8% income tax rate election |
-
-### Key Forms Summary
-
-**Key Forms Summary**
-
-| Form | Who Files | Purpose |
-| --- | --- | --- |
-| 2307 | Withholding agent → payee | Certificate of creditable tax withheld |
-| 0619-E | Withholding agent | Monthly remittance (months 1, 2 of quarter) |
-| 1601-EQ | Withholding agent | Quarterly remittance |
-| 1604-E | Withholding agent | Annual information return |
-| 1601-FQ | Withholding agent | Quarterly final withholding tax |
-| 1604-F | Withholding agent | Annual final withholding tax |
-
-## Prohibitions
-
-- NEVER ignore Form 2307 collection -- without it, creditable taxes cannot be claimed
-- NEVER apply the lower EWT rate without the payee's sworn declaration on file
-- NEVER include final withholding tax income in the regular ITR
-- NEVER confuse creditable (EWT) with final (FWT) withholding tax
-- NEVER miss monthly remittance (Form 0619-E) -- it is separate from the quarterly return
-- NEVER present calculations as definitive -- always label as estimated
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com). Log in to access the latest version, request a professional review from a licensed accountant, and track updates as tax law changes.
+| Validated by | Pending |
+| Validation date | Pending |
 
 <!-- openaccountants-cta-block -->
 
