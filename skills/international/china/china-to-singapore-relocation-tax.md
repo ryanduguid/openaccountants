@@ -1,139 +1,66 @@
 ---
 name: china-to-singapore-relocation-tax
-description: "China is the world's largest source of relocating wealth and Singapore its most natural landing point — same time zone, Mandarin-friendly, no capital gains tax. But the Chinese side of this corridor is widely misunderstood: China taxes by domicile, not by where you sleep, a Chinese citizen who keeps household registration and family ties can remain worldwide-taxable years after moving, and CRS data has turned a theoretical liability into real assessment letters. This Guide maps both ends honestly."
+description: Use this guide to assess tax residence, employment, investment and reporting when an individual moves from mainland China to Singapore. Covers domestic residence, the China–Singapore income tax treaty and move-year tax records.
 jurisdiction: CN
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# China to Singapore: domicile, the CRS reckoning, and a clean landing
+# China to Singapore relocation tax
 
-**Why this corridor needs a guide.** By headcount of relocating millionaires, China is the
-world's number-one origin country year after year, and Singapore is the destination of
-choice for founders and families who want proximity, schooling and a hard-currency financial
-system. The corridor's tax content is asymmetric: **Singapore's side is simple and generous;
-China's side is the opposite of what most movers assume.** The popular belief — "I live in
-Singapore now, so China can't tax me" — confuses *residence* with **domicile**, and the gap
-between what Chinese law has always said and what was historically enforced is closing fast:
-since 2024, tax bureaus have been using **CRS data** to assess residents' offshore
-investment income, reaching back years. This Guide is about leaving properly, not just
-leaving.
+Use this guide to organise an individual's move-year residence, work and income records. Establish the tax year and the facts in each jurisdiction before applying the treaty.
 
-**Who it's for.** Chinese-tax-connected individuals (citizens and long-term residents)
-moving to Singapore, and their advisers on both ends. Enforcement practice in China varies by
-bureau and is evolving — the legal architecture below is stable, but treat enforcement
-descriptions as a direction of travel, not a guarantee either way.
+## Mainland China
 
-## Part 2 — What China keeps taxing after a real exit
+- **Mainland China domestic residence.** Apply article 1 of the amended Individual Income Tax Law from 1 January 2019. An individual domiciled in mainland China, or one without domicile who stays there for at least 183 days of the tax year, is a resident. Residents generally come within the tax on domestic and foreign income. Non-residents come within the tax on mainland Chinese-source income. Determine habitual residence from household registration, family or economic ties. [Individual Income Tax Law, article 1](https://jdjc.mof.gov.cn/fgzd/202201/t20220118_3783067.htm) and [Implementing Regulations, article 2](https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3963364/content.html).
 
-Even for a genuinely non-domiciled, non-resident former mover, Chinese-source items stay
-Chinese:
+- **Undomiciled residents and overseas income.** For an individual without mainland domicile, count only full 24-hour days. Before applying the qualified exemption for foreign-source income paid by an overseas entity or individual, check mainland days in the current year and each relevant prior year, any single departure longer than 30 days and the filing conditions. The prior-year sequence starts no earlier than 2019. [Implementing Regulations, article 4](https://www.chinatax.gov.cn/n810219/n810744/n3752930/n3752974/c3963364/content.html) and [MOF and STA Announcement 34 of 2019](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202334/content.html).
 
-- **Chinese company dividends**: 10% withholding, reduced to **5%** under the Singapore
-  treaty for corporate shareholders holding ≥25% (individual shareholders: 10%).
-- **Selling the Chinese apartments**: 20% on the gain (with local practice on deductions and
-  the various exemptions for long-held family homes); rental income taxed at source.
-- **Selling the Chinese company**: equity transfers of PRC companies are PRC-taxable for
-  non-residents (10% corporate WHT / 20% individuals), and **indirect** transfers — selling
-  the offshore holding company that owns the PRC company — are reachable under **Bulletin 7**
-  if the offshore layer lacks substance and a reasonable business purpose. Restructure with
-  advice, not with a diagram from the internet.
-- **Employment income for China work-days**: sourced to China regardless of where paid.
+- **Foreign-income reporting and credit.** From the 2019 tax year, a mainland China tax resident with foreign income within the reporting requirement files from 1 March to 30 June of the following year. Check the source, income category, the country or region credit ceiling and acceptable evidence of tax paid. Eligible excess foreign tax can carry forward for 5 years, subject to the applicable ceiling. [MOF and STA Announcement 3 of 2020](https://www.mof.gov.cn/zcsjtsgb/gfxwj/202001/t20200117_3583734.htm).
 
-**Getting the money out is its own project.** The individual foreign-exchange quota
-(**USD 50,000 per person per year**) and SAFE rules make large transfers a multi-year,
-documentation-heavy exercise through lawful channels (property-sale repatriation with tax
-clearance, dividend routes, ODI structures for businesses). Plan liquidity **years** ahead
-of the move; never touch informal exchange channels — they convert a tax problem into a
-criminal one in both jurisdictions at once.
+- **Household registration cancellation.** If an individual cancels Chinese household registration because of emigration, complete the applicable tax settlement before cancellation. Establish the scope, authority and timing from the facts. [Individual Income Tax Law, articles 10 and 13](https://jdjc.mof.gov.cn/fgzd/202201/t20220118_3783067.htm).
 
----
+## Singapore
 
-## Part 3 — The Singapore side (mercifully short)
+- **Singapore domestic residence.** Check ordinary residence, temporary absences and the qualifying 183-day presence or employment rule for the basis period. IRAS administers a 3-consecutive-calendar-year concession and a separate continuous period spanning 2 calendar years for eligible foreign employees. Check the latter concession's employment and excluded-person conditions before using it. [Income Tax Act 1947, section 2](https://sso.agc.gov.sg/Act/ITA1947?ProvIds=pr2-) and [IRAS tax residency](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/working-out-my-tax-residency).
 
-- **Residence**: 183+ days (or employment ≥183 days spanning years) makes you resident;
-  progressive rates **0–24%** (top rate above S$1m of chargeable income).
-- **No capital gains tax.** Portfolio gains, crypto disposals, exit from the startup — not
-  taxed (unless you're trading as a business).
-- **Territorial for individuals**: foreign-source income received by resident *individuals*
-  is generally **exempt** — foreign dividends, foreign interest, foreign rental land outside
-  Singapore's net for individuals (corporate remittance rules differ; the s10L
-  foreign-gains rules target companies, not individuals).
-- **No inheritance/estate duty** (abolished 2008), **no wealth tax** (property taxes and
-  ABSD on residential purchases do the redistributive work instead — budget **ABSD for
-  foreigners at 60%** on residential property; PRs and citizens pay far less; many movers
-  rent first for this reason alone).
-- **Employment Pass / ONE Pass / PR** are the immigration gates; the family-office regimes
-  (13O/13U) still work but with materially tightened minimums and hiring/deployment
-  conditions — a structure decision, not a default.
-- CPF applies to citizens/PRs only; there is no Singapore tax trap waiting in the corridor.
-  The whole game is the Chinese side.
+- **Singapore resident rates.** From YA 2024, Singapore taxes resident individuals progressively. The first SGD 20,000 of chargeable income falls in the 0% band. The 24% marginal rate applies to the portion above SGD 1 million. Determine the taxable amount and residency for the basis year before applying the bands. [IRAS resident tax rates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates).
 
----
+- **Singapore foreign income.** Section 13(7A)(b) generally exempts a resident individual's covered foreign-source income received in Singapore from 1 January 2004, subject to the statutory exception for income through a Singapore partnership. Check where the income arises and the applicable conditions for the actual arrangement. [Income Tax Act 1947](https://sso.agc.gov.sg/Act/ITA1947) and [IRAS overseas income](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/income-received-from-overseas).
 
-## Part 4 — Sequenced checklist
+- **Singapore individual gains.** Classify disposal proceeds from the facts. Individual capital gains are generally outside income tax. Trading or business gains can be taxable. For property sales, check the number of transactions, holding period, purpose and financing. Use the corporate and group rules separately when a legal entity disposes of an asset. [IRAS property, shares and financial instrument gains](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments).
 
-**Two-plus years before**
-1. Map the domicile facts: hukou, family location, main business, property. Decide what
-   genuinely moves and when — this list *is* the exit plan.
-2. Start lawful liquidity planning against the USD 50k/person/year quota and SAFE routes;
-   sequence any property sales with tax clearance and repatriation paperwork.
-3. Structure review of the operating business: direct vs offshore holding, Bulletin 7
-   exposure, dividend policy while still resident (dividends now are 20%; after a real exit,
-   10%/treaty).
+- **Singapore residential purchase.** The general foreigner ABSD rate is 60% for residential purchases from 27 April 2023. Check the acquisition date, profile of all buyers, applicable rate and possible remission. [IRAS ABSD](https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer%27s-stamp-duty-%28ABSD%29).
 
-**The move years**
-4. Relocate the family and habitual residence; document leases, schools, days.
-5. Establish Singapore residence (183+ days), get the IRAS tax residence status, and update
-   **every** financial institution's CRS self-certification to Singapore — truthfully.
-6. File Chinese returns correctly during the transition years (China-source items; worldwide
-   while still domiciled/resident); respond to any CRS-driven bureau letters with advisers,
-   never with silence.
+## China–Singapore tax treaty
 
-**After**
-7. Keep China work-days low and logged; treaty-source employment income properly.
-8. Before any liquidity event in the PRC company, re-check Bulletin 7 and the WHT position;
-   before returning (some do), remember the six-year clock is for foreigners — a returning
-   citizen is simply domiciled again.
+- **Treaty residence.** Where both domestic laws treat an individual as resident, article 4 tests the available permanent home, the closer personal and economic relations if both homes are available and the habitual abode if needed. If habitual abode is in both states or neither, the individual is treaty-resident only in the state of which they are a national. In any remaining case, including nationality of both states or neither, the competent authorities settle residence by mutual agreement. Apply the China–Singapore agreement effective from 1 January 2008, its subsequent protocols and the MLI modifications for the relevant period. [IRAS treaty text, article 4](https://www.iras.gov.sg/media/docs/default-source/dtas/singapore-china-dta-%28ratified%29%28mli%29%281-sep-2022%29.pdf#page=5) and [IRAS MLI dates](https://www.iras.gov.sg/taxes/international-tax/international-tax-agreements-concluded-by-singapore/multilateral-convention-to-implement-tax-treaty-related-measures-to-prevent-base-erosion-and-profit-shifting).
 
----
+- **Employment exercised across the border.** Subject to the treaty's special categories, the other state may tax pay for work exercised there. The article 15(2) exception requires all 3 tests: presence of no more than 183 days in any 12-month period, payment by or on behalf of an employer resident outside the work state and remuneration borne outside any permanent establishment or fixed base of that employer in the work state. [China–Singapore agreement, article 15](https://www.iras.gov.sg/media/docs/default-source/dtas/singapore-china-dta-%28ratified%29%28mli%29%281-sep-2022%29.pdf#page=14).
 
-## The trap list
+- **Dividends received by an individual.** The ordinary treaty limit is 10% of gross dividends where the recipient is an eligible individual resident in the other state and beneficially owns the dividends. Check whether the holding is effectively connected with a permanent establishment or fixed base. Document the claim and complete the applicable mainland filing procedures. [China–Singapore agreement, article 10](https://www.iras.gov.sg/media/docs/default-source/dtas/singapore-china-dta-%28ratified%29%28mli%29%281-sep-2022%29.pdf#page=9) and [STA Announcement 35 of 2019](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194891/content.html).
 
-| Trap | Why it bites |
-|---|---|
-| "I'm in Singapore 300 days a year, so I'm out" | Domicile, not day-count, drives worldwide liability for Chinese citizens; hukou + family + business in China keeps you fully taxable. |
-| Offshore account opened while Chinese-resident, never declared | CRS delivered it to your bureau already; 2024–25 campaigns assess the 20% with back-interest. Regularise with advice, don't wait. |
-| Changing the bank's tax-residency box before the move is real | A false self-certification is its own offence and unravels treaty claims later. |
-| Selling the offshore HoldCo that owns the PRC OpCo "tax-free" | Bulletin 7 taxes indirect transfers with thin substance; buyers withhold or the seller wears the assessment. |
-| Underground money changers to beat the USD 50k quota | Converts a planning problem into criminal exposure in both countries simultaneously. |
-| Buying the Singapore condo on arrival | 60% ABSD for foreigners; rent until PR (or restructure the housing plan entirely). |
-| Assuming Singapore taxes nothing ever | Singapore employment and local business income is fully taxed to 24%; territorial ≠ tax-free life. |
-| Treating the treaty tie-breaker as an escape hatch | It only helps a dual resident whose vital interests genuinely moved — i.e. someone who already did the hard part. |
+- **Taxing rights on gains.** The treaty permits taxation where covered immovable property is situated. For a sale of shares or business interests, determine the actual issuer, holdings, relevant period, underlying property and applicable treaty provision before determining the taxing rights. [China–Singapore agreement, article 13](https://www.iras.gov.sg/media/docs/default-source/dtas/singapore-china-dta-%28ratified%29%28mli%29%281-sep-2022%29.pdf#page=13).
 
----
+- **Mainland property transfers.** Under the Individual Income Tax Law effective from 1 January 2019, the ordinary rate on taxable property-transfer income is 20%. The taxable amount is the transfer proceeds less the property's original value and reasonable expenses. Establish the property, any specific exemption, source and treaty taxing rights before applying the rate. [Individual Income Tax Law, articles 3(3) and 6(1)(5)](https://jdjc.mof.gov.cn/fgzd/202201/t20220118_3783067.htm).
 
-## Sources (primary, verify current figures)
+- **Relief from double taxation.** When both states may tax the same income, apply article 22 and each state's domestic foreign-tax-credit rules. Verify the taxpayer, the same income, the tax paid and the applicable limitation. [China–Singapore agreement, article 22](https://www.iras.gov.sg/media/docs/default-source/dtas/singapore-china-dta-%28ratified%29%28mli%29%281-sep-2022%29.pdf#page=16), [MOF and STA Announcement 3 of 2020](https://www.mof.gov.cn/zcsjtsgb/gfxwj/202001/t20200117_3583734.htm) and [IRAS foreign tax credit](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/claiming-foreign-tax-credit/1000).
 
-PRC IIT Law (2018 revision) arts. 1–2 and Implementation Regulations (domicile = habitual
-residence by reason of hukou/family/economic interests; 183-day rule); SAT/MOF Announcement
-No. 34/2019 (six-year rule, inbound); SAT Bulletin 7/2015 (indirect transfers); PRC dividend
-WHT 10% and China–Singapore DTA (dividends 5%/10%, tie-breaker art. 4); SAFE individual FX
-quota (USD 50,000); CRS/MCAA exchange with Singapore; Singapore ITA (resident rates to 24%,
-s13 foreign-income exemptions for individuals, s10L corporate foreign-gains regime); ABSD
-rates (foreigners 60%); estate duty abolition (2008); MAS family-office (13O/13U) conditions.
+## Move-year checklist
 
----
+1. Record nationality in each state, the move date, daily presence, homes and relevant family and economic ties. List payroll, business interests, property, dividends and other income by period and source.
+2. Determine domestic residence in each state. If both apply, work through treaty residence and keep available authority certificates and other evidence.
+3. Reconcile employment duties, the payer and costs borne by an employer or permanent establishment. Record each withholding and filing acknowledgement.
+4. Confirm beneficial ownership, acquisition and disposal records, foreign tax proof and applicable credit. Have banks or advisers verify any currency transfer permissions and forms.
+5. Update financial institutions with accurate tax-residence information. Confirm the actual return, payments and corrections with the relevant authorities.
 
-*Built for the OpenAccountants migration desk. This corridor's danger is unique among the
-nine: the origin country's claim doesn't end at the border, it ends where your* facts *end —
-household registration, family, the operating business. Move the facts, paper the timeline,
-respect the currency rules, and Singapore's side is the easiest landing in this collection —
-with a named accountant on each end.*
+## Evidence still required
+
+Confirm nationality, both domestic residence decisions, travel, available homes, household and economic ties, actual work and employer cost, beneficial ownership, property and equity records, withholding, annual filings, foreign tax and credits, financial institution self-certifications and bank or exchange-control approvals. Hold partner or company structures, indirect transfers, foreign exchange permits and disputed residence for case-specific review. Obtain practitioner review in both jurisdictions.
 
 <!-- openaccountants-cta-block -->
 
