@@ -1,410 +1,83 @@
 ---
 name: hong-kong-tax
-description: Use this skill whenever asked about Hong Kong taxation, whether VAT/GST/sales tax exists in Hong Kong, or any question involving Hong Kong tax obligations. Trigger on phrases like "Hong Kong VAT", "Hong Kong GST", "Hong Kong sales tax", "Hong Kong tax", "profits tax", "salaries tax", "property tax Hong Kong", or any request involving HK tax compliance. This skill documents that Hong Kong has NO VAT, NO GST, and NO sales tax, and provides an overview of the simple territorial tax system (Profits Tax, Salaries Tax, Property Tax) for context. ALWAYS read this skill before answering any Hong Kong tax question.
+description: "Hong Kong 2026 tax overview. Covers consumption and customs, profits, salaries, property and stamp duties, foreign receipts, the patent box and the records needed for filing."
 jurisdiction: HK
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-03
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Hong Kong Tax
+# Hong Kong tax overview
 
-## Skill Metadata
-
-**Skill Metadata**
-
-| Field | Value |
+| Attribution | Record |
 | --- | --- |
-| Jurisdiction | Hong Kong Special Administrative Region (Hong Kong SAR) |
-| Jurisdiction Code | HK |
-| Primary Legislation | Inland Revenue Ordinance (IRO), Chapter 112, Laws of Hong Kong |
-| Supporting Legislation | Stamp Duty Ordinance (Cap. 117); Rating Ordinance (Cap. 116); Hotel Accommodation Tax Ordinance (Cap. 348 -- 3% HAT reinstated from 1 January 2025) |
-| Tax Authority | Inland Revenue Department (IRD), Hong Kong SAR Government |
-| Filing Portal | https://www.ird.gov.hk (eTAX system) |
 | Contributor | Open Accounting Skills Registry |
 | Validated By | Pending — requires validation by a licensed Hong Kong CPA or tax representative |
 | Validation Date | Pending |
-| Skill Version | 1.2 |
-| Confidence Coverage | Tier 1: absence of VAT/GST, profits tax rates, salaries tax rates, property tax rate. Tier 2: source of income determination, offshore claims. Tier 3: complex cross-border structures, transfer pricing, advance rulings. |
 
-## Confidence Tier Definitions
+Start with the person, income or transaction, date, source, business activity and relevant return. Hong Kong's year of assessment ends on 31 March. Apply the basis and periods for the particular tax. This overview supports the ordinary cases. [Hong Kong Inland Revenue Department brief guide](https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf).
 
-Every rule in this skill is tagged with a confidence tier:
+## Consumption, customs and accommodation
 
-- **[T1] Tier 1 -- Deterministic.** Apply exactly as written. No reviewer judgement required.
-- **[T2] Tier 2 -- Reviewer Judgement Required.** Flag the issue and present options. A licensed CPA/tax representative must confirm.
-- **[T3] Tier 3 -- Out of Scope / Escalate.** Skill does not cover this. Do not guess. Escalate to licensed practitioner.
+- **General consumption tax.** Hong Kong has no general VAT, GST or sales tax in 2026. Local VAT registration, thresholds, place-of-supply rules, exemptions, zero-rating, input recovery, reverse charge and returns are consequently inapplicable. A cross-border sale can create separate obligations in the other jurisdiction. [Treasury prevailing tax policy](https://www.fstb.gov.hk/tb/en/business/general/prevailing-tax-policy.htm) and [Customs cargo clearance](https://www.customs.gov.hk/en/service-enforcement-information/cargo-clearance/faqs/).
+- **Imports and exports.** Hong Kong is a free port without a general tariff. Declare non-exempt imports, exports and re-exports within 14 days. Regulation 3 exemptions include qualifying non-business baggage other than vehicles, cargo in transit on the same ship or aircraft and transhipments travelling between foreign places under a through bill of lading or air waybill. Check cargo and controlled-goods requirements separately even when a declaration exemption applies. [Basic Law, articles 114–116](https://www.basiclaw.gov.hk/en/basiclaw/chapter5.html), [Customs declarations](https://www.customs.gov.hk/en/service-enforcement-information/cargo-clearance/import-export-declaration/) and [Census and Statistics Department exempted articles](https://www.censtatd.gov.hk/en/page_1363.html).
+- **Excise and permits.** In 2026 use the Customs schedule for liquor strength, container volume and dutiable value. Wine and other liquor at or below 30% alcohol by volume have a zero duty rate. For tobacco select the cigarette count or the applicable weight category. For specified hydrocarbon oils use litres and fuel grade. For methyl alcohol or a mixture containing it, use hectolitres at 20°C and the additional duty per percentage point above 30% alcohol by volume. Check the relevant import, export, manufacture or warehouse licence and the permit for removal, export or local duty payment. A covered motor vehicle has a separate first registration tax. [Customs commodity rates](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/dutiable-commodities/types-and-duty-rates/), [licences](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/dutiable-commodities/about-licences/index.html), [permits](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/dutiable-commodities/about-permits/index.html) and [motor vehicles](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/motor-vehicles/index.html).
+- **Excise payment and bonded movements.** In 2026 the payment point is delivery from the importing carrier or bonded warehouse into the Hong Kong market. Customs assesses the duty and issues the duty-paid removal permit after full payment. A qualifying movement into bonded storage, for export or as ships' stores aboard a ship, aircraft or train attracts no excise payment on that movement. Keep unpaid goods in licensed bonded storage and obtain the movement, export or stores permit required for the route. An export of goods on which duty was already paid follows a different route. The Commissioner may approve a refund with written consent and supporting records, up to the duty actually paid. Use form CED 28A or its online equivalent. [Customs payment and refund rules](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/dutiable-commodities/index.html), [warehouse controls](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/dutiable-commodities/warehouse-customs-attendance/) and [permit types](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/dutiable-commodities/about-permits/index.html).
+- **Incoming passengers.** The personal-use allowances in force since 1 August 2010 require a passenger aged at least 18. The liquor allowance is one litre above 30% alcohol by volume measured at 20°C. A Hong Kong identity card holder must also have spent at least 24 hours outside Hong Kong for this liquor allowance. The tobacco allowance is one of 19 cigarettes, one cigar or 25 grams of cigars, or 25 grams of other manufactured tobacco. Declare dutiable goods outside the allowance through the Red Channel. [Customs passenger allowances](https://www.customs.gov.hk/en/service-enforcement-information/passenger-clearance/duty-free-concessions/index.html) and [duty payment](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/dutiable-commodities/index.html).
+- **Vehicle import and first registration.** For a personal import for road use, file the Customs import return CED336 and declaration CED336A within 30 days of import. Customs assesses provisional taxable value, taking account of purchase price and relevant freight, insurance, agency and repair costs. Present the valuation at first registration. Transport collects the applicable first registration tax and fee when it verifies the registration application. For an ordinary private car in 2026, the progressive rates on taxable value are 46% of the first HKD 150,000, 86% of the next HKD 150,000, 115% of the next HKD 200,000 and 132% of the rest. At an assessed HKD 600,000, before relief and fees, this gives HKD 69,000 + 129,000 + 230,000 + 132,000 = HKD 560,000. Use the separate schedule for other vehicle classes. [Customs vehicle valuation](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/motor-vehicles/index.html) and [Transport procedure and rates, steps 2, 4 and 5](https://www.td.gov.hk/en/public_services/licences_and_permits/vehicle_first_registration/guidelines_for_importation_and_registration_of_mot/index.html).
+- **Commercial vehicle imports.** In 2026 a business importing, distributing or retailing motor vehicles for use in Hong Kong must register with Customs within 30 days of starting that business, using CED 335 or online registration. A registered importer or distributor must submit CED 336 and supporting documents within 30 days of import and at least 5 working days before delivering the vehicle or offering it for sale. Registered distributors must publish retail price lists before offering the vehicles for sale or distribution and submit 2 copies to Customs at least 7 days before publication. [Customs importer registration, import returns and retail price lists](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/motor-vehicles/index.html).
+- **Electric vehicle relief.** The general electric private car concessions ended on 31 March 2026. Transport can approve transitional relief for eligible electric private cars ordered on or before 25 February 2026 or covered by its own-use shipment arrangement. Submit the application and supporting documents by 24 February 2027. The limits are HKD 58,500 ordinarily or HKD 172,500 for an eligible one-for-one replacement, with no concession above HKD 500,000 taxable value. Approved vehicles must be registered by the later of 24 February 2027 or five working days after approval. Electric commercial vehicles, motorcycles and motor tricycles retain the full waiver through 31 March 2028. For an electric private car, a qualifying disabled driver can claim exemption on the first HKD 300,000 of taxable value if no vehicle was registered under the exemption in the previous five years. Check the separate eligibility evidence and the bar on combining this exemption with one-for-one relief. [Transport Department concession, transition and disability conditions](https://www.td.gov.hk/en/public_services/licences_and_permits/vehicle_first_registration/new_frt_concessions_for_electric_vehicles_2018/index.html).
+- **Hotel Accommodation Tax.** Collection resumed on 1 January 2025 at 3% of covered accommodation charges. Within 14 days after each quarter-end the proprietor pays the tax and the manager signs and submits the return to the Collector. Confirm whether the lodging, guests, charges and conditions qualify for an exception, and check the current form and acceptance. [IRD Hotel Accommodation Tax](https://www.ird.gov.hk/eng/tax/hat.htm) and [IRD questions on accommodation tax](https://www.ird.gov.hk/eng/faq/hatq.htm).
+- **Accommodation charges.** From 1 January 2025 the 3% Hotel Accommodation Tax applies to the room charge and extras for the accommodation, including extra beds and late checkout. Exclude the normal service charge and separately supplied meals, spa treatments and concierge services. A HKD 1,000 room charge plus a HKD 100 service charge gives HKD 30 of tax. [IRD Hotel Accommodation Tax questions 2 and 6](https://www.ird.gov.hk/eng/faq/hatq.htm).
+- **Accommodation exemptions.** In 2026 the Collector can recognise accommodation under HKD 15 per day, provision by a society established and run on a non-profit basis, or hotels with fewer than 10 rooms normally available for guests. IRD also recognises long stays such as 28 consecutive nights at the same hotel. Verify the actual stay, any change in charges and the records supporting the treatment. [IRD exemptions](https://www.ird.gov.hk/eng/tax/hat.htm) and [IRD guidance on long stays](https://www.ird.gov.hk/eng/faq/hatq.htm).
 
-## CRITICAL STATEMENT: No VAT, No GST, No Sales Tax [T1]
+- **Declaration charge and filing.** Lodge the prescribed declaration electronically through a government-appointed service provider. Since 1 August 2018 the charge for imported food is HKD 0.20 per declaration. For other imports and all exports and re-exports it is HKD 0.20 for the first HKD 46,000 of value, plus HKD 0.125 for each further HKD 1,000 or part. Round up to the next HKD 0.10 and cap the charge at HKD 200 per declaration. HKD 50,001 of non-food imports gives 5 further units and a charge of HKD 0.90. Specified Hong Kong-made clothing and footwear exports also attract a training levy of HKD 0.30 per HKD 1,000 of value or part, in addition to the capped declaration charge. If the wrong declaration type was used, lodge the correct type and notify Customs in writing. [Customs declaration charges, levy and electronic lodgement](https://www.customs.gov.hk/en/service-enforcement-information/cargo-clearance/import-export-declaration/).
+- **Tobacco, oil and methyl alcohol duties.** Under the Customs schedule checked on 3 December 2026, the duty on 1,000 cigarettes is HKD 3,306. Count each additional 90 mm or part beyond the first 90 mm as a further cigarette, excluding the filter or mouthpiece from the length. Per kilogram the duty is HKD 4,258 for cigars, HKD 811 for Chinese prepared tobacco and HKD 4,005 for other manufactured tobacco except tobacco intended for making cigarettes. Per litre, aircraft spirit attracts HKD 6.51, leaded petrol HKD 6.82, unleaded petrol HKD 6.06, light diesel and ultra-low-sulphur diesel HKD 2.89, and Euro V diesel zero. For methyl alcohol and covered mixtures, charge HKD 840 per hectolitre at 20°C plus HKD 28.10 per hectolitre for each percentage point of alcohol by volume over 30%. [Customs commodity rates](https://www.customs.gov.hk/en/service-enforcement-information/trade-facilitation/dutiable-commodities/types-and-duty-rates/).
+- **Quarterly accommodation return.** From 1 April 2026 the manager can complete the electronic form, print and sign it and lodge it by post or in person. On GovHK the manager can instead use iAM Smart+ to sign digitally and submit online. Keep the signed return or electronic acknowledgement and the proprietor’s payment receipt. [IRD Hotel Accommodation Tax questions 41–42](https://www.ird.gov.hk/eng/faq/hatq.htm).
 
-- **No VAT/GST/Sales Tax** — Hong Kong has NO value-added tax (VAT), NO goods and services tax (GST), and NO general sales tax. There is no consumption tax on goods or services in Hong Kong. There is no input/output tax mechanism, no tax invoicing requirement for indirect tax, and no VAT/GST return to file.  _(The IRO does not contain any provisions for VAT or GST. No separate VAT/GST legislation exists in Hong Kong.)_
+## Direct taxes and duties
 
-A GST proposal was considered in 2006 (Consultation Paper on Tax Reform) but was abandoned due to public opposition. As of 2026, there are no active proposals to introduce VAT or GST.
+- **Profits tax.** For ordinary Hong Kong operations, establish a trade, profession or business carried on in Hong Kong and the source and nature of its profits. The ordinary rates are 16.5% for corporations and 15% for unincorporated businesses. From 2018/19, a qualifying taxpayer under the two-tier regime applies 8.25% or 7.5%, respectively, to the first HKD 2 million, with the ordinary rate on the excess. Check the single nominated connected-entity rule, excluded regimes and the foreign-source receipt rules separately. [IRD profits tax](https://www.ird.gov.hk/eng/tax/bus_pft.htm) and [IRD two-tier rates and conditions](https://www.ird.gov.hk/eng/faq/2tr.htm).
+- **Salaries tax.** Identify Hong Kong-sourced employment, office and pension income and verify allowances, deductions, apportionment and exemptions. Apply the lower statutory calculation using the progressive rates on net chargeable income or the standard calculation on net income. From 2024/25, the standard route uses 15% on the first HKD 5 million of applicable net income and 16% on the remainder. Use the rates, reliefs and allowances for the actual assessment year. [IRD salaries and individual tax](https://www.ird.gov.hk/eng/tax/ind.htm) and [IRD rates and allowances](https://www.ird.gov.hk/eng/pdf/pam61e.pdf).
+- **Property tax.** For ordinary covered rental property, reconcile assessable letting income, qualifying exclusions, owner-paid rates and the 20% statutory allowance before applying the 15% standard rate. Confirm ownership and the different return routes. Review the relevant category and year for corporate exemptions, personal assessment and provisional tax. [IRD property tax return notes](https://www.ird.gov.hk/eng/tax/bir57se_notes.htm) and [IRD property returns](https://www.ird.gov.hk/eng/tax/ind_cot.htm).
+- **Stamp duties.** Determine the instrument, higher applicable value, date and relief. Apply the current residential or non-residential sale schedule and the actual stamping period. The Hong Kong stock transfer duty ordinarily applies at 0.1% to each bought and sold contract note under the rate effective from 17 November 2023. Check particular transfers, exemptions and every applicable instrument separately. [IRD ad valorem stamp duty](https://www.ird.gov.hk/eng/faq/avd.htm) and [Stamp Duty (Amendment) (Stock Transfers) Ordinance 2023](https://www.ird.gov.hk/eng/pdf/sdo/gazette/es12023277029.pdf).
 
-### What This Means for Businesses
+- **Reconcile business profits.** For 2025/26 and 2026/27 start with accounting net profit. Leave allowable business expenses already charged in the accounts in that figure. Add back disallowed private, domestic or capital costs and accounting depreciation. Remove excluded receipts, add taxable receipts outside the accounts, then deduct qualifying statutory deductions and depreciation allowances only to the extent still unrecognised in the computation. Apply eligible losses under section 19C. Ordinarily a trading loss carries forward against future profits of the same trade. A corporation with several trades can generally offset losses across its trades, subject to special rules for concessionary activities. [IRD profits tax guidance on deductions, allowances and losses](https://www.ird.gov.hk/eng/tax/bus_pft.htm).
+- **Salaries bands and allowances.** For 2025/26 and 2026/27 apply 2%, 6%, 10% and 14% to successive HKD 50,000 bands of net chargeable income, then 17% on the excess. Compare the result with the standard calculation on net income before personal allowances. For 2025/26 the basic and married person's allowances were HKD 132,000 and HKD 264,000, with HKD 130,000 for each of the first 9 eligible children. From 2026/27 the amounts are HKD 145,000, HKD 290,000 and HKD 140,000 respectively. The separate 100% reduction of final 2025/26 salaries tax is capped at HKD 3,000 per case. [IRD rates and allowances table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf) and [IRD 2026-27 budget measures](https://www.ird.gov.hk/eng/faq/budget2026_27.htm).
 
-**What This Means for Businesses**
+- **Depreciation allowances.** For 2025/26 and 2026/27, qualifying plant and machinery generally attracts an initial allowance of 60% of cost. Apply the prescribed annual rate of 10%, 20% or 30% to the reducing balance of the relevant pool. For qualifying industrial building construction the person incurring the expenditure can claim a 20% initial allowance. The ordinary annual allowance is 4% of qualifying construction cost where first used from 1965/66. The commercial building allowance, available from 1998/99, is generally 4% annually without an initial allowance. Used buildings have separate residue-of-expenditure rules and disposals can trigger a balancing adjustment. [IRD profits tax, depreciation allowances and disposal rules](https://www.ird.gov.hk/eng/tax/bus_pft.htm).
+- **Salary deductions and family allowances.** For 2025/26 and 2026/27, annual maxima include HKD 18,000 for qualifying mandatory retirement contributions, HKD 100,000 for eligible self-education, HKD 8,000 per insured person for qualifying voluntary health insurance and HKD 60,000 in total for qualifying annuity premiums and tax-deductible voluntary contributions. For qualifying residential care of an elderly dependant the maximum rose from HKD 100,000 to HKD 110,000 in 2026/27. The additional child allowance was HKD 130,000 in the year of birth in 2025/26. From 2026/27 the additional HKD 140,000 applies for an eligible child under 2 at the end of the assessment year. Apply the eligibility and allocation rules in the [Hong Kong salaries tax guide](hk-salaries-tax.md). [IRD rates and allowances](https://www.ird.gov.hk/eng/pdf/pam61e.pdf) and [2026-27 budget guidance](https://www.ird.gov.hk/eng/faq/budget2026_27.htm).
+- **Rates and government rent.** From 1 January 2025 domestic rates are 5% of the first HKD 550,000 of annual rateable value, 8% of the next HKD 250,000 and 12% of the excess over HKD 800,000. Check the actual quarterly demand and any concession for the period. Government rent under Cap. 515 is a separate 3% of rateable value where the lease falls within that Ordinance. [Rating and Valuation Department domestic rates](https://www.rvd.gov.hk/en/faqs/progressive_rating_system.html) and [government rent and qualifying leases](https://www.rvd.gov.hk/en/our_services/government_rent.html).
 
-| Aspect | Hong Kong Position |
-| --- | --- |
-| VAT/GST registration | Not applicable — no VAT/GST exists |
-| VAT/GST return filing | Not applicable |
-| Input VAT recovery | Not applicable |
-| Output VAT charging | Not applicable |
-| Tax invoices (fapiao/GUI equivalent) | Not required for indirect tax (commercial invoices for business purposes only) |
-| Import VAT/GST | None — goods imported into Hong Kong are generally duty-free (exceptions: tobacco, alcohol, hydrocarbon fuels, methyl alcohol) |
-| Hotel Accommodation Tax (HAT) | 3% on hotel/guesthouse accommodation charges — reinstated from 1 January 2025 (was suspended 2008-2024) |
-| Export VAT refund | Not applicable |
-| Cross-border service VAT | Not applicable |
+- **Ordinary profits and salaries examples.** For 2025/26 an eligible corporation with HKD 5 million of assessable profits applies the two-tier rates to get HKD 165,000 on the first HKD 2 million and HKD 495,000 on the remainder, or HKD 660,000 before the year’s tax reduction. A single employee with HKD 2 million of net income, only the basic allowance and no dependants has HKD 1,868,000 of net chargeable income. Progressive tax is HKD 299,560 against HKD 300,000 at the standard rate. The lower figure, less the HKD 3,000 reduction, gives final salaries tax of HKD 296,560 before any provisional tax credit. [IRD two-tier rates](https://www.ird.gov.hk/eng/faq/2tr.htm), [salaries rates and allowances](https://www.ird.gov.hk/eng/pdf/pam61e.pdf) and [2025/26 tax reduction](https://www.ird.gov.hk/eng/faq/budget2026_27.htm).
+- **Rental property example.** For 2025/26 assume an individual let a Hong Kong property for HKD 240,000, recovered all the rent and paid HKD 12,000 in rates. The 20% statutory allowance applies to the remaining HKD 228,000. The net assessable value of HKD 182,400 at 15% gives HKD 27,360 of property tax. Check the treatment of irrecoverable rent, premiums and any personal assessment election for the actual case. [IRD property tax return notes](https://www.ird.gov.hk/eng/tax/bir57se_notes.htm).
 
-### Implications for International Businesses [T1]
+## Foreign receipts and intellectual property
 
-**Implications for International Businesses**
+- **Foreign income received in Hong Kong.** For a multinational group member carrying on a trade, profession or business in Hong Kong, check foreign interest, dividends, income from using intellectual property (IP) and gains on disposals of equity interests other than partnership interests accruing from 1 January 2023. From 1 January 2024 the disposal rules extend to other types of property. A covered receipt can arise through remittance, settlement of a Hong Kong business debt or bringing movable property bought with the income into Hong Kong. Check statutory exclusions and the accrual and receipt dates. [2022 Ordinance, sections 15H–15I](https://www.ird.gov.hk/eng/pdf/es12022265117.pdf) and [2023 disposal gains amendment](https://www.ird.gov.hk/eng/pdf/es12023274932.pdf).
+- **Exceptions for foreign receipts.** For covered 2026 receipts, test economic substance for interest, dividends and non-IP disposal gains. The participation exception can apply to dividends and equity-interest disposal gains. For qualifying IP use income and IP disposal gains, the R&D nexus determines the exempt portion. Check intra-group transfer relief separately for a qualifying disposal and complete the applicable S19 disclosure. [IRD foreign-sourced income guidance, exceptions by income type](https://www.ird.gov.hk/eng/tax/bus_fsie.htm) and [IRD profits tax supplementary forms](https://www.ird.gov.hk/eng/tax/bus_cpt.htm).
+- **Patent box election.** From the 2023/24 year of assessment, an eligible person can elect in writing for the 5% rate on the qualifying portion of assessable profits from an R&D-generated eligible patent, plant variety right or software copyright. The election is irrevocable for the asset and continues in later years. For specified patent and plant variety filings dated on or after 5 July 2026, check the corresponding Hong Kong right before electing. File supplementary form S22 with the profits tax return for the election, subsequent years with eligible income and specified events. [Inland Revenue Ordinance, Schedule 17FD, sections 1 and 3–7](https://www.ird.gov.hk/eng/pdf/es12024282717.pdf#page=32) and [IRD S22 questions 3–5](https://www.ird.gov.hk/eng/faq/s22.htm).
+- **Patent box calculation.** For 2026/27, assume a valid election, HKD 1 million of assessable profits from Hong Kong software royalties, HKD 600,000 of eligible R&D expenditure and HKD 400,000 of statutory non-eligible expenditure on that software. The fraction is 130% × 600,000 ÷ 1,000,000, or 78%, capped at 100%. HKD 780,000 qualifies for the 5% rate, giving HKD 39,000 of tax on that portion. The remaining HKD 220,000 follows the applicable ordinary profits tax rules. Retain asset-level records. The transitional expenditure calculation ended with the 2025/26 basis period. [Schedule 17FD, sections 10–14 and 22–23](https://www.ird.gov.hk/eng/pdf/es12024282717.pdf#page=38) and [IRD patent box calculation and record requirements](https://www.ird.gov.hk/eng/tax/bus_patentbox.htm).
 
-| Scenario | Treatment |
-| --- | --- |
-| Hong Kong entity sells goods/services to EU customer | No Hong Kong VAT to charge; EU customer may need to self-assess VAT under local rules |
-| EU entity sells goods to Hong Kong buyer | No import VAT in HK; EU entity may zero-rate the export under EU rules |
-| Hong Kong entity sells to China customer | No HK VAT; China import VAT applies at Chinese customs |
-| Multinational group with HK holding company | No VAT on management fees, dividends, or intra-group services (but check other jurisdictions' rules) |
+- **Patent box and two-tier rates.** For 2026/27 a person electing under section 4 of Schedule 17FD cannot use the two-tiered profits tax rates. Apply this restriction when calculating ordinary tax on the balance in the example. [IRD patent box, concessionary rate and two-tiered rates](https://www.ird.gov.hk/eng/tax/bus_patentbox.htm).
+- **Related parties and treaty relief.** In 2026 test associated-party dealings on arm’s-length terms. Check the size and transaction exemptions before preparing the master and local files. When required, prepare the files within 9 months of the accounting period end, retain them for at least 7 years and complete the profits return disclosures. Separately test the HKD 6.8 billion consolidated group revenue threshold for country-by-country reporting and identify the reporting entity and local filing or notification obligations. Check the agreement, residence, income and conditions for treaty benefits. A Hong Kong residence certificate documents residence. The treaty partner decides whether its relief is due. [IRD transfer pricing documentation](https://www.ird.gov.hk/eng/tax/bus_tp.htm), [country-by-country reporting](https://www.ird.gov.hk/eng/tax/dta_cbc.htm) and [residence certification](https://www.ird.gov.hk/eng/tax/dta_cor.htm).
 
-## Step 1: Hong Kong Tax System Overview [T1]
+## Returns and records
 
-- **System overview** — Hong Kong operates a simple, territorial tax system with three main direct taxes.  _(IRO Cap. 112)_
+- **Business return and ordinary deadline.** For 2025/26 use BIR51 for corporations, BIR52 for partnerships and other covered unincorporated entities, and BIR54 for profits assessed in respect of a non-resident. Where the business was a sole proprietorship throughout the basis period, report its profits or loss in Part 5 of the owner's BIR60. The 4 May 2026 bulk BIR60 gave sole proprietors until 4 August, or 4 September for electronic filing. For an ordinary profits return use the issued notice. Paper returns generally allow 1 month, designated online notices 2 months, and qualifying first returns with file prefix 23 or 97 allow 3 months from issue. [IRD business forms](https://www.ird.gov.hk/eng/tax/bus_cpt.htm), [sole-proprietor filing instructions](https://www.ird.gov.hk/eng/tax/ind_sp.htm), [2025/26 individual filing notice](https://www.ird.gov.hk/eng/pdf/2026/ctr_filing.pdf) and [March circular, paragraphs 6–8 and 15](https://www.ird.gov.hk/eng/pdf/bel26e.pdf).
+- **Represented business filing dates.** The 2025/26 block scheme for eligible active cases uses the accounting date. For the April bulk issue, cases closing from April to November 2025 (N code) had dates of 4 May 2026 on paper and 4 June electronically. For December 2025 accounts (D code) the revised dates were 31 August and 2 October 2026. For January to March 2026 accounts (M code) they were 30 November and 30 December 2026. Voluntary electronic filing requires the prescribed application at least 7 working days before the otherwise applicable due date. The separate 1 February 2027 M-code loss extension requires an allowable loss on the filed return and a timely application, normally by 2 November 2026 or exceptionally in an individual case by 16 November. Use the actual notice and approved extension. Check the separate mandatory electronic filing conditions. [March circular, paragraphs 7 and 15–19](https://www.ird.gov.hk/eng/pdf/bel26e.pdf), [14 July D-code revision](https://www.ird.gov.hk/eng/pdf/bel26ea.pdf) and [20 October M-code revision](https://www.ird.gov.hk/eng/pdf/bel26eb.pdf).
 
-**Main direct taxes**
+- **Filing and payment.** Check chargeability and any written notification due if the IRD has issued no return. Record the forms, actual issue and due dates, any approved extension and the provisional and final liabilities shown on the assessment. The first mandatory electronic profits return phase began on 1 April 2026. Confirm whether it applies to the entity and its return. [IRD notification of chargeability](https://www.ird.gov.hk/eng/pdf/ir1397.pdf), [profits return instructions](https://www.ird.gov.hk/eng/tax/bir51e_notes.htm) and [IRD brief guide for 2025/26](https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf).
+- **Records and disputes.** Retain the applicable ordinary business and payroll records for at least 7 years. Reconcile returns, assessments, payments and provisional tax credits. Verify assessment objection and payment or holdover requirements from the actual notice. [IRD employer obligations](https://www.ird.gov.hk/eng/tax/ere_obl.htm) and [IRD tax in dispute](https://www.ird.gov.hk/eng/tax/bus_ptd.htm).
 
-| Tax | Rate | Legislation |
-| --- | --- | --- |
-| Profits Tax (利得稅) | 8.25% on first HKD 2,000,000; 16.5% thereafter (corporations) | IRO s.14, s.14A |
-| Profits Tax (unincorporated) | 7.5% on first HKD 2,000,000; 15% thereafter | IRO s.14, s.14A |
-| Salaries Tax (薪俸稅) | Progressive rates: 2%, 6%, 10%, 14%, 17%; capped at standard rates of 15% on the first HKD 5,000,000 of net income and 16% on the remainder (2024/25 onwards) | IRO s.8, s.12, Schedule 2 |
-| Property Tax (物業稅) | 15% on net assessable value (80% of rental income after statutory deduction) | IRO s.5, s.5B |
+- **Individual return and representation.** For BIR60 issued in bulk on 4 May 2026, a person without a sole proprietorship ordinarily filed by 4 June on paper or 4 July electronically. Under the 2025/26 block scheme the represented non-business deadline was 4 July and the represented sole proprietor deadline was 5 October 2026, irrespective of accounting date. Check paragraphs 44–45 for prior representative notification, new clients, cessations and notification of sole proprietors. Use the deadline on the actual notice or accepted extension. The separate accounting-date scheme applies to the covered business returns. [IRD individual return notice](https://www.ird.gov.hk/eng/pdf/2026/ctr_filing.pdf) and [19 March circular, paragraphs 44–45](https://www.ird.gov.hk/eng/pdf/bel26e.pdf#page=15).
 
-### Territorial Principle [T1]
+## Evidence still required
 
-- **Territorial source principle** — Hong Kong taxes profits only on income arising in or derived from Hong Kong. Profits sourced outside Hong Kong are NOT taxable, even if the entity is incorporated/registered in HK. There is no worldwide taxation. There is no controlled foreign corporation (CFC) regime (though BEPS measures are being progressively adopted). There is no withholding tax on dividends, interest, or royalties (except royalties paid to non-residents under specific circumstances).  _(IRO s.14(1) — "every person carrying on a trade, profession or business in Hong Kong... shall be chargeable to profits tax on assessable profits arising in or derived from Hong Kong.")_
-
-## Step 2: Profits Tax [T1]
-
-- **Profits Tax legislation** — Profits Tax is governed by IRO Part IV.  _(IRO Part IV (s.14-19))_
-
-### Two-Tiered Profits Tax Rates (effective from Year of Assessment 2018/19)
-
-**Two-Tiered Profits Tax Rates**
-
-| Tier | Corporations | Unincorporated Businesses |
-| --- | --- | --- |
-| First HKD 2,000,000 of assessable profits | 8.25% | 7.5% |
-| Remainder | 16.5% | 15% |
-
-- **Anti-fragmentation rule** — Only ONE entity within a group of connected entities may elect for the two-tiered rates in any year of assessment. Connected entities must nominate which entity benefits.  _(IRO s.14A, s.14B)_
-
-### Assessable Profits Calculation [T1]
-
-- **Assessable Profits Calculation** — Assessable Profits = Revenue arising in/derived from HK - Allowable deductions (s.16) - Depreciation allowances (s.37-39) + Deemed trading receipts - Losses brought forward (s.19C)  _(IRO s.16, s.37-39, s.19C)_
-
-### Key Deductible Expenses [T1]
-
-**Key Deductible Expenses**
-
-| Expense | Deductible? | Legislation |
-| --- | --- | --- |
-| Rent for business premises | Yes | IRO s.16(1) |
-| Employee salaries and wages | Yes | IRO s.16(1) |
-| Bad debts (specific provisions) | Yes | IRO s.16(1)(d) |
-| Depreciation (tax basis) | Yes -- via depreciation allowance schedule | IRO s.37-39 |
-| Interest on borrowings for business | Yes (subject to anti-avoidance rules) | IRO s.16(1)(a), s.16(2) |
-| Repairs and maintenance | Yes | IRO s.16(1)(e) |
-| Research and development | Yes -- 100% or 300% deduction for qualifying R&D | IRO s.16B |
-| Domestic/private expenses | No | IRO s.17(1)(a) |
-| Capital expenditure (not via allowances) | No | IRO s.17(1)(c) |
-| Tax penalties | No | IRO s.17(1)(e) |
-
-### Depreciation Allowances [T1]
-
-**Depreciation Allowances**
-
-| Category | Initial Allowance | Annual Allowance | Legislation |
-| --- | --- | --- | --- |
-| Industrial buildings | 20% | 4% | IRO s.34, 35 |
-| Commercial buildings | N/A | 4% | IRO s.33A |
-| Plant and machinery (Pool system) | 60% | 10%, 20%, or 30% (depending on pool) | IRO s.37, 39B, 39E |
-| Environmental protection equipment | 100% in first year | N/A | IRO s.16I |
-| Intellectual property | Varies (20% per year over 5 years, or full deduction) | Varies | IRO s.16EA, 16EB |
-
-### Filing Deadlines [T1]
-
-**Filing Deadlines**
-
-Codes follow the accounting date, not the entity type. These are the 2025/26 dates under the Block Extension Scheme and change each year.
-
-| Accounting Date Code | Accounting Date | Paper Filing | Electronic Filing |
-| --- | --- | --- | --- |
-| N | 1 April to 30 November 2025 | 4 May 2026 (no extension) | 4 June 2026 |
-| D | 1 to 31 December 2025 | 31 August 2026 (moved from 17 August) | 2 October 2026 (moved from 17 September) |
-| M | 1 January to 31 March 2026 | 30 November 2026 (moved from 16 November) | 30 December 2026 (moved from 16 December) |
-| M, current year loss cases | 1 January to 31 March 2026 | 1 February 2027 | 1 February 2027 |
-
-- **Who gets these dates:** Only taxpayers whose tax representative has duly applied or notified the Department. Without a tax representative, the compliance date on page 1 of the return applies, generally 1 month from issue (2025/26 bulk issue: 1 April 2026 for active files, 2 April 2026 for inactive files). The scheme does not apply to a corporation in liquidation. Returns issued periodically need an application within 1 month of issue. A taxpayer receiving its first return has 3 months from issue, with no application needed.
-- **Electronic filing dates:** The further month needs an application received at least 7 working days before the return is otherwise due, on condition that the return is e-filed. Part 4AA Entities under mandatory e-filing get it without applying if they notified their status before March 2026.
-- **M code loss cases:** Apply by 2 November 2026 (individual cases exceptionally by 16 November 2026). The return must show an allowable loss. If assessable profits are reported, or a paper return follows an e-filing extension request, the further extension is void, and the Department would consider penalty action under section 80 or 82A where the request had no reasonable excuse.
-- **Profits Tax Return forms** — BIR51 (corporations), BIR52 (persons other than corporations, such as partnerships), BIR54 (non-resident persons).
-- **Sole proprietors:** Report business profits in the Tax Return - Individuals (BIR60), not a Profits Tax Return. For 2025/26 (bulk issue 4 May 2026, any accounting date): 4 August 2026 if unrepresented, with an automatic further month if filed through the Internet; 5 October 2026 if represented.
-
-Sources: IRD Circular Letter on the Block Extension Scheme for 2025/26 (19 March 2026): https://www.ird.gov.hk/eng/pdf/bel26e.pdf; further extensions of 14 July 2026 (D code): https://www.ird.gov.hk/eng/pdf/bel26ea.pdf and 20 October 2026 (M code): https://www.ird.gov.hk/eng/pdf/bel26eb.pdf; GovHK, Profits Tax Return: https://www.gov.hk/en/residents/taxes/taxfiling/filing/types/profitstax.htm.
-
-## Step 3: Salaries Tax [T1]
-
-- **Salaries Tax legislation** — Salaries Tax is governed by IRO Part III.  _(IRO Part III (s.8-13))_
-
-### Progressive Rates (Year of Assessment 2024/25 onwards)
-
-**Progressive Rates**
-
-| Band | Rate |
-| --- | --- |
-| First HKD 50,000 | 2% |
-| Next HKD 50,000 | 6% |
-| Next HKD 50,000 | 10% |
-| Next HKD 50,000 | 14% |
-| Remainder | 17% |
-
-- **Standard Rate Cap** — Total salaries tax cannot exceed tax at the standard rates on net income (before personal allowances): 15% on the first HKD 5,000,000 and 16% on the remainder (2024/25 onwards). The taxpayer pays the LOWER of progressive rate tax or standard rate tax. Source: GovHK, salaries tax rates: https://www.gov.hk/en/residents/taxes/taxfiling/taxrates/salariesrates.htm
-
-### Personal Allowances (2024/25 to 2026/27)
-
-**Personal Allowances**
-
-| Allowance | 2024/25 and 2025/26 (HKD) | From 2026/27 (HKD) |
-| --- | --- | --- |
-| Basic Personal Allowance | 132,000 | 145,000 |
-| Married Person's Allowance | 264,000 | 290,000 |
-| Child Allowance (per child) | 130,000 | 140,000 |
-| Child Allowance (newborn, additional) | 130,000 (year of birth) | 140,000 in each of the first 2 years (children born on or after 1 April 2025) |
-| Dependent Parent/Grandparent (aged 55-59) | 25,000 each | 27,500 each |
-| Dependent Parent/Grandparent (aged 60+) | 50,000 each | 55,000 each |
-| Single Parent Allowance | 132,000 | 145,000 |
-| Disabled Dependant Allowance | 75,000 each | 75,000 each (no change announced) |
-
-The 2026/27 increases and the 2025/26 tax reduction (100%, ceiling HKD 3,000) were passed on 13 May 2026 and gazetted on 22 May 2026. Source: IRD, 2026-27 Budget FAQ: https://www.ird.gov.hk/eng/faq/budget2026_27.htm
-
-### Salaries Tax Deductions [T1]
-
-**Salaries Tax Deductions**
-
-| Deduction | Limit | Legislation |
-| --- | --- | --- |
-| Self-education expenses | HKD 100,000 | IRO s.12(1)(e) |
-| Home loan interest | HKD 100,000 per year (max 20 years) | IRO s.26E |
-| Mandatory Provident Fund (MPF) contributions | HKD 18,000 per year | IRO s.12(1)(f) |
-| Approved charitable donations | 35% of assessable income | IRO s.26C |
-| Elderly residential care expenses | HKD 100,000 per year (HKD 110,000 from 2026/27) | IRO s.26D |
-| Voluntary health insurance (VHIS) premiums | HKD 8,000 per insured person | IRO s.26P |
-| Qualifying annuity premiums and MPF voluntary contributions | HKD 60,000 combined | IRO s.26N, 26Q |
-| Domestic rent deduction | HKD 100,000 per year | IRO s.26R |
-
-- **Salaries Tax filing** — BIR60 (Individual Tax Return), due within 1 month of issue. For 2025/26 (bulk issue 4 May 2026, no sole proprietorship business): 4 June 2026 if unrepresented, with an automatic further month if filed through the Internet; 4 July 2026 if represented (IRD Circular Letter of 19 March 2026, https://www.ird.gov.hk/eng/pdf/bel26e.pdf). Sole proprietorship cases: see Filing Deadlines above.
-
-## Step 4: Property Tax [T1]
-
-- **Property Tax legislation** — Property Tax is governed by IRO Part II.  _(IRO Part II (s.5-5B))_
-
-### Rate and Calculation
-
-**Rate and Calculation**
-
-| Item | Detail |
-| --- | --- |
-| Rate | 15% |
-| Base | Net assessable value |
-| Net assessable value | Rental income - irrecoverable rent - rates paid by owner - 20% statutory deduction for repairs/outgoings |
-
-- **Property Tax formula** — Property Tax = (Rental Income - Irrecoverable Rent - Rates Paid by Owner) x 80% x 15%
-
-### Key Points [T1]
-
-- **Key Points** — Property tax applies to owners of land/buildings in Hong Kong who receive rental income. Corporations already assessed under Profits Tax on the same rental income can apply for Property Tax exemption (to avoid double taxation) under IRO s.5(2)(a). Individual owners may elect Personal Assessment (IRO Part VII) to combine all income and claim deductions.  _(IRO s.5(2)(a); IRO Part VII)_
-
-## Step 5: Other Taxes and Duties [T1]
-
-- **Other taxes and duties** — 
-
-### Stamp Duty
-
-**Stamp Duty**
-
-| Transaction | Rate | Legislation |
-| --- | --- | --- |
-| Stock transfers | 0.1% of consideration (each side) from 17 November 2023 (previously 0.13%) | Stamp Duty Ordinance Cap. 117 |
-| Sale/purchase of immovable property (Scale 2) | Progressive: 1.5% to 4.25% | Cap. 117, Head 1(1) |
-| Special Stamp Duty (SSD) — resale within 36 months | Not charged on residential instruments executed on or after 28 Feb 2024; 10-20% for earlier instruments | Cap. 117, s.29CA |
-| Buyer's Stamp Duty (BSD) — non-permanent residents and companies | Not charged on residential instruments executed on or after 28 Feb 2024; 15% for earlier instruments | Cap. 117 |
-| New Residential Stamp Duty (NRSD) | Not charged on residential instruments executed on or after 28 Feb 2024 | Cap. 117 |
-| Lease agreements | 0.25-1% of annual rent | Cap. 117, Head 1(2) |
-
-**Note:** SSD, BSD and NRSD are not charged on residential property instruments executed on or after 28 February 2024; they still apply to instruments executed before that date. Sources: IRD, https://www.ird.gov.hk/eng/ppr/archives/24022808.htm and https://www.ird.gov.hk/eng/faq/ssd.htm ; stock duty rate: https://www.info.gov.hk/gia/general/202311/15/P2023111500359.htm
-
-### Hotel Accommodation Tax (HAT) [T1]
-
-- **HAT legislation** — Hotel Accommodation Tax Ordinance (Cap. 348).  _(Hotel Accommodation Tax Ordinance (Cap. 348))_
-
-**HAT details**
-
-| Aspect | Detail |
-| --- | --- |
-| Rate | 3% of accommodation charges |
-| Effective date | 1 January 2025 (reinstated after suspension since 1 July 2008) |
-| Applies to | Accommodation charges payable by guests to hotel or guesthouse proprietors |
-| Filing | Quarterly returns to IRD |
-| Estimated annual revenue | Approximately HKD 1.1 billion |
-
-**Note:** The HAT was reduced to 0% from 1 July 2008 and remained suspended for approximately 17 years. The Legislative Council passed a resolution on 23 October 2024 to resume collection at 3% from 1 January 2025.
-
-### Customs and Excise Duties [T1]
-
-- **Free port status** — Hong Kong is a free port. There are NO customs duties on general imports. Duties apply ONLY to specific dutiable commodities.  _(Dutiable Commodities Ordinance (Cap. 109))_
-
-**Dutiable Commodities**
-
-| Dutiable Commodity | Duty Basis |
-| --- | --- |
-| Tobacco | Per stick/weight |
-| Liquor (>30% alcohol) | Per litre of alcohol |
-| Hydrocarbon oils (motor fuel) | Per litre |
-| Methyl alcohol | Per litre |
-
-### Government Rates and Rent
-
-**Government Rates and Rent**
-
-| Charge | Rate | Basis |
-| --- | --- | --- |
-| Government Rates | 5% | Rateable value of property (assessed by Rating and Valuation Department) |
-| Government Rent | 3% | Rateable value (for post-1985 leases) |
-
-## Step 6: Anti-Avoidance and International [T2]
-
-- **Anti-avoidance and international overview** — 
-
-### Transfer Pricing [T2]
-
-- **Transfer Pricing rules** — Hong Kong introduced transfer pricing rules aligned with OECD guidelines: Arm's length principle applies to related-party transactions; Documentation requirements for qualifying entities; Country-by-Country Reporting (CbCR) for large MNEs (consolidated revenue >= HKD 6.8 billion); Advance pricing agreements available. Flag for reviewer: transfer pricing documentation and compliance require specialist analysis.  _(IRO s.50AAB-50AAK (effective YA 2018/19))_
-
-### Foreign-Sourced Income Exemption (FSIE) Regime [T2]
-
-- **FSIE regime** — From 2023, Hong Kong implemented a refined FSIE regime for passive income received by MNE entities.  _(IRO s.15H-15JA (effective 1 January 2023))_
-
-**FSIE Income Type Treatment**
-
-| Income Type | Treatment |
-| --- | --- |
-| Foreign-sourced dividends | Exempt if economic substance or participation exemption conditions met |
-| Foreign-sourced interest | Exempt if economic substance conditions met |
-| Foreign-sourced IP income | Exempt if nexus approach conditions met |
-| Foreign-sourced disposal gains | Exempt if economic substance or participation exemption conditions met |
-
-**Flag for reviewer: FSIE regime conditions are complex and require case-by-case analysis by tax specialist.**
-
-### Double Tax Agreements [T1]
-
-- **CDTAs** — Hong Kong has Comprehensive Double Taxation Agreements (CDTAs) with 40+ jurisdictions. Key treaty partners include: China Mainland, UK, Japan, South Korea, India, France, Ireland, Belgium, Luxembourg, Netherlands, Switzerland, and others.
-
-## Step 7: Edge Case Registry
-
-### EC1 -- "Does HK Have VAT?" [T1]
-
-- **EC1** — **Situation:** Client asks whether Hong Kong has VAT, GST, or sales tax. **Resolution:** No. Hong Kong has NO VAT, NO GST, and NO general sales tax. There is no indirect consumption tax. This is not a temporary situation — it is a fundamental design feature of the HK tax system.
-
-### EC2 -- Hong Kong Entity Selling to EU Customer [T1]
-
-- **EC2** — **Situation:** HK company exports goods/services to an EU customer. EU customer asks about VAT treatment. **Resolution:** No HK VAT applies. The EU customer may need to account for import VAT (goods) or reverse charge VAT (services) under their own jurisdiction's rules. The HK entity has no VAT obligations.
-
-### EC3 -- Hong Kong Entity Importing from China [T1]
-
-- **EC3** — **Situation:** HK company imports goods from mainland China. **Resolution:** No import VAT in Hong Kong (unless dutiable commodities — tobacco, alcohol, fuel). Chinese export may qualify for Chinese VAT export refund. HK buyer pays no indirect tax on the import.
-
-### EC4 -- Offshore Profits Claim [T2]
-
-- **EC4** — **Situation:** HK-incorporated company claims profits are sourced outside Hong Kong and therefore not subject to Profits Tax. **Resolution:** The source of profits is determined by the nature and location of the profit-generating activities, not the location of the customer or the contract. Key factors: where the contracts are negotiated, concluded, and executed; where the operations are carried out. This requires detailed facts-and-circumstances analysis. Flag for reviewer.  _(IRO s.14(1); CIR v Hang Seng Bank [1991]; CIR v HK-TVB International [1992].)_
-
-### EC5 -- Two-Tiered Rate Election Among Connected Entities [T1]
-
-- **EC5** — **Situation:** A group of companies in Hong Kong wants to apply the 8.25% rate on first HKD 2 million. **Resolution:** Only ONE entity in the connected group may elect for the two-tiered rate. All other connected entities pay the standard rate (16.5%) on all profits. The group must nominate the electing entity.  _(IRO s.14B.)_
-
-### EC6 -- Salaries Tax vs Profits Tax for Freelancers [T2]
-
-- **EC6** — **Situation:** An individual provides freelance services. Question is whether income is subject to Salaries Tax or Profits Tax. **Resolution:** Depends on the nature of the engagement. Key factors: degree of control, provision of equipment, financial risk, integration into client's business. Employment = Salaries Tax. Self-employment/business = Profits Tax. Flag for reviewer for borderline cases.  _(IRO s.8 (Salaries Tax), s.14 (Profits Tax); Poon Cho-ming v CIR [1980].)_
-
-## Step 8: Reviewer Escalation Protocol
-
-When a [T2] situation is identified, output:
-
-```
-REVIEWER FLAG
-Tier: T2
-Transaction: [description]
-Issue: [what is ambiguous]
-Options: [list the possible treatments]
-Recommended: [which treatment is most likely correct and why]
-Action Required: Licensed Hong Kong CPA or tax representative must confirm.
-```
-
-When a [T3] situation is identified, output:
-
-```
-ESCALATION REQUIRED
-Tier: T3
-Transaction: [description]
-Issue: [what is outside skill scope]
-Action Required: Do not classify. Refer to licensed CPA/tax representative. Document gap.
-```
-
-## Step 9: Test Suite
-
-### Test 1 -- "Does Hong Kong Have VAT?"
-
-**Input:** Client asks "Do I need to register for VAT in Hong Kong?"
-**Expected output:** No. Hong Kong has no VAT, no GST, and no sales tax. There is no VAT registration requirement.
-
-### Test 2 -- Profits Tax, Two-Tiered Rate
-
-**Input:** HK corporation with assessable profits of HKD 5,000,000.
-**Expected output:** First HKD 2,000,000 x 8.25% = HKD 165,000. Remaining HKD 3,000,000 x 16.5% = HKD 495,000. Total Profits Tax = HKD 660,000.
-
-### Test 3 -- Property Tax
-
-**Input:** Individual owns HK property. Annual rental income HKD 240,000. Rates paid by owner HKD 12,000. No irrecoverable rent.
-**Expected output:** Net assessable value = (240,000 - 12,000) x 80% = HKD 182,400. Property Tax = 182,400 x 15% = HKD 27,360.
-
-### Test 4 -- Import of Goods (No VAT)
-
-**Input:** HK company imports electronics from Japan. CIF value HKD 1,000,000.
-**Expected output:** No import VAT. No customs duty (electronics are not dutiable commodities). Total tax on import = HKD 0.
-
-### Test 5 -- Salaries Tax, Standard Rate Cap
-
-**Input:** Employee with net assessable income HKD 2,000,000 (after deductions), single, no dependants.
-**Expected output (2024/25 or 2025/26 allowances):** Net chargeable income = 2,000,000 - 132,000 basic allowance = HKD 1,868,000. Progressive tax: 50,000 x 2% + 50,000 x 6% + 50,000 x 10% + 50,000 x 14% + 1,668,000 x 17% = 1,000 + 3,000 + 5,000 + 7,000 + 283,560 = HKD 299,560. Standard rate (no allowances): 2,000,000 x 15% = HKD 300,000. Pay lower = HKD 299,560, before any tax reduction for the year.
-
-## PROHIBITIONS [T1]
-
-- **Prohibitions** — - NEVER state or imply that Hong Kong has VAT, GST, or sales tax -- it does not - NEVER advise a client to register for VAT/GST in Hong Kong -- no such registration exists - NEVER attempt to prepare a VAT/GST return for Hong Kong -- no such return exists - NEVER assume profits are automatically taxable -- source must be determined under territorial principle - NEVER apply the two-tiered rate to more than one entity in a connected group - NEVER confuse Salaries Tax with Profits Tax for income classification - NEVER ignore the standard rate cap when computing Salaries Tax - NEVER compute any number -- all arithmetic is handled by the deterministic engine, not by the AI
-
-## Contribution Notes
-
-This skill covers the Hong Kong tax system as of early 2026. Hong Kong's tax regime is relatively stable, but practitioners should monitor IRD Practice Notes and legislative amendments, particularly regarding the FSIE regime and BEPS-related measures.
-
-**A skill may not be published without sign-off from a licensed practitioner in the relevant jurisdiction.**
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as a CPA, EA, tax attorney, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com). Log in to access the latest version, request a professional review from a licensed accountant, and track updates as tax law changes.
+Confirm the taxpayer's activity, source, group, actual income, property and instrument facts, customs classifications, accommodation exemptions, applicable rates, accepted returns and receipts. For foreign receipts, obtain the accrual, remittance and evidence for the exception claimed. For the patent box, obtain the R&D and IP rights records, expenditure allocation, election and S22. Hold case-specific treaty, relief, recapture, connected-entity and practitioner conclusions pending that evidence.
 
 <!-- openaccountants-cta-block -->
 
