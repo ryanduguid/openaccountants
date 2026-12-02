@@ -12169,9 +12169,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Mayur Deokar",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "india-financial-statements",
@@ -12312,9 +12312,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "RILIA PUTRI",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "id-formation",
@@ -15615,8 +15615,8 @@
    "verified_by": null,
    "reviewed_by": "MUHAMMAD HANIS MAT HUSSIN, CA-53636",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "malaysia-sst",
@@ -22024,8 +22024,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "south-africa-transfer-pricing",
