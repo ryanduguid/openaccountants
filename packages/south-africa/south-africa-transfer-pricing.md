@@ -1,10 +1,10 @@
 ---
 name: south-africa-transfer-pricing
 description: Use this skill whenever asked about South Africa transfer pricing rules, documentation requirements, or SARS transfer pricing compliance. Trigger on phrases like "transfer pricing South Africa", "SA TP documentation", "SARS transfer pricing", "master file South Africa", "local file South Africa", "CbCR South Africa", "Section 31 ITA", "arm's length South Africa", or any question about intercompany pricing for South African entities.
-version: 1.1
+version: 1.2
 jurisdiction: ZA
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-02
 reviewed_by: Werner Britz
 review_status: pending_review
 depends_on:
@@ -14,217 +14,35 @@ tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# South Africa Transfer Pricing
+# South Africa transfer pricing
 
-## South Africa Transfer Pricing Skill v1.1
+Use this guide for ordinary international transfer pricing under section 31. Use `transfer-pricing-workflow-base` for transaction analysis and comparability. Werner Britz remains the recorded practitioner for the 12 June 2026 review, which recorded no verified claims for this guide. The revised guide awaits practitioner review.
 
-> **Source-cited draft (tier 2), not accountant-reviewed.** The frontmatter names **Werner Britz** from the review of 2026-06-12, but that review recorded no verified facts for this guide (its "Verified rates & thresholds" list was empty and was removed on 2026-09-29) and is not a sign-off on the text: a reviewer's name on a tier 2 guide does not make it reviewed, the guide is not on the roster in `PARTNERS.md`, and `review_status` is `pending_review`. Every figure below carries its own citation and should be confirmed against it.
+## Scope and computation
 
-## Section 1 -- Quick Reference
+- **Affected transactions.** Apply section 31 to the actual parties, permanent establishments, arrangement and terms. For years of assessment starting on or after 1 January 2023, check both the connected-person and associated-enterprise tests in the specified cross-border relationships. Check the separate financial-assistance modification to the connected-person definition and the exclusions in subsections (5) to (7). [SARS Interpretation Note 127, paras 4.1.2–4.1.4 and statutory annexure](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf#page=10)
+- **Arm's length analysis.** Identify the transaction through contracts and actual conduct. Document the parties' functions, assets and risks, then choose the pricing method with the most reliable evidence for the actual transaction. For intra-group loans, analyse the arm's length amount and terms of the debt as well as the interest rate. [SARS Interpretation Note 127, paras 5, 6 and 9.1](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf)
+- **Primary adjustment.** Where an affected transaction's terms differ from arm's length conditions and a tax benefit results or will result, section 31(2) requires the person deriving that benefit to calculate taxable income or tax payable for the relevant year on arm's length terms. [SARS Interpretation Note 127, para 9.1 and statutory annexure](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf#page=31)
+- **Secondary adjustment.** For the covered cross-border transaction of a resident in a year ending on or after 1 January 2015, section 31(3) treats the difference as an in-specie dividend for a resident company or a donation for another resident. The deemed date is the last day of the 6-month period after the end of the year of assessment. Check the actual secondary tax and payment consequences separately. [SARS Interpretation Note 127, para 9.2 and statutory annexure](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf#page=31)
+- **Worked interest example.** A resident company pays R1,200,000 interest to its foreign related company in the 2026 year. Assume section 31 applies, other deduction tests are met and only R900,000 is arm's length. The deduction falls by R300,000. In the covered case, the R300,000 difference is the in-specie dividend amount. Use the actual interest paid or due when calculating applicable withholding. Establish applicable dividends tax and payment separately. [SARS Interpretation Note 127, paras 9 and 12](https://www.sars.gov.za/wp-content/uploads/Legal/Notes/Legal-IN-127-Determination-of-the-taxable-income-of-certain-persons-from-international-transactions-Intra-group-loans.pdf)
 
-**Quick Reference table**
+## Records and reporting
 
-| Field | Value |
-| --- | --- |
-| Country | South Africa (Republic of South Africa) |
-| Tax authority | South African Revenue Service (SARS) |
-| Key TP legislation | Section 31, Income Tax Act 58 of 1962 |
-| Documentation | Public Notice 1117 (under Tax Administration Act, 2011); CbC Regulations (GN R.1598, Dec 2016) |
-| Interpretation Note | SARS Interpretation Note 127 (thin capitalisation and TP for loans) |
-| OECD member? | No (but BEPS Inclusive Framework member; follows OECD Guidelines) |
-| BEPS signatory? | Yes (Inclusive Framework member) |
-| Currency | ZAR (South African Rand) |
-| Documentation language | English |
-| Skill version | 1.1 |
+- **Detailed records.** For years of assessment starting on or after 1 October 2016, Notice 1334 requires prescribed records where the taxpayer has potentially affected transactions whose aggregate without offset exceeds or is reasonably expected to exceed R100 million for the year. Potentially affected transactions are tested without the arm's length-condition limb, subject to the notice's exclusions. Keep the prescribed ownership, business and counterparty records. [Notice 1334, commencement and paras 1–3](https://www.sars.gov.za/wp-content/uploads/Legal/SecLegis/LAPD-LSec-TAdm-PN-2016-05-Notice-1334-GG-40375-28-October-2016.pdf#page=3)
+- **Transaction records.** For an entity subject to Notice 1334, its paragraph 4 records apply to each potentially affected transaction that exceeds or is expected to exceed R5 million. Keep the actual contracts and pricing records, tested party and rationale, financial allocation and the evidence required for a foreign tested party. Retain the pricing evidence under the ordinary rules even below the prescribed records threshold. [Notice 1334, para 4](https://www.sars.gov.za/wp-content/uploads/Legal/SecLegis/LAPD-LSec-TAdm-PN-2016-05-Notice-1334-GG-40375-28-October-2016.pdf#page=4) · [SARS record keeping](https://www.sars.gov.za/client-segments/record-keeping/)
+- **Local and master file return.** For financial years starting on or after 1 October 2016, Notice 1117 paragraph 2.3 covers a resident outside its paragraphs 2.1 and 2.2 whose aggregate potentially affected transactions without offset exceeds or is reasonably expected to exceed R100 million for the year. File the local file and also the master file if the group's ultimate holding company is South African resident or another group entity prepares a substantially compliant master file. Submit within 12 months after the end of the financial year. [Notice 1117, paras 2.3 and 3](https://www.sars.gov.za/wp-content/uploads/Legal/SecLegis/LAPD-LSec-TAdm-PN-2017-02-Notice-1117-GG-41186-20-October-2017.pdf#page=3)
+- **Country-by-country reporting.** For reporting fiscal years beginning on or after 1 January 2016, a South African resident ultimate parent ordinarily files CbC, master and local files if preceding fiscal-year consolidated group revenue is at least R10 billion. A South African constituent entity of a foreign-parent group may have a local filing duty under Article 2(2), subject to the Article 2(3) exception and applicable threshold and exchange conditions. The covered reporting entity files within 12 months after the last day of the group's reporting fiscal year. [Regulation R.1598, arts 1–3](https://www.sars.gov.za/wp-content/uploads/Legal/SecLegis/LAPD-LSec-Reg-2016-07-Regulation-R1598-GG40516-23-December-2016.pdf#page=3) · [Notice 1117, paras 2.1, 2.2 and 3](https://www.sars.gov.za/wp-content/uploads/Legal/SecLegis/LAPD-LSec-TAdm-PN-2017-02-Notice-1117-GG-41186-20-October-2017.pdf#page=2)
+- **2026 filing evidence.** Check CbC notification in the current ITR14, with the Article 3 notification due within 12 months after the last day of the group's reporting fiscal year. Use CbC01 and the required electronic filing procedure. Keep validation, declaration and SARS acknowledgement records. Check which route and business requirements specification apply for the actual year. [SARS CbC reporting](https://www.sars.gov.za/types-of-tax/corporate-income-tax/country-by-countrycbc/) · [SARS CbC external guide, effective 28 May 2026](https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-ENR-01-G07-How-to-complete-and-submit-your-Country-by-Country-information-External-Guide.pdf)
+- **Retention.** The ordinary section 29 rule is 5 years from submission for a filed return, or from the end of the tax period for a person with records and no duty to file. A return required but outstanding requires retention until filed and the 5-year period has run. Check the longer rule for an audit, investigation or dispute. [SARS Tax Administration Act record keeping](https://www.sars.gov.za/client-segments/record-keeping/)
 
-## Section 2 -- Documentation Requirements
+## Treaty and dispute routes
 
-### 2.1 Documentation Threshold
+- **Advance pricing agreement pilot.** The legislation took effect on 22 December 2023. Notice 7788 applies to applications received from 7 August 2026. SARS opened requests to participate from 1 September 2026 for the limited double-tax agreement pilot. A compliant South African resident needs standalone turnover exceeding R10 billion in the preceding year of assessment before the pre-application consultation year. The affected transaction must exceed the notice's expected annual values in each covered year, R1 billion for distribution or manufacturing, or R300 million for intragroup services. Financial assistance and transactions constituting or resulting in creation of intangible property are excluded. Acceptance remains discretionary. [Notice 7788, paras 2–3](https://www.sars.gov.za/wp-content/uploads/Legal/SecLegis/IncomeTaxNotices/Legal-LSec-IT-GN-2026-10-Notice-7788-GG-55152-Persons-eligible-to-apply-to-the-Commissioner-for-a-DTA-APA-ito-section-76C-7-August-2026.pdf#page=3) · [SARS guide to advance pricing agreements](https://www.sars.gov.za/guide-to-advance-pricing-agreements/)
+- **Mutual agreement procedure.** Check the actual treaty's scope, competent authority, deadlines and evidence where there is taxation contrary to the treaty, including transfer pricing double taxation. Review domestic assessment and objection rights alongside the treaty request. [SARS mutual agreement procedure](https://www.sars.gov.za/legal-counsel/international-treaties-agreements/double-taxation-agreements-protocols/mutual-agreement-procedure-map/)
 
-**Documentation Threshold table**
+## Evidence still required
 
-| Item | Detail |
-| --- | --- |
-| Mandatory TP documentation (Master File + Local File) | Aggregated cross-border connected party transactions (without offsetting) exceed or are reasonably expected to exceed R100 million for the tax year |
-| Individual transaction records | Where an individual transaction exceeds or is expected to exceed R5 million |
-| Below threshold | Must still substantiate arm's length pricing; TP policy/strategy recommended |
-
-### 2.2 Master File
-
-**Master File table**
-
-| Item | Detail |
-| --- | --- |
-| Required? | Yes, where R100m threshold met |
-| Format | OECD-aligned (BEPS Action 13) |
-| Filing | Filed with SARS (within 12 months of year-end) |
-| Size limit | Each file ≤ 5MB; combined submissions ≤ 100MB (PDF format) |
-
-### 2.3 Local File
-
-**Local File table**
-
-| Item | Detail |
-| --- | --- |
-| Required? | Yes, where R100m threshold met |
-| Format | OECD-aligned; entity-specific analysis of material transactions |
-| Filing | Filed with SARS (within 12 months of year-end or assessment year) |
-| Content | All material transactions, FAR analysis, method selection, comparables, financial data |
-
-### 2.4 Country-by-Country Report (CbCR)
-
-**CbCR table**
-
-| Item | Detail |
-| --- | --- |
-| Threshold | MNE groups with consolidated group revenue ≥ R10 billion |
-| Filing deadline | 12 months after last day of reporting FY of MNE group |
-| Filing method | Electronic (CbC01 form via SARS eFiling) |
-| Format | Per BEPS Action 13 / OECD Annex III |
-| Effective | From fiscal years beginning on/after 1 January 2016 |
-
-## Section 3 -- Arm's Length Standard
-
-### 3.1 Definition
-
-- **Arm's length definition** — Section 31(2) ITA: Where a transaction has been entered into between connected persons and the terms/conditions differ from arm's length terms, and the taxpayer derives a tax benefit, an adjustment must be made to reflect arm's length conditions.  _(Section 31(2), Income Tax Act 58 of 1962)_
-
-### 3.2 Connected Persons
-
-- **Connected persons definition** — Widely defined under Section 1 ITA -- includes entities where >50% voting rights/participation, common control, and other relationship criteria.  _(Section 1, Income Tax Act 58 of 1962)_
-
-### 3.3 Accepted Methods
-
-**Accepted Methods table**
-
-| Method | Accepted |
-| --- | --- |
-| Comparable Uncontrolled Price (CUP) | Yes |
-| Resale Price Method (RPM) | Yes |
-| Cost Plus Method (CPM) | Yes |
-| Transactional Net Margin Method (TNMM) | Yes |
-| Profit Split Method (PSM) | Yes |
-
-### 3.4 Preferred Method
-
-- **Preferred method rule** — SARS follows OECD "most appropriate method" principle. CUP preferred where reliable comparables available. The ABD Limited Tax Court case (2024) confirmed CUP methodology based on prior independent party agreements.  _(ABD Limited Tax Court case (2024))_
-
-### 3.5 Deemed Loan Rule (Secondary Adjustment)
-
-- **Deemed loan rule** — Section 31(3): Where a TP adjustment is made, the "excess" amount is deemed to be a loan from the South African entity to the connected person, subject to interest at the official rate (unless repaid within prescribed time).  _(Section 31(3), Income Tax Act 58 of 1962)_
-
-## Section 4 -- Filing Obligations
-
-**Filing Obligations table**
-
-| Obligation | Detail |
-| --- | --- |
-| Master File + Local File | Filed via eFiling (where R100m threshold met) |
-| CbCR (CbC01 form) | Annual electronic filing via eFiling |
-| Income Tax Return (ITR14) | Annual; includes related-party transaction disclosures |
-| International Tax compliance | Supplementary schedules in ITR14 |
-| Below-threshold entities | No mandatory filing but must demonstrate arm's length compliance |
-
-## Section 5 -- Deadlines
-
-**Deadlines table**
-
-| Item | Deadline |
-| --- | --- |
-| Master File + Local File filing (R100m+ entities) | 12 months after end of year of assessment |
-| CbCR filing | 12 months after last day of reporting FY of MNE group |
-| ITR14 corporate tax return | 12 months after end of year of assessment |
-| Provisional tax | Bi-annual (6 months and 12 months into assessment year) |
-| Secondary adjustment (deemed loan) remedy | Repayment within time frame to avoid deemed loan |
-
-## Section 6 -- Penalties
-
-### 6.1 Understatement Penalty (Section 222-223, Tax Administration Act)
-
-**Understatement Penalty table**  _(Section 222-223, Tax Administration Act)_
-
-| Behaviour | Standard Case | Obstructive/Repeat |
-| --- | --- | --- |
-| Substantial understatement | 10% | 20% |
-| Reasonable care not taken | 25% | 50% |
-| No reasonable grounds for position | 50% | 75% |
-| Gross negligence | 100% | 125% |
-| Intentional tax evasion | 150% | 200% |
-
-### 6.2 Administrative Penalties
-
-**Administrative Penalties table**
-
-| Offence | Penalty |
-| --- | --- |
-| Late/non-filing of returns | Fixed amount per month (R250 to R16,000 depending on assessed tax) |
-| Failure to file CbCR | Administrative non-compliance penalties |
-| Inadequate documentation on audit | Shifts burden of proof; enables SARS estimation |
-
-### 6.3 Bona Fide Defence
-
-- **Bona fide defence** — No penalty if understatement resulted from a bona fide inadvertent error by the taxpayer.  _(Tax Administration Act)_
-
-## Section 7 -- Advance Pricing Agreements (APA)
-
-**APA table**
-
-| Item | Detail |
-| --- | --- |
-| Availability | Limited (no formal legislative APA program) |
-| Current mechanism | Advance Tax Ruling (ATR) system under Tax Administration Act |
-| MAP | Available under South Africa's DTA network |
-| Bilateral APA | May be achieved through MAP/competent authority negotiations |
-| Formal APA legislation | Enacted by the Tax Administration Laws Amendment Act 2023 (Income Tax Act sections 76A onwards). SARS Notices 7787 to 7792 (Government Gazette 55152, 7 August 2026) give it operational effect through a limited bilateral APA pilot for applications received on or after 7 August 2026, with a turnover floor above ZAR 10 billion and transaction-value thresholds ([EY, 11 May 2026](https://taxnews.ey.com/news/2026-1040-south-africa-revenue-service-releases-draft-subordinate-legislation-for-apa-pilot-program); SARS secondary legislation notices) |
-| Alternative | Taxpayers rely on proper documentation and Advance Tax Rulings |
-
-## Section 8 -- Safe Harbours
-
-South Africa does not have formal safe harbour rules for transfer pricing.
-
-## Section 8 -- Safe Harbours
-
-**Safe Harbours table**
-
-| Area | Detail |
-| --- | --- |
-| Low-value services | No safe harbour; arm's length analysis required |
-| Interest rates | No safe harbour; SARS Interpretation Note 127 provides guidance on thin capitalisation |
-| Thin capitalisation | 3:1 debt-to-equity ratio as starting point (IN 127); not a strict safe harbour |
-| General | All cross-border connected party transactions must satisfy arm's length standard |
-
-## Section 9 -- Recent Developments
-
-**Recent Developments table**
-
-| Date | Development |
-| --- | --- |
-| February 2024 | ABD Limited v CSARS -- first Tax Court judgment on transfer pricing (CUP method upheld) |
-| 2024 | SARS Interpretation Note 127: guidance on thin capitalisation and intercompany loans |
-| 2024 | Increased SARS audit focus on transfer pricing (royalties, management fees, IP) |
-| 2023 | Pillar Two considerations under discussion (no legislation yet) |
-| 2017 | CbCR reporting effective; Public Notice 1117 documentation requirements |
-| 2016 | CbC Regulations published (GN R.1598) |
-| Ongoing | SARS building TP audit capability; increasing enforcement |
-| Ongoing | No formal APA legislation, but advance ruling system available |
-
-## Section 10 -- Interaction with Other Skills
-
-**Interaction with Other Skills table**
-
-| Related skill | Interaction |
-| --- | --- |
-| south-africa-corporate-tax | TP adjustments under s.31 directly affect taxable income |
-| south-africa-vat | TP adjustments may affect open market value for VAT purposes |
-| south-africa-bookkeeping | TP documentation builds on IFRS-compliant accounting records |
-| Thin capitalisation (IN 127) | Interacts with TP for intercompany loan pricing |
-| Secondary adjustment (s.31(3)) | Deemed loan with interest implications |
-| Exchange control | Cross-border pricing has exchange control implications (SARB) |
-| CbCR | SARS uses CbCR for risk assessment and audit selection |
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional before filing or acting upon.
+Obtain the actual parties and residence, treaty, transactions and annual values, lender and borrower data, comparables and financial allocation, prices, assessment, SARS filing and payment records and any competent-authority outcome. Confirm the exact local and master file duties, secondary and withholding taxes, exemptions, APA admission and obligations and current practitioner review.
 
 <!-- openaccountants-cta-block -->
 
