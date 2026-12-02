@@ -1,11 +1,11 @@
 ---
 name: singapore-tax-optimization
-description: Use this skill when advising on LEGAL tax minimization strategies for Singapore taxpayers — individuals, sole proprietors, and small companies. Trigger on phrases like "reduce my tax Singapore", "tax planning", "personal reliefs", "SRS", "CPF", "sole proprietor vs company", "IRAS", "GST optimization", "capital allowances Singapore", "no capital gains tax", "tax residency", or any question about legally minimizing Singapore income tax. Covers entity selection, relief optimization, capital allowances, loss utilization, timing, GST planning, CPF/SRS strategies, and red lines. ALWAYS read this skill before giving Singapore tax optimization advice.
-version: 1.2
+description: "Singapore income tax planning for 2026 income and YA 2027. Compare companies and sole proprietors, CPF and SRS, allowances, GST and filing using the same facts."
+version: 1.3
 jurisdiction: SG
 tax_year: 2026
-tax_year_notes: "YA 2026"
-last_updated: 2026-11-10
+tax_year_notes: "2026 income, YA 2027, with earlier rebates separately dated"
+last_updated: 2026-12-03
 review_status: pending_review
 depends_on:
   - bookkeeping-workflow-base
@@ -14,346 +14,54 @@ tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Singapore Tax Optimization
+# Singapore tax planning
 
-## Section 1 — Quick Reference
+Compare the same taxpayer facts, pre-remuneration profit and basis period. This guide uses 2026 calendar-year individual income for Year of Assessment (YA) 2027. Companies use the basis period for their own financial year end. Keep the tax calculation, cash restrictions and compliance costs visible for each option.
 
-**Quick Reference Table**
+## Ordinary tax and company exemptions
 
-| Field | Value |
-| --- | --- |
-| Country | Singapore (Republic of Singapore) |
-| Currency | SGD |
-| Tax year | Year of Assessment (YA) system — YA 2026 taxes income earned 1 Jan – 31 Dec 2025 |
-| Primary legislation | Income Tax Act 1947 (ITA); Goods and Services Tax Act (GSTA) |
-| Anti-avoidance | Section 33 ITA (general anti-avoidance); Section 33A (specific surcharge avoidance) |
-| Tax authority | Inland Revenue Authority of Singapore (IRAS) |
-| Filing deadline | 15 April (paper); 18 April (e-filing) |
-| Individual top rate | 24% (on income >S$1,000,000) |
-| Corporate rate | 17% flat (with exemptions reducing effective rate) |
-| Capital gains tax | None (unless income in nature) |
-| GST rate | 9% (from 1 January 2024) |
-| Personal relief cap | S$80,000 per YA |
+- **Individual tax and rebates.** Use the resident progressive rates from YA 2024, ranging from 0% to 24%. The 60% rebate capped at SGD 200 was for YA 2025. Use the actual YA's rules before computing any rebate. [IRAS individual rates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates) · [IRAS personal rebates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/personal-income-tax-rebate)
+- **Ordinary company rate and partial exemption.** Companies ordinarily pay 17% of chargeable income after eligible exemptions. From YA 2020, the partial tax exemption exempts 75% of the first SGD 10,000 of normal chargeable income and 50% of the next SGD 190,000. [IRAS corporate rates and exemptions](https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes)
+- **Start-up exemption.** From YA 2020, qualifying companies exempt 75% of the first SGD 100,000 of normal chargeable income and 50% of the next SGD 100,000 in their first 3 consecutive YAs. Check Singapore incorporation and tax residence. The company must have at most 20 direct beneficial shareholders throughout the basis period, either all individuals or with at least one individual holding at least 10% of the ordinary shares. Investment holding and development of property for sale or investment are excluded. A loss or nil income year uses one of the 3 YAs. [IRAS corporate rates and exemptions](https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes)
+- **YA 2026 corporate rebate.** The YA 2026 rebate is 50% of corporate tax payable, capped at SGD 40,000 inclusive of the SGD 2,000 cash grant if eligible. The grant offsets the rebate. For the grant, check CPF contributions for an eligible citizen or permanent resident employee in 2025, excluding a shareholder-director. Check the tax assessment and the actual YA before using a rebate. [IRAS corporate rebates and cash grant](https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes)
+- **Entity and owner are separate.** A sole proprietor includes business profits in the individual return. For a company paying qualifying deductible salary, deduct the remuneration once in the company computation and calculate the owner's separate employment income and any CPF. Singapore-resident company one-tier dividends are generally exempt for individuals, with separate rules for cooperatives, partnership receipts and foreign cases. [ACRA business structures](https://www.acra.gov.sg/register/business/choosing-business-structure/) · [IRAS company expenses](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/business-expenses) · [IRAS dividends](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/dividends)
 
-### Individual Tax Brackets (YA 2026, Residents)
+## Individual reliefs and self-employment
 
-**Individual Tax Brackets (YA 2026, Residents)**
+- **Reliefs and donations.** The cap for all personal reliefs is SGD 80,000 per YA. Qualifying cash gifts to approved Institutions of a Public Character for eligible purposes can receive a 250% donation deduction at a separate stage, including a qualifying 2026 gift for YA 2027. Check evidence and headroom before making contributions. [IRAS personal reliefs](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs) · [IRAS donations](https://www.iras.gov.sg/taxes/other-taxes/charities/donations-tax-deductions)
+- **Supplementary Retirement Scheme.** The annual contribution caps are SGD 15,300 for Singapore citizens and permanent residents and SGD 35,700 for foreigners. Check status, the operator's year-end cut-off and the relief limit. The ordinary qualifying withdrawal concession taxes 50% over the applicable 10-year window. The first contribution locks in the relevant retirement age, including the 64-year age for the new cohort from 1 July 2026. [IRAS SRS relief](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/supplementary-retirement-scheme-%28srs%29-relief) · [IRAS SRS withdrawals](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/special-tax-schemes/tax-on-srs-withdrawals)
+- **CPF top-up and ordinary wage ceiling.** Eligible cash top-ups can give up to SGD 8,000 for oneself and SGD 8,000 in total for eligible family, subject to recipient headroom and conditions. Exclude top-up amounts attracting a match under the MRSS from YA 2026 and the MMSS from YA 2027. From January 2026 the ordinary wage ceiling is SGD 8,000 per month, with a separate SGD 102,000 annual wage ceiling. Actual employee and employer rates depend on age, wages and status. [IRAS CPF top-up relief](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund-%28cpf%29-cash-top-up-relief) · [CPF Board 2026 changes](https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know) · [CPF Board employer rates](https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay)
+- **Self-employed deductions for YA 2027.** Eligible self-employed individuals can elect a 20% fixed expense deduction for a qualifying business activity with allowable expenses and annual gross income of at most SGD 50,000 per aggregated nature of business. Apply one method consistently within that nature of business and check the exclusions for industry-specific routes. [IRAS fixed expense deductions](https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/business-expenses-and-deductions/fixed-expense-deduction-ratio-for-self-employed-persons-and-platform-workers)
 
-| Chargeable Income (SGD) | Rate | Gross Tax Payable |
-| --- | --- | --- |
-| First 20,000 | 0% | S$0 |
-| 20,001 – 30,000 | 2% | S$200 |
-| 30,001 – 40,000 | 3.5% | S$550 |
-| 40,001 – 80,000 | 7% | S$3,350 |
-| 80,001 – 120,000 | 11.5% | S$7,950 |
-| 120,001 – 160,000 | 15% | S$13,950 |
-| 160,001 – 200,000 | 18% | S$21,150 |
-| 200,001 – 240,000 | 19% | S$28,750 |
-| 240,001 – 280,000 | 19.5% | S$36,550 |
-| 280,001 – 320,000 | 20% | S$44,550 |
-| 320,001 – 500,000 | 22% | S$84,150 |
-| 500,001 – 1,000,000 | 23% | S$199,150 |
-| Above 1,000,000 | 24% | — |
+## Company expenditure and losses
 
-- **YA 2026 Personal Income Tax Rebate** — 60% of tax payable, capped at S$200 (automatically applied).
+- **Capital allowances.** For the ordinary 2026 basis period, compare the working-life and 3-year routes with the 1-year route for qualifying computers and prescribed automation equipment. The separate low-value option requires qualifying items costing no more than SGD 5,000 each, with an aggregate 1-year write-off cap of SGD 30,000 per YA. Apply the correct asset, expenditure and claim conditions. [IRAS capital allowances](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances)
+- **Renovation and refurbishment.** Section 14N applies a qualifying expenditure cap of SGD 300,000 per fixed 3-YA period, starting with YA 2025 to YA 2027. From YA 2025 an eligible 1-year deduction is available as an option. Check the expense description, work, election and double-deduction rules. [IRAS section 14N guide, paras 2.6 and 5.3](https://www.iras.gov.sg/media/docs/default-source/e-tax/etaxguide_it_deduction_r_r_costs.pdf)
+- **Loss carry-back.** Subject to the ordinary conditions, current unutilised trade losses and capital allowances together can be carried back up to SGD 100,000 to the immediately preceding YA. Check shareholding, any continuation test, the election and return or required form. Consider carry-forward and group relief under their separate conditions. [IRAS loss carry-back](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-reliefs/loss-carry-back-relief) · [IRAS group relief](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-reliefs/group-relief)
 
-No capital gains tax. No estate/inheritance tax. No dividend tax. Territorial system — only Singapore-sourced income and foreign income remitted to Singapore are taxable (with substantial exemptions for individuals).
+## GST, filing and cross-border cases
 
-## Section 2 — Income Splitting & Structuring
+- **GST.** The standard GST rate is 9% from 1 January 2024. Test compulsory registration where taxable turnover exceeds SGD 1 million under the retrospective or prospective test. For a prospective liability arising from 1 July 2025, apply within 30 days of the forecast and normally register from 2 months after the forecast. Check special rules, exclusions and the regular GST return with the actual taxpayer's accounting periods. [IRAS GST rates](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/basics-of-gst/current-gst-rates) · [IRAS GST registration](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/gst-registration-deregistration/do-i-need-to-register-for-gst)
+- **Published 2027 filing dates.** The IRAS calendar gives 18 April 2027 for the individual and partnership return, 31 March 2027 for ordinary December year-end Estimated Chargeable Income and 30 November 2027 for the annual company return. Confirm whether the estimated income waiver applies, which form the entity uses and any notice specific to the taxpayer. [IRAS 2027 due dates](https://www.iras.gov.sg/due-dates?dueYear=2027) · [IRAS estimated chargeable income](https://www.iras.gov.sg/taxes/corporate-income-tax/estimated-chargeable-income-%28eci%29-filing)
+- **Residence and foreign income.** Verify residence and each source before using the resident rates or reliefs. Ordinary covered non-resident employment income uses the higher of 15% or the resident calculation. Directors and other income classes have separate rules. The Singapore individual exemption for specified foreign dividends has exceptions including partnership receipts. Confirm foreign tax, applicable treaty and any withholding evidence. [IRAS residence](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/working-out-my-tax-residency) · [IRAS individual rates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates) · [IRAS dividends](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/dividends)
+- **Anti-avoidance.** Record the commercial purpose and actual eligibility for each transaction. In specified cases the Comptroller can counteract arrangements under s 33, and s 33A can apply a surcharge of 50% of tax or additional tax arising from that adjustment. Check the actual periods, facts and provision before computing any amount. [IRAS general anti-avoidance guide](https://www.iras.gov.sg/media/docs/default-source/e-tax/etaxguides_cit_the-general-anti-avoidance-provision-and-its-application.pdf)
 
-### Sole Proprietor vs Company (Pte Ltd)
+## Employer reporting for 2026 pay
 
-- **Sole proprietor** — Business income reported in personal tax return at progressive rates (0%–24%). Simple compliance. Losses offset personal income.
-- **Private Limited Company (Pte Ltd)** — Profits taxed at flat 17%. Effective rate much lower due to exemption schemes.
+- **Annual remuneration statement.** Prepare Form IR8A for each person covered by the 2026 notice. Include Appendix 8A for benefits in kind and Appendix 8B for gains from employee share options or ownership plans where applicable. Employers outside the Auto-Inclusion Scheme (AIS) must give each person a paper copy of the applicable forms by 1 March 2027. [Government Gazette No. 4410, paras 1–3, 6–7 and 11](https://www.iras.gov.sg/docs/default-source/individual-income-tax/employers/s68%282%29-gazette-ya-2027.pdf) · [IRAS forms for YA 2027](https://www.iras.gov.sg/quick-links/forms/employers)
+- **Electronic filing.** Submit 2026 employment income electronically to IRAS by 1 March 2027 if the employer had at least 5 people in the categories in paragraph 2 over the whole of 2026, received a notice to file electronically or was registered for AIS on 1 March 2027. Count people who left during the year when applying the threshold. [Government Gazette No. 4410, paras 2 and 4–7](https://www.iras.gov.sg/docs/default-source/individual-income-tax/employers/s68%282%29-gazette-ya-2027.pdf) · [IRAS AIS participation and headcount](https://www.iras.gov.sg/taxes/individual-income-tax/employers/auto-inclusion-scheme-%28ais%29-for-employment-income/join-the-auto-inclusion-scheme-%28ais%29-for-employment-income)
+- **Tax clearance on departure.** For a non-citizen who stops working for the employer in Singapore, goes on an overseas posting or plans to leave Singapore for more than 3 months, check the IRAS clearance exceptions. If clearance is required, file Form IR21 at least 1 month before the event and withhold all money due to the employee from the date the employer learns of it. For a non-resident employee, exclude income already reported for clearance from Form IR8A. [IRAS employee tax clearance](https://www.iras.gov.sg/taxes/individual-income-tax/employers/tax-clearance-for-foreign-spr-employees-%28ir21%29/tax-clearance-for-employees) · [Government Gazette No. 4410, para 3](https://www.iras.gov.sg/docs/default-source/individual-income-tax/employers/s68%282%29-gazette-ya-2027.pdf)
 
-**Exemption Schemes**
+## Worked comparisons
 
-| Scheme | First S$100k | Next S$100k |
-| --- | --- | --- |
-| Start-Up Tax Exemption (SUTE) — first 3 YAs | 75% exempt | 50% exempt |
-| Partial Tax Exemption (PTE) — all companies | 75% exempt | 50% exempt (first S$100k at 75% exempt, next S$100k at 50%) |
+- **Same profit before remuneration.** On SGD 200,000 of taxable business profit before reliefs, a resident sole proprietor's gross tax is SGD 21,150. An eligible start-up with the same pre-remuneration profit deducts SGD 100,000 of qualifying owner salary, exempts SGD 75,000 and pays SGD 4,250 in company tax. The owner's gross salary tax is SGD 5,650 before reliefs. With no employer CPF or other adjustments in this example, combined gross tax is SGD 9,900, a difference of SGD 11,250. [IRAS individual rates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates) · [IRAS company rates and exemptions](https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes)
+- **Employee contributions.** A resident earning SGD 180,000 with verified compulsory employee CPF of SGD 20,400 and eligible earned income relief of SGD 1,000 starts at chargeable income of SGD 158,600 and tax of SGD 13,740. Accepted SRS of SGD 15,300 and eligible cash top-ups of SGD 16,000 give chargeable income of SGD 127,300 and tax of SGD 9,045. Both results sit within the 15% band and the saving is SGD 4,695. The calculation assumes eligible recipient balances and no matching-grant exclusion. [IRAS individual rates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates) · [IRAS earned income relief](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/earned-income-relief) · [IRAS SRS relief](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/supplementary-retirement-scheme-%28srs%29-relief) · [IRAS top-up relief](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund-%28cpf%29-cash-top-up-relief)
+- **Qualifying donation.** With chargeable income initially SGD 345,000, a qualifying 2026 donation of SGD 10,000 gives a deduction of SGD 25,000 for YA 2027. Chargeable income falls to SGD 320,000 and gross tax falls by SGD 5,500 from SGD 50,050 to SGD 44,550. The net cash cost is SGD 4,500 in this case. [IRAS donations](https://www.iras.gov.sg/taxes/other-taxes/charities/donations-tax-deductions) · [IRAS individual rates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates)
+- **Timing of an eligible computer allowance.** An eligible start-up with pre-allowance normal chargeable income of SGD 350,000, a SGD 125,000 start-up exemption and SGD 150,000 of qualifying equipment pays SGD 38,250 tax before allowances. A qualifying 1-year allowance gives tax of SGD 12,750. A qualifying 3-year route gives first-year tax of SGD 29,750. The first-year timing difference is SGD 17,000 with later deductions subject to the normal conditions. [IRAS capital allowances](https://www.iras.gov.sg/taxes/corporate-income-tax/income-deductions-for-companies/claiming-allowances/capital-allowances) · [IRAS company rates and exemptions](https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/corporate-income-tax-rate-rebates-and-tax-exemption-schemes)
 
-- **SUTE effective rate** — SUTE effective rate on first S$200,000 profit: ~6.4% (before CIT rebate).
-- **CIT Rebate YA 2026** — 50% of corporate tax payable, capped at S$40,000 (less S$2,000 CIT Rebate Cash Grant if applicable). Applied automatically.
+## Evidence still required
 
-Generally beneficial when annual profit exceeds ~S$80,000–S$100,000. Company retains earnings at low effective rates. Extraction via salary (deductible to company) or dividends (tax-free to Singapore tax-resident shareholders — one-tier system).
-
-### Dividends — One-Tier System
-
-- **One-tier corporate tax system** — Singapore operates a one-tier corporate tax system: dividends paid from corporate profits that have been taxed at the corporate level are tax-exempt in the hands of shareholders. No further tax, no franking system needed.
-
-### Family Structuring
-
-Singapore has no formal income-splitting or family trust regime comparable to Australia or Canada. Key strategies:
-- Employ family members in the company at arm's-length salaries — deductible to the company
-- Utilise spousal and dependent reliefs (limited, see Section 3)
-- Make CPF top-ups for family members (generates reliefs — see Section 8)
-- No attribution rules for investment income gifted to family (unlike some jurisdictions)
-
-### Personal Reliefs (Subject to S$80,000 Cap)
-
-**Personal Reliefs Table**
-
-| Relief | Amount | Key Conditions |
-| --- | --- | --- |
-| Earned income relief | S$1,000 (below 55); S$6,000 (55–59); S$8,000 (60+) | Automatic for those with earned income |
-| Spouse relief | S$2,000 | Spouse income ≤S$4,000/year; living together or maintained |
-| Qualifying child relief (QCR) | S$4,000/child | Child under 16, or full-time student/NS, income ≤S$4,000 |
-| Handicapped child relief | S$7,500/child | In lieu of QCR if child is handicapped |
-| Working mother's child relief (WMCR) | Child born or adopted on or after 1 Jan 2024: S$8,000/S$10,000/S$12,000 (1st/2nd/3rd+ child). Earlier child: 15%/20%/25% of mother's earned income, unless the child became a Singapore Citizen only after 1 Jan 2024 (fixed amount applies) | Mother must be married, divorced, or widowed; child must be a Singapore Citizen. Combines with QCR up to S$50,000/child. Source: [IRAS WMCR](https://www.iras.gov.sg/taxes/individual-income-tax/employees/deductions-for-individuals/personal-reliefs-and-tax-rebates/working-mother's-child-relief-(wmcr)) |
-| Parent relief | S$9,000 (living together); S$5,500 (not living together) | Parent 55+, income ≤S$4,000, living in Singapore |
-| Handicapped parent relief | S$14,000 / S$10,000 | In lieu of parent relief |
-| Grandparent caregiver relief | S$3,000 | Working mother; grandparent/parent cares for child |
-| Life insurance relief | Lower of premiums paid or S$5,000 | Only if CPF contributions <S$5,000 |
-| Course fees relief | S$5,500 | Courses for degree, diploma, professional qualification |
-| CPF relief | Mandatory CPF contributions | Auto-included. Self-employed: MediSave contributions |
-| CPF cash top-up relief | Up to S$8,000 (self) + S$8,000 (family member) | Top-up to Special/Retirement/MediSave account |
-| SRS relief | Up to S$15,300 (citizen/PR) or S$35,700 (foreigner) | Contributions by 31 December |
-| NSman relief | S$1,500–S$5,000 | Active/non-active NSman and spouse/parent |
-
-### Self-Employed Deductions (Trade, Business, Profession)
-
-**Self-Employed Deductions Table**
-
-| Deduction | Provision | Notes |
-| --- | --- | --- |
-| Wholly and exclusively rule | s 14 ITA | All expenses must be incurred to produce income |
-| Home office expenses | s 14 | Proportional deduction (dedicated workspace). IRAS requires reasonable basis |
-| Renovation and refurbishment | s 14Q ITA | Capped at S$300,000 over 3 consecutive YAs. Spread 1/3 per year |
-| Approved donations | s 37 ITA | 250% tax deduction on qualifying donations to IPCs (extended through 2026) |
-| R&D expenditure | s 14C, 14E ITA | Enhanced deductions for qualifying R&D |
-| Medical expenses (employees) | s 14 | Capped at 1% of total remuneration (2% if implementing PHPC programme) |
-| Training expenses | s 14 | Staff training — fully deductible |
-
-## Section 4 — Capital Allowances Optimization
-
-### Section 19/19A — Capital Allowances (Depreciation for Tax)
-
-**Capital Allowances Methods**
-
-| Method | Detail |
-| --- | --- |
-| Section 19 — over working life | Claim over prescribed or estimated working life of the asset |
-| Section 19A — 1-year write-off | Immediate 100% write-off of qualifying plant and machinery in the year of purchase. Powerful accelerated deduction |
-| Section 19A — 3-year write-off | Spread equally over 3 years. Useful if company is in loss and wants to utilise CAs when profitable |
-
-- **Section 19A(1) one-year write-off default** — Section 19A(1) one-year write-off is the default accelerated option for most equipment, computers, furniture, and tools. No cost cap per asset.
-
-### Low-Value Assets
-
-- **Low-value asset write-off threshold** — Assets costing ≤S$5,000 each (aggregate ≤S$30,000/YA): immediate write-off even if not qualifying for s 19A.
-
-### Motor Vehicles
-
-- **Motor vehicles capital allowances** — Private motor vehicles: capital allowances NOT available (s 15 ITA). Commercial vehicles (goods vehicles, buses): capital allowances claimable over estimated useful life.  _(s 15 ITA)_
-
-### Intellectual Property
-
-- **Writing-down allowances on IP** — Writing-down allowances on qualifying IP (patents, copyrights, trademarks, designs) under s 19B ITA. 5-year or 10-year write-off from date of registration/acquisition.  _(s 19B ITA)_
-
-## Section 5 — Loss Utilization
-
-### Current Year Losses
-
-- **Current year loss set-off** — Business losses can be set off against all other income in the same YA (s 37 ITA). Self-employed losses offset employment and investment income.  _(s 37 ITA)_
-
-### Carry Forward
-
-- **Loss and CA carry forward** — Unabsorbed losses and capital allowances carry forward indefinitely (s 37(3)), subject to: Shareholding test: substantial shareholders (≥50%) must remain the same. If ownership changes, losses may be forfeited unless IRAS grants waiver. Losses and CAs must be deducted in the order they arise (FIFO).  _(s 37(3))_
-
-### Carry Back (Group Relief)
-
-- **Carry-back of losses** — Unabsorbed CAs, trade losses, and donations can be carried back 1 YA (up to S$100,000) under s 37E — claim must be made within the filing deadline.  _(s 37E)_
-- **Group relief** — Current-year unabsorbed losses, CAs, and donations can be transferred to related Singapore companies (75%+ common ownership).  _(s 37C)_
-
-### Loss Planning
-
-- Use s 19A 1-year write-off to accelerate CAs in profitable years; use 3-year write-off to spread when expecting future profits
-- Carry back S$100,000 of losses to prior profitable YA for immediate refund
-- Group relief to utilise losses across related companies
-
-## Section 6 — Timing Strategies
-
-**Timing Strategies Table**
-
-| Strategy | Detail |
-| --- | --- |
-| SRS contribution by 31 December | Contributions made by 31 Dec qualify for relief in the following YA. Maximum: S$15,300 (citizen/PR) |
-| CPF cash top-up by 31 December | Top-up to own or family member's CPF Special/Retirement/MediSave account for up to S$16,000 relief |
-| Asset purchases before year-end | Use s 19A one-year write-off on equipment purchased before 31 December |
-| Defer income (self-employed) | Delay invoicing past 31 December to defer income to next YA |
-| Accelerate expenses | Pay deductible expenses before 31 December |
-| Donations to IPCs | 250% deduction on qualifying donations. Consolidate donations before year-end |
-| Carry-back of losses | Elect carry-back within filing deadline. Useful if current year is loss-making but prior year was profitable |
-| Renovation costs | Plan major renovations to maximise the S$300,000 s 14Q cap across 3 consecutive YAs |
-| Personal income tax rebate | Automatically applied — no action needed. But ensures every dollar of tax saved is further reduced by rebate |
-
-## Section 7 — GST Optimization
-
-**GST Optimization Table**
-
-| Topic | Detail |
-| --- | --- |
-| Registration threshold | Mandatory if taxable turnover >S$1 million (retrospective 12 months or prospective 12 months). Voluntary registration below threshold to claim input tax |
-| Voluntary registration trade-off | Allows input GST credits but must charge 9% GST to customers. Advantageous if customers are GST-registered businesses (they claim it back). Disadvantageous for B2C businesses (price-sensitive consumers) |
-| Input tax claims | GST on business expenses. Not claimable on: motor vehicle expenses (private), club memberships, medical expenses (with exceptions), transaction costs for share/property transfers |
-| Exempt supplies | Financial services, sale/lease of residential property, import/local supply of investment precious metals. No GST charged, limited input credit |
-| Zero-rated exports | International services and exported goods at 0% GST. Full input credit claimable. Excellent for export-oriented businesses |
-| Tourist refund scheme | Tourists can claim GST refund on qualifying purchases >S$100 via eTRS |
-| Reverse charge | From 1 Jan 2020: GST-registered businesses must self-account for GST on imported services (B2B). Prevents advantage of importing services from overseas |
-| Simplified Filing | Major Exporter Scheme, Approved 3rd Party Logistics, Import GST Deferment Scheme — various cash-flow benefits for qualifying businesses |
-
-## Section 8 — CPF & Social Security Optimization
-
-### CPF (Central Provident Fund) — Employees and Self-Employed
-
-- **Employees mandatory contribution** — Mandatory CPF contributions by employer and employee.
-
-**CPF Contribution Rates by Age (from 1 January 2026)**
-
-Singapore Citizens and Singapore Permanent Residents from the third year, monthly wages above S$750. _([CPF Board, How much CPF contributions to pay](https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay))_
-
-| Age | Employee Rate | Employer Rate | Total |
-| --- | --- | --- | --- |
-| 55 and below | 20% | 17% | 37% |
-| Above 55–60 | 18% | 16% | 34% |
-| Above 60–65 | 12.5% | 12.5% | 25% |
-| Above 65–70 | 7.5% | 9% | 16.5% |
-| Above 70 | 5% | 7.5% | 12.5% |
-
-From 1 January 2027 CPF Board's rate table gives above 55–60 at employee 19%, employer 16.5% (total 35.5%) and above 60–65 at 13% each (total 26%). _([CPF Board, Rate Table from 1 January 2027](https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/jan2027cpfcontributionrates.pdf))_
-
-- **Ordinary Wage / Additional Wage ceilings** — Ordinary Wage ceiling: S$8,000/month (from 1 Jan 2026). Additional Wage ceiling for a calendar year, per employee and per employer: S$102,000 less total Ordinary Wages subject to CPF for the year. With S$8,000 of Ordinary Wages subject to CPF in all 12 months of 2026, that is S$102,000 - S$96,000 = S$6,000. _([CPF Board, What constitutes wages](https://www.cpf.gov.sg/employer/employer-obligations/what-constitutes-wages-for-cpf-contributions); [CPF changes in 2026](https://www.cpf.gov.sg/member/infohub/news/news-releases/cpf-related-changes-taking-place-in-2026-what-you-need-to-know))_
-- **Self-employed CPF contributions** — Self-employed: mandatory MediSave contributions only (based on net trade income). No mandatory OA/SA contributions — but voluntary contributions possible.
-
-### CPF Cash Top-Up Relief
-
-- **Top-up relief amounts** — Top up your own or family member's Special Account, Retirement Account, or MediSave Account: Self: up to S$8,000 relief. Family member: additional up to S$8,000 relief. Total possible: S$16,000/year.
-
-This directly reduces taxable income while boosting retirement savings. Often overlooked by higher earners.
-
-### SRS (Supplementary Retirement Scheme)
-
-- **SRS contribution cap** — S$15,300/year (citizen/PR); S$35,700 (foreigner)
-- **SRS contribution deadline** — 31 December
-- **SRS tax relief** — Full deduction (within S$80,000 overall relief cap)
-- **SRS investment flexibility** — Invest SRS funds in shares, bonds, unit trusts, REITs, ETFs, FDs
-- **SRS withdrawal at retirement** — Only 50% of withdrawals are taxable. Spread withdrawals over 10 years for maximum tax efficiency
-- **SRS penalty withdrawal** — 100% taxable + 5% penalty (before statutory retirement age)
-
-### Optimization Strategy
-
-For higher earners:
-1. **CPF Cash Top-Up** — S$16,000 relief (instant tax saving)
-2. **SRS Contribution** — S$15,300 relief (invest for retirement, 50% taxable on withdrawal)
-3. Combined: S$31,300 annual relief from retirement channels alone
-
-At 22% marginal rate: **~S$6,886 annual tax saving.**
-
-## Section 9 — Investment & Retirement
-
-**Investment Tax Treatment Table**
-
-| Investment | Tax Treatment |
-| --- | --- |
-| Capital gains | Not taxable (unless IRAS treats as trading income — based on badges of trade) |
-| Dividends (Singapore companies) | Tax-exempt under one-tier system |
-| Dividends (foreign, not remitted) | Generally not taxable for individuals (territorial basis) |
-| Interest income | Taxable if Singapore-sourced. Bank interest from approved banks in Singapore: exempt for individuals |
-| Rental income | Taxable at marginal rates. Deduct property tax, maintenance, interest, insurance, agent fees |
-| REITs | Distributions are tax-exempt for individuals (if REIT satisfies qualifying conditions) |
-| SRS withdrawals | 50% taxable at retirement; 100% if early withdrawal + 5% penalty |
-| CPF withdrawals | Tax-free (contributions from post-tax income) |
-
-### Tax-Free Investment Income
-
-Singapore residents benefit from:
-- No capital gains tax on shares, property, crypto (if not trading)
-- Tax-exempt Singapore company dividends
-- Tax-exempt interest from approved banks
-- Tax-exempt REIT distributions
-- No estate/inheritance tax
-
-**Key risk:** if IRAS reclassifies asset disposals as "trading income" (based on frequency, holding period, profit-seeking motive), gains become taxable at marginal rates. Maintain clear long-term investment intent and documentation.
-
-## Section 10 — Red Lines (GAAR & Scrutiny Triggers)
-
-### Section 33 ITA (General Anti-Avoidance)
-
-- **General anti-avoidance rule** — IRAS can disregard or vary any arrangement that has the purpose or effect of (directly or indirectly) reducing, avoiding, or deferring tax liability if the arrangement is not carried out for bona fide commercial reasons and has as one of its main purposes the avoidance of tax.  _(Section 33 ITA)_
-
-### IRAS Scrutiny Triggers
-
-**IRAS Scrutiny Triggers Table**
-
-| Trigger | Risk |
-| --- | --- |
-| Personal expenses claimed as business deductions | Disallowed; penalties. s 14 wholly-and-exclusively test |
-| Private motor vehicle expenses claimed | Specifically disallowed under s 15 ITA |
-| Excessive reliefs claimed (>S$80,000) | Automatically capped; but fraudulent claims trigger penalties |
-| Artificial splitting of business income | IRAS may aggregate under s 33 |
-| Non-arm's length transactions with related parties | Transfer pricing adjustments (s 34D, 34E ITA) |
-| Trading income disguised as capital gains | Reclassification — assessed at income tax rates |
-| SRS over-contribution | No additional relief; funds cannot be withdrawn without penalty |
-| Non-resident claiming resident rates | 183-day rule strictly applied. Non-residents taxed at 15% or resident rates (higher of) |
-| Failure to register for GST above S$1m threshold | Penalties: up to S$10,000 fine + 10% of GST unpaid |
-| Employment income channelled through company to avoid personal tax | s 33 application; shareholder benefit assessment |
-
-### Absolute Prohibitions
-
-- **Absolute prohibitions list** — - NEVER advise claiming private motor vehicle expenses as business deductions - NEVER advise misrepresenting trade income as capital gains - NEVER advise non-residents to claim resident tax rates without meeting the 183-day rule - NEVER advise exceeding the S$80,000 personal relief cap (system enforces this, but do not structure around it artificially) - NEVER advise failing to register for GST when turnover exceeds S$1 million - NEVER advise arrangements with the sole purpose of tax avoidance
-
-## Section 11 — Annual Tax Planning Calendar
-
-**Annual Tax Planning Calendar Table**
-
-| When | Action |
-| --- | --- |
-| January | New YA begins (on prior-year income). Review SRS contribution (if not maxed by 31 Dec). Finalise IR8A preparation (employers) |
-| February | Receive IR8A from employer. Gather donation receipts, CPF statements, rental income records |
-| March | Prepare tax return. Verify pre-filled reliefs on myTax Portal. File early for faster processing |
-| April 15/18 | Filing deadline (paper/e-file). Ensure all reliefs claimed and verified |
-| May–June | Receive Notice of Assessment. Object within 30 days if incorrect. Pay tax by due date (usually ~1 month after NOA) |
-| July | Mid-year review. Estimate annual income for SRS/CPF planning. Review GST registration threshold |
-| September | GIRO instalment payments (if applicable). Review YA position for carry-back elections |
-| October | Corporate tax: estimated chargeable income (ECI) due within 3 months of financial year-end |
-| November | Plan year-end SRS contribution and CPF top-ups. Evaluate asset purchases for s 19A write-off |
-| December 31 | **Critical date.** SRS contribution deadline. CPF cash top-up deadline. Make qualifying donations (250% deduction). Final asset purchases for capital allowances. Review self-employed MediSave contributions |
-
-## Section 12 — Cash Impact Examples
-
-### Example 1 — Sole Proprietor vs Pte Ltd
-
-**Net business profit: S$200,000.**
-
-**Sole proprietor:** personal tax on S$200,000 = ~S$21,150. No further extraction tax.
-
-**Pte Ltd (SUTE, Year 1):** First S$100k × 75% exempt → S$25,000 taxable at 17% = S$4,250. Next S$100k × 50% exempt → S$50,000 taxable at 17% = S$8,500. Total corporate tax: S$12,750. CIT Rebate (50%, capped S$40,000): save S$6,375. Net corporate tax: S$6,375. Pay S$100,000 salary (deductible) → personal tax ~S$3,350. Remaining S$93,625 as dividend (tax-free). **Total tax: ~S$9,725. Saving: ~S$11,425.**
-
-### Example 2 — SRS + CPF Top-Up (Employee, S$180,000 Income)
-
-Without optimization: chargeable income S$180,000 – earned income relief S$1,000 = S$179,000. Tax: ~S$22,600.
-
-With optimization:
-- SRS contribution: S$15,300
-- CPF cash top-up (self + parent): S$16,000
-- Total additional reliefs: S$31,300
-- Chargeable income: S$147,700. Tax: ~S$16,580.
-- **Annual saving: ~S$6,020** (plus retirement savings growth and 50% SRS tax on withdrawal)
-
-### Example 3 — 250% Donation Deduction
-
-Donate S$10,000 to an IPC. Tax deduction: S$25,000 (250%). At 22% marginal rate: **S$5,500 tax saving on a S$10,000 donation.** Effective cost of donation: S$4,500.
-
-### Example 4 — Section 19A One-Year Write-Off
-
-Company purchases S$150,000 of equipment. Section 19A: full deduction in Year 1. At 17% corporate rate: **S$25,500 tax saving** in the year of purchase (vs spreading over useful life). With CIT rebate (50%): effective saving amplified.
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. Open Accountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified professional (such as an accredited tax advisor, CA, or equivalent licensed practitioner in your jurisdiction) before filing or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com).
+Confirm the taxpayer's residence, adjusted accounts, beneficial ownership, owner remuneration and CPF, relief and recipient evidence, donation records, eligible assets, refund or election terms and any YA 2027 rebate when published. For employer reporting, check the full-year roster, AIS status or notice, benefits and share awards, any IR21 exception and the filing acknowledgement or evidence of delivery. Where clearance applies, check the withholding date, IRAS direction and payment. Keep the actual tax administration notice, filing and payment receipts, treaty and cross-border consequences, GST and special scheme approvals, inherited property and specialist IPR cases, and practitioner review outstanding.
 
 <!-- openaccountants-cta-block -->
 

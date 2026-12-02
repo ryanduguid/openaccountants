@@ -1,93 +1,48 @@
 ---
 name: in-tax-residency
 description: "India tax residence for FY 2026-27 under the Income-tax Act, 2025. Covers resident, non-resident and RNOR status, day-count tests, visits by citizens and PIOs, crew and overseas-employment exceptions, deemed residence and the four RNOR routes. Separately explains the scope of taxable income, including first receipt in India, foreign accrual and the India-controlled business exception. Use for India tax residency, NRI returns, the 120-day rule, the 15 lakh threshold, foreign investment income or capital gains by residence status. Earlier years require the 1961 Act. Pending review of the taxpayer's facts by a qualified Indian professional."
-version: 1.1
+version: 1.2
 jurisdiction: IN
 tax_year: 2026
 tax_year_notes: "2026-27; apply the 1961 Act to earlier years"
-last_updated: 2026-11-10
+last_updated: 2026-12-02
 review_status: pending_review
 category: international
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# India Tax Residency & RNOR Status
+# India tax residence and RNOR status
 
-This guide covers FY 2026-27 under the Income-tax Act, 2025, as amended by the
-Finance Act, 2026. The Act commenced on 1 April 2026. Earlier years remain under
-the Income-tax Act, 1961. Residence and the scope of taxable income are separate
-tests under sections 6 and 5 respectively.
+This guide applies to individuals for FY 2026-27. First determine residence and whether it is ordinary. Then apply the separate rules on where income arises and is received.
 
-## Quick reference
+## Residence in the tax year
 
-**Quick reference categories**  _(Quick reference)_
+- **Applicable law.** The Income-tax Act, 2025 commenced on 1 April 2026. For the ordinary residence and income-scope questions in FY 2025-26, use ss 6 and 5 of the Income-tax Act, 1961. [2025 Act, ss 1, 5 and 6 and repeal and savings](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf) · [Income Tax Department transition FAQs](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/objective-and-scope-new-act-faq)
+- **Ordinary day-count tests.** An individual is resident if present in India for at least 182 days in the tax year, or for at least 60 days in that year and at least 365 days across the 4 preceding years. Check the exceptions before using the second test. [Income-tax Act, 2025, s 6(2)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=27)
+- **Leaving India as a citizen.** The 60-day test in s 6(2)(b) is disapplied for an Indian citizen leaving to work outside India or as a qualifying crew member of an Indian ship. The 182-day test and separate deemed-residence rule still require checking. Confirm current ship classification and the legislative transition from the 1958 Act before applying the crew exception. [Income-tax Act, 2025, s 6(3), (7) and (8)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=28) · [Merchant Shipping Act, 2025](https://www.indiacode.nic.in/bitstream/123456789/22147/1/2025-24.pdf)
+- **Foreign-bound crew day count.** For an Indian citizen on a qualifying foreign-bound voyage leaving India, exclude the eligible joining-to-sign-off period recorded in the Continuous Discharge Certificate under Rule 8. Check whether the ship, voyage, itinerary and certificate satisfy the specific rule before excluding days. [Income-tax Act, 2025, s 6(6)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=28) · [Income-tax Rules, 2026, r 8](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=3)
+- **Visiting citizens and persons of Indian origin.** For a citizen or person of Indian origin who is outside India and comes on a visit, s 6(2)(b) generally falls away. When total income excluding income from foreign sources exceeds INR 15 lakh, the second test uses at least 120 days in the current year and retains at least 365 days across the 4 preceding years. The separate 182-day test still applies. [Income-tax Act, 2025, s 6(2), (4) and (5)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=28)
+- **Income threshold.** For the INR 15 lakh tests, foreign-source income means income arising outside India which is neither deemed to arise in India nor derived from a business controlled or profession set up in India. Calculate total income using that statutory definition. [Income-tax Act, 2025, s 6(14)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=29)
+- **Deemed residence.** An Indian citizen with total income excluding income from foreign sources above INR 15 lakh is deemed resident if they have no liability to tax in any other country or territory by reason of domicile, residence or similar criteria. This rule has no minimum day count and applies separately where the person has not already qualified as resident under s 6(2)–(6). Verify the foreign legal liability and residence evidence. [Income-tax Act, 2025, s 6(7) and (8)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=28)
 
-| Category | Tests | Taxed on |
-| --- | --- | --- |
-| Resident and Ordinarily Resident (ROR) | See below | Worldwide income |
-| Resident but Not Ordinarily Resident (RNOR) | See below | India-source + foreign income from India business/profession |
-| Non-Resident (NR) | Neither test met | India-source income only |
+## Resident but not ordinarily resident (RNOR)
 
-## Step 1: Are you Resident or Non-Resident?
+- **Residence history.** A resident individual is RNOR if they were non-resident in at least 9 of the preceding 10 tax years or spent at most 729 days in India in the preceding 7 tax years. For a Hindu undivided family, use the manager's history for those routes. [Income-tax Act, 2025, s 6(13)(a)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=29)
+- **Other RNOR routes.** A resident citizen or person of Indian origin meeting s 6(13)(b)'s s 6(5) income condition and present for at least 120 days and fewer than 182 days is RNOR. An Indian citizen deemed resident under s 6(7) is also RNOR. A resident individual who meets none of the applicable tests is resident and ordinarily resident. [Income-tax Act, 2025, s 6(13)(b) and (c)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=29)
+- **Worked visit boundary.** Assume an Indian citizen visiting India spends 120 days in India this year and 365 across the preceding 4 years. They are liable to tax abroad by reason of residence. If the relevant total income is INR 16 lakh, the visit test makes them resident and the 120-day rule gives RNOR. If it is exactly INR 15 lakh, that visit test is unavailable and the person in this example is non-resident under the domestic rules. [Income-tax Act, 2025, s 6(2), (4), (5), (7) and (13)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=28)
 
-- **Resident definition (tax year)** — An individual is resident in India for a tax year (1 April – 31 March) on either limb of s. 6(2).  _(Income-tax Act, 2025, s. 6(1)–(2))_
-- **Test A** — In India for a total period of **182 days or more** in the tax year  _(Income-tax Act, 2025, s. 6(2)(a))_
-- **Test B** — In India cumulatively for **60 days or more** in the year **and** cumulatively for **365 days or more in the four preceding tax years**  _(Income-tax Act, 2025, s. 6(2)(b))_
-- **Test B does not apply at all to two groups of Indian citizens leaving India**: a member of the crew of an Indian ship as defined in s. 3(18) of the Merchant Shipping Act, 1958, and a person leaving for the purposes of employment outside India. For those, Test A is the applicable day-count test; also check the separate deemed-residence rule below  _(Income-tax Act, 2025, s. 6(3))_
-- **Test B is relaxed, then tightened, for visiting citizens and PIOs** — Test B also does not apply to a citizen of India or person of Indian origin who, being outside India, comes on a visit to India. **But** where that person's **total income excluding income from foreign sources exceeds ₹15 lakh** in the tax year, Test B applies with **"sixty days" read as "one hundred and twenty days"**. The 365-day limb is unchanged, and whether they pay tax elsewhere is irrelevant to this rule  _(Income-tax Act, 2025, s. 6(4)–(5))_
-- **Deemed residence — a separate rule with no day count** — An individual is **deemed** resident, irrespective of ss. 6(2)–(6), where all three hold: they are a **citizen of India**; they are **not liable to tax in any other country or territory** by reason of domicile, residence or similar criteria; and their **total income excluding income from foreign sources exceeds ₹15 lakh**. This does not apply to someone already resident under ss. 6(2)–(6)  _(Income-tax Act, 2025, s. 6(7)–(8))_
-- **"Income from foreign sources"** — income that accrues or arises outside India **except** income derived from a business controlled in, or a profession set up in, India, and that is not deemed to accrue or arise in India. Use this, not "Indian-source income", when applying the ₹15 lakh tests  _(Income-tax Act, 2025, s. 6(14))_
-- **Neither test met and not deemed resident** — Non-Resident  _(Income-tax Act, 2025, s. 6)_
-- **Foreign-bound ship crew** — for an Indian citizen who is a member of the crew of a foreign-bound ship leaving India, the days in India for that voyage are counted in the prescribed manner  _(Income-tax Act, 2025, s. 6(6))_
+## Taxable income and selected capital gains rates
 
-## Step 2: Ordinary Resident or RNOR?
+- **Taxable income by status.** Ordinary residents include domestic and foreign income under s 5(1). RNORs include domestic receipt and accrual items, and foreign-accruing income from an India-controlled business or an India-established profession. Non-residents include income received or deemed received in India and income accruing or deemed to accrue or arise in India. Determine the deemed-accrual rules, exemptions and treaty position separately. [Income-tax Act, 2025, ss 5, 7 and 9](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=27)
+- **Receipt and accrual.** Trace the initial receipt and accrual, including any deemed Indian receipt or accrual. A subsequent transfer to India of proceeds already received abroad does not by itself establish first receipt in India. An Indian balance-sheet entry on its own does not deem foreign-accruing income received in India, and the same income is included only once where taxable on both bases. [Income-tax Act, 2025, s 5(1)–(4)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=27)
+- **Selected short-term equity gains.** Section 196 ordinarily applies 20% to covered short-term gains on equity shares or units of an equity-oriented fund or business trust when the sale is chargeable to securities transaction tax. Check the specified foreign-currency transaction exception for a recognised exchange in an International Financial Services Centre and the separate resident threshold calculation. [Income-tax Act, 2025, s 196](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=257)
+- **Selected long-term equity gains.** Section 198 generally applies 12.5% to the covered aggregate gain above INR 125,000. For equity shares check the acquisition and transfer securities transaction tax conditions, including the notified acquisition exceptions. For covered fund and trust units check the transfer condition. Section 198 also has a separate recognised-exchange and foreign-currency exception. [Income-tax Act, 2025, s 198(1)–(4)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=259)
+- **Other long-term gains and older property.** Where s 197 applies, the rate is generally 12.5%. For a resident individual or Hindu undivided family disposing of qualifying long-term land or a building acquired before 23 July 2024, s 197(3) disregards the excess of that tax over the 20% indexed calculation. Check residence, acquisition and improvement records and the separate provisions before applying the result. [Income-tax Act, 2025, s 197(1)–(4)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=258)
 
-Apply these four routes only after establishing residence under Step 1.
+## Evidence still required
 
-- **RNOR route 1** — An individual who has been, or an HUF whose manager has been, a **non-resident in India in nine out of the ten tax years preceding** that year  _(Income-tax Act, 2025, s. 6(13)(a)(i))_
-- **RNOR route 2** — An individual who has been, or an HUF whose manager has been, **in India cumulatively for 729 days or less in the seven tax years preceding** that year  _(Income-tax Act, 2025, s. 6(13)(a)(ii))_
-- **RNOR route 3 — the 120-day resident** — A citizen of India or person of Indian origin whose **total income excluding income from foreign sources exceeds ₹15 lakh** and who has been in India **cumulatively for 120 days or more but less than 182 days** in the tax year. This is the counterpart of s. 6(5): the same person the 120-day rule makes resident is made RNOR here  _(Income-tax Act, 2025, s. 6(13)(b))_
-- **RNOR route 4 — the deemed resident** — A citizen of India who is **deemed** resident under s. 6(7) is not ordinarily resident  _(Income-tax Act, 2025, s. 6(13)(c))_
-- **Otherwise ROR** — A resident who falls into none of the four routes is Resident and Ordinarily Resident  _(Income-tax Act, 2025, s. 6(13))_
-
-## RNOR: the key benefit
-
-- **RNOR taxable income scope** — A resident's total income includes income received or deemed received in India, income accruing or arising or deemed to accrue or arise in India, and income accruing outside India — but for a person who is *not ordinarily resident* under s. 6(13), the foreign-accruing limb is included **only when the income is derived from a business controlled in, or a profession set up in, India**  _(Income-tax Act, 2025, s. 5(1))_
-- **Foreign-accruing income received abroad**: for an RNOR, income outside the India-controlled business or India-set-up profession exception is excluded from the foreign-accrual limb. Income first received or deemed received in India can still be taxable under section 5(1)(a)  _(Income-tax Act, 2025, s. 5(1)(c))_
-- **Non-residents** — taxed on income received or deemed received in India, and income accruing or arising or deemed to accrue or arise in India  _(Income-tax Act, 2025, s. 5(2))_
-- **No double inclusion** — income already included as accrued or deemed accrued is not included again as received or deemed received, and income accruing outside India is not deemed received in India merely because it is taken into account in a balance sheet prepared in India  _(Income-tax Act, 2025, s. 5(3)–(4))_
-
-For returning NRIs, establish status for each year from the actual residence history. Trace where income first arose and was first received; a later remittance of income already received abroad is not a new receipt of income.
-
-## Capital gains under each status
-
-The following table assumes the gains arise in the stated country. Foreign gains also require the receipt and business-connection checks below. _(Income-tax Act, 2025, s. 5)_
-
-| Asset | ROR | RNOR | NR |
-| --- | --- | --- | --- |
-| Indian shares | Taxed | Taxed | Taxed |
-| Foreign shares | Taxed | Excluded only if first received abroad, not deemed received or accrued in India, and outside the India business/profession exception | Excluded only if neither received nor deemed received, accrued or deemed accrued in India |
-| Indian property | Taxed | Taxed | Taxed |
-| Foreign property | Taxed | Apply the same receipt and business/profession checks as for foreign shares | Apply the same receipt and deemed-accrual checks as for foreign shares |
-
-## India capital gains rates (brief)
-
-- **STCG on listed shares/equity funds** — **20%**, where the asset is an equity share, a unit of an equity oriented fund or a unit of a business trust and the sale is chargeable to securities transaction tax  _(Income-tax Act, 2025, s. 196(1))_
-- **LTCG on listed shares/equity funds (above ₹1,25,000)** — **12.5%** on the excess over ₹1,25,000, on the same class of STT-paid assets. The STT condition does not apply to a transfer on a recognised stock exchange in an International Financial Services Centre where the consideration is in foreign currency  _(Income-tax Act, 2025, s. 198(1)–(2), (4))_
-- **STCG on other assets** — taxed at slab rates  _(Income-tax Act, 2025 — no special rate provision)_
-- **LTCG on other assets (property, unlisted shares)**: **12.5%**, subject to the applicable asset and holding-period provisions. Section 197(1)(b) charges long-term capital gains at 12.5%. The 20% indexed computation survives only as a **relief for a resident individual or HUF disposing of land or a building acquired before 23 July 2024**: under s. 197(3) the excess of the 12.5% tax over tax computed at 20% on the indexed cost is ignored, so that taxpayer effectively pays the lower of the two. It is not the general rule and it is not available to a non-resident  _(Income-tax Act, 2025, s. 197(1)–(3))_
-
-## Sources
-
-- **Income-tax Act, 2025 [30 of 2025], as amended by Finance Act, 2026** — s. 1(3) (commencement, 1 April 2026), s. 5 (scope of total income), s. 6 (residence), ss. 196–198 (capital gains rates). [Income Tax Department text](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf)
-- **Income-tax Act, 1961** — governs tax years up to and including 2025-26. Its residence and scope provisions are also ss. 6 and 5.
-- [Income Tax Department: utility to check provisions of the 1961 Act vis-à-vis the 2025 Act](https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025) — use this to convert a section reference rather than assuming a number carried over.
-- Income-tax Rules, 2026 (notified by CBDT to operationalise the new Act) and CBDT at incometax.gov.in
-
-> Working paper only. Check the conditions of each residence provision separately.
-> Deemed residence under section 6(7) has no day-count requirement. Have a qualified
-> Indian chartered accountant review the facts before acting on the conclusion.
+Obtain travel and residence records, citizenship or origin status, employment or voyage documentation, foreign tax liability, prior residence and days, and the applicable treaty. Obtain first receipt, accrual, asset, holding-period and securities records before assessing the income or gain. Confirm the commenced shipping definition transition and case-specific special capital gains routes, reporting, filing evidence and practitioner review.
 
 <!-- openaccountants-cta-block -->
 
