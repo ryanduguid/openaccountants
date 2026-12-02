@@ -12104,9 +12104,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Mayur Deokar",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "in-tax-residency",
@@ -22115,8 +22115,8 @@
    "verified_by": null,
    "reviewed_by": "Werner Britz",
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "za-tax-system-orientation",
@@ -23325,7 +23325,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-28"
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "tj-company-formation",
@@ -25729,8 +25729,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-02"
   },
   {
    "slug": "vn-tax-system-orientation",
