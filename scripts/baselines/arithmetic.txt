@@ -8,7 +8,6 @@ skills/federal/us-schedule-c-and-se-computation.md::12.5% x 2.564% = $977
 skills/international/andorra/ad-income-tax.md::50,780.72 ( 10,780.72) × 10% = 1,078.07
 skills/international/belgium/belgium-crypto-tax.md::10,910 × 25% = -2,727.50
 skills/international/brazil/br-simples-nacional.md::(500.000 x 9,50% - 13.860) / 500.000 = 6,728%
-skills/international/china/cn-corporate-tax.md::25% × 20% = 266
 skills/international/croatia/croatia-payroll.md::2,000 + 330.00 (16.5% × 2,000) = 2,330.00
 skills/international/cyprus/cyprus-income-tax.md::10,000 x 35% (3,500) = 14,385
 skills/international/iceland/iceland-payroll.md::148,634.37 + 324,101.05 + (1,728,000 − 1,325,127) × 46.29% (186,489.91) = 659,225.33
