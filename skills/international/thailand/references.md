@@ -3,48 +3,25 @@ name: thailand-references
 jurisdiction: TH
 category: international
 tier: 2
-last_updated: 2026-11-10
+last_updated: 2026-12-02
 version: 1.0
 description: Primary source references and related open-source projects for this jurisdiction.
 ---
 
-# Thailand — Related Open-Source Projects
+# Thailand source references
 
-> **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
+## Primary tax and payroll sources
 
-OpenAccountants is AGPL-3.0. All projects below have compatible licenses.
+- **Individual income rates.** The Thai Revenue Department identifies the ordinary changes for assessable income from 1 January 2017. The operative scale and individual return instructions distinguish the first THB 150,000 exemption and the 35% marginal band above THB 5 million. Verify allowable expenses, allowances and any special rule under the Revenue Code for the actual period. [2017 Revenue Code amendment guidance](https://www.rd.go.th/59668.html) · [Statutory schedule](https://www.rd.go.th/5938.html) · [PND 90 instructions](https://www.rd.go.th/fileadmin/tax_pdf/pit/2568/Ins90_241268.pdf#page=17).
+- **Individual returns.** For the ordinary 2026 calendar-year workflow, check the separate annual PND 90 and salary-only PND 91 forms under the Revenue Code. The Revenue Department's 2026 PND 94 half-year form covers the designated section 40(5)–(8) categories. Match the annual and half-year forms to the income and recorded filing period. [Revenue Code](https://www.rd.go.th/5937.html) · [Revenue Department form catalogue](https://www.rd.go.th/62292.html) · [Thai 2026 forms](https://rd.go.th/68191.html).
+- **Employment withholding.** Director-General Notification 451 sets out the applicable withholding forms. For covered employment income check the monthly and annual employer forms and the separate employee evidence under sections 50 and 50 bis. Confirm the effective period, calendar and channel for each filing. [Revenue Code](https://www.rd.go.th/5937.html) · [Director-General Notification 451](https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/dg451A.pdf).
+- **Social insurance.** From 1 January 2026 the gazetted section 33 wage-base schedule applies a THB 17,500 monthly ceiling through 2028. The Gazette also sets separate later periods. Apply worker, employer and monthly eligibility and confirm any temporary relief in its own instrument. [Published wage-base regulation](https://ratchakitcha.soc.go.th/documents/98728.pdf#page=1) · [Separate provincial relief notice](https://ratchakitcha.soc.go.th/documents/100888.pdf#page=1).
 
-## ThaiTaxCalculator
+## Related projects
 
-- Repository: [ratanon97/ThaiTaxCalculator](https://github.com/ratanon97/ThaiTaxCalculator)
-- License: check
-- Language: Thai
-- Scope: Next.js personal income tax calculator with rule-driven JSON config. Includes Thai language interface and retirement investment optimization features.
-- Integration: Rule-driven JSON configuration and PIT bracket logic useful as validation reference.
-
-## laravel-thai-tax
-
-- Repository: [anurat/laravel-thai-tax](https://github.com/anurat/laravel-thai-tax)
-- License: MIT
-- Language: English / Thai
-- Scope: Laravel package for Thai personal income tax calculation. Simple API: `ThaiTax::netIncome(500000)->incomeTax()`. Computes PIT from net income using progressive rate tables.
-- Integration: MIT. Tax computation logic and rate tables directly usable with attribution.
-
-## thai_tax (ERPNext)
-
-- Repository: [kittiu/thai_tax](https://github.com/kittiu/thai_tax)
-- License: check
-- Language: English / Thai
-- Scope: Thai tax module for ERPNext covering sales tax, purchase tax, withholding tax (PND3, PND53), and withholding tax certificate generation.
-- Integration: Reference for withholding tax logic and Thai tax document workflows (PND3/PND53 forms).
-
-## thai-tax-refund
-
-- Repository: [kittinan/thai-tax-refund](https://github.com/kittinan/thai-tax-refund)
-- License: check
-- Language: Thai
-- Scope: Python tool to check Thai tax refund status from the Revenue Department (กรมสรรพากร).
-- Integration: Reference for Revenue Department API interaction and refund status workflows.
+- [ThaiTaxCalculator](https://github.com/ratanon97/ThaiTaxCalculator) and [laravel-thai-tax](https://github.com/anurat/laravel-thai-tax) illustrate personal tax computations.
+- [thai_tax](https://github.com/kittiu/thai_tax) illustrates ERPNext tax entries and withholding document workflows.
+- [thai-tax-refund](https://github.com/kittinan/thai-tax-refund) illustrates refund status queries. Use the Revenue Department's current services for the case and confirm the applicable permissions before using any integration.
 
 <!-- openaccountants-cta-block -->
 

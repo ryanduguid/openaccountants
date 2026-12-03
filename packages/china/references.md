@@ -3,34 +3,24 @@ name: china-references
 jurisdiction: CN
 category: international
 tier: 2
-last_updated: 2026-11-10
+last_updated: 2026-12-02
 version: 1.0
 description: Primary source references and related open-source projects for this jurisdiction.
 ---
 
-# China — Related Open-Source Projects
+# China source references
 
-> **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
+## Primary tax sources
 
-OpenAccountants is AGPL-3.0. Both projects below lack explicit licenses — treat as reference-only (cannot incorporate code directly).
+- **Individual income scales.** From 1 January 2019, the ordinary annual comprehensive income of a resident individual uses 7 progressive bands from 3% to 45%. Business income has a separate 5-band scale from 5% to 35%. Use the statutory income classification and calculation rules. [Individual Income Tax Law, articles 2, 3 and 6 and annexed scales](https://jdjc.mof.gov.cn/fgzd/202201/t20220118_3783067.htm).
+- **Withholding.** For the rules in effect from 1 January 2019, Announcement 61 distinguishes cumulative withholding on resident wages and salaries from the applicable withholding methods for labour remuneration, author remuneration and royalties. Use the rule for the actual payment and taxpayer. [State Taxation Administration Announcement 61 of 2018](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html).
+- **Special additional deductions.** The State Council's 2023 notice adjusts the standards for childcare for children under 3, children's education and support of older people from 1 January 2023. Use the applicable family circumstances, election, evidence and period. [State Council Notice 13 of 2023](https://m.mof.gov.cn/czxw/202308/t20230831_3905100.htm).
+- **Annual settlement.** Order 57 applies from 26 February 2025 and sets out annual comprehensive income settlement, ordinary filing and situations requiring or exempting a filing. Check the taxpayer's actual income, balance, withholding, year and current service calendar. [State Taxation Administration Order 57](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/202502/t475327.html).
 
-## individual-income-tax-law
+## Related projects
 
-- Repository: [cn/individual-income-tax-law](https://github.com/cn/individual-income-tax-law)
-- License: no explicit license
-- Stars: 24
-- Language: Chinese
-- Scope: Full text of 中华人民共和国个人所得税法 (PRC Individual Income Tax Law) in Chinese. Reference for the 7-bracket progressive system (3%–45%) and special deductions.
-- Integration: No explicit license — reference only. Useful as authoritative text source for validating bracket tables, deduction rules, and tax-exempt income categories. Cannot incorporate code directly.
-
-## personal-income-tax-calculator
-
-- Repository: [YutHelloWorld/personal-income-tax-calculator](https://github.com/YutHelloWorld/personal-income-tax-calculator)
-- License: no explicit license
-- Stars: 126
-- Language: JavaScript / Chinese
-- Scope: 2019个税计算器 (Personal income tax calculator). Implements China's 2019 cumulative withholding system with the new 专项附加扣除 (special additional deductions).
-- Integration: No explicit license — reference only. Useful for understanding cumulative withholding methodology and special additional deduction (专项附加扣除) logic. Cannot incorporate code directly.
+- [individual-income-tax-law](https://github.com/cn/individual-income-tax-law) reproduces the Chinese law for reference. Use the Ministry of Finance version above for the operative law.
+- [personal-income-tax-calculator](https://github.com/YutHelloWorld/personal-income-tax-calculator) illustrates cumulative withholding and special additional deductions. Confirm the revision and licensing terms before any reuse.
 
 <!-- openaccountants-cta-block -->
 

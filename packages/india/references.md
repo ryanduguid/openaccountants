@@ -3,56 +3,25 @@ name: india-references
 jurisdiction: IN
 category: international
 tier: 2
-last_updated: 2026-11-10
+last_updated: 2026-12-02
 version: 1.0
 description: Primary source references and related open-source projects for this jurisdiction.
 ---
 
-# India — Related Open-Source Projects
+# India source references
 
-> **General reference only.** This skill is general tax/accounting reference material for AI-assisted workflows. It has not been reviewed for any specific person's facts, documents, elections, deadlines, residency, filing status, or local procedures. Do not rely on it to file, pay, amend, or take a tax position without review by a qualified professional in the relevant jurisdiction.
+## Primary tax sources
 
-OpenAccountants is AGPL-3.0. All projects below have compatible licenses.
+- **Income-tax periods.** Income earned in FY 2025-26 is reported for AY 2026-27 under the Income-tax Act, 1961. The Income-tax Act, 2025 applies from 1 April 2026, with Tax Year 2026-27 a separate period. Use the forms, elections and current instructions assigned to the relevant period. [Income-tax Act, 2025, sections 1 and 536](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Department return transition guidance](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns).
+- **AY 2026-27 individual rebate.** Under the default regime, section 87A can reduce an eligible resident individual's applicable tax by up to INR 60,000 if total income is at most INR 12 lakh. Confirm the ordinary-rate cap, any marginal relief and special-rate income. [Finance Act, 2025, section 20](https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-20-111) · [Department AY 2026-27 guidance](https://www.incometax.gov.in/iec/foportal/help/individual-business-profession).
+- **Tax deduction at source.** For ordinary covered resident payments, use the applicable 1961 Act provision for the old period and section 393 of the 2025 Act for the relevant deduction event from 1 April 2026. Verify whether the statutory payment or credit event occurred before commencement and read the specific row, amended rules and relevant form. [Department transition for TDS and TCS](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/tds-compliance) · [Income-tax Act, 2025, section 393](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf).
+- **GST classification and rates.** Use the notified goods or services entry and later applicable amendments for the date of supply. The September 2025 goods and services Gazette instruments have distinct rate entries, conditions and effective periods. Confirm the actual HSN or SAC classification, place of supply, exception and any restricted credit. [Goods Gazette](https://egazette.gov.in/WriteReadData/2025/266209.pdf) · [Services Gazette](https://egazette.gov.in/WriteReadData/2025/266220.pdf) · [Current amendments for covered services](https://egazette.gov.in/WriteReadData/2026/277456.pdf).
 
-## taxcalcindia
+## Related projects
 
-- Repository: [amrajacivil/taxcalcindia](https://github.com/amrajacivil/taxcalcindia)
-- License: MIT
-- Language: English
-- Scope: Python package for Indian income tax calculation. Supports old and new regimes, salary/business/capital gains income, common deductions (80C, 80D, HRA, professional tax), and slab-wise breakdown.
-- Integration: MIT. Tax slab logic, regime comparison, and deduction computation directly usable.
-
-## Aikar (आयकर)
-
-- Repository: [debjitl45/aikar](https://github.com/debjitl45/aikar)
-- License: MIT
-- Language: English / Hindi
-- Stars: 5
-- Scope: Python library for Indian income tax and capital gains tax calculation. Covers old/new regimes, equity/debt/gold capital gains, and ITR form selection guidance.
-- Integration: MIT. Capital gains computation (STCG/LTCG) and regime comparison logic directly usable.
-
-## indian-financial-calculators
-
-- Repository: [Ammar-32-dev/indian-financial-calculators](https://github.com/Ammar-32-dev/indian-financial-calculators)
-- License: MIT
-- Language: English / TypeScript
-- Scope: Income tax calculator for FY 2025-26 with dual regime comparison, age-based calculations, deduction optimization suggestions, and enhanced rebate calculations up to INR 12 lakh.
-- Integration: MIT. UI patterns for regime comparison and rebate logic usable.
-
-## india-compliance
-
-- Repository: [resilient-tech/india-compliance](https://github.com/resilient-tech/india-compliance)
-- License: GPL-3.0
-- Stars: 235
-- Language: Python / JavaScript (ERPNext/Frappe framework)
-- Scope: Indian GST and TDS compliance module for ERPNext. Contains:
-  - **GST rate templates** (`gst_india/data/tax_defaults.json`): Item tax templates for GST 0%, 1%, 3%, 5%, 6%, 7.5%, 12%, 18%, 28% with CGST/SGST/IGST/RCM account structures, plus sales and purchase tax templates for in-state, out-state, reverse charge, and composition scenarios.
-  - **HSN code master** (`gst_india/data/hsn_codes.json`): ~1,200 four-digit HSN codes with commodity descriptions. Does not include rate mappings.
-  - **TDS rate tables** (`income_tax_india/data/tds_details.json`): Comprehensive TDS rates for FY 2026-27 under Income Tax Act 2025 (Section 393 series), covering 35+ payment categories with rates by entity type (Individual, Company, No PAN) and thresholds.
-  - **TDS rate tables (legacy)** (`income_tax_india/data/tds_details_old.json`): TDS rates under Section 194 series for FY 2023-24 through FY 2025-26, covering 194C, 194D, 194DA, 194H, 194I(a/b), 194JA, 194JB, 194, 193, 194A, 194B, 194BB, 194EE, 194F, 194G, 194LA, 192A, 194LBB, 194IA, 194Q, 206C(1H).
-  - **GSTR-1/GSTR-3B utilities**: Excel templates (`gstr1_excel_template_v2.1.xlsx`, `gstr3b_excel_utility_v5.7.xlsx`) for return preparation.
-  - **E-invoice and e-way bill constants**: Configuration and validation logic for e-invoice and e-way bill generation.
-- Integration: GPL-3.0. Rate tables and HSN data used to enrich `india-gst.md` and `in-tds-freelance.md` skills. Data verified against the codebase as of May 2026.
+- [taxcalcindia](https://github.com/amrajacivil/taxcalcindia) is a Python package for regime comparison and income-tax computations.
+- [Aikar (आयकर)](https://github.com/debjitl45/aikar) and [indian-financial-calculators](https://github.com/Ammar-32-dev/indian-financial-calculators) illustrate return estimates and regime comparisons. Check the period and governing instruments before using any computed result.
+- [india-compliance](https://github.com/resilient-tech/india-compliance) includes ERPNext GST templates, HSN data and legacy and newer withholding data. The entries model the repository's configuration at the inspected revision. Confirm the current Gazette and Department rules for each real supply or deduction.
 
 <!-- openaccountants-cta-block -->
 
