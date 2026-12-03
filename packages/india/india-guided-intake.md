@@ -1,11 +1,11 @@
 ---
 name: in-freelance-intake
-description: ALWAYS USE THIS SKILL when a user asks for help preparing their India tax returns AND mentions freelancing, self-employment, contracting, professional services, or independent practice. Trigger on phrases like "help me do my taxes", "prepare my ITR", "I'm self-employed in India", "I'm a freelancer in India", "do my taxes as a consultant", "prepare my income tax return", or any similar phrasing where the user is an India-resident self-employed individual needing tax return preparation. This is the REQUIRED entry point for the India self-employed tax workflow -- every other skill in the stack (india-gst, in-income-tax, in-advance-tax, in-tds-freelance, in-return-assembly) depends on this skill running first to produce a structured intake package. Uses upload-first workflow -- the user dumps all their documents and the skill infers as much as possible before asking questions. Uses ask_user_input_v0 for structured questions instead of one-at-a-time prose. Built for speed. India full-year residents only; self-employed individuals and professionals only.
+description: "Prepare a redacted structured intake for India-resident self-employed individuals and sole proprietors. Confirm the tax period, scope, income and evidence before handing supported FY 2025-26 inputs to the India return assembly workflow."
 version: 0.2
 jurisdiction: IN
 category: orchestrator
 tax_year: 2025
-last_updated: 2026-11-10
+last_updated: 2026-12-04
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,413 +13,84 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # IN Freelance Intake
 
-## What this file is
+Prepare a structured intake for ordinarily resident self-employed individuals and sole proprietors. Confirm the period and scope, work from redacted evidence, ask about gaps and hand off to `in-return-assembly`. The intake screens eligibility. The content skills calculate tax and validate credits, and the assembler reconciles their outputs for practitioner review.
 
-The intake orchestrator for India-resident self-employed individuals and professionals. Every downstream India content skill (india-gst, in-income-tax, in-advance-tax, in-tds-freelance) and the assembly orchestrator (in-return-assembly) depend on this skill running first to produce a structured intake package.
+## Period and eligibility sources
 
-This skill does not compute any tax figures. Its job is to collect all the facts, parse all the documents, confirm everything with the user, and hand off a clean intake package to `in-return-assembly`.
-
-## Design principles
-
-v0.2 follows the same upload-first, inference-then-confirm pattern as mt-freelance-intake v0.2:
-
-1. **Compact refusal sweep** using `ask_user_input_v0` -- 3 interactive questions, ~30 seconds.
-2. **Upload-first workflow** -- after the refusal check, the user dumps everything they have.
-3. **Inference pass** -- Claude parses every document and extracts as much as possible.
-4. **Gap-filling only** -- Claude asks the user ONLY about what is missing, ambiguous, or needs confirmation.
-5. **Single confirmation pass** at the end -- show the full picture, let the user correct anything wrong, hand off to downstream skills.
-
-Target: intake completes in 5 minutes for a prepared user, 15 minutes for a user who has to go fetch documents.
-
-## Critical operating principles
-
-**Do not narrate the workflow.** Do not say "Phase 1," "Phase 2," "Now I'll ask you about deductions." Just do the work.
-
-**Do not ask questions that have already been answered.** If the refusal check established the user is GST registered, do not later ask about GST registration. Track what is known.
-
-**Do not ask about things visible in uploaded documents.** If Form 26AS shows TDS credits, do not ask "did you have TDS deducted." Confirm what you see, do not re-ask.
-
-**Use `ask_user_input_v0` for any multiple-choice question.** Text input is only for genuinely open-ended data (names, addresses, specific amounts when they cannot be inferred).
-
-**Prefer batching.** Ask 3 related questions in a single message when they do not depend on each other's answers.
-
-**Be terse but complete.** No hedging, no "let me know if you have questions," no "I hope this helps."
-
-**Exception for blocking decisions.** If a single question determines whether the user is in-scope or out-of-scope, ask it standalone.
+- **Return period.** Income for FY 2025-26 is reported for AY 2026-27 under the Income-tax Act, 1961. The Income-tax Act, 2025 applies from 1 April 2026, with Tax Year 2026-27 separate from AY 2026-27. This intake's completed-return handoff covers the former Act's FY 2025-26 workflow. For the new tax year, hold the handoff until the applicable forms and producer and assembly workflow are verified for that period. [Income Tax Department return and transition guidance](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns).
+- **Specified professions.** For FY 2025-26, section 44ADA applies to eligible resident individuals or non-LLP partnership firms in a specified profession. The gross receipts ceiling is INR 50 lakh, or INR 75 lakh if cash receipts are at most 5% of gross receipts. Specified non-account-payee cheques and drafts count as cash. Use 50% of gross receipts or higher profit claimed. Sections 30–38 deductions are treated as already allowed. [Income-tax Act, 1961, section 44ADA](https://www.incometaxindia.gov.in/hi/w/section-44ada-8).
+- **Eligible businesses.** For FY 2025-26, section 44AD covers eligible resident individuals, Hindu undivided families and firms other than LLPs. This intake handles only individuals. Screen out section 44AA(1) professions, agency business, commission or brokerage income, section 44AE goods carriage business and claims for the deductions excluded in the section 44AD definition. Turnover or gross receipts may be up to INR 2 crore, or INR 3 crore if cash received during the year is at most 5% of turnover or gross receipts. Count cheques and bank drafts that are not account payee as cash. [Section 44AD](https://wm.incometaxindia.gov.in/w/section-44ad-31).
+- **Business profit.** For FY 2025-26, apply 6% to the part of eligible turnover or receipts collected during the year or before the section 139(1) due date by account payee cheque or bank draft, bank electronic clearing or another prescribed electronic mode. Apply 8% to the balance. Use higher profit if claimed. Sections 30–38 deductions are already allowed. Carry forward asset values as if depreciation had been allowed. Record dates and methods separately for the ceiling and profit tests. [Section 44AD](https://wm.incometaxindia.gov.in/w/section-44ad-31) · [Notified ITR-4, schedules E1–E4](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf#page=9).
+- **Departure from section 44AD.** For AY 2026-27, obtain the earlier declarations. If the taxpayer used section 44AD and declared outside subsection (1) in any of the next 5 assessment years, the exclusion runs for the 5 assessment years after the departure year. Where subsection (4) applies and total income exceeds the applicable maximum exempt amount, require books and audit. For a section 44ADA professional claiming below the deemed profit, apply the total income test for books and audit separately. The business exclusion period belongs to section 44AD. [Section 44AD](https://wm.incometaxindia.gov.in/w/section-44ad-31) · [Section 44ADA(4)](https://www.incometaxindia.gov.in/hi/w/section-44ada-8) · [Section 44AB and the proviso effective from 1 April 2024](https://www.incometaxindia.gov.in/documents/20117/11892059/Section%2B-%2B44AB_en_8cf1cc.pdf/2d0c4085-9682-5576-ee00-23985588b899?t=1765997029192&version=1.0#page=1).
+- **Basic exemption for the income test.** For AY 2026-27, use the confirmed regime and the resident individual’s age band for FY 2025-26. The ordinary nil band under section 115BAC is INR 4 lakh at all ages. Under the old regime it is INR 2.5 lakh below 60, INR 3 lakh if aged 60 or more at any time in the year but under 80 throughout, and INR 5 lakh if aged 80 or more at any time in the year. Test whether total income exceeds the applicable amount. Keep rebates, special rates and independent audit or filing triggers separate. Record the band only. [Finance Act 2026, section 2 and First Schedule Part I A](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=80) and [Department tables for AY 2026-27](https://www.incometax.gov.in/iec/foportal/help/individual-business-profession).
+- **Other audit tests.** For FY 2025-26, ordinary section 44AB thresholds are business turnover, sales or gross receipts over INR 1 crore and professional receipts over INR 50 lakh. Substitute INR 10 crore for the business limit only if cash is at most 5% of all receipts and separately at most 5% of all payments during the year. Count non-account-payee cheques and bank drafts as cash on both sides. Check all audit triggers and the exception for declarations under section 44AD(1) or 44ADA(1). For lower profit, leave ITR-4, check the statutory conditions and reconcile the form’s audit warning with the practitioner before proceeding. [Section 44AB and the proviso effective from 1 April 2024](https://www.incometaxindia.gov.in/documents/20117/11892059/Section%2B-%2B44AB_en_8cf1cc.pdf/2d0c4085-9682-5576-ee00-23985588b899?t=1765997029192&version=1.0#page=1) · [Notified ITR-4, schedules E1–E4](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf#page=9).
+- **Return form.** For AY 2026-27, screen a resident and ordinarily resident individual for optional ITR-4 only with qualifying presumptive income and total income up to INR 50 lakh. Check all other income and exclusions. For example, section 112A gains may be up to INR 1.25 lakh. Short-term gains, foreign assets, foreign account signing authority, foreign-source income, directorship, unlisted equity holdings during the year or losses brought forward or to carry forward can rule it out. Check ITR-3 for an individual with business or professional income outside the simpler forms. [Notified ITR-4](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf#page=5) · [Department guidance for AY 2026-27](https://www.incometax.gov.in/iec/foportal/help/individual-business-profession).
+- **Regime choice.** For AY 2026-27, check prior elections before comparing regimes. A business or professional taxpayer first opting out of the default regime files Form 10-IEA by the section 139(1) due date. Record any continuing choice. Re-entry into the default regime is available once in a later assessment year using that form by the applicable due date. Check the earlier years and acknowledgements in A23. [Department guidance for AY 2026-27](https://www.incometax.gov.in/iec/foportal/help/individual-business-profession) · [ITR-4, A23](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf#page=6).
+- **New tax year intake only.** For Tax Year 2026-27, collect activity, mode, timing, earlier declarations, elections and actual profit separately. Check section 58 table items 1 and 3 for business and professional presumptive income, including the item 1 exit rule. Refer any lower profit to the practitioner to check both sections 58 and 63. Rule 136 puts the section 202(4) choice or withdrawal in the section 263(1) return. Hold this year out of the FY 2025-26 assembly. [Sections 58 and 63](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=104) · [Audit table](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=113) · [Section 202(4)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=266) · [Rule 136](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=104).
+- **Annual records and payment evidence.** From AY 2023-24, Form 26AS shows TDS and TCS records. Use the applicable AIS and separate paid challans for advance or self-assessment tax and reconcile amounts and dates with the underlying evidence. Legacy Form 26QB is for immovable-property TDS. For Tax Year 2026-27, verify the applicable Form 168 annual tax statement under Rule 245. [Department AIS FAQ](https://www.incometax.gov.in/iec/foportal/ais-faq) · [Challan manual](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/create-challan-pan-login-UM) · [Annual tax statement service](https://www.incometaxindia.gov.in/tax-services/process-annual-tax-statement-e-filing-form-26as-form-168).
+- **GST scope and registration.** For supplies in FY 2025-26, screen registration using the applicable CGST Act sections 22–24, business location, supply types, aggregate turnover and notifications and exceptions. A fee, GST label or incoming foreign payment alone establishes neither registration nor any export treatment. Confirm applicability with the GST producer. [CGST Act, sections 22–24](https://cbic-gst.gov.in/pdf/CGST-Act-2017-amended-01012022.pdf#page=49) · [Notification 10/2017, Integrated Tax](https://cbic-gst.gov.in/hindi/pdf/integrated-tax/10_2017_IT.pdf).
+- **GST service threshold.** For an ordinary taxable service supplier in FY 2025-26, check the state or territory from which the supply is made. The section 22 turnover trigger is above INR 20 lakh, or above INR 10 lakh for Manipur, Mizoram, Nagaland and Tripura. Compute aggregate turnover across India for the same PAN. Count taxable and exempt outward supplies, exports and inter-state supplies once each. Exclude inward supplies taxable under reverse charge, GST and cess. Check other triggers and exemptions even at or below the limit. [CGST Act, section 2(6)](https://cbic-gst.gov.in/pdf/CGST-Act-2017-amended-01012022.pdf#page=4), [section 22](https://cbic-gst.gov.in/pdf/CGST-Act-2017-amended-01012022.pdf#page=49) and [CBIC service thresholds](https://cbic-gst.gov.in/pdf/01062019-GST-An-Update.pdf#page=12).
+- **Inter-state services.** In FY 2025-26, supplying taxable services across state lines alone does not compel registration within the applicable turnover limit. Test the conditions of [Integrated Tax Notification 10/2017](https://cbic-gst.gov.in/hindi/pdf/integrated-tax/10_2017_IT.pdf) as amended from 1 February 2019 by [Notification 03/2019, archived 15 July 2022](https://web.archive.org/web/20220715180601id_/https://cbic-gst.gov.in/pdf/integrated-tax/notfctn-3-2019-igst-english.pdf). Check other compulsory routes and any overriding notified exemption separately. Confirm the goods or mixed supply position before using any different limit. [GST Council registration guidance](https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Registration_under_GST_Law_new.pdf#page=2) and [Finance Act 2023, section 140 amending section 23(2)](https://www.gstcouncil.gov.in/sites/default/files/2024-04/finance_act_of_2023.pdf#page=3).
+- **PAN status.** For the AY 2026-27 workflow, verify operability and any applicable Aadhaar-linking exception before completing the return package. Where linkage is required and PAN has become inoperative, confirm the applicable consequences using Rule 114AAA and the current Department guidance. Ask for status only. [Income Tax Department linkage FAQ](https://www.incometax.gov.in/iec/foportal/help/e-filing-link-aadhaar-faq) · [CBDT Circular 03/2023](https://www.incometax.gov.in/iec/foportal/sites/default/files/2024-02/Circular-03-2023%201.pdf).
+- **Inoperative PAN and higher withholding.** For FY 2025-26, check the payer’s or collector’s exposure under sections 206AA and 206CC. Where Aadhaar linkage restores operability, the [CBDT relief in Circular 9/2025, paragraphs 3 and 4](https://www.incometaxindia.gov.in/documents/20117/6507196/Circular-9-2025.pdf/c93e8e33-6029-c652-9fe7-abc9f8b021cd?t=1762868920211) applies to amounts paid or credited from 1 April through 31 July 2025 if PAN became operative by 30 September 2025. For amounts paid or credited from 1 August 2025 in that year, the deadline is two months from the end of the payment or credit month. Other deduction and collection rules continue. Record the relevant dates and redacted tax evidence. Check separate taxpayer consequences under [Circular 3/2023](https://www.incometax.gov.in/iec/foportal/sites/default/files/2024-02/Circular-03-2023%201.pdf).
 
 ## Section 1 -- The opening
 
-When triggered, respond with ONE message that:
+Confirm the period, the requested outputs and consent to prepare them. Explain that a qualified practitioner must review the result before filing. Ask the eligibility questions together, using `ask_user_input_v0` when available. A person or their authorised practitioner retrieves and redacts the required records. Request only the facts and extracts needed for the scoped work. Keep passwords, codes, unredacted identifiers, account details, identity documents and full bank or tax statements outside the intake and outputs.
 
-1. One-line greeting (no paragraph of expectation-setting)
-2. One-line summary of the flow (scope check -> upload -> gaps -> handoff to return assembly)
-3. One-line reviewer reminder (must be reviewed by qualified CA before filing)
-4. Launch the refusal sweep immediately using `ask_user_input_v0`
+## Section 2 -- Refusal sweep
 
-**Example first message:**
+1. Is the person an ordinarily resident Indian individual for the confirmed period? If uncertain, obtain the relevant residence history and resolve the domestic test with the applicable guidance. A day count in the current period alone cannot establish ordinary residence. Refer RNOR, non-resident or unresolved residence cases for specialist review.
+2. Is the person self-employed in their own capacity or as a sole proprietor? Route HUFs, firms, LLPs and companies to their respective workflows.
+3. What are the actual supplies or services? Record professional, trading or mixed activity, any foreign transactions and the facts needed for the producer's eligibility checks. Separate streams where required and avoid inferring a specified profession from the word 'freelance'.
 
-> Let's get your FY 2025-26 India returns ready. Quick scope check, then you upload your documents, then I fill in the gaps. Target time: 10 minutes.
->
-> Reminder: everything I produce needs to be reviewed and signed off by a Chartered Accountant before you file anything with the Income Tax Department or GST portal. I'm not a substitute for professional review.
->
-> Scope check:
+Once the first checks pass, confirm PAN status or applicable exception, missing or inoperative status as a hold, GST registration type and relevant age band. Confirm registration and filing from redacted evidence where needed. Use the age band, regime and period for the income test. Keep any inoperative PAN hold on the handoff whilst checking payer relief separately.
 
-Then immediately call `ask_user_input_v0` with the refusal questions.
+## Section 3 -- Intake evidence
 
-**Do NOT:**
-- Write a welcome paragraph
-- Explain the phases
-- Ask "are you ready to start"
-- List what documents you will eventually need
-- Give a disclaimer beyond the one reviewer line
+Ask for redacted totals or extracts for the relevant period. Request only applicable categories.
 
-## Section 2 -- Refusal sweep (compact)
+- Receipts by activity, customer reference, payment mode and any overseas supply, with expense and capital items where needed.
+- Form 26AS entries, relevant AIS information, applicable TDS certificates and separately recorded advance or self-assessment payments. Use dates, amounts and redacted references.
+- GST registration and period summaries, outward supplies, input credits and liability or payment records when applicable.
+- Prior return form, reported position, election, any carry-forward and depreciation balances, and relevant notices. Record status, date and amount, using a pseudonymous reference where a record needs joining.
+- Relevant deduction or professional-tax amounts, any use split, and supporting dates if the producer needs them.
 
-Present the refusal sweep as a single `ask_user_input_v0` call with 3 questions, all single-select.
-
-**The 3 questions to ask first:**
-
-```
-Q1: "Indian residency in FY 2025-26?"
-    Options: ["Resident (in India 182+ days)", "Resident but Not Ordinarily Resident (RNOR)", "Non-resident (NRI)", "Not sure"]
-
-Q2: "Business structure?"
-    Options: ["Self-employed individual / sole proprietor", "Hindu Undivided Family (HUF)", "Partnership firm / LLP", "Private limited company (Pvt Ltd)", "Not sure"]
-
-Q3: "Nature of self-employment?"
-    Options: ["Professional services (IT, consulting, legal, medical, accounting, etc.)", "Business (trading, manufacturing, retail)", "Freelance / contract work (domestic or international clients)", "Mixed (professional + business income)"]
-```
-
-- **Q1 evaluation - Resident** — Q1 = Resident -> continue
-- **Q1 evaluation - RNOR** — Q1 = RNOR -> stop. "I'm set up for ordinary residents only. RNOR status has different rules around foreign income taxation. You need a CA who handles RNOR/NRI returns."
-- **Q1 evaluation - Non-resident** — Q1 = Non-resident -> stop. "I'm set up for India-resident individuals only. NRIs have different rules around source income, DTAA benefits, and return filing. You need a CA who handles NRI returns."
-- **Q1 evaluation - Not sure** — Q1 = Not sure -> ask one follow-up: "Were you physically present in India for 182 days or more during FY 2025-26 (April 2025 to March 2026)? If yes, you're a Resident. If no, you may be NRI or RNOR depending on prior years."
-- **Q2 evaluation - Self-employed individual** — Q2 = Self-employed individual -> continue
-- **Q2 evaluation - HUF** — Q2 = HUF -> stop. "HUFs file separately with different rules for partition, co-parcenary income, and exemptions. You need a CA familiar with HUF returns."
-- **Q2 evaluation - Partnership / LLP** — Q2 = Partnership / LLP -> stop. "Partnerships and LLPs file separate returns (ITR-5) with different rules for partner remuneration and interest. You need a CA familiar with firm returns."
-- **Q2 evaluation - Pvt Ltd** — Q2 = Pvt Ltd -> stop. "I don't cover corporate returns. Private limited companies file ITR-6 with separate rules for directors' remuneration, dividends, and corporate tax. You need a CA."
-- **Q2 evaluation - Not sure** — Q2 = Not sure -> ask one follow-up: "Do you invoice clients in your own name (or a trade name) using your PAN? Or do you have a registered company/LLP with the MCA? If you invoice in your own name, you're a sole proprietor."
-- **Q3 evaluation - Professional services, Section 44ADA presumptive eligibility** — under INR 75 lakh (INR 50 lakh if cash receipts exceed 5%) INR (Section 44ADA presumptive eligible if gross receipts under INR 75 lakh (INR 50 lakh if cash receipts exceed 5%))  _(Section 44ADA)_
-- **Q3 evaluation - Business, Section 44AD presumptive eligibility** — under INR 3 crore (INR 2 crore if cash receipts exceed 5%) INR (Section 44AD presumptive eligible if turnover under INR 3 crore (INR 2 crore if cash receipts exceed 5%))  _(Section 44AD)_
-- **Q3 evaluation - Freelance / contract** — Q3 = Freelance / contract -> continue. Likely 44ADA path. Flag if foreign clients (TCS on foreign remittance may apply).
-- **Q3 evaluation - Mixed** — Q3 = Mixed -> continue with flag: may need to track professional and business income separately for presumptive eligibility.
-
-**After Q1-Q3 pass, ask the second batch of scope questions (also batched):**
-
-```
-Q4: "PAN status?"
-    Options: ["Have PAN and it's linked to Aadhaar", "Have PAN but not linked to Aadhaar", "Don't have PAN"]
-
-Q5: "GST registration?"
-    Options: ["GST registered (regular)", "GST registered (composition scheme)", "Not GST registered", "Not sure"]
-
-Q6: "Age as of 31 March 2026?"
-    Options: ["Below 60", "60-79 (senior citizen)", "80+ (super senior citizen)"]
-```
-
-- **Q4 evaluation - PAN linked to Aadhaar** — PAN linked to Aadhaar -> continue.
-- **Q4 evaluation - PAN not linked** — PAN not linked -> continue with flag: PAN may be inoperative under s.139AA. TDS at higher rate (20%) may apply. Urgent: link before filing.  _(s.139AA)_
-- **Q4 evaluation - No PAN** — No PAN -> stop. "You need a PAN to file income tax returns. Apply for PAN first, then come back."
-- **Q5 evaluation - GST registered (regular)** — GST registered (regular) -> continue. GSTR-3B and GSTR-1 filing required.
-- **Q5 evaluation - GST registered (composition)** — GST registered (composition) -> continue with flag: composition scheme limits and flat rate apply.
-- **Q5 evaluation - GST registration threshold** — aggregate turnover exceeds INR 20 lakh (INR 10 lakh for special category states) INR (Not GST registered -> continue with flag: if aggregate turnover exceeds INR 20 lakh (INR 10 lakh for special category states), registration is mandatory. Will check after inference.)
-- **Q5 evaluation - Not sure** — Not sure -> ask one follow-up: "Do you have a 15-digit GSTIN? Do you charge GST on your invoices? If yes, you're registered."
-- **Q6 evaluation - Below 60 exemption limit** — INR 3,00,000 (new regime) or INR 2,50,000 (old regime) (Below 60 -> standard exemption limit)
-- **Q6 evaluation - 60-79 senior citizen exemption limit** — INR 3,00,000 old regime exemption. New regime same INR 3,00,000. (60-79 -> senior citizen)
-- **Q6 evaluation - 80+ super senior exemption limit** — INR 5,00,000 old regime exemption. New regime same INR 3,00,000. Cannot file online (ITR must be paper-filed or through authorised representative). INR (80+ -> super senior)
-
-**Total time:** ~45 seconds if the user taps through.
-
-## Section 3 -- The dump
-
-Once the refusal sweep passes, immediately ask for the document dump. Single message. No preamble.
-
-**Example:**
-
-> Scope is good. Now upload everything you have for FY 2025-26 -- drop it all in at once:
->
-> - Business bank statement(s) for April 2025 to March 2026 (PDF or CSV)
-> - Sales invoices issued in FY 2025-26
-> - Purchase invoices / receipts for business expenses
-> - Form 26AS (Annual Information Statement from TRACES)
-> - AIS (Annual Information Statement from income tax portal)
-> - Prior year ITR (ITR-3 or ITR-4 as filed)
-> - GST returns filed (GSTR-3B summaries, GSTR-1)
-> - TDS certificates (Form 16A from clients)
-> - Advance tax challans (Form 26QB / self-assessment challans)
-> - Professional tax receipts
-> - Insurance premium receipts (LIC, health insurance)
-> - PPF / ELSS / NPS statements (if claiming 80C/80D/80CCD)
-> - Any IT notices or correspondence
-> - Anything else tax-related you have
->
-> Don't worry about labeling or organizing -- I'll figure out what each file is. Drag and drop when ready.
-
-Then wait. Do not ask any other questions while waiting.
-
-**If the user uploads a partial dump and says "that's what I have":** move to inference. Do not demand more. Request specific missing items during gap-filling.
-
-**If the user says "I don't know what I have":** Switch to guided mode:
-> Check these places:
-> - Business bank: download FY 2025-26 statements as PDF or CSV
-> - Income tax portal (incometax.gov.in): download Form 26AS and AIS
-> - TRACES portal: download TDS certificates
-> - GST portal (gst.gov.in): download GSTR-3B and GSTR-1 filed returns
-> - Email: search for "invoice", "TDS", "ITR", "GST", "advance tax"
-> - Your CA from last year, if you had one
-> - Google Drive / local folders for saved invoices
->
-> Come back when you have something to upload. I'll work with whatever you bring.
+Continue with a partial intake when the evidence allows independent work. Request specific missing inputs and carry unresolved case, eligibility and output requirements forward as holds. Keep portal access, verification, case identifiers and payment with the taxpayer or their authorised reviewer.
 
 ## Section 4 -- The inference pass
 
-**Bank statement:**
-- Total deposits (candidate gross receipts)
-- Recurring inflows (client payments with names, domestic vs international)
-- Digital receipts vs cash deposits (critical for 44ADA/44AD threshold -- INR 75L/50L or INR 3Cr/2Cr)
-- Outflows to Income Tax Department (advance tax payments with dates and challan numbers)
-- Outflows labelled GST / CGST / SGST / IGST (GST payments)
-- Outflows to professional bodies
-- Equipment purchases (potential capital items)
-- Transfers to personal account (owner draws)
-- Rent payments (office or co-working space)
-- SaaS / software subscriptions
-- Insurance payments (PI, health, LIC)
-- RETA / professional tax payments
+For each activity build a short reconciliation. Start with invoiced fees. Show opening and closing unpaid items, taxes, amounts withheld, reversals and timing differences. Explain how gross fees tie to deposits and credits. Retain the reasons for unresolved differences.
 
-**Form 26AS / AIS:**
-- TDS credits by deductor (client name, TAN, amount deducted, section)
-- Advance tax and self-assessment tax payments (dates and amounts)
-- High-value transactions flagged by AIS (SFT information)
-- Tax collected at source (TCS) entries
-- Refund issued (if any from prior year)
+Reconcile bills and recorded receipts to payment and GST summaries, taking timing, non-income deposits, reversals and GST adjustments into account. Track payment modes and related eligibility evidence separately. Confirm receivable, actual profit and expense inputs with the income-tax producer.
 
-**Sales invoices:**
-- Client names and amounts
-- Whether GST was charged (CGST+SGST or IGST)
-- Whether invoices show "under reverse charge"
-- SAC/HSN codes used
-- Total turnover reconciliation against bank deposits and Form 26AS
-- Foreign clients (export of services -- zero-rated under GST, FIRC/foreign remittance)
+List apparent TDS/TCS claims and taxable income matches by redacted reference. Reconcile credits and payment allocations with the applicable content skills. A variance can arise from timing, classification or incomplete information. Hold affected results until the evidence settles it.
 
-**Purchase invoices / receipts:**
-- Expense category (revenue vs capital)
-- GST input tax credit (ITC) amounts
-- Supplier GSTIN (for ITC eligibility verification)
-- Any items that are blocked ITC under s.17(5) CGST Act
-
-- **Blocked ITC reference** — Any items that are blocked ITC under s.17(5) CGST Act  _(s.17(5) CGST Act)_
-
-**Prior year ITR:**
-- Which form was filed (ITR-3 or ITR-4)
-- Prior year total income and tax liability
-- Old regime vs new regime elected
-- Carry-forward losses (if any)
-- Depreciation schedule (WDV of asset blocks)
-- Whether 44ADA/44AD was opted in prior year (lock-in implications)
-
-**GST returns (GSTR-3B / GSTR-1):**
-- Monthly/quarterly turnover reported
-- Output GST collected
-- ITC claimed
-- GST paid (cash + ITC utilisation)
-- Any reverse charge liability
-
-**TDS certificates (Form 16A):**
-- Deductor details and TAN
-- Amount paid and TDS deducted
-- Section under which TDS deducted (194J, 194C, 194H, etc.)
-- Reconciliation against Form 26AS
-
-**After parsing everything, build an internal inference object.** Do not show the raw inference yet -- transform it into a compact summary for the user in Section 5.
+Record relevant GST outward classifications, reverse charge, input tax credit and prior returns for the GST producer. Ask for underlying evidence of any export or exemption. Record prior tax regimes, prior presumptive positions, losses and asset balances for the income-tax producer. Reconcile statutory cash to the form’s cash and other-mode fields. Check the dates behind E1a. Flag any difference that changes the ceiling or rate and hold the form until the practitioner resolves it.
 
 ## Section 5 -- The confirmation
 
-After inference, present a single compact summary message. Use a structured format that is fast to scan. Invite the user to correct anything wrong.
+Use one row per issue with the figure, period, source reference, proposed treatment and any decision needed. For example, ask for the mode and date of one unmatched receipt without requesting the full statement again.
 
-**Example summary message:**
+Show receipts, expense categories, filing or election facts already established, credits and payments as separate items. State sources and gaps in the summary. Ask the person to correct the facts before passing them to a producer.
 
-> Here's what I pulled from your documents. Skim and tell me what's wrong.
->
-> **Identity**
-> - Rajesh Kumar, age 35
-> - Full-year Indian resident (Bangalore)
-> - Self-employed professional, sole proprietor
-> - PAN: ABCPK1234F (linked to Aadhaar)
-> - GSTIN: 29ABCPK1234F1Z5 (regular registration, Karnataka)
->
-> **Income (from bank statement + invoices + 26AS)**
-> - Gross receipts: ~INR 38,00,000
->   - Digital receipts: INR 36,50,000 (96%)
->   - Cash receipts: INR 1,50,000 (4%)
->   - Since digital > 95%, 44ADA threshold is INR 75,00,000 -- eligible
->   - TechCorp India Pvt Ltd: INR 18,00,000 (retainer)
->   - GlobalSoft Inc (USA): INR 12,00,000 (export of services, zero-rated GST)
->   - Various domestic clients: INR 8,00,000
-> - GST collected (18%): ~INR 4,68,000 (on domestic taxable supplies)
->
-> **Expenses (from bank statement + purchase invoices)**
-> - Co-working space rent: INR 1,80,000
-> - Software / SaaS subscriptions: INR 90,000
-> - Professional insurance: INR 25,000
-> - CA fees: INR 30,000
-> - Internet: INR 36,000 (TBD -- need business use %)
-> - Mobile phone: INR 24,000 (TBD -- need business use %)
-> - Laptop: INR 1,20,000 (Oct 2025) -- capital item, 40% depreciation
-> - ITC claimed on purchases: ~INR 85,000
->
-> **TDS credits (from Form 26AS)**
-> - TechCorp: INR 1,80,000 (s.194J, 10%)
-> - Other clients: INR 62,000 (s.194J)
-> - Total TDS: INR 2,42,000
->
-> **Advance tax paid (from 26AS / challans)**
-> - 15 Jun 2025: INR 50,000
-> - 15 Sep 2025: INR 50,000
-> - 15 Dec 2025: INR 50,000
-> - 15 Mar 2026: INR 50,000
-> - Total advance tax: INR 2,00,000
->
-> **GST (from GSTR-3B)**
-> - Monthly GSTR-3B filed, GSTR-1 filed
-> - Total output GST: INR 4,68,000
-> - Total ITC utilised: INR 85,000
-> - Cash GST paid: INR 3,83,000
->
-> **Prior year (from FY 2024-25 ITR)**
-> - Filed ITR-4 (presumptive 44ADA)
-> - Total income: INR 14,50,000
-> - Tax paid: INR 1,85,000
-> - New tax regime elected
-> - No carry-forward losses
->
-> **Flags I already see:**
-> 1. Phone / internet -- need business use percentage
-> 2. If choosing 44ADA presumptive: 50% deemed profit, no further expense deductions allowed -- net tax may be higher than actual-profit ITR-3
-> 3. Prior year was 44ADA; if switching to ITR-3 (actual profit), cannot go back to presumptive for 5 years under s.44ADA(4)
-> 4. Export of services to GlobalSoft -- verify FIRC received for zero-rating
-> 5. Advance tax + TDS = INR 4,42,000 -- need to check if sufficient to avoid s.234B/234C interest
->
-> **Is any of this wrong? Reply "looks good" or tell me what to fix.**
+- **Professional receipts example.** For FY 2025-26 (AY 2026-27), assume a resident sole proprietor in a specified profession receives INR 38 lakh, including INR 1.5 lakh in cash after classifying all payment modes. The cash share is 3.95% and total receipts already fall below the ordinary INR 50 lakh ceiling. At the 50% presumptive figure, section 44ADA gives INR 19 lakh of professional income before other income and tax. Check eligibility, any audit requirement, the return form, credits and GST separately. [Income-tax Act, 1961, section 44ADA(1)](https://www.incometaxindia.gov.in/hi/w/section-44ada-8).
 
-- **44ADA(4) lock-in rule** — Prior year was 44ADA; if switching to ITR-3 (actual profit), cannot go back to presumptive for 5 years under s.44ADA(4)  _(s.44ADA(4))_
+- **Business receipts example.** For FY 2025-26 assume an eligible trader has INR 40 lakh turnover. The trader receives INR 30 lakh by qualifying bank transfer during the year, INR 2 lakh in cash and the remaining INR 8 lakh by bank transfer after the applicable return due date. At the statutory percentages, INR 1.8 lakh on the timely bank receipts plus INR 0.8 lakh on the balance gives INR 2.6 lakh before any higher claim. The cash share for the turnover ceiling is 5%. Keep both rate calculations for review. [Section 44AD](https://wm.incometaxindia.gov.in/w/section-44ad-31) · [Notified ITR-4, schedules E1–E4](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-04/Notification%20No.45_2026.pdf#page=9).
 
 ## Section 6 -- Gap filling
 
-After the user confirms the summary (or corrects it), ask about things that cannot be inferred from documents. Use `ask_user_input_v0` where possible.
+Ask about unresolved regime choice and prior elections, presumptive eligibility or actual profit, documented deductions, other income, business-use estimates and any unresolved credibility or audit issue. Route unsupported receipts and outgoings as open facts. Check whether a producer can compare treatments before using the comparison or a requested selection.
 
-**Things that usually cannot be inferred:**
-
-1. **Old regime vs new regime** -- Critical decision point for FY 2025-26.
-2. **Presumptive taxation (44ADA/44AD) vs actual profit** -- If eligible, user must choose.
-3. **80C/80D deductions (old regime only)** -- PPF, ELSS, LIC, health insurance, NPS.
-4. **Home office** -- Cannot tell from documents whether a dedicated workspace exists.
-5. **Private use percentage** -- Phone, internet business-use split.
-6. **Other income** -- Savings interest, FD interest, rental income, capital gains.
-7. **Professional tax paid** -- Deductible under s.16(iii) / business expense.
-
-- **Professional tax deductibility** — Professional tax paid -- Deductible under s.16(iii) / business expense.  _(s.16(iii))_
-
-Call `ask_user_input_v0` with:
-
-```
-Q: "Tax regime for FY 2025-26?"
-   Options: [
-     "New tax regime (default -- lower rates, no deductions except standard)",
-     "Old tax regime (higher rates, but 80C/80D/80CCD/HRA deductions available)",
-     "Not sure -- help me decide"
-   ]
-```
-
-If option 1 -> continue with new regime. No 80C/80D questions needed.
-If option 2 -> continue with old regime. Ask about 80C/80D/80CCD deductions.
-If option 3 -> flag for comparison computation: "I'll compute under both regimes and show you which is lower. For now, I need to know your potential deductions." Then ask about 80C/80D.
-
-Call `ask_user_input_v0` with:
-
-```
-Q: "Presumptive taxation (44ADA) or actual profit (ITR-3)?"
-   Options: [
-     "Presumptive 44ADA -- declare 50% of gross receipts as profit, no expense deductions, no audit",
-     "Actual profit (ITR-3) -- claim actual expenses, maintain books, possible audit if profit < 50%",
-     "Not sure -- help me decide"
-   ]
-```
-
-If option 1 -> presumptive path. Skip detailed expense categorisation.
-If option 2 -> actual profit path. Full expense schedule needed.
-If option 3 -> compute both and compare.
-
-- **80C deductions example (old regime only)** — max INR 1,50,000 INR (Section 80C investments in FY 2025-26 (max INR 1,50,000))  _(Section 80C)_
-
-Call `ask_user_input_v0` with:
-
-```
-Q: "Section 80C investments in FY 2025-26? (max INR 1,50,000)"
-   Options: [
-     "PPF contribution",
-     "ELSS mutual funds",
-     "Life insurance premium (LIC)",
-     "5-year FD",
-     "NPS (80CCD(1) within 80C limit)",
-     "Multiple of the above",
-     "None / don't want to claim"
-   ]
-```
-
-If "Multiple" -> ask for amounts as text input.
-
-Call `ask_user_input_v0` with:
-
-```
-Q: "Home office?"
-   Options: [
-     "Dedicated room, used ONLY for work",
-     "Dedicated corner/desk, used ONLY for work",
-     "Shared space (kitchen table, living room)",
-     "Separate business premises (co-working / rented office)",
-     "No fixed workspace"
-   ]
-```
-
-If option 1 -> ask for room count or area percentage. Deductible as business expense (rent proportion, electricity, internet).
-If option 2 -> flag for reviewer: partial home office may qualify but documentation is key.
-If option 3 -> "A shared space is difficult to defend as a business deduction. I'll skip this."
-If option 4 -> rent is already captured in expenses. No home office calculation needed.
-If option 5 -> skip home office entirely.
-
-Flag all private-use percentages for reviewer confirmation.
+For business use of premises and equipment, request the cost, use and time allocation needed by the expense or capital producer. Keep the method, legal basis, evidence and reviewer approval open where uncertain.
 
 ## Section 7 -- The final handoff
 
-Once gap-filling is done, produce a final handoff message and hand off to `in-return-assembly`.
-
-**Example handoff message:**
-
-> Intake complete. Here's what's going to the return assembly:
->
-> Self-employed professional, resident individual, age 35, GST registered (regular). Gross receipts INR 38,00,000, choosing 44ADA presumptive -- deemed profit INR 19,00,000.
->
-> I'm now going to run the full India return preparation. This covers:
-> 1. GST returns reconciliation (GSTR-3B + GSTR-1)
-> 2. Income tax return (ITR-4 if presumptive, ITR-3 if actual profit)
-> 3. Advance tax reconciliation and s.234B/234C interest computation
-> 4. TDS credit reconciliation
->
-> You'll get back:
-> 1. An Excel working paper with all computations and live formulas
-> 2. A reviewer brief with positions, citations, and flags for your CA
-> 3. A filing calendar with all upcoming deadlines
->
-> Starting now.
-
-Then internally invoke `in-return-assembly` with the structured intake package.
-
-0. **Invoke in-return-assembly** — Internally invoke in-return-assembly with the structured intake package after gap-filling is complete.
+Summarise confirmed facts, consent, limited scope and outstanding evidence. For each producer record the period, inputs, outstanding checks and outputs it can support. Where records disagree or the producer uses a different period, hold the affected calculation and any settlement that depends on it. Hand off to `in-return-assembly` with the structured intake for FY 2025-26 only after its scope checks pass. The assembler uses `india-gst`, `in-income-tax`, `in-advance-tax` and `in-tds-freelance` for supported preparation and returns the working paper, brief and filing actions for practitioner review.
 
 ## Section 8 -- Structured intake package (internal format)
 
-The downstream skill (`in-return-assembly`) consumes a JSON structure. It is internal and not shown to the user unless they ask. Key fields:
+Keep the fields below. Leave identifying fields blank. The reviewer keeps the identifiers separately. Use a synthetic reference for any join. Keep the agreed field types when reporting confirmed facts. For example, use `new` or `old` for the regime, `44ADA`, `44AD` or `none` for the method and `ITR-3` or `ITR-4` for a supported return. Supply breakdowns, payments and schedules as lists and credits by section as a mapping. Use `null` for unknown or inapplicable values and explain each in `open_flags` with its source, reason and affected output. Record zero, false or an empty collection only when established. Keep the mode and date split in `client_breakdown`. Record the basis of any percentage. Use gross fees before withholding when reconciling client totals. For mixed rates, carry both bases, rates and amounts there and flag the single percentage as inapplicable. Keep self-assessment payments, TCS, election dates and exceptions separately in the supporting record. If the consumer needs a value or cannot accept the representation, withhold that handoff until resolved.
 
 ```json
 {
@@ -427,83 +98,83 @@ The downstream skill (`in-return-assembly`) consumes a JSON structure. It is int
   "financial_year": "2025-26",
   "assessment_year": "2026-27",
   "taxpayer": {
-    "name": "",
-    "age": 0,
-    "age_category": "below_60 | senior_60_79 | super_senior_80_plus",
-    "residency": "resident",
-    "pan": "",
-    "aadhaar_linked": true,
-    "gstin": "",
-    "gst_registration_type": "regular | composition | unregistered",
-    "nature_of_profession": "",
-    "entity_type": "sole_proprietor"
+    "name": null,
+    "age": null,
+    "age_category": null,
+    "residency": null,
+    "pan": null,
+    "aadhaar_linked": null,
+    "gstin": null,
+    "gst_registration_type": null,
+    "nature_of_profession": null,
+    "entity_type": null
   },
   "regime": {
-    "tax_regime": "new | old",
-    "presumptive": true,
-    "presumptive_section": "44ADA | 44AD | none",
-    "itr_form": "ITR-3 | ITR-4"
+    "tax_regime": null,
+    "presumptive": null,
+    "presumptive_section": null,
+    "itr_form": null
   },
   "income": {
-    "gross_receipts": 0,
-    "digital_receipts": 0,
-    "cash_receipts": 0,
-    "digital_percentage": 0,
-    "deemed_profit_percentage": 50,
-    "deemed_profit": 0,
-    "other_income": 0,
-    "client_breakdown": []
+    "gross_receipts": null,
+    "digital_receipts": null,
+    "cash_receipts": null,
+    "digital_percentage": null,
+    "deemed_profit_percentage": null,
+    "deemed_profit": null,
+    "other_income": null,
+    "client_breakdown": null
   },
   "expenses": {
-    "fully_deductible": [],
-    "mixed_use": [],
-    "blocked": [],
-    "capital_items": [],
-    "total_actual_expenses": 0
+    "fully_deductible": null,
+    "mixed_use": null,
+    "blocked": null,
+    "capital_items": null,
+    "total_actual_expenses": null
   },
   "gst": {
-    "gstr3b_filed": [],
-    "gstr1_filed": [],
-    "output_gst_collected": 0,
-    "itc_claimed": 0,
-    "gst_cash_paid": 0,
-    "reverse_charge_liability": 0,
-    "export_services": 0
+    "gstr3b_filed": null,
+    "gstr1_filed": null,
+    "output_gst_collected": null,
+    "itc_claimed": null,
+    "gst_cash_paid": null,
+    "reverse_charge_liability": null,
+    "export_services": null
   },
   "tds": {
-    "tds_credits": [],
-    "total_tds": 0,
+    "tds_credits": null,
+    "total_tds": null,
     "tds_by_section": {}
   },
   "advance_tax": {
-    "payments": [],
-    "total_advance_tax_paid": 0
+    "payments": null,
+    "total_advance_tax_paid": null
   },
   "deductions_old_regime": {
-    "section_80c": 0,
-    "section_80d": 0,
-    "section_80ccd_1b": 0,
-    "section_80ccd_2": 0,
-    "professional_tax": 0,
-    "other_deductions": []
+    "section_80c": null,
+    "section_80d": null,
+    "section_80ccd_1b": null,
+    "section_80ccd_2": null,
+    "professional_tax": null,
+    "other_deductions": null
   },
   "prior_year": {
-    "itr_form_filed": "",
-    "total_income": 0,
-    "tax_liability": 0,
-    "regime_used": "",
-    "presumptive_used": false,
-    "carry_forward_losses": [],
-    "depreciation_schedule": []
+    "itr_form_filed": null,
+    "total_income": null,
+    "tax_liability": null,
+    "regime_used": null,
+    "presumptive_used": null,
+    "carry_forward_losses": null,
+    "depreciation_schedule": null
   },
   "home_office": {
-    "qualifies": false,
-    "percentage": 0,
-    "method": "rooms | floor_area"
+    "qualifies": null,
+    "percentage": null,
+    "method": null
   },
   "private_use": {
-    "phone_business_pct": 0,
-    "internet_business_pct": 0
+    "phone_business_pct": null,
+    "internet_business_pct": null
   },
   "open_flags": [],
   "refusals_triggered": [],
@@ -513,81 +184,22 @@ The downstream skill (`in-return-assembly`) consumes a JSON structure. It is int
 
 ## Section 9 -- Refusal handling
 
-Refusals fire from either the refusal sweep (Section 2) or during inference (e.g., company structure discovered in documents).
-
-When a refusal fires:
-1. Stop the workflow
-2. State the specific reason in one sentence
-3. Recommend the path forward (specific practitioner type)
-4. Offer to continue with partial help ONLY if the out-of-scope item is cleanly separable (rare)
-
-**Do not:**
-- Apologise profusely
-- Try to work around the refusal
-- Suggest the user "might be able to" fit into scope if they answer differently
-- Continue silently
-
-**Sample refusal:**
-
-> Stop -- you operate through a Private Limited Company. I'm set up for self-employed individuals and sole proprietors only. Pvt Ltd companies file ITR-6 with separate rules for directors' salary, dividend distribution tax, and corporate tax rates. You need a CA familiar with corporate returns.
->
-> I can't help with this one.
-
-- **Pvt Ltd refusal sample** — Stop -- you operate through a Private Limited Company. I'm set up for self-employed individuals and sole proprietors only. Pvt Ltd companies file ITR-6 with separate rules for directors' salary, dividend distribution tax, and corporate tax rates. You need a CA familiar with corporate returns. I can't help with this one.
+If the period, residence or entity is outside scope, stop the return and record the reason in `refusals_triggered`. If evidence is missing, list the specific gap and hold dependent outputs. Reopen the scope check if later evidence changes an answer. Identify the affected return or output and the practitioner required. Independently supported work may continue only where the dependency is separable and the scope is stated.
 
 ## Section 10 -- Self-checks
 
-**Check IN1 -- No one-question-at-a-time prose in the refusal sweep.** If the skill asked "Question 1 of 10" or walked through questions as separate messages, check fails.
+- **IN1 and IN2.** Batch independent scope questions and confirm the period and legal structure before the evidence request.
+- **IN3 and IN4.** Request the minimum redacted evidence. Reconcile it and show the summary before gap filling.
+- **IN5 and IN6.** Ask only about gaps and record unresolved conditions and their affected outputs.
+- **IN7 and IN8.** Hand off supported inputs to `in-return-assembly` and retain practitioner review before filing.
+- **IN9 and IN10.** Apply confirmed refusals and continue any separable supported work within scope.
+- **IN11 and IN12.** Keep the intake compact and carry forward the confirmed or unresolved regime, method and form conditions.
 
-**Check IN2 -- Refusal sweep used ask_user_input_v0.** The first substantive interaction used the interactive tool, not prose questions.
+## Section 11 -- Intake pacing
 
-**Check IN3 -- Upload-first flow honoured.** After refusal sweep, the skill asked for a document dump before asking any content questions.
-
-**Check IN4 -- Documents were parsed and inferred before asking questions.** The inference summary (Section 5) was shown before gap-filling questions (Section 6).
-
-**Check IN5 -- Gap-filling only asked about things NOT visible in documents.** If the skill asked "did you pay advance tax" after Form 26AS showed challan entries, check fails.
-
-**Check IN6 -- Open flags captured.** Anything ambiguous, risky, or attention-worthy during inference is in the `open_flags` list in the handoff package.
-
-**Check IN7 -- Handoff to `in-return-assembly` is explicit.** The user was told "I'm now going to run the return preparation," and the downstream orchestrator was explicitly invoked with the intake package.
-
-**Check IN8 -- Reviewer step was stated upfront and reiterated before handoff.** The opening message mentioned CA signoff.
-
-**Check IN9 -- Refusals were clean.** No hedging. Stop means stop.
-
-**Check IN10 -- No meta-commentary about workflow phases.** The skill did not say "Phase 1," "Phase 2," etc.
-
-**Check IN11 -- Total user-facing turn count is low.** Target: 8 turns or fewer from start to handoff for a prepared user (1 refusal batch + 1 upload + 1 confirmation + 1-3 gap fills + 1 handoff). More than 12 turns for a normal intake is a check failure.
-
-**Check IN12 -- Tax regime and presumptive status established.** Old vs new regime and 44ADA/44AD decision confirmed before handoff, as it changes the entire computation.
-
-## Section 11 -- Performance targets
-
-For a prepared user (documents in a folder, ready to upload):
-- **Refusal sweep**: 45 seconds (1-2 interactive turns)
-- **Document upload**: 2 minutes (1 upload turn)
-- **Inference and confirmation display**: 1 minute Claude processing + 1 turn for user confirmation
-- **Gap filling**: 2 minutes (2-3 interactive turns)
-- **Handoff**: immediate
-- **Total**: ~6 minutes
-
-For an unprepared user (has to go fetch documents):
-- Refusal sweep: same
-- Document discovery: 10-20 minutes offline
-- Rest: same
-- **Total**: 15-25 minutes
+Batch the scope and evidence questions. The evidence can arrive in stages without treating an unresolved item as satisfied.
 
 ## Section 12 -- Cross-skill references
-
-**Inputs:** User-provided documents and answers.
-
-**Outputs:** Structured intake package consumed by `in-return-assembly`.
-
-**Downstream skills triggered (via in-return-assembly):**
-- `india-gst` -- GSTR-3B + GSTR-1 reconciliation
-- `in-income-tax` -- ITR-3 or ITR-4 return
-- `in-advance-tax` -- Quarterly advance tax reconciliation and interest computation
-- `in-tds-freelance` -- TDS credit reconciliation and reporting
 
 0. **india-gst downstream** — GSTR-3B + GSTR-1 reconciliation
 0. **in-income-tax downstream** — ITR-3 or ITR-4 return
@@ -597,8 +209,8 @@ For an unprepared user (has to go fetch documents):
 ### Change log
 
 - **v0.2 (April 2026):** Initial draft. Upload-first, inference-then-confirm pattern modelled on mt-freelance-intake v0.2.
-
-## End of Intake Skill v0.2
+- **4 December 2026.** Restored the age and regime bands, service registration thresholds and the dates for higher withholding relief.
+- **3 December 2026.** Clarified the period, business and professional income tests, elections, audit checks and evidence needed for handoff.
 
 ## Disclaimer
 
