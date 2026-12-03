@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-03 | [Hong Kong duty on small liquor consignments](2026-12-03-hong-kong-small-liquor-consignments.md) |
 | 2026-12-03 | [Hong Kong MPF contribution periods](2026-12-03-hong-kong-mpf-contribution-periods.md) |
 | 2026-12-03 | [Hong Kong declaration values, property and filing](2026-12-03-hong-kong-declaration-valuation-and-filing.md) |
 | 2026-12-03 | [Singapore company formation and regional reporting](2026-12-03-singapore-formation-and-regional-reporting.md) |
