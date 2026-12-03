@@ -1,6 +1,6 @@
 # Claims for `in-income-tax`
 
-Checked 2 December 2026. The older workflow and ordinary new-year additions have distinct effective periods.
+Checked 2 December 2026. Rechecked the AY 2026-27 filing dates and fee on 3 December 2026. The older workflow and ordinary new-year additions have distinct effective periods.
 
 ## FY 2025-26, AY 2026-27
 
@@ -20,13 +20,15 @@ The default brackets are the FY 2025-26 section 115BAC amounts. [Section 115BAC]
 
 > | Above 24,00,000 | 30% |
 
-Apply the Finance Act 2026 amendments to the older assessment year and the relevant category. [Finance Act, 2026, p 31](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=31)
+For AY 2026-27 use the filing class and primary sources below. The revision fee remains a case hold.
 
-> | Non-audit business/professional cases, including ITR-4 | 31 August 2026 (AY 2026-27) |
+> - **Ordinary and belated returns.** For AY 2026-27, the statutory date for an ordinary business or professional individual outside section 92E whose accounts require no audit under any law is 31 August 2026. Apply any valid extension. If the filing date has passed, check section 139(4). An eligible belated return is due by 31 December 2026 or before assessment completes, whichever is earlier. Check late fees, interest and any lost elections. [Section 139 amendment](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=31) · [Department return guidance](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns).
 
-> | Belated return | 31 December 2026, or completion of assessment if earlier; applicable late fee and interest |
+> - **Audit cases.** For AY 2026-27, check section 44AB, any other audit requirement and the report form. For item 2 of the table under Explanation 2 to section 139(1), CBDT extended the audit report date from 30 September to 21 October 2026 and the return date from 31 October to 21 November 2026. Confirm later orders and the actual filing route. Refer section 92E cases for separate reporting and deadline checks. [Income-tax Act, 1961, section 44AB](https://www.incometaxindia.gov.in/documents/20117/11892059/Section%2B-%2B44AB_en_8cf1cc.pdf/2d0c4085-9682-5576-ee00-23985588b899?t=1765997029192&version=1.0) · [Filing classes](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=30) · [CBDT extension announcement](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316050&lang=1&reg=3).
 
-> | Revised return | 31 March 2027, or completion of assessment if earlier; section 234-I fee applies after 31 December 2026 |
+> - **Revised return.** For AY 2026-27, if a taxpayer discovers an omission or error in a return furnished under section 139(1) or (4), check revision under section 139(5) by 31 March 2027 or before assessment completes, whichever is earlier. Retain the original acknowledgement, corrected figures and reason. The revision window requires a prior qualifying return. [Amended section 139(5)](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=31).
+
+> - **Revision fee hold.** For AY 2026-27, the Department’s published ITR-3 and ITR-4 validation rules apply a section 234-I fee to a section 139(5) revision after 31 December 2026. They specify INR 1,000 for total income up to INR 5 lakh and INR 5,000 above it. The enacted section counts its 9 and 12 months from the end of the relevant assessment year. That wording conflicts with the validation dates and the revision window. Check any correction, the applicable utility and the practitioner’s conclusion. Hold the affected fee, settlement and payment instruction until resolved. [Finance Act 2026, insertion of section 234-I](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=34) · [ITR-3 checks 990–991](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-06/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2026-27.pdf#page=59) · [ITR-4 validation](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202026-27.pdf#page=22).
 
 ## Tax Year 2026-27 from 1 April 2026
 
@@ -50,3 +52,4 @@ Apply the Finance Act 2026 amendments to the older assessment year and the relev
 
 - Confirm residence, full income, specified activity, eligibility, actual qualifying payment modes and timing, election and prior history, books and audit status, allowances and TDS or applicable advance-tax records.
 - Check the live TY 2026-27 prescribed election and return route, extensions, acknowledgment and assessment. Check case-specific special-rate income, surcharge, losses, deductions, cross-border source and treaty separately. Obtain a current qualified Indian practitioner's review.
+- Verify the filing class, extensions, earlier return and assessment status. Resolve the section 234-I wording and validation date difference with current authority and practitioner evidence before using any affected fee, settlement or payment instruction.

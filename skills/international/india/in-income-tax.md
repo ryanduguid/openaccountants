@@ -15,7 +15,7 @@ jurisdiction: IN
 tax_year: 2025
 tax_year_notes: "2025-26"
 tier: 2
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 review_status: pending_review
 category: international
 depends_on:
@@ -62,7 +62,7 @@ Obtain current evidence of the taxpayer's residence, insurance or salary treatme
 | Primary legislation | Income-tax Act, 1961 (as amended for AY 2026-27, including Finance Act, 2026 filing changes) **for FY 2025-26**. From FY 2026-27: **Income-tax Act, 2025 (30 of 2025)**, in force 1 April 2026, as amended by Finance Act, 2026 |
 | Tax authority | Central Board of Direct Taxes (CBDT) / Income Tax Department |
 | Filing portal | incometax.gov.in |
-| Filing deadline | 31 August 2026 for ITR-4 and non-audit business/professional cases in AY 2026-27; check applicable extensions and the filing category |
+| Filing deadline | For AY 2026-27 check the filing class, extensions and separate return routes in section 5.6. |
 | Contributor | Open Accountants Community |
 | Validated by | Pending -- requires sign-off by a Chartered Accountant (India) |
 | Skill version | 2.2 |
@@ -394,21 +394,19 @@ Assess sections 234B and 234C separately for any shortfall. A payment by 31 Marc
 | Advance tax below 90% of assessed tax | 1% per month or part from 1 April on the statutory shortfall, subject to payments and statutory adjustments | 234B |
 | Return after the applicable due date | 1% per month or part on the statutory unpaid-tax base; use the applicable notified due date | 234A |
 
-### 5.6 Filing Deadlines
+### 5.6 Filing deadlines for AY 2026-27
 
 | Scenario | Deadline |
 |---|---|
-| Non-audit business/professional cases, including ITR-4 | 31 August 2026 (AY 2026-27) |
-| Tax audit cases (Section 44AB) | 31 October 2026 |
-| Belated return | 31 December 2026, or completion of assessment if earlier; applicable late fee and interest |
-| Revised return | 31 March 2027, or completion of assessment if earlier; section 234-I fee applies after 31 December 2026 |
+| Ordinary non-audit business or professional case outside section 92E | 31 August 2026 before any applicable extension |
+| Audit case in item 2 outside section 92E | Audit report by 21 October 2026 and return by 21 November 2026 under the extension below |
+| Eligible belated return | By 31 December 2026 or before assessment completes, whichever is earlier. Check late fees and interest. |
+| Eligible revision of a return under section 139(1) or (4) | By 31 March 2027 or before assessment completes, whichever is earlier. Check the separate fee hold below. |
 
-Check notified extensions and the taxpayer's filing category before using these
-dates. The Department's [ITR-4 FAQ, question 22](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/itr%204-faqs)
-states 31 August 2026. Its [ITR-1 FAQs, questions 19–20](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ)
-explain the AY 2026-27 extension of the revised-return period to 31 March and
-the additional section 234-I fee. The revised-return extension does not extend
-the original or belated-return deadline.
+- **Ordinary and belated returns.** For AY 2026-27, the statutory date for an ordinary business or professional individual outside section 92E whose accounts require no audit under any law is 31 August 2026. Apply any valid extension. If the filing date has passed, check section 139(4). An eligible belated return is due by 31 December 2026 or before assessment completes, whichever is earlier. Check late fees, interest and any lost elections. [Section 139 amendment](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=31) · [Department return guidance](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns).
+- **Audit cases.** For AY 2026-27, check section 44AB, any other audit requirement and the report form. For item 2 of the table under Explanation 2 to section 139(1), CBDT extended the audit report date from 30 September to 21 October 2026 and the return date from 31 October to 21 November 2026. Confirm later orders and the actual filing route. Refer section 92E cases for separate reporting and deadline checks. [Income-tax Act, 1961, section 44AB](https://www.incometaxindia.gov.in/documents/20117/11892059/Section%2B-%2B44AB_en_8cf1cc.pdf/2d0c4085-9682-5576-ee00-23985588b899?t=1765997029192&version=1.0) · [Filing classes](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=30) · [CBDT extension announcement](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316050&lang=1&reg=3).
+- **Revised return.** For AY 2026-27, if a taxpayer discovers an omission or error in a return furnished under section 139(1) or (4), check revision under section 139(5) by 31 March 2027 or before assessment completes, whichever is earlier. Retain the original acknowledgement, corrected figures and reason. The revision window requires a prior qualifying return. [Amended section 139(5)](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=31).
+- **Revision fee hold.** For AY 2026-27, the Department’s published ITR-3 and ITR-4 validation rules apply a section 234-I fee to a section 139(5) revision after 31 December 2026. They specify INR 1,000 for total income up to INR 5 lakh and INR 5,000 above it. The enacted section counts its 9 and 12 months from the end of the relevant assessment year. That wording conflicts with the validation dates and the revision window. Check any correction, the applicable utility and the practitioner’s conclusion. Hold the affected fee, settlement and payment instruction until resolved. [Finance Act 2026, insertion of section 234-I](https://www.incometaxindia.gov.in/documents/d/guest/finance-act-2026-pdf-1#page=34) · [ITR-3 checks 990–991](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-06/CBDT_e-filing_ITR-3_Validation%20Rules_V1.0_AY%2026-27.pdf#page=59) · [ITR-4 validation](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%204_Validation%20Rules_AY%202026-27.pdf#page=22).
 
 ### 5.7 Non-Deductible Items (Both Regimes)
 
