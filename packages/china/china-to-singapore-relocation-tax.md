@@ -4,7 +4,7 @@ description: Use this guide to assess tax residence, employment, investment and 
 jurisdiction: CN
 category: international
 tax_year: 2026
-last_updated: 2026-12-02
+last_updated: 2026-12-03
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -24,15 +24,21 @@ Use this guide to organise an individual's move-year residence, work and income 
 
 - **Household registration cancellation.** If an individual cancels Chinese household registration because of emigration, complete the applicable tax settlement before cancellation. Establish the scope, authority and timing from the facts. [Individual Income Tax Law, articles 10 and 13](https://jdjc.mof.gov.cn/fgzd/202201/t20220118_3783067.htm).
 
+- **Mainland currency exchange.** For a 2026 move, SAFE’s annual facilitation allowance is USD 50,000 equivalent per person for personal foreign-exchange settlement and, separately, for a domestic individual’s purchases of foreign currency. Check the person’s exchange-control status. A domestic individual can take identification and documents showing the amount and purpose of a genuine, lawful current-account purchase to the bank for processing outside the allowance. SAFE gives the example of rent for overseas study. Capital-account transfers follow their own rules. Record the purpose, bank decision and evidence for each transfer. [SAFE current-account guidance, Articles 54–56](https://www.safe.gov.cn/hunan/file/file/20201203/a0e1df29a0dd433ab86de9ed364490c4.pdf#page=23), [personal foreign-exchange measures, Article 9](https://www.safe.gov.cn/safe/2022/0818/21330.html) and [SAFE’s rent example](https://www.safe.gov.cn/tianjin/2025/1223/2957.html).
+
 ## Singapore
 
 - **Singapore domestic residence.** Check ordinary residence, temporary absences and the qualifying 183-day presence or employment rule for the basis period. IRAS administers a 3-consecutive-calendar-year concession and a separate continuous period spanning 2 calendar years for eligible foreign employees. Check the latter concession's employment and excluded-person conditions before using it. [Income Tax Act 1947, section 2](https://sso.agc.gov.sg/Act/ITA1947?ProvIds=pr2-) and [IRAS tax residency](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/working-out-my-tax-residency).
 
 - **Singapore resident rates.** From YA 2024, Singapore taxes resident individuals progressively. The first SGD 20,000 of chargeable income falls in the 0% band. The 24% marginal rate applies to the portion above SGD 1 million. Determine the taxable amount and residency for the basis year before applying the bands. [IRAS resident tax rates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates).
 
+- **Singapore CPF on a move.** Foreign employees who have neither Singapore citizenship nor permanent residence have been exempt from CPF contributions since 1 January 2003. In 2026, an employer ordinarily pays CPF for a covered Singapore citizen or permanent resident employee earning more than SGD 50 in total monthly wages. A new permanent resident’s first-year rates apply from the date on the entry permit. In the CPF Board’s 15 January 2026 example, the second year starts on 1 February 2027 and the third on 1 February 2028. Check age, wages, exemptions and any election to use higher rates. [CPF Board, foreign employees](https://www.cpf.gov.sg/service/article/if-my-foreign-employees-request-to-contribute-to-cpf-can-i-make-cpf-contributions-for-them), [new permanent residents](https://www.cpf.gov.sg/service/article/do-i-need-to-pay-cpf-contributions-for-my-foreign-employee-who-has-recently-obtained-singapore-permanent-residence-status) and [employer contribution rules](https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay).
+
 - **Singapore foreign income.** Section 13(7A)(b) generally exempts a resident individual's covered foreign-source income received in Singapore from 1 January 2004, subject to the statutory exception for income through a Singapore partnership. Check where the income arises and the applicable conditions for the actual arrangement. [Income Tax Act 1947](https://sso.agc.gov.sg/Act/ITA1947) and [IRAS overseas income](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/income-received-from-overseas).
 
 - **Singapore individual gains.** Classify disposal proceeds from the facts. Individual capital gains are generally outside income tax. Trading or business gains can be taxable. For property sales, check the number of transactions, holding period, purpose and financing. Use the corporate and group rules separately when a legal entity disposes of an asset. [IRAS property, shares and financial instrument gains](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments).
+
+- **Singapore estate duty and estate income.** Singapore estate duty ceased for deaths on or after 15 February 2008. For an earlier death, check the former duty rules and applicable exemptions. If an estate derives income after death, the executor or administrator must separately check the estate’s income tax and Form T filing duties. Record the date of death and distinguish the assets held at death from subsequent estate income. [IRAS, estate duty](https://www.iras.gov.sg/taxes/other-taxes/estate-duty/estate-duty) and [income tax of an estate](https://www.iras.gov.sg/taxes/other-taxes/trusts/basics-of-income-tax-of-estate-trust/difference-between-estate-duty-income-tax-of-an-estate).
 
 - **Singapore residential purchase.** The general foreigner ABSD rate is 60% for residential purchases from 27 April 2023. Check the acquisition date, profile of all buyers, applicable rate and possible remission. [IRAS ABSD](https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/additional-buyer%27s-stamp-duty-%28ABSD%29).
 

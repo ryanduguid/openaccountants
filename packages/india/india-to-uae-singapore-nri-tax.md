@@ -1,174 +1,78 @@
 ---
 name: india-to-uae-singapore-nri-tax
-description: Becoming a non-resident Indian is a day-count game with three statuses (resident, RNOR, NRI) and one modern trap — deemed residency for high earners in zero-tax countries. What happens to your Indian salary, shares, mutual funds and property when you move to Dubai or Singapore; NRE/NRO accounts and repatriation; the treaty differences between the two destinations; and the RNOR window that makes a return home tax-efficient.
+description: "Indian tax and FEMA screening for an individual moving to the UAE or Singapore. Covers Indian residence and RNOR, income source, treaty residence and selected gains and dividends, qualifying NRE interest, remittance and filing evidence."
 jurisdiction: IN
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-04
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Leaving India for the UAE or Singapore: the NRI tax map
+# India to UAE or Singapore relocation tax
 
-**The corridor in one paragraph.** India→Gulf and India→Singapore are among the world's
-largest migration flows, and unlike most origin countries India's rules are *generous* to
-genuine leavers: no exit tax, no deemed-disposal on departure, no inheritance tax, and a
-transitional **RNOR** status that shelters foreign income when you eventually return. The
-complexity is all in the **counting**: India has three residence statuses, four different
-day-count triggers, a special rule that can make a Dubai-based Indian **deemed resident** of
-India despite living abroad, and a banking/FEMA layer (NRE/NRO) that runs parallel to tax.
-Getting the counts right is 80% of this corridor.
+Use the year of departure, actual work and travel records, source of each type of income and the dates of asset acquisition or disposal. Determine Indian tax residence, foreign treaty residence and Indian exchange-control residence separately. The current-law references apply to tax year 2026-27 from 1 April 2026. Apply the 1961 Act and its savings for earlier periods.
 
-**Who this Guide is for.** Indian citizens and persons of Indian origin relocating to the UAE
-or Singapore — employees, founders, families — and their accountants. The two destinations are
-covered together because the Indian side is nearly identical and the differences that matter
-(treaty capital-gains treatment, above all) are sharpest side by side.
+## Indian residence and source
 
-## Part 2 — What India keeps taxing an NRI on
+- **Count days in India.** For tax year 2026-27 the ordinary residence tests are at least 182 days in India, or at least 60 days with at least 365 days in the preceding 4 tax years. The second test drops out for an Indian citizen leaving for overseas employment or as crew of an Indian ship. Check the special voyage counting rule for crew. Keep travel and employment records. [Section 6(2)–(6)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=27).
+- **Visits to India.** For an Indian citizen or person of Indian origin living abroad who visits India, the second test normally drops out. If total income excluding foreign-source income exceeds INR 15 lakh, substitute 120 days for 60 and keep the 365-day lookback. Under section 6(14), exclude from foreign-source income amounts deemed to accrue in India and income from a business controlled in India or a profession set up there. [Section 6(4), (5) and (14)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=28).
+- **Deemed residence.** If the day rules have not already made the person resident, test an Indian citizen with total income excluding foreign-source income above INR 15 lakh. Section 6(7) deems the citizen resident if no other country or territory subjects them to tax liability by domicile, residence or a similar criterion. Establish legal liability even where the actual tax bill is zero. [Section 6(7)–(8)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=28).
+- **Resident but not ordinarily resident (RNOR).** A resident individual qualifies if non-resident in at least 9 of the preceding 10 tax years or present in India for at most 729 days in the preceding 7. Deemed residents also qualify. So do resident citizens or persons of Indian origin within the higher-income visiting rule who spend 120 to 181 days in India. Test residence first. For example, a covered visitor with INR 16 lakh of the relevant income, 120 days in India and 365 days in the preceding 4 years is resident and RNOR in 2026-27. [Section 6(5), (7) and (13)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=28).
+- **Income, work and receipt.** In 2026-27 include worldwide income for an ordinarily resident individual. For a non-resident, test Indian receipt, deemed receipt, accrual and deemed accrual. RNOR also brings in foreign accrual from a business controlled in India or a profession set up there. Track first receipt and avoid counting income again on receipt after inclusion on accrual. Salary for services in India is generally Indian-source even when paid abroad. Check connected leave and the treaty. [Section 5](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=27) · [Section 9(2)–(3)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=31).
 
-Non-residence removes Indian tax on foreign income. India-sourced income stays, with its own
-NRI-specific machinery:
+## Residence in the UAE or Singapore
 
-- **Salary for work performed in India** — taxable, wherever paid. (Conversely, your
-  Dubai/Singapore salary for work done there is outside Indian tax once you're NRI/RNOR.)
-- **Rent from Indian property** — taxable by assessment; the tenant must withhold TDS at ~30%
-  (s.195 regime) when paying an NRI landlord. The 30% standard deduction and home-loan
-  interest rules still apply. Repatriation of rent runs through the NRO channel (Part 3).
-- **Capital gains on Indian assets** — the corridor's biggest line item:
-  - Listed equity/equity mutual funds: **LTCG 12.5%** above the ₹1.25 lakh annual exemption
-    (holding >12 months), **STCG 20%** (post-July 2024 rates); TDS is applied on mutual-fund
-    redemptions for NRIs.
-  - Property: LTCG **12.5% without indexation** (post-2024 regime; a grandfathering
-    computation may apply to pre-July-2024 acquisitions), with the buyer obliged to withhold
-    tax on the *sale consideration* when buying from an NRI — plan the lower/nil-withholding
-    certificate (s.197) before signing, or a large refund gets stuck in the return cycle.
-  - Reinvestment reliefs (s.54/54F/54EC) remain available to NRIs.
-- **Interest**: NRO-account and Indian bond/deposit interest is taxable (TDS 30%);
-  **NRE and FCNR deposit interest is tax-free** while you qualify as NRI under FEMA (Part 3).
-- **Dividends** from Indian companies: taxable, TDS 20% (treaty-reducible to 10% under the
-  UAE DTAA; under the Singapore DTAA, 10% only for a company holding at least 25% of the
-  shares and 15% otherwise, so an individual NRI resident in Singapore pays 15% (Art. 10;
-  Income Tax Department DTAA rate table) — claim via TRC + Form 10F).
+- **UAE treaty residence.** For the applicable India–UAE treaty in tax year 2026-27, Article 4 uses at least 183 days of individual presence in the UAE in the relevant calendar year. Apply the dual-residence tie-breaker only when both treaty definitions are met. Separately check the actual document and period required by the UAE Federal Tax Authority for treaty use. [India–UAE synthesised treaty text, Article 4](https://www.incometaxindia.gov.in/documents/20117/6715095/Synthesized-text-India-UAE-DTAA.pdf/25244922-8e6a-1569-81f3-04f9fcc29015?download=true&t=1762943463017&version=1.0#page=5) · [FTA tax residency certificate](https://www.tax.gov.ae/en/services/issuance.of.tax.certificates.aspx).
+- **Singapore domestic and treaty status.** For the 2026 Singapore basis year, check the ordinary 183-day presence or qualifying employment test and any applicable IRAS concession separately from India–Singapore treaty residence and the tie-breaker. Confirm the relevant calendar and assessment year, actual work and any treaty certificate. [Singapore Income Tax Act 1947, section 2](https://sso.agc.gov.sg/Act/ITA1947?ProvIds=pr2-) · [IRAS residence guidance](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/working-out-my-tax-residency) · [India–Singapore DTA, Article 4](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf).
+- **Dual residence.** If both states treat the individual as resident under the applicable treaty, start with the available permanent home. If a home is available in both states, compare personal and economic ties. If the closer ties cannot be established or no home is available in either state, examine habitual abode. If the result remains uncertain, check the exact nationality clause and any need for agreement between the competent authorities. Obtain treaty advice where the published wording is unclear. [India–UAE Article 4](https://www.incometaxindia.gov.in/documents/20117/6715095/Synthesized-text-India-UAE-DTAA.pdf/25244922-8e6a-1569-81f3-04f9fcc29015?download=true&t=1762943463017&version=1.0#page=5) · [India–Singapore Article 4](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf#page=8).
+- **UAE individual business.** For the UAE 2026 calendar-year corporate tax regime for natural persons, business or business activity in the UAE can be in scope when the person's covered turnover exceeds AED 1 million in a Gregorian calendar year. Wages, qualifying personal investment income and qualifying real estate investment income are excluded from this business threshold. Check actual business activity, income classification and liability separately for Indian deemed residence. [FTA natural person corporate tax guidance](https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics/basis.of.taxation.natural.person.aspx).
 
-**Compliance spine:** file the Indian return whenever Indian income exceeds the basic
-threshold (or to reclaim excess TDS — for NRIs, over-withholding is the norm, and the refund
-lives in the return); update residential status with banks and registrars; keep PAN active
-and Aadhaar-PAN linkage in order; report under the correct ITR form with the non-resident
-schedules.
+- **UAE business rates.** For an individual in scope in calendar 2026, apply the ordinary corporate tax bands to taxable income after applicable adjustments and reliefs. The first AED 375,000 is taxed at 0% and the excess at 9%. Keep this calculation separate from the turnover test. Check eligibility and any relief election before computing liability. [Cabinet Decision 116 of 2022](https://mof.gov.ae/wp-content/uploads/2023/02/Cabinet-Decision-No-116-of-2022-on-CT-Article-3-Threshold-1.pdf#page=2) and [FTA guide for natural persons](https://tax.gov.ae/Datafolder/Files/Guides/CT/Taxation%20of%20natural%20persons%20-%2025%2011%202023.pdf#page=26).
+- **UAE salary.** At 3 December 2026 the UAE levies no personal income tax on an employee’s salary. Test business activity separately and document the Indian residence and source analysis. [UAE Government fact sheet](https://u.ae/en/about-the-uae/fact-sheet).
+- **Singapore resident rates.** From YA 2024, Singapore taxes resident individuals progressively. The first SGD 20,000 of chargeable income falls in the 0% band. The 24% marginal rate applies to the portion above SGD 1 million. Determine the taxable amount and residency for the basis year before applying the bands. [IRAS resident tax rates](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates).
+- **Singapore foreign income.** Section 13(7A)(b) generally exempts a resident individual's covered foreign-source income received in Singapore from 1 January 2004, subject to the statutory exception for income through a Singapore partnership. Check where the income arises and the applicable conditions for the actual arrangement. [Income Tax Act 1947](https://sso.agc.gov.sg/Act/ITA1947) and [IRAS overseas income](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/income-received-from-overseas).
+- **Singapore individual gains.** Classify disposal proceeds from the facts. Individual capital gains are generally outside income tax. Trading or business gains can be taxable. For property sales, check the number of transactions, holding period, purpose and financing. Use the corporate and group rules separately when a legal entity disposes of an asset. [IRAS property, shares and financial instrument gains](https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments).
 
----
+- **Singapore estate duty.** Singapore removed estate duty for deaths on or after 15 February 2008. Confirm the death date and separately check earlier deaths, subsequent estate income, succession and any other jurisdiction involved. [IRAS estate duty](https://www.iras.gov.sg/taxes/other-taxes/estate-duty/estate-duty).
+- **Singapore CPF on a move.** Foreign employees who have neither Singapore citizenship nor permanent residence have been exempt from CPF contributions since 1 January 2003. In 2026, an employer ordinarily pays CPF for a covered Singapore citizen or permanent resident employee earning more than SGD 50 in total monthly wages. A new permanent resident’s first-year rates apply from the date on the entry permit. In the CPF Board’s 15 January 2026 example, the second year starts on 1 February 2027 and the third on 1 February 2028. Check age, wages, exemptions and any election to use higher rates. [CPF Board, foreign employees](https://www.cpf.gov.sg/service/article/if-my-foreign-employees-request-to-contribute-to-cpf-can-i-make-cpf-contributions-for-them), [new permanent residents](https://www.cpf.gov.sg/service/article/do-i-need-to-pay-cpf-contributions-for-my-foreign-employee-who-has-recently-obtained-singapore-permanent-residence-status) and [employer contribution rules](https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay).
 
-## Part 3 — The FEMA layer: NRE, NRO and getting money out
+## Treaty claims and employment
 
-Tax residence and **FEMA** (exchange-control) residence are *different tests* — FEMA flips
-almost immediately on leaving for employment/business abroad, and it governs the banking:
+- **Treaty papers.** For tax year 2026-27, section 159(8) and Rule 75 require the applicable foreign residence certificate and Form 41 information and supporting records for a claim under the Indian agreement route. Confirm residence, beneficial ownership, applicable treaty provisions and any limitation or principal purpose test. Verify acceptance and use the earlier documentation for earlier years. [Income-tax Act, 2025, section 159](https://egazette.gov.in/WriteReadData/2025/265620.pdf) · [Notified Income-tax Rules, 2026, Rule 75 and Form 41](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
+- **Working in the other treaty state.** For ordinary employment in 2026-27, that state may usually tax the pay for work there. The ordinary short-stay exception reserves taxation to the residence state when all 3 tests hold. Presence in the work state totals at most 183 days in the relevant treaty year. The employer is not resident in the work state and pays the remuneration directly or through someone acting on its behalf. No permanent establishment or fixed base of that employer in the work state bears the cost. Count the relevant previous year or year of income for the UAE treaty and fiscal year for Singapore. Check special roles separately. [India–UAE Article 15](https://www.incometaxindia.gov.in/documents/20117/6715095/Synthesized-text-India-UAE-DTAA.pdf/25244922-8e6a-1569-81f3-04f9fcc29015?download=true&t=1762943463017&version=1.0#page=14) · [India–Singapore Article 15](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf#page=23).
+- **Singapore technical services exception.** Even when the employee meets those 3 tests, the work state may tax the pay if the employer has no permanent establishment there and the pay is deductible against its Article 12 technical service fees. Article 15(3) caps that tax at 15% of the gross remuneration. [India–Singapore Article 15(3)](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf#page=23).
 
-| Account | What it's for | Tax | Repatriation |
-|---|---|---|---|
-| **NRE** | Foreign earnings parked in India (INR) | Interest **tax-free** (while NRI) | Freely repatriable, principal + interest |
-| **NRO** | Indian income — rent, dividends, sale proceeds | Interest taxable, 30% TDS | Up to **USD 1 million per FY** (with CA certificates, Forms 15CA/CB) |
-| **FCNR(B)** | Foreign-currency deposits | Interest tax-free | Freely repatriable |
+## Indian distributions and transfers
 
-On departure: **re-designate** existing resident savings accounts to NRO, open an NRE for the
-new salary flows, convert resident demat to NRO/NRE-linked status (PIS where applicable), and
-stop contributing to instruments NRIs can't hold (PPF: existing accounts run to maturity
-without extension; no new PPF/NSC). The USD 1m/year NRO repatriation cap is the binding
-constraint when a property sells — sequencing a large sale across two financial years is
-routine planning, not evasion.
+- **Indian company dividends.** Under the treaties applicable in 2026-27, Article 10 generally limits source-country tax to 10% of gross for a qualifying beneficial owner resident in the UAE. For the India–Singapore treaty, the 10% ceiling applies to a qualifying company holding at least 25% of the shares of the paying company. The other ordinary beneficial owner cases use a 15% ceiling. Check actual liability, relief documents, any business connection and eligibility. [India–UAE DTA, Article 10](https://www.incometaxindia.gov.in/documents/20117/6715095/Synthesized-text-India-UAE-DTAA.pdf/25244922-8e6a-1569-81f3-04f9fcc29015?download=true&t=1762943463017&version=1.0) · [India–Singapore DTA, Article 10](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf).
+- **UAE treaty gains.** In 2026-27 the state where real property lies may tax its disposal and gains on shares deriving their value principally from real property there, directly or indirectly. For other shares the company’s residence state may tax the gain. Check permanent establishment and fixed base assets separately. The residual rule assigns other gains to the seller’s residence state. Test entitlement including the principal purpose rule. [India–UAE Article 13](https://www.incometaxindia.gov.in/documents/20117/6715095/Synthesized-text-India-UAE-DTAA.pdf/25244922-8e6a-1569-81f3-04f9fcc29015?download=true&t=1762943463017&version=1.0#page=13) · [Treaty benefit test](https://www.incometaxindia.gov.in/documents/20117/6715095/Synthesized-text-India-UAE-DTAA.pdf/25244922-8e6a-1569-81f3-04f9fcc29015?download=true&t=1762943463017&version=1.0#page=22).
+- **Singapore treaty gains.** For a 2026-27 disposal of ordinary investment shares in an Indian resident company by an eligible Singapore treaty resident, check when the seller acquired them. The amended Article 13(4A) reserves gains on shares acquired before 1 April 2017 to the seller’s residence state. India may tax gains on shares acquired from that date. The transitional rate limit ended on 31 March 2019. Apply the protocol amendment, including deletion of the earlier paragraph 4. Check real property and business assets separately, Article 24 remittance limits, Article 24A and the principal purpose test. [India–Singapore Article 13 before amendment](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf#page=21) · [Article 24](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf#page=32) · [Protocol Articles 2–3](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf#page=42).
+- **Indian holding period.** For a transfer in tax year 2026-27, take an equity share listed on a recognised stock exchange in India or a unit of an equity-oriented fund held as a capital asset. Under the ordinary rule, a holding period of 12 months or less immediately before transfer is short term. A period over 12 months is long term. Apply the statutory counting rules and check for special treatment before selecting a rate. [Section 2(67)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=17) and [section 2(101)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=21).
 
----
+- **Indian securities.** For 2026-27 check holding period, asset class and securities transaction tax (STT) before applying treaty relief. For qualifying equity shares, equity oriented fund units and business trust units, section 196 charges 20% on short-term gains on sales chargeable to STT. Section 198 charges 12.5% on aggregate qualifying long-term gains above INR 125,000. Ordinarily it requires STT paid on transfer and, for shares, acquisition as well. Check statutory exceptions, surcharge and cess separately. [Sections 196–198](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=257).
 
-## Part 4 — The two destinations, side by side
+- **Indian mutual fund redemptions.** For a non-resident individual redeeming units in 2026-27, establish the chargeable gain and check any specific regime, treaty entitlement and certificates. Where section 393(2) table item 17 applies, the payer withholds on the chargeable sum at the rates in force at credit or payment, whichever comes first. If only part is chargeable, check the payer’s determination route. The payee can apply for a lower or nil certificate. Obtain the deduction record and reconcile the credit against final tax. [Section 393(2)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=475), [item 17](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=479) and [section 395](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=494).
+- **Indian real property.** For 2026-27, section 197 generally charges long-term gains at 12.5% before surcharge and cess. The comparison with indexed cost for land or buildings acquired before 23 July 2024 is limited to resident individuals and resident Hindu undivided families (HUFs). Screen reinvestment separately under section 82 for a residential house, section 85 for specified bonds following a land or building transfer and section 86 for a qualifying house investment following disposal of a long-term asset other than a residential house. Verify deadlines, caps and later disposals. [Section 197](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=258) · [Sections 82, 85 and 86](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=147).
 
-### 4.1 UAE
-- **No personal income tax** on salary or investments; corporate tax (9% above AED 375k)
-  touches you only if you run a business there. Residency for treaty purposes via 183/90-day
-  domestic rules + **TRC** from the FTA.
-- **India–UAE treaty**: dividends 10%, interest 12.5%; and the tie-breaker that defends
-  against deemed residency. The treaty's capital-gains article still leaves *Indian* asset
-  gains taxable in India — the UAE's 0% doesn't reach back.
-- The deemed-resident rule (Part 1.2) is a UAE-specific watch item for ₹15-lakh-plus Indian
-  earners.
+## Rent and property withholding
 
-### 4.2 Singapore
-- **Territorial-ish taxation**: employment income earned in Singapore taxed at progressive
-  rates to 24%; **no capital gains tax**; foreign income of individuals largely untaxed;
-  Singapore-resident status straightforward at 183 days.
-- **India–Singapore treaty**: the famous capital-gains article was rewritten by the 2017
-  protocol — **shares acquired on or after 1 April 2017 are taxable in India** on sale
-  (source-state), so the old "route it through Singapore" logic is dead for new
-  acquisitions; dividends 10–15%, interest 10–15% per the treaty schedule.
-- CPF (local social security) applies to citizens/PRs, not employment-pass holders; Indian
-  EPF balances can be withdrawn after the qualifying non-employment period or kept
-  (interest post-employment becomes taxable — check current EPFO treatment).
+- **Let property.** In 2026-27, calculate Indian house property income from the statutory annual value. Deduct 30% of that value and check qualifying interest on borrowed capital, including timing and regime restrictions. Assess tenant withholding separately. [Sections 20–22](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=52) · [Section 202](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=264).
+- **Payments to a non-resident.** For a covered rent or sale payment in 2026-27 under section 393(2), table item 17, withhold at the rates in force when the payer credits or pays the amount, whichever comes first. Establish chargeability and treaty entitlement. A payee can seek a lower or nil certificate. If only part is chargeable, the payer can apply for a determination of that proportion. Obtain the decision in time and check validity. [Section 393(2)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=475) · [Item 17](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=479) · [Section 395(1)–(2)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=494).
+- **Property transfer from 1 October 2026.** Where a resident individual or HUF buyer must deduct under section 393(2), table item 17, on an immovable property transfer by a non-resident, use the buyer’s PAN and Schedule E of Form 141. Pay and file within 30 days after the end of the deduction month. Give the seller the Form 132 certificate within 15 days of the Form 141 due date. For a deduction on 10 November 2026 the ordinary deadlines are 30 December 2026 and 14 January 2027 respectively. Check extensions and retain payment and filing receipts. [Rules 215, 218 and 219](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=159) · [Fifth Amendment Rules](https://egazette.gov.in/WriteReadData/2026/276402.pdf#page=7) · [Department Schedule E instructions](https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/form%20141%20schedule%20e%20challan-cum-statement%20of%20deduction%20of%20tax%20under%20section%20393-%20um).
 
-### 4.3 What neither destination changes
-Indian TDS machinery on Indian income, the NRO repatriation cap, the return-filing
-obligation, and — pleasantly — **India levies no inheritance tax**, and neither does the UAE;
-Singapore abolished estate duty in 2008. This corridor is one of the few with no
-estate-tax layer at either end (succession *law* still needs wills in each jurisdiction).
+## Accounts, remittances and filing
 
----
+- **FEMA and account change.** FEMA sections 2(v) and 2(w) apply a different residence test with specific employment, business and intention branches. Under the RBI Deposit and Accounts direction, redesignate a covered resident account as NRO when the applicable status changes. Check eligible NRE and FCNR account terms with the authorised bank. Schedule IV item 1 of the Income-tax Act, 2025 excludes qualifying NRE interest for an eligible individual from 1 April 2026, subject to its FEMA or RBI permission conditions. [FEMA 1999](https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_45_00004_199942_1517807323986&filename=a1999-42.pdf&type=actfile#page=7) · [RBI Deposit and Accounts direction](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=10198) · [Income-tax Act, 2025, Schedule IV item 1](https://egazette.gov.in/WriteReadData/2025/265620.pdf).
+- **Returning to India and moving balances.** Under the RBI direction updated 2 September 2026, act immediately on return to India for employment or on a change to resident status under FEMA. Ask the bank to redesignate NRE accounts as resident accounts or choose to transfer the funds to an eligible Resident Foreign Currency (RFC) account. Record the trigger date, election and bank confirmation. NRE balances and FCNR(B) foreign currency term deposits generally permit repatriation under their scheme conditions. Check maturity, any pledge, operating authority and the bank’s transfer requirements. The separate NRO asset facility below has its own limit. For an NRO account, check resident redesignation when the return indicates an intention to stay for an uncertain period. [RBI Deposits and Accounts, Part II, paragraphs 4.4, 4.8, 4.9, 5 and 6.10](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=10198).
+- **Deposit interest in 2026-27.** Keep the NRE test separate. Check ordinary NRO interest as Indian income and establish any relief and withholding. For a foreign currency deposit, including an FCNR(B) deposit, check whether a scheduled bank pays the interest to a non-resident or RNOR and whether the Reserve Bank of India approved the bank’s acceptance of the deposit. Schedule IV item 14 preserves the earlier exclusion on those conditions. Recheck status on return. [Section 5](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=27) · [Schedule IV item 1](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=618) · [Item 14](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=625) · [1961 Act, section 10(15)(iv)(fa)](https://www.incometaxindia.gov.in/w/section-10-56).
+- **Indian interest under the treaties.** In 2026-27, for ordinary taxable interest paid to an eligible individual beneficial owner, the general source tax ceilings are 12.5% of gross for a UAE treaty resident and 15% for a Singapore treaty resident. The lower loan rates concern qualifying institutional lenders. Check domestic exemptions first, then the treaty conditions, including any effective connection with a permanent establishment or fixed base and special relationships. [India–UAE Article 11](https://www.incometaxindia.gov.in/documents/20117/6715095/Synthesized-text-India-UAE-DTAA.pdf/25244922-8e6a-1569-81f3-04f9fcc29015?download=true&t=1762943463017&version=1.0#page=10) · [India–Singapore Article 11](https://www.iras.gov.sg/media/docs/default-source/dtas/protocol-amending-singapore-india-dta-%28ratified%29%28mli%29%281-oct-2019%29.pdf#page=18).
+- **Repatriation.** The RBI direction distinguishes ordinary current income and the separate conditional facility of up to USD 1 million per financial year for eligible NRI or PIO asset proceeds and NRO balances. Confirm chargeability, source, financial year, assets, paid taxes and the authorised bank's evidence before using either route. The applicable reporting and certificate forms depend on the transaction and period. [RBI Deposit and Accounts direction, paragraph 6.8](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=10198) · [RBI Remittance of Assets direction](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=10197) · [Income-tax Rules, 2026, Rule 220](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf).
+- **Rule 220 reporting.** For a covered payment to a non-resident individual in 2026-27, distinguish the tax reporting test from the banking limit. For chargeable payments totalling at most INR 500,000 in the tax year use Form 145 Part A. Above that amount use Part B with a section 395(1) or (2) certificate or order, or Part C with the accountant’s Form 146 where Part B does not apply. For a non-chargeable sum check the exceptions in Rule 220(3) before using Part D. [Rule 220(1)–(3)](https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=163).
+- **Indian return.** For tax year 2026-27 test income before the specified reliefs against the applicable threshold. Check separate filing triggers, including intended carry-forward of business or capital losses, prescribed conditions and the foreign asset, signing authority and beneficiary rules for ordinarily resident individuals. Check exemptions and reconcile withholding to the actual liability or refund. For an ordinary individual outside the business or professional income, partner or spouse, audit and section 172 cases, the statutory return date is 31 July 2027. Check the applicable row and extensions. [Section 263(1)](https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=340).
 
-## Part 5 — Sequenced checklist
-
-**Before departure (same FY)**
-1. Count the departure-year days: for an employment move, stay under 182 India days for the
-   FY; document the employment (offer letter, visa) to use the citizen-leaver relief.
-2. Re-designate bank accounts (resident → NRO; open NRE/FCNR); update KYC, demat, mutual-fund
-   folios to NRI status; check nominee/mandate holders for the India assets staying behind.
-3. Landlords-to-be: brief the tenant on NRI TDS; consider the s.197 certificate.
-4. If Indian income will exceed ₹15 lakh: plan the deemed-residency defence (UAE) — genuine
-   residence footprint, TRC, treaty position — or confirm Singapore residence.
-
-**First years abroad**
-5. Hold the visit budget: <120 days if Indian income >₹15 lakh, comfortably under 182
-   otherwise; log presence.
-6. File Indian returns for Indian income; reclaim TDS; claim treaty rates with TRC + Form 10F.
-7. Selling Indian property or big fund positions: pre-arrange withholding certificates and
-   split repatriation across FYs against the USD 1m cap.
-
-**If/when returning to India**
-8. Map the **RNOR window** (usually 2–3 years) before booking the flight home: realise foreign
-   gains, receive deferred foreign payouts, and re-organise foreign structures while foreign
-   income is still outside Indian tax; re-designate NRE→resident accounts on FEMA timelines
-   (RFC accounts preserve foreign-currency flexibility).
-
----
-
-## The trap list
-
-| Trap | Why it bites |
-|---|---|
-| The long Indian winter | 120 days (high earners) / 182 days are hard ceilings; the 60+365 limb catches frequent visitors who never "moved back". |
-| Earning ₹15 lakh+ from India while in Dubai with no residence evidence | Deemed-resident (RNOR) status by s.6(1A); defensible, but only with a real UAE residence position. |
-| Leaving accounts as "resident savings" | FEMA violation risk and wrong tax treatment; re-designation is a departure-week task, not a someday task. |
-| Buyer/tenant TDS surprises | NRI counterparties trigger withholding on sale consideration and rent; without s.197 planning, cash sits in refund limbo for a year. |
-| Singapore share-routing nostalgia | Post-2017-protocol acquisitions are India-taxable on exit; structures built on the old article fail. |
-| NRE tax-free assumption after status changes | NRE interest exemption rides on NRI status under FEMA; linger in India and it lapses. |
-| Returning home without using RNOR | Worldwide taxation resumes after the window; foreign gains realised one year too late are fully Indian-taxable. |
-| PPF/NSC contributions from abroad | Not permitted for NRIs; contributions made in error create unwind pain. |
-
----
-
-## Sources (primary, verify current figures)
-
-Income-tax Act s.6 (residence; s.6(1A) deemed residency; RNOR conditions), s.195 (NRI TDS),
-s.197 (lower-withholding certificates), s.54/54F/54EC (reinvestment reliefs); Finance Act 2024
-capital-gains rate changes (12.5% LTCG / 20% STCG); India–UAE DTAA and India–Singapore DTAA
-(as amended by the 2017 protocol); FEMA 1999 + RBI Master Directions on NRE/NRO/FCNR accounts
-and the USD 1m remittance facility; Forms 15CA/15CB, Form 10F and TRC procedure; EPFO and PPF
-rules for non-residents; UAE: Cabinet Decision 85/2022 (residency), FTA TRC via EmaraTax;
-Singapore: IRAS individual residence and taxation of foreign income.
-
----
-
-*Built for the OpenAccountants migration desk. India is the rare origin country with no exit
-tax and a built-in soft-landing (RNOR) for returners — the entire corridor is won or lost on
-day counts, account re-designation and treaty paperwork. An Indian accountant on one end and a
-UAE/Singapore accountant on the other turns that from anxiety into a checklist.*
+Before departure, retain employment and travel evidence. Check bank redesignation, securities accounts, mandates and any restrictions on continuing investments with each provider. On arrival, document local residence and payroll status. At year end, reconcile the actual departure and arrival records, residency and tax certificates, first receipt, remittance, withholding and return acceptance. Hold unresolved treaty rates for other items, property certificates, relief elections, foreign assets and income, foreign tax credit, banking documentation and professional review. Use the relevant India, UAE and Singapore guides for the case-specific national calculations.
 
 <!-- openaccountants-cta-block -->
 
