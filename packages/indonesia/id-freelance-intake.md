@@ -1,369 +1,53 @@
 ---
 name: id-freelance-intake
-description: ALWAYS USE THIS SKILL when a user asks for help preparing a 2025 Indonesian tax return AND mentions freelancing, self-employment, online seller, kontraktor, pekerjaan bebas, sole proprietor (Usaha Dagang), or a PT Perorangan in Indonesia. Trigger on phrases like "siapkan SPT Tahunan", "lapor pajak freelance Indonesia", "PPh Final UMKM 0,5%", "PP 55/2022", "PT Perorangan tax return", "online seller Indonesia tax", "kontraktor pajak", "pekerjaan bebas", "Usaha Dagang", "Coretax SPT", "NPWP 16 digit", or any similar phrasing where the user is an Indonesia-resident self-employed individual, sole proprietor, or micro-PT founder. This is the REQUIRED entry point for the Indonesian freelance/SME workflow — every downstream skill in the stack (id-pph-final-umkm, id-income-tax, id-corporate-tax, id-withholding, id-payroll-pph21, indonesia-vat, id-bookkeeping, id-einvoice-coretax, id-formation, id-tax-optimization, id-return-assembly) depends on this skill running first. Uses ask_user_input_v0-style structured questions. Indonesian residents only (full-year tax residents and foreigners with > 183 days permanent presence). ALWAYS read this skill first when starting an Indonesian freelance/SME tax workflow.
+description: "Intake for Indonesian resident freelancers, sole proprietors, online traders and small companies. Determines actual entity, tax period, UMKM or NPPN eligibility, records, PKP registration, payroll, withholding and Coretax filing routes before annual return assembly."
 jurisdiction: ID
 category: orchestrator
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-03
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# ID Freelance Intake
+# Indonesia Freelance Intake
 
-## What this file is
+Use this intake for ordinary Indonesian resident freelancer, household trader and small business return preparation for tax year 2026. Start with the period, taxpayer type, activity and evidence. Compile the records and route the relevant calculations before `id-return-assembly` produces the review package.
 
-The intake orchestrator for Indonesian-resident self-employed individuals, sole proprietors (Usaha Dagang / UD), and micro-PT founders (PT Perorangan). Every downstream Indonesian content skill depends on this skill producing a structured intake package first.
+## Residence, registration and entity
 
-Job: (1) confirm taxpayer is in scope, (2) classify the regime (UMKM Final 0.5% vs progressive PPh OP vs PPh Badan), (3) identify downstream skills to run, (4) hand off to `id-return-assembly`. Outputs addressed to a credentialed Indonesian reviewer (Konsultan Pajak with Brevet A/B/C, or an Akuntan Publik). The reviewer signs off — this skill is not the preparer of record.
+- **Resident individual.** From 9 December 2025, PER-23/PJ/2025 provides the tests for an individual who resides in Indonesia, is present for more than 183 days in 12 months or is present during the tax year with evidence of an intention to reside. The day calculation counts part of a day as one day. Check the person's actual arrival, departure, home and intention facts. Send cross-border and split-year cases for separate review. [PER-23/PJ/2025, Articles 3–4 and commencement](https://pajak.go.id/id/peraturan/Ar1PvQwleX-per-23-pj-2025).
+- **Registration and legal form.** In the 2026 Coretax records, check the activated NIK or assigned NPWP and the registered taxpayer. A PT Perorangan is a separate company and uses the applicable corporate return, whilst the individual's income is reported separately. Check the registration and actual entity before routing to `id-formation`, `id-income-tax` or `id-corporate-tax`. [DJP registration FAQ](https://stats.pajak.go.id/id/kenali-coretax/daftar/faq) · [PP 8/2021](https://peraturan.bpk.go.id/Download/154507/PP%20Nomor%208%20Tahun%202021.pdf) · [DJP corporate return workflow](https://www.pajak.go.id/id/coretaxpedia/lapor-spt-tahunan-badan).
 
-## Section 1 — Quick reference: regime decision tree at a glance
+## Ordinary individual business routes
 
-```
-Full-year Indonesian tax resident? -> NO = REFUSE
-       |
-Pekerjaan bebas? -> YES = Progressive PPh OP only (no UMKM Final)
-       |
-2025 peredaran bruto ≤ Rp4.8B?
-       |
-       +-- NO  -> Progressive PPh OP + mandatory pembukuan + likely PKP
-       |
-       +-- YES + UMKM clock not expired (OP 7y / PT 4y / CV 3y)
-                -> UMKM Final 0.5% (PP 55/2022)
-                   OP: first Rp500m exempt (UU 7/2021 art. 7(2a))
-```
+- **Qualifying UMKM activity.** From 22 April 2026 check the resident individual, single-founder PT Perorangan or cooperative route. For the IDR 4.8 billion ceiling collect prior-year gross business and professional receipts before discounts, including foreign and separately taxed receipts. Combine an individual with their single-founder companies for the linked test. In the separate spouse cases under Article 8(2)(b) or (c) include both spouses and their single-founder companies. Identify excluded professional work and the separate founder-service exclusion. Record any ordinary-rate election. [PP 20/2026, Article I](https://jdih.kemenkeu.go.id/api/download/d057ff82-50e7-4127-b66b-f704a36f071d/2026pp020.pdf).
+- **Existing registrations.** Under PP 20/2026 from 22 April, qualifying individuals and single-founder companies no longer have the former fixed term. A cooperative ordinarily counts 4 tax years from its registration year inclusive. Recheck eligibility each year. If an individual’s old term ended in 2024, test 2025 and 2026 relief. For an individual or single-founder company whose term ended in 2025, test 2026. For a cooperative registered before commencement with an old term ending in 2024–29, check the 2025–29 window. These transitions require the former criteria. [PP 20/2026, Articles I and II](https://jdih.kemenkeu.go.id/api/download/d057ff82-50e7-4127-b66b-f704a36f071d/2026pp020.pdf#page=8).
+- **Other transitions.** Record any remaining former term for an existing ordinary PT, CV, firma or village-owned or jointly village-owned enterprise. Check the old criteria for that remaining term. Separately, for individuals or single-founder companies already within final tax, test the conditional relief through 2026 for the founder-service or combined-turnover exclusions in Article 57(2)(b) or (e). Check the actual certificate, expiry and any bar on re-entry before using the UMKM workflow. [PP 20/2026, Article II(1)(e)–(f)](https://jdih.kemenkeu.go.id/api/download/d057ff82-50e7-4127-b66b-f704a36f071d/2026pp020.pdf#page=8).
+- **Final tax and taxpayer type.** Under Article 60 of PP 55/2022, the qualifying UMKM calculation uses 0.5% of the relevant monthly turnover in 2026. Only qualifying individuals use the first IDR 500 million of cumulative eligible turnover outside the charge. Check final withholding and payment evidence and use the separate transition and next-year tests. [PP 55/2022, Articles 56 and 60–61](https://jdih.kemenkeu.go.id/api/download/cab6ec99-3dbc-47c6-adbf-ea5f0f7117d6/55TAHUN2022PP.pdf#page=57) · [PP 20/2026](https://pajak.go.id/id/peraturan/2v3qBj01rD-20-tahun-2026).
+- **Ordinary books or NPPN.** For tax year 2026 an eligible individual with business or professional turnover strictly below IDR 4.8 billion may notify the tax authority to use the net income norms. Record the activity, region, applicable coefficient, gross receipts and supporting records. Check other income, books and retention separately. [Income Tax Law, Article 14](https://jdih.kemenkeu.go.id/api/download/fulltext/2008/36tahun2008uu.htm) · [PER-17/PJ/2015](https://pajak.go.id/id/peraturan/6GlV8o41oV-per-17-pj-2015) · [PMK 81/2024, Article 450](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf#page=306).
+- **NPPN notice.** Notify within the first 3 months of the tax year. For an existing calendar-year taxpayer the 2026 deadline was 31 March 2026. For a taxpayer first registered during the year, use the earlier of 3 months from registration and that tax year’s end. A new calendar-year registration on 1 November 2026 therefore has until 31 December 2026. Keep the Coretax receipt. Missing the applicable deadline means the taxpayer is treated as choosing bookkeeping. [PMK 81/2024, Article 450(2)–(4)](https://jdih.kemenkeu.go.id/api/download/637047be-3dba-4347-aba1-98fa7fd5ab3f/2024pmkeuangan081.pdf#page=306) · [DJP notice PENG-15/PJ.09/2026, points 2–4](https://www.pajak.go.id/id/pengumuman/penyampaian-pemberitahuan-nppn-melalui-coretax-djp-tahun-pajak-2026).
 
-Parallel routing (independent of regime):
+## Tax registration and transaction checks
 
-- Turnover > Rp4.8B trailing-12 → PKP mandatory → route `indonesia-vat` + `id-einvoice-coretax`.
-- Employees → route `id-payroll-pph21`.
-- Pays resident suppliers for services / rent / non-resident suppliers → route `id-withholding`.
-- Entity unclear (OP / UD / PT Perorangan / CV / PT) → route `id-formation`.
-- Books not on SAK ETAP / SAK EMKM → route `id-bookkeeping`.
-- Optimisation requested or borderline → route `id-tax-optimization`.
-- Always final → `id-return-assembly`.
+- **PKP registration.** In the ordinary 2026 case covered by PMK 164/2023 Articles 17–19, an entrepreneur exceeding IDR 4.8 billion of relevant gross turnover or receipts in a book year applies for PKP status by the end of that year. The ordinary start is the first tax period of the next book year. Check eligible voluntary or late registration and actual VAT classification separately from the UMKM income tax tests. [PMK 164/2023, Articles 17–19](https://jdih.kemenkeu.go.id/api/download/a99b8e80-9694-46ab-8de1-63c2484aa636/2023pmkeuangan164.pdf#page=16) · [DJP current PKP guide](https://pajak.go.id/id/wajib-pajak/badan/pendaftaran/pengukuhan-pkp).
+- **VAT computation.** For supplies and imports within the ordinary PMK 131/2024 route from 1 January 2025, the standard 12% rate on the 11/12 base gives an effective 11%. Confirm whether the actual goods, imports, services or deemed base use a separate rule and check the PKP date, invoice, source and tax period. Use `indonesia-vat` and the applicable Coretax invoice workflow. [PMK 131/2024, Articles 2–4](https://www.jdih.kemenkeu.go.id/api/download/ad276b82-94bd-4197-b409-af33e2842cd6/2024pmkeuangan131.pdf#page=3).
+- **Payroll and third-party payments.** In 2026, determine the actual payer, recipient and payment category before applying Article 21, 23, 26 or 4(2) withholding and distinguish wages, professional remuneration, services, rent and cross-border payments. Covered employment uses the applicable PPh 21 procedure under PP 58/2023 and PMK 168/2023 from 1 January 2024. Verify BPJS programme, worker classification and their own evidence separately. [Income Tax Law](https://jdih.kemenkeu.go.id/api/download/fulltext/2008/36tahun2008uu.htm) · [PP 58/2023](https://jdih.kemenkeu.go.id/dok/pp-58-tahun-2023) · [PMK 168/2023](https://jdih.kemenkeu.go.id/dok/pmk-168-tahun-2023).
 
-## Section 2 — Workflow runbook (order of operations)
+## Filing preparation and workflow
 
-Strict order. Do not narrate steps.
+- **Annual returns.** Use the applicable 2025 or later Coretax individual or company annual route and confirm applicable correction rules from 1 October 2026. The ordinary calendar tax year 2026 deadlines are 31 March 2027 for an individual and 30 April 2027 for a company. Confirm actual tax year, filing status, valid authorisation, supported extensions, balances and electronic receipts. [PER-11/PJ/2025](https://www.pajak.go.id/id/peraturan/v10R4cRjbl) · [PER-12/PJ/2026](https://www.pajak.go.id/id/peraturan/yNdK4DJlB8-per-12-pj-2026) · [DJP Coretax deadlines](https://www.pajak.go.id/id/coretaxpedia/batas-waktu-pelaporan-pembayaran).
+- **Before handing over a 2026 return.** For an individual, confirm marital status and eligible dependants for the personal allowance (PTKP). Record the basis for the allowance. Confirm who can file and whether that person has Coretax access and can sign. Record readiness only. Refer unresolved questions to the reviewer and hold filing until they are settled. [PMK 101/PMK.010/2016, articles 1 and 3](https://pajak.go.id/id/peraturan/QZdnJbPdY4-101-pmk-010-2016) · [DJP Coretax signing guidance](https://www.pajak.go.id/id/coretaxpedia/bagaimana-mendapat-kode-otorisasi).
 
-0. **Opening** — one-line greeting + flow summary + reviewer reminder, then launch the refusal sweep.
-0. **Refusal sweep** — single `ask_user_input_v0` call with the 4 questions in Section 5.1.
-0. **Document dump** — ask user to upload everything at once (rekening koran, faktur, bukti potong, prior SPT). Do not insist on bank statements alone.
-0. **Inference pass** — parse every document; extract turnover, expenses, withholding, prior payments.
-0. **Regime classification** — apply Section 4 decision tree using inferred turnover + sweep answers.
-0. **Confirmation** — show inferred summary + proposed regime + downstream-skill list; invite corrections.
-0. **Gap filling** — `ask_user_input_v0` only for items documents cannot answer (PTKP, UMKM history, Coretax access).
-0. **Handoff** — produce Section 6 summary and invoke `id-return-assembly`.
-
-Operating principles: use `ask_user_input_v0` for multi-choice; free text only for names / NPWP / KLU. Batch up to 3 related independent questions. Never re-ask documents-visible facts. Indonesian terms in parentheses on first mention (e.g., "annual turnover (peredaran bruto)"). All amounts in IDR.
-
-## Section 3 — Required inputs
-
-Some inferred from documents, the rest gap-filled. All mandatory before handoff.
-
-- **Identity / registration:** legal name (KTP), NPWP (16 digits = NIK since 1 July 2024 per PMK 136/2023, PER-06/PJ/2024), KPP terdaftar, 5-digit KLU code (PER-17/PJ/2015), PTKP (TK/0…3, K/0…3, K/I/0…3).
-- **Entity:** OP / UD / PT Perorangan (UU 11/2020 art. 109(2), PP 8/2021) / PT / CV / Firma. PT Perorangan: SK Menkumham date. PT / CV: Akta, NIB (OSS), domicile.
-- **Revenue:** 2025 peredaran bruto, monthly turnover detail, domestic vs international mix (exported services may be excluded from PKP threshold under PMK 32/2019).
-- **Tax history:** first year on UMKM Final 0.5% (needed only for a koperasi, and for a CV / firma / PT / BUMDes registered before 22 April 2026; OP and PT Perorangan have no time limit since PP 20/2026), prior-year SPT (single SPT Tahunan PPh OP from tax year 2025; 1770 / 1770 S / 1770 SS to 2024; 1771), outstanding pajak terutang / lebih bayar.
-- **Operational:** employee count (PPh 21 / BPJS), PKP status (PMK 197/2013), Coretax DJP account active (PER-24/PJ/2024; KMK 360/KMK.03/2024), e-Faktur usage if PKP.
-- **Documents:** rekening koran 2025, faktur penjualan / kuitansi, faktur pembelian / faktur pajak masukan, bukti potong PPh 21 / 23 / 4(2) / 26, prior-year SPT, SSP / e-Billing receipts.
-
-## Section 4 — Regime decision tree with thresholds and citations
-
-All thresholds 2025-effective.
-
-### 4.1 Residency gate — UU 36/2008 art. 2(3) as amended by UU 7/2021
-
-- **Residency definition and refusal** — Indonesian tax resident = individual residing in Indonesia, or present > 183 days in any 12-month window, or present with intent to reside. Foreigners > 183 days are in scope here. The PMK 18/2021 qualified-expat 4-year regime is out of scope → refuse. Not full-year resident → REFUSE.  _(UU 36/2008 art. 2(3) as amended by UU 7/2021)_
-
-### 4.2 Pekerjaan bebas gate — UU 36/2008 art. 4(1)(c)
-
-- **Pekerjaan bebas definition and effect** — Pekerjaan bebas = individual professional service requiring special skill performed independently. Examples (PER-17/PJ/2015 + DJP guidance): doctors, dentists, notaries, PPAT, advokat, arsitek, akuntan, konsultan pajak, aktuaris, penilai, insinyur konsultan; artists, athletes, presenters, MCs, models, musicians; authors, researchers, translators. If pekerjaan bebas → UMKM Final 0.5% not available (PP 55/2022 art. 56(2)). Use progressive PPh OP (UU 36/2008 art. 17 as amended by UU 7/2021). Route `id-income-tax` only.  _(UU 36/2008 art. 4(1)(c); PP 55/2022 art. 56(2); UU 36/2008 art. 17 as amended by UU 7/2021)_
-
-### 4.3 Turnover threshold gate — PP 55/2022 art. 56, 60; PMK 164/2023
-
-- **UMKM Final availability threshold** — Peredaran bruto ≤ Rp4.8B + not pekerjaan bebas → UMKM Final 0.5% available (optional; taxpayer may elect progressive instead). > Rp4.8B → UMKM Final not available; progressive PPh OP + mandatory pembukuan under UU 28/2007 art. 28. IDR  _(PP 55/2022 art. 56, 60; PMK 164/2023; UU 28/2007 art. 28)_
-- **UMKM clock** — None since PP 20/2026 (in force 22 April 2026): an OP / UD or PT Perorangan stays in the regime while turnover (the individual's, the spouse's and every PT Perorangan founded, combined — art. 57(2)(e)) is ≤ Rp4.8B; a koperasi has 4 years; CV, firma, ordinary PT and BUMDes can no longer use it (one registered before 22 April 2026 keeps it until its old window ends, art. II(e)). Before PP 20/2026, PP 55/2022 art. 59 set 7 years (OP), 3 (PT) and 4 (CV / firma / koperasi / BUMDes) from the first applied year.  _(PP 55/2022 art. 57 and 59 as amended by PP 20/2026)_
-- **Rp500m OP band** — OP on UMKM Final 0.5% has first Rp500m of annual turnover exempt from 0.5% final tax. OP only — not badan. IDR  _(UU 7/2021 art. 7(2a))_
-- **Routing** — → Route `id-pph-final-umkm` with monthly calc + Rp500m logic.  _(PP 55/2022)_
-
-### 4.4 Entity gate — UU 40/2007, UU 11/2020, PP 8/2021
-
-- **Entity type routing** — OP / UD → SPT Tahunan PPh OP (one form from tax year 2025, PER-11/PJ/2025; 1770 / 1770 S / 1770 SS to 2024). Route `id-income-tax` and/or `id-pph-final-umkm`. PT Perorangan (UU 11/2020 art. 109(2), PP 8/2021) → separate entity → SPT 1771. Owner reports dividend/salary on their individual SPT Tahunan. Limited to single Indonesian-citizen founder meeting micro/small criteria (PP 7/2021 art. 35). Route `id-corporate-tax`. PT / CV / Firma → SPT 1771 (CV/Firma treated as badan since UU 7/2021). Route `id-corporate-tax`. Entity unclear → route `id-formation`. PT Perorangan and small PT/CV in scope; full PT with > 50 employees, multiple subsidiaries, or audited financials → refuse.  _(UU 40/2007; UU 11/2020 art. 109(2); PP 8/2021; PP 7/2021 art. 35)_
-
-### 4.5 PKP / VAT gate — UU 42/2009 as amended by UU 7/2021; PMK 197/2013
-
-- **PKP mandatory threshold and VAT rates** — PKP mandatory if taxable turnover > Rp4.8B in any trailing-12 window. Voluntary below. VAT rate 11% from 1 April 2022, and still effectively 11% for non-luxury supplies from 1 January 2025 — PMK 131/2024 raised the nominal rate to 12% but set the DPP at 11/12 of the price. The full 12% applies only to PPnBM-listed luxury goods (Perpres 201/2024, PMK 131/2024). PKP → route `indonesia-vat` + `id-einvoice-coretax`.  _(UU 42/2009 as amended by UU 7/2021; PMK 197/2013; Perpres 201/2024; PMK 131/2024)_
-
-### 4.6 Employer gate — UU 36/2008 art. 21; PP 58/2023; PMK 168/2023
-
-- **Employer withholding obligations** — Employees / wages → withhold PPh 21 monthly via Coretax + BPJS Kesehatan (UU 24/2011) + BPJS Ketenagakerjaan (UU 40/2004, UU 24/2011). TER schedule from 1 January 2024. Route `id-payroll-pph21`.  _(UU 36/2008 art. 21; PP 58/2023; PMK 168/2023; UU 24/2011; UU 40/2004)_
-
-### 4.7 Withholding-agent gate — UU 36/2008 art. 23, 4(2), 26
-
-- **Withholding agent obligations and rates** — Obligation arises if taxpayer is badan, or OP appointed as agent (PER-70/PJ/2007 list — e.g., notary, doctor with own practice), AND pays: resident suppliers for services (PPh 23, 2% on jasa); rent of immovable property (PPh 4(2) Final 10%, PP 34/2017); construction (PPh 4(2) Final, PP 9/2022); non-resident suppliers (PPh 26 20% subject to P3B treaty). Route `id-withholding`.  _(UU 36/2008 art. 23, 4(2), 26; PER-70/PJ/2007; PP 34/2017; PP 9/2022)_
-
-### 4.8 Bookkeeping gate — UU 28/2007 art. 28
-
-- **Bookkeeping requirement** — ≤ Rp4.8B + UMKM Final → pencatatan sufficient. Otherwise → pembukuan (full double-entry) mandatory. Route `id-bookkeeping` if pembukuan needed and not in place.  _(UU 28/2007 art. 28)_
-
-### 4.9 Coretax DJP channel
-
-- **Coretax filing channel requirement** — From tax year 2025 all SPT, e-Billing, e-Bupot, e-Faktur, and registration changes go through Coretax DJP (PER-24/PJ/2024; KMK 360/KMK.03/2024). Confirm access; if not active, flag for reviewer onboarding.  _(PER-24/PJ/2024; KMK 360/KMK.03/2024)_
-
-## Section 5 — Questions to ask the user
-
-Use `ask_user_input_v0`. Batch where independent.
-
-### 5.1 Refusal sweep (one batched `ask_user_input_v0` call, 4 single-select questions)
-
-- **Q1 Residency 2025:** Full-year resident (WNI / KITAS / KITAP) | Foreigner > 183 days | Part-year | Non-resident.
-- **Q2 Entity:** OP (sole trader) | UD (with trade name) | PT Perorangan | PT / CV / Firma | Not sure.
-- **Q3 Pekerjaan bebas?** Yes (doctor / notary / lawyer / architect / accountant / consultant / artist / …) | No (usaha / online seller / kontraktor) | Mixed.
-- **Q4 2025 peredaran bruto (IDR):** ≤ Rp500m | Rp500m–Rp4.8B | Rp4.8B–Rp50B | > Rp50B | Not sure (infer from docs).
-
-**Refusal sweep routing table**
-
-| Answer | Action |
+| Record | Working summary |
 | --- | --- |
-| Q1 full-year | continue |
-| Q1 foreigner > 183d | continue; flag reviewer to rule out PMK 18/2021 expat regime |
-| Q1 part-year / non-resident | **REFUSE** — full-year residents only; refer to Konsultan Pajak |
-| Q2 OP / UD | continue; regime by Q3 + Q4 |
-| Q2 PT Perorangan / PT / CV / Firma | continue; route `id-corporate-tax`; flag if > 50 employees |
-| Q2 not sure | route `id-formation` first |
-| Q3 pekerjaan bebas | force progressive PPh OP; drop UMKM Final; route `id-income-tax` |
-| Q3 no | UMKM candidate (subject to Q4 + history) |
-| Q3 mixed | flag; income must be segregated |
-| Q4 ≤ Rp500m | UMKM Final 0.5%; OP band → effective Rp0; still file SPT; route `id-pph-final-umkm` |
-| Q4 Rp500m–Rp4.8B | UMKM Final 0.5%; route `id-pph-final-umkm` |
-| Q4 Rp4.8B–Rp50B | UMKM unavailable; route `id-income-tax` + `id-bookkeeping` + `indonesia-vat` |
-| Q4 > Rp50B | **REFUSE** SPT prep; refer to Konsultan Pajak; still load bookkeeping / VAT |
-| Q4 not sure | defer to inference |
+| Taxpayer and period | Entity type, residence facts, KPP and activity code, tax year and previous regime. Use a de-identified taxpayer reference in the handoff. |
+| Income and expenses | Monthly and annual gross receipts by activity, foreign and final-income slices, costs and document references. Reconcile cash, sales, withholding and accepted filings. |
+| Elections and thresholds | Eligible regime, verified PP 20/2026 transition, linked turnover, NPPN notice, books and separate PKP facts. Record unresolved classification and regime options. |
+| Workforce and outbound payments | Employees or contractors, payroll and insurance records, covered withholding and foreign recipient facts. Route `id-payroll-pph21` and `id-withholding` where applicable. |
+| Working papers | Use `id-bookkeeping` when relevant, `id-pph-final-umkm` for qualifying final tax, `id-income-tax` or `id-corporate-tax` for the ordinary return and `id-tax-optimization` for a supported comparison. |
 
-### 5.2 Secondary batched questions
-
-- **Q5 PKP status:** Yes (issuing e-Faktur) | No | Not sure.
-- **Q6 Employees 2025:** None | 1–5 | 6–20 | > 20.
-- **Q7 UMKM Final history (PP 23/2018 or PP 55/2022) — since which year?** Never | Since 2018 | 2019–2024 | Started 2025 | Not sure.
-- **Q8 PTKP:** TK/0 | TK/1–3 | K/0 | K/1–3 | K/I/0–3.
-
-**Secondary questions routing table**
-
-| Answer | Action |
-| --- | --- |
-| Q5 yes / unsure with turnover > Rp4.8B | route `indonesia-vat` + `id-einvoice-coretax` |
-| Q5 no but turnover > Rp4.8B | flag **PKP overdue**; route `indonesia-vat`; reviewer to register |
-| Q6 ≥ 1 employee | route `id-payroll-pph21` |
-| Q6 > 20 | flag (HR-grade load) |
-| Q7 — UMKM eligibility (PP 55/2022 as amended by PP 20/2026) | OP / PT Perorangan: no time limit (for an OP whose old 7-year window ended in 2024, see `id-pph-final-umkm` section 4 for FY2025); CV / firma / ordinary PT / BUMDes registered from 22 April 2026: not eligible; registered earlier: only inside the old 3- or 4-year window (art. II(e)); koperasi: 4 years. Not eligible → force progressive; drop `id-pph-final-umkm` |
-| Q8 | captured for PTKP; consumed by `id-income-tax` (irrelevant under UMKM Final) |
-
-### 5.3 Withholding question
-
-- **Q9 In 2025 did you pay Indonesian suppliers for services, rent business premises, or pay non-resident suppliers?** Yes (services / rent / non-resident) | Multiple | No.
-
-Any "Yes" → route `id-withholding`. Reviewer confirms whether OP is an appointed withholding agent.
-
-### 5.4 Coretax access
-
-- **Q10 Coretax DJP access?** Yes (active, NPWP-as-NIK linked) | No (never logged in) | Started but hit issues.
-
-"No" or "issues" → flag in `open_flags`. Coretax is the only filing channel for 2025 SPT.
-
-## Section 6 — Intake output template
-
-### 6.1 Human-readable confirmation (shown to user)
-
-```
-INTAKE SUMMARY — 2025 Indonesia
-
-Taxpayer: [Name] | NPWP/NIK: [16-digit] | KPP: [office]
-PTKP: [TK/0|K/2|…] | Entity: [OP|UD|PT Perorangan|PT|CV]
-KLU: [5-digit — industry] | Residency: full-year resident
-Coretax: [active | onboarding needed]
-
-REGIME: [UMKM Final 0.5% | Progressive PPh OP | PPh Badan]
-  - 2025 turnover: Rp [X]
-  - Pekerjaan bebas: [yes|no|mixed]
-  - UMKM history: started [year] — [years left] of [7|4|3]
-  - PKP: [yes|no|mandatory registration overdue]
-  - Employees: [count]
-
-DOWNSTREAM SKILLS:
-  id-bookkeeping [pembukuan|pencatatan], id-pph-final-umkm [if UMKM],
-  id-income-tax [if progressive], id-corporate-tax [if PT/CV/PT Perorangan],
-  indonesia-vat [if PKP], id-einvoice-coretax [if PKP],
-  id-payroll-pph21 [if employees], id-withholding [if WH agent],
-  id-tax-optimization [if requested], id-return-assembly [always last].
-
-OPEN FLAGS, REFUSALS TRIGGERED, CONSERVATIVE DEFAULTS APPLIED — listed below.
-
-Confirm or correct anything above.
-```
-
-### 6.2 Structured intake package (internal JSON for id-return-assembly)
-
-```json
-{
-  "jurisdiction": "ID",
-  "tax_year": 2025,
-  "taxpayer": {
-    "name": "", "npwp": "", "nik": "", "kpp": "",
-    "klu_code": "", "ptkp": "TK/0|…|K/I/3",
-    "residency": "full_year_resident|foreigner_183_plus",
-    "entity_type": "OP|UD|PT_Perorangan|PT|CV|Firma",
-    "coretax_active": false
-  },
-  "regime": {
-    "selected": "umkm_final_0_5|progressive_pph_op|pph_badan",
-    "pekerjaan_bebas": false,
-    "annual_turnover_idr": 0,
-    "umkm_first_year": 0,
-    "umkm_years_remaining": 0,
-    "rp500m_band_applicable": false
-  },
-  "vat": {
-    "pkp": false, "pkp_overdue_registration_flag": false,
-    "trailing12_turnover_at_threshold": 0, "e_faktur_active": false
-  },
-  "employment": {
-    "has_employees": false, "employee_count": 0,
-    "bpjs_kesehatan_active": false, "bpjs_ketenagakerjaan_active": false
-  },
-  "withholding": {
-    "paid_resident_suppliers_services": false,
-    "paid_rent_business_premises": false,
-    "paid_non_resident_suppliers": false,
-    "is_withholding_agent": false
-  },
-  "bookkeeping": {
-    "method_required": "pembukuan|pencatatan",
-    "currently_in_place": false
-  },
-  "documents_received": [],
-  "downstream_skills_to_load": [],
-  "open_flags": [],
-  "refusals_triggered": [],
-  "conservative_defaults_applied": []
-}
-```
-
-## Section 7 — Conservative defaults
-
-When uncertain, prefer the safer (higher-tax / stricter-compliance) outcome and flag. All defaults visible to reviewer in `conservative_defaults_applied`.
-
-**Conservative defaults table**  _(multiple as listed in table)_
-
-| Ambiguity | Conservative default |
-| --- | --- |
-| Pekerjaan bebas vs usaha unclear | Treat as pekerjaan bebas → progressive PPh; no UMKM (PP 55/2022 art. 56(2)) |
-| Turnover near Rp4.8B (Rp4.5B–Rp5.2B) | Assume above threshold → progressive + PKP registration (UU 42/2009 art. 14) |
-| UMKM clock unclear | Assume started in earliest documented year incl. PP 23/2018 |
-| Residency borderline (~180 days) | Assume non-resident → REFUSE |
-| WH-agent status unclear (OP not clearly appointed) | Assume WH obligation exists if any qualifying payment; flag (UU 36/2008 art. 26(4); UU 28/2007 art. 13) |
-| Pembukuan vs pencatatan near threshold | Assume pembukuan required (UU 28/2007 art. 28) |
-| PTKP unclear | Default TK/0 |
-| Coretax access unknown | Assume not active; flag for onboarding |
-| Capital vs expense unclear | Capitalise + flag |
-
-## Section 8 — Refusal handling
-
-Refusals fire from the refusal sweep or during inference. Protocol: stop the workflow, state the reason in one sentence, recommend a Konsultan Pajak (Brevet C) or Akuntan Publik if audited financials needed, do not work around.
-
-In-scope refusals: part-year / non-resident; turnover > Rp50B; PT with > 50 employees; PMK 18/2021 qualified-expat 4-year regime; corporate groups with consolidated reporting or transfer-pricing complexity.
-
-Sample: "Stop — you are a part-year tax resident in 2025. I cover full-year Indonesian tax residents only. Part-year residents have split-year sourcing under UU 36/2008 art. 2A and may have treaty issues. You need a Konsultan Pajak."
-
-## Section 9 — Self-checks before handoff
-
-Run all 14 before invoking `id-return-assembly`. Any failure → fix, do not hand off.
-
-1. Refusal sweep used `ask_user_input_v0`, not prose.
-2. Residency confirmed (full-year or foreigner > 183d with flag).
-3. Entity type set.
-4. Pekerjaan bebas flag set (yes / no / mixed).
-5. Peredaran bruto recorded in IDR with bucket band.
-6. Regime selected with reason traced to (a) pekerjaan bebas, (b) turnover band, (c) UMKM clock (PP 55/2022 art. 59).
-7. PKP status set; `pkp_overdue_registration_flag` set if turnover > Rp4.8B and not registered.
-8. Employee count set; `id-payroll-pph21` in downstream list if > 0.
-9. WH obligations checked; `id-withholding` in list if applicable.
-10. Bookkeeping requirement set (pembukuan / pencatatan).
-11. PTKP captured (default TK/0).
-12. Coretax access captured.
-13. All conservative defaults recorded with citation.
-14. Reviewer disclaimer present in opening + handoff.
-
-## Section 10 — Final handoff to id-return-assembly
-
-Once gap-filling and self-checks pass, output a short handoff message naming (a) taxpayer + entity + KLU + PTKP + Coretax status, (b) regime selected with the headline computation citation, (c) downstream skills in run-order, (d) skills explicitly not running and why, (e) reviewer reminder (Konsultan Pajak Brevet A/B sign-off via Coretax). Then invoke `id-return-assembly` with the Section 6.2 package.
-
-Example (OP, UMKM Final 0.5%, no employees, not PKP):
-
-> Intake complete. Wira Pratama, OP, KLU 47749, KPP Jakarta Selatan, PTKP K/1, Coretax active. 2025 turnover Rp1.2B, not pekerjaan bebas, UMKM Year 3 of 7 (started 2023). Regime: UMKM Final 0.5% (PP 55/2022); first Rp500m exempt under UU 7/2021 art. 7(2a) → base Rp700m × 0.5% = Rp3.5m before prior monthly remittances. Running: id-bookkeeping (pencatatan), id-pph-final-umkm, id-return-assembly. Not running: id-corporate-tax, indonesia-vat, id-payroll-pph21, id-withholding, id-einvoice-coretax. Needs Konsultan Pajak (Brevet A/B) sign-off before Coretax submission. Handing off now.
-
-## Section 11 — Cross-skill references
-
-**Inputs:** user documents (rekening koran, faktur, bukti potong, prior SPT) + user answers. **Output:** Section 6.2 package consumed by `id-return-assembly`.
-
-Downstream skills (via id-return-assembly):
-
-- `id-bookkeeping` — pembukuan / pencatatan per UU 28/2007 art. 28.
-- `id-pph-final-umkm` — PP 55/2022 0.5% final, Rp500m OP band, clock.
-- `id-income-tax` — progressive PPh OP (UU 36/2008 art. 17 + UU 7/2021); PTKP; NPPN if elected.
-- `id-corporate-tax` — PPh Badan for PT / PT Perorangan / CV / Firma at 22% (UU 36/2008 art. 17(2a) + UU 7/2021).
-- `indonesia-vat` — PPN effective 11% for non-luxury supplies; 12% on PPnBM-listed luxury goods from 2025 (PMK 131/2024) per UU 42/2009 + UU 7/2021.
-- `id-einvoice-coretax` — e-Faktur via Coretax DJP.
-- `id-payroll-pph21` — monthly PPh 21 + BPJS using TER (PP 58/2023, PMK 168/2023).
-- `id-withholding` — PPh 23 / 4(2) / 26.
-- `id-formation` — entity choice + PT Perorangan registration.
-- `id-tax-optimization` — regime comparison.
-- `id-return-assembly` — final orchestrator (SPT, working paper, reviewer brief, action list).
-
-## Section 12 — Sources
-
-Primary statutes and regulations cited (all 2025-effective; reviewer to verify 2025 amendments — notably PPN luxury-goods rate change, TBC):
-
-- **UU 36/2008** Pajak Penghasilan, as amended.
-- **UU 28/2007** KUP (General Tax Procedures), as amended.
-- **UU 42/2009** PPN dan PPnBM, as amended.
-- **UU 7/2021** Harmonisasi Peraturan Perpajakan (HPP) — PTKP, Rp500m UMKM band, PPh rates, PPN 11%.
-- **UU 11/2020** Cipta Kerja — art. 109(2) introduces PT Perorangan.
-- **PP 55/2022** UMKM Final 0.5%; art. 56–60 (scope, exclusions, 7/4/3-y clock).
-- **PP 23/2018** predecessor UMKM regime (still relevant for clock).
-- **PP 8/2021** PT Perorangan implementing rules.
-- **PP 7/2021** PT Perorangan micro / small criteria.
-- **PP 58/2023** TER schedule for PPh 21.
-- **PP 34/2017** PPh 4(2) rent of immovable property.
-- **PP 9/2022** PPh 4(2) construction services.
-- **PMK 168/2023** PPh 21 TER from 1 January 2024.
-- **PMK 197/2013** as amended — PKP threshold Rp4.8B.
-- **PMK 164/2023** PP 55/2022 implementing rules.
-- **PMK 18/2021** qualified expat 4-year regime (out of scope).
-- **PMK 136/2023** NPWP-as-NIK from 1 July 2024.
-- **PER-24/PJ/2024** Coretax DJP go-live.
-- **PER-06/PJ/2024** NPWP-as-NIK procedures.
-- **PER-17/PJ/2015** KLU classifications.
-- **KMK 360/KMK.03/2024** Coretax effective date.
-- **UU 40/2007** Perseroan Terbatas; **UU 24/2011** BPJS; **UU 40/2004** SJSN.
-
-## Change log
-
-**v1.0 (May 2026):** Initial intake skill for the Indonesian freelance / SME workflow. Routes to id-pph-final-umkm, id-income-tax, id-corporate-tax, id-withholding, id-payroll-pph21, indonesia-vat, id-bookkeeping, id-einvoice-coretax, id-formation, id-tax-optimization, id-return-assembly. Reflects UU 7/2021 (HPP), PP 55/2022 (UMKM), UU 11/2020 (PT Perorangan), and Coretax DJP go-live for tax year 2025.
-
-## Disclaimer
-
-This skill and its outputs are provided for informational and computational purposes only and do not constitute tax, legal, or financial advice. OpenAccountants and its contributors accept no liability for any errors, omissions, or outcomes arising from the use of this skill. All outputs must be reviewed and signed off by a qualified Indonesian tax professional (Konsultan Pajak with Brevet A/B/C, or an Akuntan Publik where audited financials are required) before filing with the DJP via Coretax or acting upon.
-
-The most up-to-date, verified version of this skill is maintained at [openaccountants.com](https://openaccountants.com).
-
----
-
-*OpenAccountants — open-source accounting skills for AI*
-*This output must be reviewed by a qualified professional before filing or acting upon.*
-*Latest verified skills: openaccountants.com | Report errors: github.com/openaccountants/openaccountants*
+Use the minimum redacted records, summaries or document references needed for calculations. Keep access credentials, complete identity numbers and bank details in the authorised filing environment. Record `tax_year`, taxpayer and legal type, revenue by route, reconciliation, notices, source references, downstream skills, open issues and reasons for inapplicable branches. Give the assembled evidence to the qualified reviewer. The taxpayer or duly authorised person handles any submission.
 
 <!-- openaccountants-cta-block -->
 

@@ -5710,7 +5710,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-12-02"
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "kh-payroll-social",
@@ -12234,9 +12234,9 @@
    "tier": 1,
    "verified_by": null,
    "reviewed_by": "Mayur Deokar",
-   "review_status": "current",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "india-to-uae-singapore-nri-tax",
@@ -12339,8 +12339,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "tax_year": "2026",
+   "last_updated": "2026-12-03"
   },
   {
    "slug": "id-income-tax",
