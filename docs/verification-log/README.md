@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-04 | [Singapore’s first accounts and meeting dates](2026-12-04-singapore-first-meetings.md) |
 | 2026-12-04 | [Singapore partnership records, Indian savings and filing checks](2026-12-04-singapore-partnerships-indian-savings-and-filing.md) |
 | 2026-12-03 | [Singapore partnership size and LLP controllers](2026-12-03-singapore-partnerships-and-llp-controllers.md) |
 | 2026-12-03 | [Hong Kong duty on small liquor consignments](2026-12-03-hong-kong-small-liquor-consignments.md) |
