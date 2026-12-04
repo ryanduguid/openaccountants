@@ -5189,8 +5189,10 @@
     "sg-tax-system-orientation.md",
     "sg-zero-cgt.md",
     "singapore-crypto-tax.md",
+    "singapore-financial-statements.md",
     "singapore-formation.md",
     "singapore-gst.md",
+    "singapore-statutory-compliance.md",
     "singapore-tax-optimization.md",
     "singapore-transfer-pricing.md",
     "README.md"
@@ -5199,6 +5201,7 @@
     "bookkeeping-workflow-base.md",
     "company-formation-workflow-base.md",
     "crypto-tax-workflow-base.md",
+    "financial-statements-workflow-base.md",
     "foundation.md",
     "income-tax-workflow-base.md",
     "transfer-pricing-workflow-base.md",
