@@ -12,10 +12,12 @@
 5. `sg-tax-system-orientation.md`
 6. `sg-zero-cgt.md`
 7. `singapore-crypto-tax.md`
-8. `singapore-formation.md`
-9. `singapore-gst.md`
-10. `singapore-tax-optimization.md`
-11. `singapore-transfer-pricing.md`
+8. `singapore-financial-statements.md`
+9. `singapore-formation.md`
+10. `singapore-gst.md`
+11. `singapore-statutory-compliance.md`
+12. `singapore-tax-optimization.md`
+13. `singapore-transfer-pricing.md`
 
 ## Shared files this package needs
 
@@ -24,6 +26,7 @@ These are part of this package and live once in [`../_shared/`](../_shared/):
 - [`bookkeeping-workflow-base.md`](../_shared/bookkeeping-workflow-base.md)
 - [`company-formation-workflow-base.md`](../_shared/company-formation-workflow-base.md)
 - [`crypto-tax-workflow-base.md`](../_shared/crypto-tax-workflow-base.md)
+- [`financial-statements-workflow-base.md`](../_shared/financial-statements-workflow-base.md)
 - [`foundation.md`](../_shared/foundation.md)
 - [`income-tax-workflow-base.md`](../_shared/income-tax-workflow-base.md)
 - [`transfer-pricing-workflow-base.md`](../_shared/transfer-pricing-workflow-base.md)

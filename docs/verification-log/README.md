@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-05 | [Singapore reporting and filing compliance](2026-12-05-singapore-reporting-and-compliance.md) |
 | 2026-12-04 | [Singapore’s first accounts and meeting dates](2026-12-04-singapore-first-meetings.md) |
 | 2026-12-04 | [Singapore partnership records, Indian savings and filing checks](2026-12-04-singapore-partnerships-indian-savings-and-filing.md) |
 | 2026-12-03 | [Singapore partnership size and LLP controllers](2026-12-03-singapore-partnerships-and-llp-controllers.md) |

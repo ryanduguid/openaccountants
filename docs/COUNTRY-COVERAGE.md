@@ -212,7 +212,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | SC | Seychelles | 5 | 0 |
 | SD | Sudan | 6 | 0 |
 | SE | Sweden | 11 | 0 |
-| SG | Singapore | 10 | 0 |
+| SG | Singapore | 12 | 0 |
 | SH | Saint Helena | 2 | 0 |
 | SI | Slovenia | 9 | 0 |
 | SJ | Svalbard and Jan Mayen Islands | 3 | 0 |

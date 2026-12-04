@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2242,
+  "guides": 2244,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -21599,6 +21599,19 @@
    "last_updated": "2026-12-02"
   },
   {
+   "slug": "singapore-financial-statements",
+   "path": "skills/international/singapore/singapore-financial-statements.md",
+   "name": "singapore-financial-statements",
+   "jurisdiction": "SG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": "pending",
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-05"
+  },
+  {
    "slug": "singapore-formation",
    "path": "skills/international/singapore/singapore-formation.md",
    "name": "singapore-formation",
@@ -21623,6 +21636,19 @@
    "review_status": "pending_review",
    "tax_year": "2026",
    "last_updated": "2026-12-01"
+  },
+  {
+   "slug": "singapore-statutory-compliance",
+   "path": "skills/international/singapore/singapore-statutory-compliance.md",
+   "name": "singapore-statutory-compliance",
+   "jurisdiction": "SG",
+   "category": "international",
+   "tier": 2,
+   "verified_by": "pending",
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-05"
   },
   {
    "slug": "singapore-tax-optimization",
