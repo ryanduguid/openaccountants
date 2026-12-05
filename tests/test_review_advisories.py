@@ -156,8 +156,9 @@ class AdvisoryCase(unittest.TestCase):
                     self.assertIn(summary, output)
                     selected = (cwd / root).resolve()
                     for source in corpus.rglob("*.md"):
-                        if source.is_relative_to(selected):
-                            display = os.path.join(root, os.path.relpath(source, selected))
+                        resolved = source.resolve()
+                        if resolved.is_relative_to(selected):
+                            display = os.path.join(root, resolved.relative_to(selected))
                             canonical = os.path.join("skills", os.path.relpath(source, corpus))
                             output = output.replace(display, canonical)
                     self.assertEqual(
