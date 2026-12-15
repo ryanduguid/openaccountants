@@ -1,6 +1,6 @@
 {
  "counts": {
-  "guides": 2244,
+  "guides": 2245,
   "jurisdictions": 305,
   "accountant_reviewed": 164
  },
@@ -16150,6 +16150,19 @@
    "review_status": "pending_review",
    "tax_year": "2017",
    "last_updated": "2026-10-28"
+  },
+  {
+   "slug": "mh-tax-system-orientation",
+   "path": "skills/international/marshall-islands/mh-tax-system-orientation.md",
+   "name": "mh-tax-system-orientation",
+   "jurisdiction": "MH",
+   "category": "international",
+   "tier": 2,
+   "verified_by": "pending",
+   "reviewed_by": null,
+   "review_status": "pending_review",
+   "tax_year": "2026",
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "mq-overseas-income-tax-reduction-reference",

@@ -157,7 +157,7 @@ Comprehensive pack acceptance is recorded in [the coverage plan](COUNTRY-COVERAG
 | ME | Montenegro | 9 | 0 |
 | MF | Saint Martin (French Part) | 2 | 0 |
 | MG | Madagascar | 10 | 0 |
-| MH | Marshall Islands | 1 | 0 |
+| MH | Marshall Islands | 2 | 0 |
 | MK | North Macedonia | 9 | 0 |
 | ML | Mali | 6 | 0 |
 | MM | Myanmar | 6 | 0 |
