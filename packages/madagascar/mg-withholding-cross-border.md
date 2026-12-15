@@ -4,8 +4,8 @@ description: "Madagascar cross-border withholding in 2026, including domestic se
 jurisdiction: MG
 category: international
 tax_year: 2026
-last_updated: 2026-12-01
-version: 1.0
+last_updated: 2026-12-15
+version: 1.1
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
