@@ -5,7 +5,7 @@ jurisdiction: MO
 category: payroll
 tax_year: 2026
 last_updated: 2026-12-15
-version: 1.3
+version: 1.4
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,7 +13,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Macao payroll and social security in 2026
 
-For each worker, record their residence, contract term, start and end dates, days worked and taxable pay. Check the employer’s salaries tax obligations separately from Social Security Fund (FSS) contributions and fees. Amounts below are in Macao patacas (MOP).
+For each worker, record their residence, domicile, contract term, start and end dates, days worked and taxable pay. Check the employer’s salaries tax obligations separately from Social Security Fund (FSS) contributions and fees. Amounts below are in Macao patacas (MOP).
 
 ## Register hires and report departures
 
@@ -21,19 +21,32 @@ Submit [form M/2](https://www.gov.mo/en/services/ps-1352/ps-1352a/) to the Finan
 
 ## Withhold and pay salaries tax
 
-For ordinary 2026 payroll, check which pay basis applies. Withholding starts when monthly income **exceeds MOP 16,000** for an employee or when daily wages and other taxable income **exceed MOP 640** for a daily paid worker. Exactly MOP 16,000 or MOP 640 does not clear the corresponding threshold. [Budget Law 13/2025, art 18(4)](https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1)
+For ordinary payroll, classify the worker under [articles 5 and 6 of the Salaries Tax Regulation](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1). Pay frequency alone does not decide the category. For example, someone whose work is mainly intellectual counts as an employee even if paid daily.
 
-Use the DSF tax table. The 2026 annual exemption is MOP 144,000. It rises to MOP 198,000 for employees and wage earners over 65 or with a certified permanent disability of at least 60%. Apply the 30% reduction to the tax calculated, then remit the amount due. The annual exemption and the payroll withholding thresholds serve different purposes. [Budget Law 13/2025, art 18(1)–(5)](https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1)
+| Category | Withhold in 2026 when | Annual income for the rate calculation |
+| --- | --- | --- |
+| Wage earner (*assalariado*), including manual labourers paid by the day | Daily wages and other taxable income **exceed MOP 640** | Daily income × 300 days |
+| Employee (*empregado*) | Monthly income **exceeds MOP 16,000** | Monthly income × the number of months for which the law or contract provides fixed, regular pay |
 
-Pay the previous quarter’s withholding by 15 January, 15 April, 15 July or 15 October using the revenue payment slip. The October to December 2026 payment is due by **15 January 2027**. [DSF withholding instructions](https://www.gov.mo/en/services/ps-1352/ps-1352j/) · [Budget Law 13/2025, art 18(6)](https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1)
+At exactly MOP 640 a day for a wage earner or MOP 16,000 a month for an employee, no ordinary withholding applies. [Regulation, art 32(2)–(3)](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1) · [Budget Law 13/2025, art 18(4)](https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1)
 
-Check separately for non-local artists, lecturers, scientists, technicians and specialised workers. Where the [DSF special rule](https://www.gov.mo/en/services/ps-1352/ps-1352j/) applies, withhold at least 5% even below the exemption and remit within 15 days of paying the remuneration.
+To calculate annual tax, exclude the amounts listed in article 4(a)–(n), then deduct **25% of the remaining employment income**. Apply the progressive rates to the excess over the 2026 annual exemption of MOP 144,000. The exemption rises to MOP 198,000 for workers over 65 or with a certified permanent disability of at least 60%. Reduce the resulting tax by **30%**. [Regulation, arts 4(o) and 7](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1) · [Budget Law 13/2025, art 18(1)–(5)](https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1)
+
+Remit the previous quarter’s withholding on the revenue payment slip (form B) by 15 January, 15 April, 15 July or 15 October. The October to December 2026 payment is due by **15 January 2027**. [Regulation, art 32(4)–(6)](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1) · [Budget Law 13/2025, art 18(6)](https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1)
+
+In January 2027, employers must also compare total 2026 withholding with tax due for the year. If the amounts differ, submit the adjustment on form B that month. [Regulation, art 32(5)](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1)
+
+### Special withholding for people domiciled outside Macao
+
+If you engage an artist, lecturer, scientist, technician or specialised worker domiciled outside Macao, apply the article 7 rates and withhold at least 5% even below the exemption. From 1 January 2026, remit the withholding to the DSF on its prescribed form **within 30 days of paying the remuneration**. [Regulation, art 36(2)–(4)](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1) · [Law 24/2024, arts 6 and 29](https://bo.dsaj.gov.mo/bo/i/2024/53/lei24.asp?printer=1)
 
 ## Calculate local employees’ FSS contributions
 
 Check [FSS eligibility](https://www.fss.gov.mo/en/social/social-faq) before applying the table. The ordinary rule covers Macao residents who work for pay under an employer’s direction. Check the exclusions for family relationships, apprenticeships, training and public service. Receiving an old-age pension alone does not end the obligation.
 
-Register the employer once and enrol each new beneficiary in the first applicable contribution month after hiring. Report the hire even if no contribution is due for the start month. The employer may deduct the employee’s share from wages. [FSS registration and contributions](https://www.fss.gov.mo/en/social/social-mandatory) · [FSS enrolment examples](https://www.fss.gov.mo/en/social/social-faq)
+Register the employer once and enrol each new beneficiary in the first applicable contribution month after hiring. Report the hire even if no contribution is due for the start month. [FSS registration and contributions](https://www.fss.gov.mo/en/social/social-mandatory) · [FSS enrolment examples](https://www.fss.gov.mo/en/social/social-faq)
+
+For mandatory contributions, the employer must deduct the employee’s share when paying wages and remit **both shares** to the FSS. [Law 4/2010, art 19(2)](https://bo.dsaj.gov.mo/bo/i/2010/34/lei04.asp?printer=1)
 
 | Contract and days worked in the month | Employer | Employee | Total | When to pay |
 | --- | ---: | ---: | ---: | --- |
@@ -44,7 +57,7 @@ Register the employer once and enrol each new beneficiary in the first applicabl
 
 The [FSS contribution schedule](https://www.fss.gov.mo/en/social/social-mandatory) sets the flat amounts and payment periods. The [FSS guidance on starting and leaving](https://www.fss.gov.mo/en/social/social-faq) explains when to apply the 15-day test to an indefinite contract.
 
-**Example.** Two local employees start in August 2026 and each works 12 days that month. The fixed-term employee’s August contribution is MOP 45, payable in September. The employer pays MOP 30 and the employee pays MOP 15. The employee on an indefinite contract owes no August contribution. The employer still reports that hire in October.
+**Example.** Two local employees start in August 2026 and each works 12 days that month. For the fixed-term employee, the employer deducts MOP 15 from August wages, adds MOP 30 and remits MOP 45 to the FSS in September. No August contribution is due for the employee on an indefinite contract. The employer still reports that hire in October.
 
 ## Check the fee for non-resident workers
 
