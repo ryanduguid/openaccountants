@@ -1,0 +1,19 @@
+# Claims for td-tax-overview
+
+Read on 15 December 2026. Effective period and coverage appear in each claim and in the 2026 guide.
+
+> - **Tax domicile and source.** From 2026, article 2 applies the residence routes subject to international conventions. Review a qualifying home, principal stay and centre of interests. The principal-stay test includes habitual stay and a more-than-183-day route. A person without Chadian domicile or residence is generally within scope for income sourced in Chad. Check the article's special categories separately. [DGI General Tax Code 2026, art 2](https://dgi.td/wp-content/uploads/2026/04/CGI-TCHAD-2026-FINAL.pdf).
+
+> - **Ordinary salary withholding.** The 2026 Code sets six salary bands with rates of 0%, 10.5%, 15%, 20%, 25% and 30%. Its first band ends at XAF 800,000 and its highest starts above XAF 12 million. Article 122 sets the monthly withholding at one twelfth of tax obtained by applying the article 1 scale to estimated annual gross salary. Check the applicable wage base before calculating. [DGI General Tax Code 2026, arts 1, 44 and 122](https://dgi.td/wp-content/uploads/2026/04/CGI-TCHAD-2026-FINAL.pdf).
+
+> - **Company tax.** For the 2026 period covered by the DGI Code, the ordinary company tax rate is 30%. Article 144 gives a 25% rate for companies operating in the industrial and energy sectors. Confirm the entity's eligibility and check any overriding petroleum or mining agreement. [DGI General Tax Code 2026, arts 143–144](https://dgi.td/wp-content/uploads/2026/04/CGI-TCHAD-2026-FINAL.pdf).
+
+> - **Minimum fiscal.** Under the 2026 Code, the annual minimum for covered taxpayers normally uses 2% of the relevant month's turnover excluding tax, including miscellaneous and ancillary income. The Code specifies exclusions and special petroleum and mining rules. The annual minimum is credited against the income tax for that year and remains payable when the corresponding tax is lower. [DGI General Tax Code 2026, arts 149–152](https://dgi.td/wp-content/uploads/2026/04/CGI-TCHAD-2026-FINAL.pdf).
+
+> - **2026 VAT rates.** The 2026 finance law sets the standard taxable rate at 17.5%. Article 238 gives 9% for specified goods and accommodation and catering services. Its zero rate covers qualifying exports and specified transport and aircraft operations. Check classifications, the enacted 2026 finance law wording and the separate reduced-rate provision for cement. [DGI General Tax Code 2026, art 238](https://dgi.td/wp-content/uploads/2026/04/CGI-TCHAD-2026-FINAL.pdf) · [2026 Finance Law, art 32](https://ecofinances.gouv.td/wp-content/uploads/2026/06/Loi-n008-AN-SENAT-2025-Portant-loi-de-Finances-2026-LF-2026.pdf#page=48).
+
+> - **Annual business reporting.** The Code gives an ordinary return window of 4 months after closing and expressly provides the 30 April timing for specified actual- or simplified-profit traders, industrial businesses and farmers. Check the separate no-close rule and the status of the taxpayer. The supporting information includes turnover and accounting records required for the applicable regime. [DGI General Tax Code 2026, arts 999, 1006 and 1010](https://dgi.td/wp-content/uploads/2026/04/CGI-TCHAD-2026-FINAL.pdf).
+
+## Evidence still required
+
+Confirm actual residence and treaty facts, special categories, taxable salary (including reconciliation of article 122 gross salary vs article 1 net taxable income), the applicable taxpayer and sector regime, consumption classifications (including reconciliation between enacted [Law 008/AN/SENAT/2025 art 32](https://ecofinances.gouv.td/wp-content/uploads/2026/06/Loi-n008-AN-SENAT-2025-Portant-loi-de-Finances-2026-LF-2026.pdf#page=49) and the DGI consolidated Code on dairy/meat 9% items and air vs international transport zero rating) and invoice evidence, the filing channel, whether a later enacted amendment applies, returns, payments and practitioner review.

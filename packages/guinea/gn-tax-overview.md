@@ -1,32 +1,37 @@
 ---
 name: gn-tax-overview
-description: "Source-cited draft: tax overview for Guinea — the three corporate rates, the 18% TVA, the 30 April annual return and the 10th-of-the-month VAT return, corrected against the tax authority's own rate table and loi de finances 2025. Pending local-accountant review."
+description: "Guinea tax overview for 2026 covering corporate and salary tax, VAT and ordinary filings under the initial finance law. Source-cited draft pending practitioner review."
 jurisdiction: GN
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.1
+tax_year: 2026
+last_updated: 2026-12-15
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Guinea Tax Overview
+# Guinea tax overview
 
-## Guinea tax system at a glance
+This guide covers Guinea's ordinary income tax, payroll withholding and VAT rules under the General Tax Code and the initial 2026 Finance Law. Confirm the applicable income category, regime and later measures for the case. Local practitioner review is pending.
 
-Guinea (Conakry) operates a French-style tax system administered by the national tax directorate, with taxes assessed in Guinean Francs over a calendar tax year. This is an unverified source-cited draft pending review by a licensed Guinea accountant.
+## Income tax and payroll
 
-- **Tax year** — 1 January to 31 December (calendar year)  _(Code Général des Impôts (CGI) de Guinée (as described at [taxatlas.io](https://taxatlas.io/country/guinea)))_
-- **Currency** — Guinean Franc (GNF)  _(Code Général des Impôts (CGI) de Guinée (as described at [taxatlas.io](https://taxatlas.io/country/guinea)))_
-- **Tax authority — now the Direction Générale des Impôts (DGI)** — The body this guide called the *Direction Nationale des Impôts (DNI)* publishes under the name **Direction Générale des Impôts** and is referred to as such in **loi de finances 2025, article 12**. DNI was the correct name as recently as the authority's own March 2021 rate table, whose letterhead reads *Ministère du Budget — Direction Nationale des Impôts*; the name has since changed and older citations keep the old form  _([Loi de finances 2025, art. 12](https://dgi.gov.gn/wp-content/uploads/2025/01/LOI-DE-FINANCES-INITIALE-2025_compressed.pdf); [dgi.gov.gn](https://dgi.gov.gn/))_
-- **Residence / taxation basis** — Residents are taxed on worldwide income; non-residents on Guinea-source income only (approx — confirm)  _(Code Général des Impôts (CGI) de Guinée)_
-- **⚠ Top personal income tax rate — the authority's salary scale tops at 20%, not 35%** — The DNI rate table gives the **retenue sur traitements et salaires (RTS)** under **article 63 CGI (LF 2019)** as five bands topping at **20% above GNF 20,000,000**. No band in the authority's table is 35%. The 35% carried here, and the whole scale in `gn-income-tax`, come from a commercial source and match the authority's scale on no row. See that guide for the conflict in full; the figure is **not** restated as fact here (disputed — see gn-income-tax)  _([Système Fiscal Guinéen au 31 mars 2021, row 4 — art. 63 CGI (LF 2019)](https://dgi.gov.gn/wp-content/uploads/2021/04/Syst%C3%A8me-Fiscal-Guin%C3%A9en-mars-2021.pdf))_
-- **⚠ Corporate income tax — three rates, not one** — **35%** for telecommunications companies, banks, insurers and petroleum companies; **30%** for mining companies; **25%** for all others. All three are referred by the authority to **article 229 CGI (LF 2018)**. Describing 25% as *the* standard rate understates the charge on the financial, telecoms, petroleum and mining sectors  _([Système Fiscal Guinéen au 31 mars 2021, rows 1–2 — art. 229 CGI (LF 2018)](https://dgi.gov.gn/wp-content/uploads/2021/04/Syst%C3%A8me-Fiscal-Guin%C3%A9en-mars-2021.pdf))_
-- **VAT / GST — Value Added Tax (TVA) standard rate** — 18 percent, with **0% on exports and on international transport**, referred to **article 373 CGI (LF 2016 and 2017)** (Yes — Value Added Tax (TVA) applies at a standard rate)  _([Système Fiscal Guinéen au 31 mars 2021, row 15 — art. 373 CGI](https://dgi.gov.gn/wp-content/uploads/2021/04/Syst%C3%A8me-Fiscal-Guin%C3%A9en-mars-2021.pdf))_
-- **⚠ Annual return filing deadline — 30 April, not 31 March** — **Article 142.I CGI, as re-enacted by loi de finances 2025, article 24**, requires the annual return to be filed electronically on e-Tax/SAFIG **"au plus tard le 30 avril"**, and the CGI's IS chapter fixes the profit-or-loss return at the same date. The 31 March given here was unsourced beyond a commercial site and **contradicted this repository's own `gn-corporate-income-tax`**, which already said 30 April  _([Loi de finances 2025, art. 24 — art. 142.I CGI](https://dgi.gov.gn/wp-content/uploads/2025/01/LOI-DE-FINANCES-INITIALE-2025_compressed.pdf))_
-- **⚠ VAT (TVA) return frequency — monthly, by the 10th, not within 15 days** — **Article 373 sexies I CGI, as re-enacted by loi de finances 2025, article 13**, requires taxable persons outside the article 359 franchise to file a VAT return with their assessing office **"au plus tard le 10 de chaque mois"**. The "within 15 days after month-end" stated here gave five days that do not exist  _([Loi de finances 2025, art. 13 — art. 373 sexies I CGI](https://dgi.gov.gn/wp-content/uploads/2025/01/LOI-DE-FINANCES-INITIALE-2025_compressed.pdf))_
-- **Accounting framework for the tax base** — OHADA SYSCOHADA Uniform Act on Accounting Law  _(OHADA Uniform Act on Accounting Law (SYSCOHADA) (as described at [icaew.com](https://www.icaew.com/technical/by-country/africa/guinea/tax-in-guinea)))_
+- **Residence** — The General Tax Code in force from 1 January 2022 includes a permanent home in Guinea or presence there for more than 6 months in the year amongst its individual residence tests. It also considers professional activity, the centre of economic interests, habitual residence and certain state agents abroad. A person's Guinean-source income can be subject under category rules when that person lives abroad. Entity residence generally turns on the place of effective management. [Law L/2021/032/AN, Code art. 4](https://itie-guinee.org/wp-content/uploads/2022/01/NOUVEAU-CODE-GENERAL-DES-IMPOTS.pdf).
+- **Company income tax** — Under the ordinary 2026 rules, company income tax is 25% of taxable profit. The code specifies 35% for telephony, banks, insurers and the listed petroleum product businesses and 30% for holders of a mining exploration permit or exploitation title. Confirm the business and any sector agreement or minimum tax. [Law L/2021/032/AN, Code art. 229](https://itie-guinee.org/wp-content/uploads/2022/01/NOUVEAU-CODE-GENERAL-DES-IMPOTS.pdf), [DGI 2026 tax guide](https://dgi.gov.gn/2026/04/24/dgi-info-vendredi-24-avril-2026-precis-fiscal-2026/).
+- **Company results return** — The ordinary corporate result return is due by 30 April of the following year and is accompanied by the required financial statements. The tax authority's 2026 guide confirms the statutory date. The annual return in article 142(I) applies to the taxpayers in that article and also has a 30 April deadline using e-Tax/SAFIG. Check the category, form and any extension. [General Tax Code, arts. 142 and 241](https://itie-guinee.org/wp-content/uploads/2022/01/NOUVEAU-CODE-GENERAL-DES-IMPOTS.pdf), [2025 Finance Law, arts. 23–24](https://dgi.gov.gn/wp-content/uploads/2025/01/LOI-DE-FINANCES-INITIALE-2025_compressed.pdf#page=19), [DGI 2026 tax guide](https://dgi.gov.gn/2026/04/24/dgi-info-vendredi-24-avril-2026-precis-fiscal-2026/).
+- **Salary withholding** — The enacted code's marginal salary tax schedule has 6 monthly bands, from 0% on the first GNF 1 million to 20% on taxable pay above GNF 20 million. Article 72 as amended from 2025 requires ordinary withholding on payments in a month to be remitted in the first 10 days of the next month. Use the statutory salary base and check any filing change or exception for the period. [General Tax Code, art. 63](https://itie-guinee.org/wp-content/uploads/2022/01/NOUVEAU-CODE-GENERAL-DES-IMPOTS.pdf), [2025 Finance Law, art. 13](https://dgi.gov.gn/wp-content/uploads/2025/01/LOI-DE-FINANCES-INITIALE-2025_compressed.pdf#page=13).
+- **2026 apprenticeship tax** — The initial 2026 Finance Law requires liable employers to pay this separate tax monthly, with the single monthly declaration. It is collected only if the monthly amount exceeds GNF 10,000. [Law L/2026/010/CNT, art. 12 amending Code arts. 208 and 210(III)](https://dgb.gov.gn/wp-content/uploads/2026/02/loi-de-finances-en-vigueur-1.pdf).
+
+## VAT and invoicing
+
+- **VAT rates and eligible transactions** — The 2026 ordinary rate is 18%. The zero rate includes qualifying direct goods exports, related services and international transport of goods or passengers into or out of Guinea. Check the legal classification and transaction evidence before applying an exception. [General Tax Code, art. 373](https://itie-guinee.org/wp-content/uploads/2022/01/NOUVEAU-CODE-GENERAL-DES-IMPOTS.pdf), [DGI 2026 tax guide](https://dgi.gov.gn/2026/04/24/dgi-info-vendredi-24-avril-2026-precis-fiscal-2026/).
+- **Ordinary VAT return and payment** — For ordinary taxpayers outside the article 359 franchise, the monthly return for the previous month is due by the 10th. The DGI 2026 guide gives filing through e-Tax/SAFIG and payment of net VAT when the return is filed. Review the exception for the taxpayer's regime and any extension. [2025 Finance Law, arts. 13 and 25](https://dgi.gov.gn/wp-content/uploads/2025/01/LOI-DE-FINANCES-INITIALE-2025_compressed.pdf), [DGI 2026 tax guide](https://dgi.gov.gn/2026/04/24/dgi-info-vendredi-24-avril-2026-precis-fiscal-2026/).
+- **2026 VAT invoices** — Under the initial 2026 law, invoices within article 383(VI) show the supplier's tax and VAT registration identifiers and a unique sequential number. They give the customer's identifiers and liability reference where the customer accounts for VAT under article 373 bis(II). Apply the remaining invoice requirements and special-case entries to the transaction. [Law L/2026/010/CNT, art. 13 amending Code art. 383(VI)](https://dgb.gov.gn/wp-content/uploads/2026/02/loi-de-finances-en-vigueur-1.pdf).
+
+## Evidence to obtain
+
+Obtain the printed 2026 supplementary law and verify whether it affects the case. Confirm the taxpayer's residence and income, industry, tax regime, payroll and VAT records, proof of zero rating and accepted forms and payments. Social contributions, formation, property and treaty-specific treatments need separate evidence.
 
 <!-- openaccountants-cta-block -->
 
