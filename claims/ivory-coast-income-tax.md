@@ -1,6 +1,6 @@
 # Claims for ivory-coast-income-tax
 
-Read and verified on 15 December 2026 (corroborating local cached DGI CGI 2026 pages and notices in `b312-ci-tax-system/sources/` alongside live DGBF and CNPS/CLEISS sources) against [DGI Code général des Impôts 2026 edition](https://cgici.com/) (arts. 1–3, 34–53, 71 bis–80, 90–103, 115–128, 138, 146, 255, 359; LPF arts. 161–163), [2025 Fiscal Annex to Law 2024-1109](https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf) (art. 16), [2026 Fiscal Annex to Law 2025-987](https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf) (art. 36), [CNPS Employeur](https://www.cnps.ci/employeur) and [CLEISS 2025 schedule](https://www.cleiss.fr/docs/cotisations/cotedivoire.html). Effective periods: 2025 reference period for worked examples, 1 January 2024 ITS reform (Ordinance 2023-719), and 2026 TEE quarterly instalments and BIC/BNC filing updates.
+Read and verified on 15 December 2026 (corroborated against previously retrieved public DGI CGI 2026 pages and public notices alongside live DGBF and CNPS/CLEISS sources where live `cgici.com` and `dgi.gouv.ci` block automated non-domestic requests) against [DGI Code général des Impôts 2026 edition](https://cgici.com/) (arts. 1–3, 34–53, 71 bis–80, 90–103, 115–128, 138, 146, 255, 359; LPF arts. 161–163), [2025 Fiscal Annex to Law 2024-1109](https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf) (art. 16), [2026 Fiscal Annex to Law 2025-987](https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf) (art. 36), [CNPS Employeur](https://www.cnps.ci/employeur) and [CLEISS 2025 schedule](https://www.cleiss.fr/docs/cotisations/cotedivoire.html). Effective periods: 2025 reference period for worked examples, 1 January 2024 ITS reform (Ordinance 2023-719), and 2026 TEE quarterly instalments and BIC/BNC filing updates.
 
 > > **Côte d'Ivoire DOES have a personal income tax.** Salaries are taxable when the earner is domiciled in Côte d'Ivoire, wherever the work is done or the employer sits, and when an earner domiciled abroad works in Côte d'Ivoire; pensions and annuities can be taxable by the beneficiary's Ivorian domicile or the payer's Ivorian domicile or establishment, subject to treaties  _(CGI art. 115, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/)_
 >
@@ -70,8 +70,8 @@ Read and verified on 15 December 2026 (corroborating local cached DGI CGI 2026 p
 >
 > **Arithmetic check:** pension employee 6.3% + employer 7.7% = **14.0%** combined ✓. Note the two ceilings: pension capped at **3,375,000/month**; family-allowance and work-injury capped at **70,000/month**. The pension ceiling is 45 times the SMIG (CNPS); with the SMIG at 75,000 FCFA since 1 January 2023 that is 3,375,000 FCFA (CLEISS), although the CNPS employer page still prints the pre-2023 figure of 1,647,315 FCFA and a 60,000 FCFA SMIG.
 
-> - **SMIG** — 75,000 FCFA/month FCFA/month  _(Décret n°2022-986, in force since 1 Jan 2023; no revaluation as of 2026 (guidedufonctionnaire.com; sikafinance.com))_
-> - **SMAG (agricultural minimum)** — 39,960 FCFA/month FCFA/month  _(guidedufonctionnaire.com; sikafinance.com)_
+> - **SMIG** — 75,000 FCFA/month  _(Décret n°2022-986, in force since 1 Jan 2023; no revaluation as of 2026 (guidedufonctionnaire.com; sikafinance.com))_
+> - **SMAG (agricultural minimum)** — 39,960 FCFA/month  _(guidedufonctionnaire.com; sikafinance.com)_
 > - **SMIG equals 0% ITS band ceiling** — SMIG equals the 0% ITS band ceiling, so minimum-wage earners pay no ITS.
 
 > | Regime | Turnover band (FCFA TTC) | Tax |

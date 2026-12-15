@@ -1,6 +1,6 @@
 # Burundi, Côte d’Ivoire and Benin tax and compliance guides
 
-Checked and reverified on 15 December 2026 against primary statutes, tax authority publications, social security contribution schedules, OHADA Uniform Acts and staged source readbacks for all 17 guides across Burundi, Côte d’Ivoire and Benin. All 17 guides remain Tier 2 with local practitioner review pending.
+Checked and reverified on 15 December 2026 against primary statutes, tax authority publications, social security contribution schedules, OHADA Uniform Acts and previously retrieved public DGI CGI 2026 pages and notices for all 17 guides across Burundi, Côte d’Ivoire and Benin. All 17 guides remain Tier 2 with local practitioner review pending.
 
 ## Burundi (`BI`)
 

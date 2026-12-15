@@ -42,8 +42,8 @@ current regime or of the complete amendment chain.
 >
 > **The period this Act governs is not the period in this guide's frontmatter.** It was
 > promulgated **30 June 2026** for *l'exercice 2026/2027*, and the guide is marked
-> `tax_year: 2025`. The commencement article was not located, so exactly which dates the
-> exercice spans is **not** asserted here.
+> `tax_year: 2025`. Under article 277 ([PDF page 267](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf#page=267)),
+> the 2026/2027 Finance Act took effect on **1 July 2026**. Check its application to other periods.
 >
 > *Reading note: the law's number and the day of the month — "N°1/**10**" and "DU **30**
 > JUIN 2026" — are **handwritten** into blanks on the printed title page. The month, the
