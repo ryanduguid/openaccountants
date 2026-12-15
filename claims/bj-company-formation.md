@@ -82,6 +82,10 @@ Read and reverified on 15 December 2026 against [Benin Décret n° 2014-220 of 2
 >   statement, cash flow statement and notes.
 >   [AUDCIF, articles 8, 11 and 26, PDF pages 18, 19 and 25](https://justice.sec.gouv.sn/wp-content/uploads/textes-reglements/OHADA/Acte-uniforme-relatif-droit-comptable-information-financiere-JAN-2017-JO.pdf#page=18)
 
+> **Evidence period:** issuer-hosted files retrieved on 12 November 2026,
+> with their stated historical bases. The issuer's 7 March 2018 notice reports
+> CNC adoption of the named professional tools on 8 December 2017. That
+> notice does not identify the adopted files by hash. The current tools page
 > links editable originals; retrieval does not establish that these bytes
 > equal the adopted versions or remain operative for a later engagement.
 > [OHADA adoption notice](https://www.ohada.org/mise-en-ligne-des-outils-d-harmonisation-des-pratiques-des-professionnels-de-la-comptabilite-et-de-l-audit/)
@@ -98,6 +102,11 @@ Read and reverified on 15 December 2026 against [Benin Décret n° 2014-220 of 2
 > Section 100 covers principles and their application in practice and
 > business. Its 5 principles are integrity, objectivity, professional
 > competence and due care, confidentiality and professional behaviour.
+> Threats include self-interest, self-review, advocacy, familiarity and
+> intimidation. It requires assessing threats and appropriate safeguards.
+> If threats cannot be reduced acceptably, the professional must refuse
+> or cease the service, or resign in the employed-professional case.
+> [Code, section 100, rendered pages 6 and 7](https://www.ohada.org/wp-content/uploads/2020/10/OHADA-Code-de%CC%81thique-des-professionnels-de-la-comptabilite%CC%81-et-de-laudit.docx)
 
 ## Evidence still required
 
