@@ -24,19 +24,19 @@ Read on 15 December 2026. Effective periods and coverage appear in each claim an
 
 ## Primary sources cited
 
-- [FIN]: https://mof.gov.mh/division-of-customs-treasury-revenue-and-taxation/
-- [W25]: https://rmiparliament.org/cms/images/LEGISLATION/AMENDING/2025/2025-0034A/2025-0034A.pdf (P.L. 2025-34, Income Tax (Amendment) Act 2025, sections 102–103; effective 1 October 2025; certified 25 September 2025)
-- [W26]: https://rmiparliament.org/cms/library/public-laws-by-years/64-2026.html?download=934:p-l-2026-68-income-tax-amendment-act-2026 (P.L. 2026-68, Income Tax (Amendment) Act 2026, sections 102–103 and certificate; effective clause "on April 2026, following certification", certificate signed 1 April 2026)
-- [ITA]: https://rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/1989/1989-0050/1989-0050_5.pdf (Income Tax Act 1989, 48 MIRC Ch. 1, sections 102 and 104–110A)
-- [NPT]: https://www.rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0038A/2025-0038A_1.pdf (Net Profit Tax Act 2025, 48 MIRC Ch. 7, sections 702, 704–712, 738–745 and 748–749)
-- [NPS]: https://www.rmiparliament.org/cms/library/rmi-regulations/3-public-laws/60-2025.html?download=887:pl-2025-38-net-profit-tax-act-2025&start=20 (Signed P.L. 2025-38, Net Profit Tax Act 2025, physical pages 13–14, sections 5–6, and page 43, section 489 / certificate)
-- [TAA]: https://rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0048/2025-0048_1.pdf (Tax Administration Act 2025, 48 MIRC Ch. 10, sections 1002 and 1097–1098)
-- [CT]: https://www.rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0047A/2025-0047A_1.pdf (Consumption Tax Act 2025, 48 MIRC Ch. 9, sections 902, 907 [printed as §7], 912, 944–946 and 955–959)
-- [EX]: https://www.rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0046/2025-0046_1.pdf (Excise Tax Act 2025, 48 MIRC Ch. 8, sections 803–810, 838–843 and First Schedule)
-- [SEC]: https://www.sec.gov/Archives/edgar/data/931488/000110465926130527/tm2611404d12_sb.htm (Republic of the Marshall Islands Form S-B Schedule B filing, filed 20 November 2026)
-- [INDEX]: https://www.sec.gov/Archives/edgar/data/931488/000110465926130527/0001104659-26-130527-index.htm (SEC EDGAR index for accession 0001104659-26-130527)
-- [MISSA]: https://rmimissa.org/faqs/ (Marshall Islands Social Security Administration FAQs)
-- [HEALTH]: https://rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0057/2002-0057_3.pdf (Marshall Islands Health Fund Act of 2002, 7 MIRC Ch. 2)
+- **FIN** — [Ministry of Finance, Division of Customs, Treasury, Revenue and Taxation](https://mof.gov.mh/division-of-customs-treasury-revenue-and-taxation/)
+- **W25** — [P.L. 2025-34, Income Tax (Amendment) Act 2025](https://rmiparliament.org/cms/images/LEGISLATION/AMENDING/2025/2025-0034A/2025-0034A.pdf) (sections 102–103; effective 1 October 2025; certified 25 September 2025)
+- **W26** — [P.L. 2026-68, Income Tax (Amendment) Act 2026](https://rmiparliament.org/cms/library/public-laws-by-years/64-2026.html?download=934:p-l-2026-68-income-tax-amendment-act-2026) (sections 102–103 and certificate; effective clause "on April 2026, following certification", certificate signed 1 April 2026)
+- **ITA** — [Income Tax Act 1989, 48 MIRC Ch. 1](https://rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/1989/1989-0050/1989-0050_5.pdf) (sections 102 and 104–110A)
+- **NPT** — [Net Profit Tax Act 2025, 48 MIRC Ch. 7](https://www.rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0038A/2025-0038A_1.pdf) (sections 702, 704–712, 738–745 and 748–749)
+- **NPS** — [Signed P.L. 2025-38, Net Profit Tax Act 2025](https://www.rmiparliament.org/cms/library/rmi-regulations/3-public-laws/60-2025.html?download=887:pl-2025-38-net-profit-tax-act-2025&start=20) (physical pages 13–14, sections 5–6, and page 43, section 489 / certificate)
+- **TAA** — [Tax Administration Act 2025, 48 MIRC Ch. 10](https://rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0048/2025-0048_1.pdf) (sections 1002 and 1097–1098)
+- **CT** — [Consumption Tax Act 2025, 48 MIRC Ch. 9](https://www.rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0047A/2025-0047A_1.pdf) (sections 902, 907 [printed as §7], 912, 944–946 and 955–959)
+- **EX** — [Excise Tax Act 2025, 48 MIRC Ch. 8](https://www.rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0046/2025-0046_1.pdf) (sections 803–810, 838–843 and First Schedule)
+- **SEC** — [Republic of the Marshall Islands Form S-B Schedule B filing](https://www.sec.gov/Archives/edgar/data/931488/000110465926130527/tm2611404d12_sb.htm) (filed 20 November 2026)
+- **INDEX** — [SEC EDGAR index for accession 0001104659-26-130527](https://www.sec.gov/Archives/edgar/data/931488/000110465926130527/0001104659-26-130527-index.htm)
+- **MISSA** — [Marshall Islands Social Security Administration FAQs](https://rmimissa.org/faqs/)
+- **HEALTH** — [Marshall Islands Health Fund Act of 2002, 7 MIRC Ch. 2](https://rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0057/2002-0057_3.pdf)
 
 [FIN]: https://mof.gov.mh/division-of-customs-treasury-revenue-and-taxation/
 [W25]: https://rmiparliament.org/cms/images/LEGISLATION/AMENDING/2025/2025-0034A/2025-0034A.pdf
