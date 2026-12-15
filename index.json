@@ -5502,7 +5502,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-28"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "bf-income-tax",
@@ -5515,7 +5515,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-28"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "bf-payroll",
@@ -5567,7 +5567,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-28"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "bf-vat",
@@ -5580,7 +5580,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-28"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "bi-company-formation",
@@ -10325,7 +10325,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-28"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "gm-corporate-income-tax",

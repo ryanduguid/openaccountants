@@ -1,0 +1,27 @@
+# Claims for cameroon-income-tax
+
+Checked on 15 December 2026 against the DGI [2026 General Tax Code](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf), [Local Taxation Law 2024/020](https://prc.cm/files/29/ae/e7/c73db1f4f2890346934bdc4004542897.pdf), [2026 Finance Law Exposé des Motifs](https://www.dgb.cm/wp-content/uploads/2025/12/Expose-des-Motifs_LF-2026_fr.pdf), the [DGI 2026 extension notice](https://www.impots.cm/fr/actualites/prorogation-darpp) and [CLEISS Cameroon contributions](https://www.cleiss.fr/docs/cotisations/cameroun.html). This Tier 2 guide targets `tax_year: 2025` for IRPP.
+
+> Under article 34, net taxable salary is gross pay and cash or in-kind benefits less the 30% flat deduction for professional expenses and compulsory retirement contributions paid to the State or CNPS. The same wording appears in the DGI’s 2022 and 2026 consolidated editions. [2026 General Tax Code art 34](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=61).
+
+> - The IGS was created by Loi n° 2024/020 of 23 December 2024 on local taxation, in force from 1 January 2025, with ten turnover classes. The Finance Law 2026 explanatory statement (https://www.dgb.cm/wp-content/uploads/2025/12/Expose-des-Motifs_LF-2026_fr.pdf, December 2025) records the 2025 annual tariffs of FCFA 1,000,000 for class 9 and FCFA 2,000,000 for class 10, proposes cutting them to FCFA 750,000 and FCFA 1,000,000, sets the annual return date at 15 April and requires a SYSCOHADA-compliant DSF from FCFA 10,000,000 of turnover. [RESEARCH GAP -- reviewer to confirm] the full class table against the text of Loi n° 2024/020, and the measure applicable to the relevant year. See the [official local taxation law](https://prc.cm/files/29/ae/e7/c73db1f4f2890346934bdc4004542897.pdf).
+
+> - **Residency and scope**. Fiscal domicile depends on home or principal stay, professional activity beyond incidental activity, or the centre of economic interests. State officials or agents posted abroad and untaxed there are deemed domiciled in Cameroon. Worldwide income generally applies to those domiciled in Cameroon, with Cameroon-source income taxable for others, subject to treaties and statutory exemptions. Refer non-resident and treaty cases to a qualified practitioner. [2026 General Tax Code art 25](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=58).
+
+> Statutory basis: the flat 30% expenses and compulsory retirement contributions are deducted from gross pay and benefits. [2026 General Tax Code art 34](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=61).
+
+> | Annual recapitulative for specified senior public figures and public or parapublic employees | 31 July ordinarily. The 2025 return had a dated extension. | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+> | Annual recapitulative for employees of private taxpayers under the large, medium and specialised units | 30 September | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+> | Annual recapitulative for other individuals | 31 October | [2026 General Tax Code art 74 bis](https://www.impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20%20VERSION%20FRANCAISE.pdf#page=74) |
+
+> For the 2025 return, the Ministry of Finance moved the 31 July 2026 deadline for that cohort to 31 August 2026. The extension covered IRPP and property tax (TPF). Check the applicable DGI notices and non-working-day rules for other cases. [DGI 2026 extension notice](https://www.impots.cm/fr/actualites/prorogation-darpp). For current ordinary income and VAT orientation see the [Cameroon tax overview](cameroon-tax-overview.md).
+
+> | Non-agricultural private sector | 60,000 (from 21 March 2023) | [CLEISS] |
+> | Agricultural and assimilated sector | 45,000 (from 21 March 2023) | [CLEISS] |
+> | State employees under the Labour Code | 43,969 (from 23 February 2024; 41,875 before) | [CLEISS] |
+
+> The SMIG figures above are those published by CLEISS in its Cameroon contributions table at 1 January 2024 ([CLEISS, Les cotisations au Cameroun](https://www.cleiss.fr/docs/cotisations/cameroun.html)).
+
+## Evidence still required
+
+Confirm the remaining `[RESEARCH GAP]` and secondary-summary items in the guide directly against primary Cameroonian law: (1) the full ten-class IGS tariff table and 2025/2026 enacted rates under Local Taxation Law 2024/020 and Law 2025/012; (2) primary statutory citations for CFC (`1%`/`1.5%`), FNE (`1%`), council tax (TDL) and CRTV (RAV) bands, schedular dividend/business rates (`16.5%`/`33%`) and minimum turnover taxes (`2.2%`/`5.5%`); (3) direct CNPS regulatory texts (`cnps.cm` returned connection-closed errors on 15 December 2026) confirming CNPS ceiling/rates/penalties; (4) current Labour Ministry SMIG decree beyond the 2024 CLEISS snapshot; (5) CGI Livre des procédures fiscales bad-faith multipliers in the consolidated 2025/2026 text; and (6) practitioner review.

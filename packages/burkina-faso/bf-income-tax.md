@@ -5,8 +5,8 @@ jurisdiction: BF
 category: international
 tax_year: 2026
 tax_year_notes: "Statutory rules under the initial 2026 Finance Law. Check later enactments and dated extensions before applying to a particular period."
-last_updated: 2026-11-28
-version: 1.1
+last_updated: 2026-12-15
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -39,7 +39,7 @@ For ordinary IBICA, the MFP is 0.5% of annual turnover excluding tax after round
 Ordinary IBICA taxpayers file results and pay by 30 April of the following year. IBNC taxpayers file the preceding year's results and pay by the last day of February. Attach the required accounting statements and schedules, including the applicable financial statement visa. Confirm the taxpayer's DGI office, return channel and any dated extension before filing. [General Tax Code, arts 15–21 and 39–40 and DGI order 2025-0148][code] · [Public Services Portal, eSINTAX][esintax]
 
 [code]: https://dgi.bf/wp-content/uploads/2026/10/CGI-2026-v2.pdf
-[budget]: https://www.finances.gov.bf/fileadmin/user_upload/storage/fichiers/jo-N__01-special_Loi_de_finances_2026.pdf
+[budget]: https://dgi.bf/wp-content/uploads/2026/01/JOURNAL-OFFICIEL-N%C2%B001-SPECIAL-LOI-DE-FINANCES-2026.pdf
 [supplement]: https://jobf.gov.bf/newspapers/2026/special/34
 [esintax]: https://service-public.gov.bf/actualites/esintax-declarez-vos-impots-en-ligne
 

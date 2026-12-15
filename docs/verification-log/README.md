@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-15 | [Burkina Faso, The Gambia and Cameroon tax and compliance coverage](2026-12-15-bf-gm-cm-coverage.md) |
 | 2026-12-15 | [Marshall Islands tax-system orientation](2026-12-15-mh-tax-system.md) |
 | 2026-12-15 | [Ethiopia 2026 tax, payroll, formation, reporting, property and special regimes](2026-12-15-et-coverage.md) |
 | 2026-12-15 | [Madagascar 2026 tax, formation, compliance and special regimes](2026-12-15-mg-coverage.md) |

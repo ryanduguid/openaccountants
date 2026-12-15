@@ -5,8 +5,8 @@ jurisdiction: BF
 category: international
 tax_year: 2026
 tax_year_notes: "Statutory rules under the initial 2026 Finance Law. Check later enactments and dated extensions before applying to a particular period."
-last_updated: 2026-11-28
-version: 1.1
+last_updated: 2026-12-15
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -39,7 +39,7 @@ Ordinary companies closing on 31 December file their results and pay any balance
 Subject to treaties and special rates, article 140 sets 12.5% for ordinary securities income such as dividends and 6% for interest and similar returns on bonds issued in Burkina Faso. Article 141 provides a half-rate for qualifying distributions by newly constituted companies and a 3% rate for qualifying distributions on shares by community companies or enterprises. Both reliefs cover the first 3 financial years after incorporation, up to 42 months in total. Confirm the income classification, treaty, taxable event and withholding obligations before paying. [General Tax Code, arts 129–141][code]
 
 [code]: https://dgi.bf/wp-content/uploads/2026/10/CGI-2026-v2.pdf
-[budget]: https://www.finances.gov.bf/fileadmin/user_upload/storage/fichiers/jo-N__01-special_Loi_de_finances_2026.pdf
+[budget]: https://dgi.bf/wp-content/uploads/2026/01/JOURNAL-OFFICIEL-N%C2%B001-SPECIAL-LOI-DE-FINANCES-2026.pdf
 [supplement]: https://jobf.gov.bf/newspapers/2026/special/34
 
 <!-- openaccountants-cta-block -->
