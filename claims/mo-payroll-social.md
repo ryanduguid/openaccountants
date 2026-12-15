@@ -49,3 +49,13 @@ Checked on 15 December 2026. The extracts below come from the [2026 payroll guid
 > File [M3/M4](https://www.gov.mo/en/services/ps-1352/ps-1352h/) in January or February for the previous year, even if there were no staff. Reconcile total earnings to payroll, including part-timers and remuneration paid to the owner of an individual firm. Supply supporting documents for benefits in kind and the applicable annexes for non-taxable income and family or housing allowances. If the business closes, file the list with the business tax M/1.
 
 The example assumes ordinary covered local employment, a first month of 12 working days and no exemption. The fixed-term shares sum to MOP 45. The long-term start-month exception does not cancel registration. Confirm the actual worker classification, any special withholding and the applicable year before using the example.
+
+## Evidence still required
+
+These extracts cover employer payroll withholding, registration, FSS contributions, non-resident employment fee rules and M3/M4 reporting. Five open holds keep `MO` `payroll` and `social_contributions` at `partial_canonical`:
+
+- **Individual annual salaries tax calculation**: the Law 2/78/M art 7(1) progressive bracket table (7%–12%, cited rather than tabulated inline), article 4(a)–(n) itemised exclusion limits, article 39(2) MOP 50 minimum adjustment/refund threshold and Budget Law 13/2025 art 19 (60% refund of 2024 salaries tax up to MOP 14,000).
+- **Double tax treaty relief**: treaty relief and cross-border domicile or secondment coordination.
+- **Special regimes**: Group 2 self-employed liberal/technical professions, public administration staff, Hengqin cooperation-zone provisions and non-domiciled specialist eligibility scope.
+- **Direct Boletim Oficial statutory texts**: gazetted law texts for the Chief Executive Executive Order fixing FSS contribution amounts, Law 21/2009 (non-resident employment fee) and Decree-Law 11/99/M art 1 (qualifying manufacturing fee reduction), currently sourced via official FSS guidance pages (`fss.gov.mo`) rather than gazetted law texts.
+- **Local Macao accountant review**: practitioner sign-off (`tier: 2`, `review_status: pending_review`).
