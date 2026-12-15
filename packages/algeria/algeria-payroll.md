@@ -339,7 +339,7 @@ Suggested layout (one row per employee per month):
 | IRG (Impôt sur le Revenu Global) | Personal income tax |
 | Traitements et Salaires | Wages and salaries (the salary category of IRG) |
 | Retenue à la source | Withholding at source |
-| Abattement | Deduction / allowance (here, the 40% professional-expense deduction) |
+| Abattement | Deduction / allowance (here, the 40% proportional tax reduction on calculated IRG (impôt global)) |
 | CNAS | National Social Insurance Fund |
 | Cotisation | Contribution (social security) |
 | G50 (bordereau) | Monthly tax/contribution declaration slip |

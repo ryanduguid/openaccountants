@@ -328,7 +328,7 @@ Transfer between own accounts. Neither income nor expense.
 
 ### 5.1 Residency and Scope
 
-- **Residency and scope** — Residents are taxed on worldwide income; non-residents only on Algeria-sourced income.  _(Source: the secondary summary -- Taxes on personal income.)_
+- **Residency and scope** — Residents are taxed on worldwide income; non-residents only on Algeria-sourced income.  _(Source: Art. 3 CIDTA; [AAPI Tax System](https://aapi.dz/en/systeme-fiscal-en/).)_
 
 ### 5.2 IRG Salary Mechanics and Allowances
 
@@ -446,7 +446,7 @@ Deductibility requires genuine business purpose and compliant invoices under CID
 ### 6.6 Isolation / Special-Conditions Exemption
 
 Up to 70% of basic salary may be PIT-exempt for special living/isolation conditions.
-**Flag for reviewer:** confirm eligibility and the exempt portion. *(Source: the secondary summary -- Income determination.)*
+**Flag for reviewer:** confirm eligibility and the exempt portion. *(Source: Art. 68 CIDTA; Wayback DGI IRG guidance.)*
 
 ### 6.7 Schedular Income Interaction
 

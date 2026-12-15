@@ -61,7 +61,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Self-employed declared income unknown | Apply the CASNOS floor: **288,000 DZD/year** (min 43,200 DZD) for **2026**; 240,000 DZD/year (min 36,000 DZD) for 2025 ([CASNOS](https://www.casnos.dz/); [CLEISS](https://www.cleiss.fr/docs/cotisations/algerie.html)) |
 | Tax year not stated | Assume 2026 (current tax year); confirm SNMG/bracket year before filing |
 | Unknown whether a DZD debit is CNAS or IRG/G50 | Classify by counterparty (CNAS vs Trésor/DGI); flag for reviewer if unclear |
-| Construction/public-works/hydraulics sector add-on uncertain | Flag — an extra 0.375% unemployment add-on may apply (CLEISS) |
+| Construction/public-works/hydraulics sector add-on uncertain | Flag — an extra 0.375% employer and 0.375% employee CACOBATPH unemployment add-on may apply (CLEISS) |
 
 ## Section 2 -- Required inputs and refusal catalogue
 
@@ -77,7 +77,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 - **R-DZ-SC-1** — Employment status unknown. Trigger: not stated whether the client is salaried (CNAS) or self-employed (CASNOS). Message: "Employment status is mandatory. Salaried workers contribute 35% via CNAS (26% employer / 9% employee, no ceiling); self-employed contribute 15% via CASNOS within an income band. These regimes are not interchangeable. Cannot proceed without this information."
 - **R-DZ-SC-2** — Contribution arrears / penalties. Trigger: client has unpaid CNAS or CASNOS contributions from prior periods. Message: "Late CNAS/CASNOS contributions attract a **5% initial surcharge plus 1% per month of delay** (`Art. 24 Loi n° 83-14`; CASNOS), late DAS attracts **15% + 5%/month** (`Art. 16`), and failure to declare activity incurs **5,000 DA + 20%/month** (`Art. 7`). Do not quantify arrears without a CNAS/CASNOS statement. Escalate to a warranted Algerian accountant."
-- **R-DZ-SC-3** — Sector add-ons and exemptions. Trigger: client is in construction, public works, hydraulics, or claims a reduced-rate scheme (e.g. ANADE/ANGEM/CNAC exemptions). Message: "An additional 0.375% unemployment-branch contribution applies in construction/public works/hydraulics (CACOBATPH), and youth-employment/start-up schemes may carry temporary exemptions. These require case-specific confirmation. Escalate to a warranted Algerian accountant."
+- **R-DZ-SC-3** — Sector add-ons and exemptions. Trigger: client is in construction, public works, hydraulics, or claims a reduced-rate scheme (e.g. ANADE/ANGEM/CNAC exemptions). Message: "An additional 0.375% employer and 0.375% employee unemployment-branch contribution applies in construction/public works/hydraulics (CACOBATPH), and youth-employment/start-up schemes may carry temporary exemptions. These require case-specific confirmation. Escalate to a warranted Algerian accountant."
 - **R-DZ-SC-4** — Non-resident / expat payroll. Trigger: client is a non-resident, on a bilateral social-security agreement, or seconded into/out of Algeria. Message: "Bilateral social-security agreements and secondment relief are outside the scope of this skill. Non-residents are taxed only on Algeria-source professional income. Escalate to a warranted Algerian accountant."
 - **R-DZ-SC-5** — IRG/tax arrears quantification. Trigger: request to calculate unpaid IRG arrears/penalties across prior periods. Message: "Under `Art. 134-2 CIDTA`, late G50/IRG salary filing or payment carries a **10%** penalty, raised to **25%** after registered *mise en demeure* with 1-month grace (plus `Art. 194-8` 5% payroll penalty for late G29). Do not quantify multi-period arrears without DGI assessment notices. Escalate to a warranted Algerian accountant."
 
@@ -295,7 +295,7 @@ When bank statement data is ambiguous or client circumstances are unclear, flag 
 
 ### T2-2 -- Sector-specific add-on (construction / public works / hydraulics)
 
-- **T2-2** — Trigger: Employer operates in construction, public works, or hydraulics. Issue: An extra 0.375% unemployment-branch contribution applies (CLEISS). It is easy to omit. Action: Flag for reviewer. Confirm the sector classification and add the 0.375% to the employer side.  _(CLEISS)_
+- **T2-2** — Trigger: Employer operates in construction, public works, or hydraulics. Issue: An extra 0.375% employer and 0.375% employee unemployment-branch contribution applies via CACOBATPH (CLEISS). It is easy to omit. Action: Flag for reviewer. Confirm the sector classification and add 0.375% employer and 0.375% employee.  _(CLEISS)_
 
 ### T2-3 -- Rate-source reconciliation (26% vs 25.5%)
 
@@ -416,7 +416,7 @@ If the client provides only a bank statement and no other information:
 | --- | --- | --- | --- | --- | --- |
 | CNAS (salaried) | 26% | 9% | 35% | gross salary, SNMG floor, no general ceiling | CLEISS |
 | CNAS branch total (itemised) | 25% + 0.50% FNPOS | 9% | 34.5% | as above | CLEISS |
-| Construction/PW/hydraulics add-on | +0.375% | — | +0.375% | unemployment branch | CLEISS |
+| Construction/PW/hydraulics add-on | +0.375% | +0.375% | +0.75% | unemployment branch | CLEISS |
 | CASNOS (self-employed) | — | 15% | 15% | 288,000 – 5,760,000 DZD/yr (2026); 240,000 – 4,800,000 (2025) | [CASNOS](https://www.casnos.dz/); [CLEISS](https://www.cleiss.fr/docs/cotisations/algerie.html) |
 
 ### Minimum wage (SNMG)
