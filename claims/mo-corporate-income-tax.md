@@ -72,3 +72,14 @@ Checked on 15 December 2026. The extracts below come verbatim from the [2026 cor
 - **2027 Budget Law for 2026 income**: `Budget Law 13/2025 art 22` sets the MOP 600,000 exemption and 12% excess rate for 2025 income (filed in 2026). As of 15 December 2026 (checked through Boletim Oficial 2026/50), the 2027 Budget Law setting annual relief for 2026 income (to be filed in 2027) remains a bill and has not yet been enacted.
 - **Specialist regimes outside scope**: gaming concessionaire special tax regimes, financial-sector prudential/tax rules (`Law 13/2023`), Hengqin Guangdong-Macao In-Depth Cooperation Zone incentives, Pillar Two GloBE implementation status, double tax treaty relief coordination (`RICR art 51-A(6)`), Urban Property Tax (`Law 19/78/M`), detailed depreciation/provision schedules (Forms M/3, M/3A, M/4) and financial reporting standards (`Accounting Standards`).
 - **Local Macao accountant review**: practitioner sign-off (`tier: 2`, `review_status: pending_review`).
+
+[ricr]: https://bo.dsaj.gov.mo/bo/i/78/36/lei21.asp?printer=1
+[law24]: https://bo.dsaj.gov.mo/bo/i/2024/53/lei24.asp?printer=1
+[fc]: https://bo.dsaj.gov.mo/bo/i/2024/53/codfiscalpt/codfiscal0001.asp?printer=1
+[budget]: https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1
+[law4]: https://bo.dsaj.gov.mo/bo/i/2005/29/lei04.asp?printer=1
+[law21]: https://bo.dsaj.gov.mo/bo/i/2019/51/lei21.asp?printer=1
+[tp]: https://bo.dsaj.gov.mo/bo/i/2025/34/regadm11.asp?printer=1
+[cbcr]: https://bo.dsaj.gov.mo/bo/i/2020/03/regadm01.asp?printer=1
+[dsf-a]: https://www.dsf.gov.mo/en/tax/tax_introduction/profits_tax_a
+[dsf-b]: https://www.dsf.gov.mo/en/tax/tax_introduction/profits_tax_b

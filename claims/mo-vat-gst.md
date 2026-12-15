@@ -50,3 +50,18 @@ Checked on 15 December 2026. The extracts below come verbatim from the [2026 Mac
 - **2027 Budget Law indirect tax waivers**: `Budget Law 13/2025 arts 11–17 and 26` apply to financial year 2026; renewal or change for 2027 depends on enactment of the 2027 Budget Law.
 - **Specialist property, customs and sector regimes outside scope**: Motor Vehicle Tax (`Law 5/2002`), special gaming tax and concession levies, detailed property valuation and building-reconstruction incentives (`Law 2/2019`), External Trade Tables A/B (`DespCE 225/2003`) and dangerous-goods licensing (`Law 12/2022`), and detailed text of `Law 5/2026` on food and beverage licensing.
 - **Local Macao accountant review**: practitioner sign-off (`tier: 2`, `review_status: pending_review`).
+
+[basic]: https://bo.dsaj.gov.mo/bo/i/1999/leibasicapt/
+[trade]: https://bo.dsaj.gov.mo/bo/i/2003/25/lei07.asp?printer=1
+[cons]: https://bo.dsaj.gov.mo/bo/i/99/50/lei04.asp?printer=1
+[cons08]: https://bo.dsaj.gov.mo/bo/i/2008/34/lei08.asp?printer=1
+[cons15]: https://bo.dsaj.gov.mo/bo/i/2015/28/lei09.asp?printer=1
+[law24]: https://bo.dsaj.gov.mo/bo/i/2024/53/lei24.asp?printer=1
+[dsedt]: https://www.gov.mo/en/services/ps-1331/ps-1331a/
+[stamp]: https://bo.dsaj.gov.mo/bo/i/2021/25/despce.asp?printer=1
+[law5]: https://bo.dsaj.gov.mo/bo/i/2024/16/lei05.asp?printer=1
+[budget]: https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1
+[dsf-stamp]: https://www.dsf.gov.mo/en/tax/tax_introduction/stamp_duty
+[tour]: https://bo.dsaj.gov.mo/bo/i/96/34/lei19.asp?printer=1
+[tour22]: https://bo.dsaj.gov.mo/bo/i/2022/34/lei11.asp?printer=1
+[dsf-tour]: https://www.dsf.gov.mo/en/tax/tax_introduction/tourism_tax

@@ -52,3 +52,14 @@ Checked on 15 December 2026. The extracts below come verbatim from the [2026 Mac
 - **2027 Budget Law Industrial Tax waiver**: `Budget Law 13/2025 art 10` waives Industrial Tax collection for 2026; whether collection remains waived in 2027 depends on enactment of the 2027 Budget Law.
 - **Sector licensing and specialist reporting outside scope**: regulated financial institutions (`Law 13/2023`), gaming concessions, hospitality/F&B licensing (`Law 8/2021` / `Law 5/2026`), statutory financial-statement filing and audit standards (`Accounting Standards`), and anti-money-laundering/beneficial-ownership filings.
 - **Local Macao accountant review**: practitioner sign-off (`tier: 2`, `review_status: pending_review`).
+
+[comm]: https://bo.dsaj.gov.mo/bo/i/99/31/codcompt/codcom0001.asp?printer=1
+[crcbm]: https://bo.dsaj.gov.mo/bo/i/2025/42/despce.asp?printer=1
+[elec]: https://bo.dsaj.gov.mo/bo/i/2024/44/lei18.asp?printer=1
+[ind]: https://bo.dsaj.gov.mo/bo/i/77/53/lei15.asp?printer=1
+[law24]: https://bo.dsaj.gov.mo/bo/i/2024/53/lei24.asp?printer=1
+[budget]: https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1
+[ricr]: https://bo.dsaj.gov.mo/bo/i/78/36/lei21.asp?printer=1
+[ipim]: https://www.ipim.gov.mo/en/investment-promotion/investors-one-stop-service/handle-company-registration-procedures
+[ps1416a]: https://www.gov.mo/en/services/ps-1416/ps-1416a/
+[dsf-bus]: https://www.dsf.gov.mo/en/tax/tax_introduction/business_tax
