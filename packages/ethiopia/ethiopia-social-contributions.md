@@ -1,10 +1,10 @@
 ---
 name: ethiopia-social-contributions
 description: "Ethiopia private organisation employee pension contributions, coverage and remittance for 2026."
-version: 0.4
+version: 0.5
 jurisdiction: ET
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - social-contributions-workflow-base
@@ -38,7 +38,7 @@ Pay both shares to the authorised collector by the last day of the month in whic
 Confirm the authority's current forms, foreign-national eligibility, benefit computations, late adjustments and special collection arrangements for each case. Check the governing instrument before applying a public-sector, international, disaster-fund or regional charge.
 
 [pension]: https://www.ffic.gov.et/Portals/0/______1268.pdf
-[pension-directive]: https://justice.gov.et/am/directives/private-organizations-employees-pension-implementation-directive-2/
+[pension-directive]: https://justice.gov.et/en/directives/private-organizations-employees-pension-implementation-directive-2/
 [admin-procedure]: https://www.moa.gov.et/wp-content/uploads/2024/06/A-PROCLAMATION-TO-PROVIDE-FOR-FEDERAL-ADMINISTRATIVE-PROCEDURE-PROCLAMATION-NO.-11832020.pdf#page=10
 
 <!-- openaccountants-cta-block -->

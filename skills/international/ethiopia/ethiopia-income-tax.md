@@ -1,10 +1,10 @@
 ---
 name: ethiopia-income-tax
 description: "Ethiopia personal income tax for 2026, with residence, PAYE, business and rental income."
-version: 0.5
+version: 0.6
 jurisdiction: ET
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - income-tax-workflow-base
@@ -57,7 +57,7 @@ Treaties, capital gains, income from platforms, regional filing, the treatment o
 
 [amendment]: https://www.ffic.gov.et/Portals/0/1395-2017.pdf
 [income]: https://www.refworld.org/sites/default/files/2026-04/proclamation_979_2016.pdf
-[gazeta-rule]: https://justice.gov.et/en/law/federal-negarit-gazeta-establishment-proclamation/
+[gazeta-rule]: https://justice.gov.et/wp-content/uploads/2025/02/%E1%8A%A0%E1%8B%8B%E1%8C%85-%E1%89%81%E1%8C%A5%E1%88%AD-3-1987.pdf
 [income-reg]: https://justice.gov.et/wp-content/uploads/2026/11/%E1%8B%B0%E1%8A%95%E1%89%A5-%E1%89%81%E1%8C%A5%E1%88%AD-597-2019.pdf
 
 <!-- openaccountants-cta-block -->

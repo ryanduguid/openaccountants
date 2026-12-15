@@ -1,10 +1,10 @@
 ---
 name: ethiopia-payroll
 description: "Ethiopia payroll for 2026, with Schedule A withholding, remittance and private pension."
-version: 0.4
+version: 0.5
 jurisdiction: ET
 tax_year: 2026
-last_updated: 2026-12-01
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - payroll-workflow-base
@@ -51,8 +51,8 @@ Confirm current authority form identifiers, electronic routing, historical corre
 [income]: https://www.refworld.org/sites/default/files/2026-04/proclamation_979_2016.pdf
 [income-reg]: https://justice.gov.et/wp-content/uploads/2026/11/%E1%8B%B0%E1%8A%95%E1%89%A5-%E1%89%81%E1%8C%A5%E1%88%AD-597-2019.pdf
 [pension]: https://www.ffic.gov.et/Portals/0/______1268.pdf
-[gazeta-rule]: https://justice.gov.et/en/law/federal-negarit-gazeta-establishment-proclamation/
-[addis-fund]: https://www.addisfire.gov.et/uploads/Publication/-2025-11-12-69147e976616d.pdf
+[gazeta-rule]: https://justice.gov.et/wp-content/uploads/2025/02/%E1%8A%A0%E1%8B%8B%E1%8C%85-%E1%89%81%E1%8C%A5%E1%88%AD-3-1987.pdf
+[addis-fund]: https://aajs.gov.et/uploads/Publication/191-2017-2025-10-08-68e61151e6ef7.pdf
 [addis-directive]: https://justice.gov.et/wp-content/uploads/2026/11/195_Disaster_Response_Fund_Collection_and_Administration_Execution.pdf
 
 <!-- openaccountants-cta-block -->

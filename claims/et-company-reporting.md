@@ -1,0 +1,47 @@
+# Claims for et-company-reporting
+
+Checked on 30 November 2026 and reverified on 15 December 2026. The guide and its cited primary sources identify the applicable 2014–2026 rules for Ethiopian PLCs, AABE reporting and beneficial ownership.
+
+> - **Ordinary general meeting.** A multi-member PLC must hold at least one ordinary general meeting within 4 months after each financial year ends. Its memorandum or a relevant government authority's decision may extend that period up to 6 months. Keep written minutes under Article 522. Article 523 allows written or electronic voting on circulated resolutions in a company with fewer than 10 members, subject to the rules applying to the decision. [Commercial Code, Articles 521–523][code].
+
+Primary source: [Commercial Code Proclamation 1243/2021 (Gazette Extraordinary No. 23, 12 April 2021), arts 521–523](https://ethiodata.et/wp-content/uploads/2023/01/Commercial-Code-of-Ethiopia-English-Proclamation-No.-1243_2021.pdf). Effective period: in force from 12 April 2021 and applicable in 2026.
+
+> - **Code audit threshold.** A multi-member PLC requires an independent, impartial external auditor if it has 10 or more members or if its total assets exceed ETB 10 million. The general meeting elects the auditor. Apply the AABE reporting-entity audit duty separately. [Commercial Code, Article 518][code] and [Financial Reporting Proclamation, Articles 9–10][financial-gazette].
+
+Primary source: [Commercial Code 1243/2021, art 518](https://ethiodata.et/wp-content/uploads/2023/01/Commercial-Code-of-Ethiopia-English-Proclamation-No.-1243_2021.pdf) and [Financial Reporting Proclamation 847/2014 (Gazette No. 81, 5 December 2014), arts 9–10](https://aabe.gov.et/wp-content/uploads/2024/05/AABE-Financial-Reporting-Proclamtion-No-847_2014.pdf). Effective period: 2026.
+
+> - **One-member decisions.** The member exercises the general meeting's powers. Record decisions taken in that capacity in company minutes within 3 weeks from the meeting. Register resolutions changing the unilateral declaration within 1 month from the decision. [Commercial Code, Article 542][code].
+
+Primary source: [Commercial Code 1243/2021, art 542](https://ethiodata.et/wp-content/uploads/2023/01/Commercial-Code-of-Ethiopia-English-Proclamation-No.-1243_2021.pdf). Effective period: from 12 April 2021 and applicable in 2026.
+
+> The Financial Reporting Proclamation has applied since its publication on 5 December 2014. Articles 2 and 3 define its reporting-entity scope, which excludes public bodies and micro enterprises from that definition. A company must establish its actual classification. AABE identifies full IFRS for public interest entities and IFRS for SMEs for reporting entities classified as small or medium enterprises. Articles 8–10 require reporting entities to submit financial reports on AABE's schedule and arrange the applicable external audit. AABE's 2026 filing guidance and Directive 804 provide a **4-month period after the applicable fiscal year ends** to submit audited statements to AABE. A company meeting extension changes the meeting timetable. Check any change to the AABE timetable with AABE. [Financial Reporting Proclamation 847/2014][financial-gazette], [Directive 804, Article 8][criteria] and [AABE filing guidance][filing].
+
+Primary source: [Financial Reporting Proclamation 847/2014](https://aabe.gov.et/wp-content/uploads/2024/05/AABE-Financial-Reporting-Proclamtion-No-847_2014.pdf), [Directive 804 (8 July 2021), art 8](https://aabe.gov.et/wp-content/uploads/2024/05/804_Criteria_for_Identifying_Reporting_Entities_and_Registration.pdf), and [AABE filing guidance](https://aabe.gov.et/registration-and-filing/). Effective period: 2026 (conditional on confirmed reporting-entity classification).
+
+> Article 11(1) separately requires the director to have the financial statements, any required consolidated statements and the auditor's report delivered for registration within **20 working days from the date the statements are required to be signed**. Retain the applicable signing requirement alongside the AABE submission and registration receipts. AABE's November 2026 briefing summarises the trigger as signing. Use the statutory required-signing date for the Article 11 check and confirm how the current AABE process reconciles the 2 filing requirements. Other laws can require reports to another authority. Article 8(3) ties the copy for that authority to the report submitted to AABE. [Financial Reporting Proclamation, Articles 8 and 11][financial-gazette] and [AABE November 2026 briefing, p. 5][briefing].
+
+Primary source: [Financial Reporting Proclamation 847/2014, arts 8 and 11](https://aabe.gov.et/wp-content/uploads/2024/05/AABE-Financial-Reporting-Proclamtion-No-847_2014.pdf) and [AABE November 2026 briefing, p 5](https://aabe.gov.et/wp-content/uploads/2026/11/AABE-Shared-Accountability-Financial-Reporting.pdf). Effective period: 2026.
+
+> **Classification hold.** AABE's posted amendment text changes the Article 5–7 classification tests from the original 2021 Directive 804. It leaves the amendment number blank and makes effect depend on Ministry of Justice registration and posting. Confirm the registered instrument and operative thresholds for the relevant period before classifying a company, including any micro-enterprise treatment. Sector, group and securities reporting, current fees and filing acceptance need their own evidence. [Original Directive 804][criteria] and [AABE's posted amendment text, Articles 2 and 4][criteria-amendment].
+
+Primary source: [Original Directive 804 (8 July 2021)](https://aabe.gov.et/wp-content/uploads/2024/05/804_Criteria_for_Identifying_Reporting_Entities_and_Registration.pdf) and [AABE posted Directive 804 amendment text (Amharic), arts 2 and 4](https://aabe.gov.et/wp-content/uploads/2024/06/%E1%8B%A8%E1%88%98%E1%88%98%E1%88%AA%E1%8B%AB-%E1%89%81%E1%8C%A5%E1%88%AD-804.2013-%E1%88%9B%E1%88%BB%E1%88%BB%E1%8B%AB.pdf). Effective period: conditional on Ministry of Justice registration and posting.
+
+> [Regulation 592/2026][ownership] took effect on publication in Federal Negarit Gazette No. 39 on **10 July 2026**. Articles 3 and 6–7 cover ordinary domestic PLCs and one-member PLCs. For a multi-member PLC, Article 6(1) identifies a natural person with **5% or more** of the shares, held directly or indirectly, alone or jointly. Check voting interests under the Amharic text as well. For a one-member PLC, Article 7(1) identifies the natural person owner and any general manager who is a different person. Articles 6(2) and 7(2) also apply Article 5(2) and (3) where appropriate. Check other means of control and strategic or executive authority even where the shareholding test alone identifies the owners. Financial institutions and other entity forms have separate tests. [Regulation 592/2026, Articles 3 and 5–13][ownership].
+
+Primary source: [Beneficial Ownership Information Regulation 592/2026 (Gazette No. 39, 10 July 2026), arts 3 and 5–13](https://justice.gov.et/wp-content/uploads/2026/08/%E1%8B%B0%E1%8A%95%E1%89%A5-%E1%89%81%E1%8C%A5%E1%88%AD-592-2018.pdf). Effective period: from 10 July 2026.
+
+> For legal persons already in existence at commencement, Article 43 requires obtaining and keeping the information within **3 months** and submitting it to the Ministry within **6 months** of commencement. The Ministry may extend the statutory period by up to **2 months**. Confirm any extension by an official decision for the affected company. Article 19 makes submission, verification and recording a condition for commercial registration, business and investment licensing and their renewal. Confirm the live filing channel, forms, notices, any sector rules and the company's actual transition before using a filing date. [Regulation 592/2026, Articles 19, 43 and 44][ownership].
+
+Primary source: [Regulation 592/2026, arts 19, 43 and 44](https://justice.gov.et/wp-content/uploads/2026/08/%E1%8B%B0%E1%8A%95%E1%89%A5-%E1%89%81%E1%8C%A5%E1%88%AD-592-2018.pdf). Effective period: transitional periods running from 10 July 2026.
+
+## Evidence still required
+
+Confirm the registered instrument number, Ministry of Justice registration and posting for AABE's Directive 804 amendment (posted text leaves the number blank and conditions effect on registration and posting) and operative reporting-entity/micro-enterprise thresholds; confirm how AABE reconciles the 4-month filing and 20-working-day registration clocks; confirm Regulation 592/2026 live portal/forms, any Article 43 Ministry extension, complex/foreign ownership, sector/group/securities reporting and current fees. Practitioner review remains pending.
+
+[code]: https://ethiodata.et/wp-content/uploads/2023/01/Commercial-Code-of-Ethiopia-English-Proclamation-No.-1243_2021.pdf
+[financial-gazette]: https://aabe.gov.et/wp-content/uploads/2024/05/AABE-Financial-Reporting-Proclamtion-No-847_2014.pdf
+[criteria]: https://aabe.gov.et/wp-content/uploads/2024/05/804_Criteria_for_Identifying_Reporting_Entities_and_Registration.pdf
+[filing]: https://aabe.gov.et/registration-and-filing/
+[briefing]: https://aabe.gov.et/wp-content/uploads/2026/11/AABE-Shared-Accountability-Financial-Reporting.pdf
+[criteria-amendment]: https://aabe.gov.et/wp-content/uploads/2024/06/%E1%8B%A8%E1%88%98%E1%88%98%E1%88%AA%E1%8B%AB-%E1%89%81%E1%8C%A5%E1%88%AD-804.2013-%E1%88%9B%E1%88%BB%E1%88%BB%E1%8B%AB.pdf
+[ownership]: https://justice.gov.et/wp-content/uploads/2026/08/%E1%8B%B0%E1%8A%95%E1%89%A5-%E1%89%81%E1%8C%A5%E1%88%AD-592-2018.pdf
