@@ -1,4 +1,8 @@
 skills/integrations/xero-integration.md
+skills/international/algeria/algeria-income-tax.md
+skills/international/algeria/algeria-payroll.md
+skills/international/algeria/algeria-social-contributions.md
+skills/international/algeria/algeria-vat.md
 skills/international/antarctica/aq-us-antarctic-employment-reference.md
 skills/international/australia/au-amending-individual-income-tax-return-period.md
 skills/international/australia/au-bas-preparation.md
