@@ -4,8 +4,8 @@ description: "Djibouti tax overview covering business profits, VAT, domestic acc
 jurisdiction: DJ
 category: international
 tax_year: 2026
-last_updated: 2026-12-10
-version: 1.3
+last_updated: 2026-12-15
+version: 1.4
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,7 +13,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Djibouti tax overview
 
-This source-cited orientation covers the tax structure, registration and records.
+This source-cited orientation covers Djibouti's tax structure, registration and records; the promulgated 2026 supplementary finance law and full current amendment chain remain held, so verify operative rates and deadlines before relying on any figure.
 
 ## Income and business taxes
 

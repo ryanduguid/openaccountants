@@ -4,8 +4,8 @@ description: "Tunisia tax overview for 2026 covering residence, income taxes, VA
 jurisdiction: TN
 category: international
 tax_year: 2026
-last_updated: 2026-12-10
-version: 1.4
+last_updated: 2026-12-15
+version: 1.5
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -18,7 +18,8 @@ This source-cited draft covers the ordinary 2026 rules for Tunisia. For an older
 ## Currency and tax offices
 
 - **Currency.** The Tunisian dinar (TND) divides into 1,000 millimes. [Monetary Reform Law 58-109 of 18 October 1958, art 1](https://www.bct.gov.tn/bct/siteprod/documents/loi58109.pdf)
-- **Who handles the tax.** The Ministry of Finance’s Directorate General of Taxes handles domestic tax checks. Finance receivers collect the state taxes assigned to them through the public accounting and collection network. Customs collects duties and taxes on goods entering or leaving Tunisia. These are the ministry’s published responsibilities as checked for 2026. [Tax administration](https://www.finances.gov.tn/fr/structures-du-ministere/la-direction-generale-des-impots) · [Collection offices](https://www.finances.gov.tn/fr/apercu-general) · [Customs](https://www.finances.gov.tn/fr/structures-du-ministere/la-direction-generale-des-douanes)
+- **Who handles the tax.** The Ministry of Finance’s Directorate General of Taxes handles domestic tax checks. Finance receivers collect state taxes through the public accounting and collection network and act ex officio as accountants for local authorities in their districts; municipal receivers manage accounting and revenue collection for assigned municipalities. Customs collects duties and taxes on goods entering or leaving Tunisia. These are the ministry’s published responsibilities as checked for 2026. [Tax administration](https://www.finances.gov.tn/fr/structures-du-ministere/la-direction-generale-des-impots) · [Collection offices](https://www.finances.gov.tn/fr/apercu-general) · [Customs](https://www.finances.gov.tn/fr/structures-du-ministere/la-direction-generale-des-douanes)
+- **Local taxation.** Alongside national taxes, the Local Taxation Code applies local taxes and fees in local-authority areas (*collectivités locales*). The tax on industrial, commercial or professional establishments (TCL) applies to individuals taxed under IRPP for BIC or BNC profits, companies subject to corporate tax (IS), and partnerships, economic interest groupings and joint ventures carrying on commercial or non-commercial activities, even when exempt from IRPP or IS. Persons neither established nor domiciled in Tunisia under the IRPP and IS Code and tourist establishments subject to hotel tax are exempt from TCL, while special statutory or treaty regimes remain governed by their own texts. Built properties in local-authority areas are generally subject to the annual built-property tax unless used for activities subject to TCL or hotel tax; detailed local property, TCL and hotel-tax calculations remain separate. [2026 Local Taxation Code, arts 1, 35–36 and 41](https://jibaya.tn/wp-content/uploads/2026/06/Code-de-la-Fiscalite-Locale-2026.pdf)
 
 ## Personal income tax
 
@@ -52,7 +53,7 @@ This source-cited draft covers the ordinary 2026 rules for Tunisia. For an older
 
 ## Evidence to collect for a case
 
-Keep the day count, home and move dates for individuals. For an entity, document its registered office, management, operations and any treaty residence or permanent establishment decision. Confirm taxpayer type, address and residence facts, income and source, fiscal close, sector, contribution due date, invoicing regime and electronic filing status. Keep the tax office's accepted returns and payments, plus audited accounts approvals where applicable. Obtain current authority for 2027 contribution terms, case-specific withholding and treaty relief, employer and social insurance calculations, company registrations and property transfer rules.
+Keep the day count, home and move dates for individuals. For an entity, document its registered office, management, operations and any treaty residence or permanent establishment decision. Confirm taxpayer type, address and residence facts, income and source, fiscal close, sector, contribution due date, invoicing regime and electronic filing status. Keep the tax office's accepted returns and payments, plus audited accounts approvals where applicable. Obtain current authority for 2027 contribution terms, local-authority business and property assessments, case-specific withholding and treaty relief, employer and social insurance calculations, company registrations and property transfer rules.
 
 <!-- openaccountants-cta-block -->
 
