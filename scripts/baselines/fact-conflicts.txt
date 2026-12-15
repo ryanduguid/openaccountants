@@ -27,8 +27,6 @@ skills/federal::medicare
 skills/international/albania::combined
 skills/international/albania::health insurance
 skills/international/albania::social insurance
-skills/international/algeria::retirement
-skills/international/algeria::social insurance
 skills/international/australia::standard
 skills/international/azerbaijan::above azn
 skills/international/belarus::reduced

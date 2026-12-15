@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-15 | [Algeria 2026 income tax, payroll, social contributions and VAT verification](2026-12-15-dz-coverage.md) |
 | 2026-12-15 | [Macao corporate income tax, indirect tax and company formation in 2026](2026-12-15-mo-cit-vat-formation.md) |
 | 2026-12-15 | [Macao employer contributions and salaries tax in 2026](2026-12-15-mo-payroll-social.md) |
 | 2026-12-15 | [Burundi, Côte d’Ivoire and Benin tax and compliance guides](2026-12-15-bi-ci-bj-coverage.md) |

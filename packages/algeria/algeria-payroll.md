@@ -1,10 +1,10 @@
 ---
 name: algeria-payroll
 description: Use this skill whenever asked about Algeria payroll processing for employed persons. Trigger on phrases like "Algeria payroll", "IRG Traitements et Salaires", "IRG withholding Algeria", "retenue à la source Algérie", "CNAS deduction", "cotisation sociale Algérie", "G50 declaration", "DAS CNAS", "bordereau CNAS", "salaire net Algérie", "PAYE Algeria", "net salary Algeria", "SNMG", "salaire minimum Algérie", "abattement 40% salaire", "employer social security Algeria", "gross to net Algeria", "barème IRG", or any question about computing employee pay, income-tax withholding, or social-security contributions for Algeria-based employees. This skill covers IRG (income tax) withholding by the employer, CNAS social security (employee 9% + employer 26%), the branch-by-branch contribution breakdown, the 40% salary abattement, the SNMG minimum wage, and filing obligations to the DGI (G50) and CNAS (monthly + annual DAS). ALWAYS read this skill before processing any Algeria payroll.
-version: 0.2
+version: 0.3
 jurisdiction: DZ
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - payroll-workflow-base
@@ -15,9 +15,9 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Algeria Payroll
 
-## Algeria Payroll Skill v0.2
+## Algeria Payroll Skill v0.3
 
-> **Tier 2 (research-verified) — NOT yet accountant-verified.** Several figures carry `[RESEARCH GAP — reviewer to confirm]` markers. A licensed Algerian expert-comptable / commissaire aux comptes must reconcile those before any output is presented as final.
+> **Tier 2 (primary-source verified) — pending local Algerian practitioner sign-off.** Verified against `Loi de Finances 2022` ([JO N° 100/2021](https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf)), `Loi de Finances 2025` ([JO N° 84/2024](https://www.joradp.dz/FTP/jo-francais/2024/F2024084.pdf)), `Loi de Finances 2026` ([JO N° 88/2025](https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf)), `Décret présidentiel n° 26-01` ([JO N° 01/2026](https://www.joradp.dz/FTP/jo-francais/2026/F2026001.pdf)), `Loi n° 04-17` ([JO N° 72/2004](https://www.joradp.dz/FTP/jo-francais/2004/F2004072.pdf)), [CLEISS Dec 2026](https://www.cleiss.fr/docs/cotisations/algerie.html), [AAPI](https://aapi.dz/en/regimes-sociaux-en/), [CNAS Télédéclaration](https://teledeclaration.cnas.dz/) and [Wayback DGI IRG](https://web.archive.org/web/20240811045424/http://mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires). A licensed Algerian *expert-comptable* / *commissaire aux comptes* must sign off before filing.
 
 ## Section 1 -- Quick Reference
 
@@ -29,23 +29,23 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Currency | Algerian Dinar (DZD / DA) only — wages paid in Dinars |
 | Standard pay frequency | Monthly (most common) |
 | Tax year | Calendar year (1 January -- 31 December) |
-| Income tax | YES — IRG (Impôt sur le Revenu Global, Traitements et Salaires), progressive 0% / 23% / 27% / 30% / 33% / 35%, employer-withheld monthly (retenue à la source) (secondary summary; DGI/Radio Algérienne) |
-| Tax authority | DGI (Direction Générale des Impôts) |
+| Income tax | YES — IRG (Impôt sur le Revenu Global, Traitements et Salaires), progressive 0% / 23% / 27% / 30% / 33% / 35%, employer-withheld monthly (*retenue à la source*, `Art. 104 CIDTA`) |
+| Tax authority | DGI (Direction Générale des Impôts — Jibaya'tic / Moussahamatic) |
 | Social security authority | CNAS (Caisse Nationale des Assurances Sociales) |
-| IRG declaration form | **G50** (bordereau-avis de versement, monthly) (Rivermate) |
-| CNAS annual return | **DAS** (Déclaration Annuelle des Salaires), due **31 January** (Radio Algérienne; Fatoura; teledeclaration.cnas.dz) |
-| Key legislation | Code des Impôts Directs (IRG, Traitements et Salaires); Loi de Finances 2022 (current IRG scale); Loi 83-11 (sécurité sociale); Code des Procédures Fiscales |
-| Filing portals | DGI (G50); CNAS télédéclaration (`teledeclaration.cnas.dz`) |
+| IRG declaration form | **G50** (*bordereau-avis de versement*, monthly by 20th; **G50 ter** quarterly for IFU/BNC simplified, `Art. 129 CIDTA`) |
+| CNAS annual return | **DAS** (*Déclaration Annuelle des Salaires*), due within **30 days after year-end (by 31 January)** at [teledeclaration.cnas.dz](https://teledeclaration.cnas.dz/) (`Art. 14 Loi n° 83-14`; [AAPI](https://aapi.dz/en/regimes-sociaux-en/)) |
+| Key legislation | `CIDTA` (Arts. 66–75, 104, 129, 134-2, 194-8, 196 bis–sexies); `LF 2022` (`Loi n° 21-16`); `LF 2025` (`Loi n° 24-08`); `LF 2026` (`Loi n° 25-17`); `Décret présidentiel n° 26-01`; `Loi n° 83-11` & `Loi n° 83-14` (mod. `Loi n° 04-17`) |
+| Filing portals | DGI (G50 / G29); CNAS télédéclaration (`https://teledeclaration.cnas.dz/`) |
 | Validated by | Pending -- requires sign-off by a licensed Algerian expert-comptable |
-| Skill version | 0.2 |
+| Skill version | 0.3 |
 
 ## Section 2 -- Income Tax Withholding (IRG — Traitements et Salaires)
 
-Algeria **does** levy personal income tax on salaries. The employer is the **withholding agent**: it deducts IRG monthly from payroll (*retenue à la source*) and remits it on the **G50** declaration (secondary summary, Taxes on personal income; Rivermate). The progressive scale was introduced by the **Loi de Finances 2022 (FL 2022), effective 1 January 2022**, and remains the current scale for 2025 (no replacement scale published for 2025/2026 as of the research date).
+Algeria **does** levy personal income tax on salaries. The employer is the **withholding agent**: it deducts IRG monthly from payroll (*retenue à la source*, `Art. 129 CIDTA`) and remits it on the **G50** declaration (or quarterly **G50 ter** for IFU/BNC simplified employers). The progressive scale was enacted by `Art. 31 LF 2022` (`Art. 104-I CIDTA`, [JO N° 100/2021](https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf)) and remains unchanged for 2025 and 2026.
 
 ### IRG Progressive Scale — annual taxable salary income (DZD)
 
-**IRG Progressive Scale — annual taxable salary income (DZD)**  _(a secondary practitioner summary (Algeria — Individual / Taxes on personal income, "effective FL 2022, marginal rate 35%"); DGI press release via Radio Algérienne (news.radioalgerie.dz/fr/node/3142))_
+**IRG Progressive Scale — annual taxable salary income (DZD)**  _(`Art. 104-I CIDTA`, `Art. 31 LF 2022` — [JO N° 100/2021](https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf); [Wayback DGI IRG](https://web.archive.org/web/20240811045424/http://mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires))_
 
 | Annual taxable income (DZD) | Marginal rate | Cumulative tax at top of band (DZD) |
 | --- | --- | --- |
@@ -68,19 +68,20 @@ Algeria **does** levy personal income tax on salaries. The employer is the **wit
 
 *Continuity check:* at 480,000 → 0.23 × 480,000 − 55,200 = **55,200.00**; at 960,000 → 0.27 × 960,000 − 74,400 = **184,800.00**; at 1,920,000 → 0.30 × 1,920,000 − 103,200 = **472,800.00**; at 3,840,000 → 0.33 × 3,840,000 − 160,800 = **1,106,400.00**. All bands tie out.
 
-### Monthly full exemption
+### Monthly full exemption and `2ème abattement` smoothing
 
-- **IRG monthly full exemption** — Salaries up to 30,000 DA/month are fully exempt from IRG, regardless of the annual-scale outcome. Apply this exemption as a hard gate: if monthly gross ≤ 30,000 DA, IRG = 0.  _(DGI / Radio Algérienne — news.radioalgerie.dz/fr/node/3142)_
+- **IRG monthly full exemption** — Taxable salaries (`salaire imposable`, after 9% CNAS deduction) not exceeding **30,000 DA/month** are fully exempt from IRG (`Art. 104-II.3.a` & `Arts. 5, 68 CIDTA`, [JO N° 100/2021](https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf)).
+- **No spouse/dependent IRG reduction** — No spouse or dependent IRG reduction exists under `Art. 104 CIDTA`; only statutory family allowances (*allocations familiales*, *salaire unique*, *allocation maternité*) are exempt from the base under `Art. 68 CIDTA` ([Wayback DGI IRG](https://web.archive.org/web/20240811045424/http://mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires)).
 
-### Salary abattement (professional-expense deduction)
+### 40% salary abattement (applied to calculated tax)
 
-- **Salary abattement** — A 40% deduction is applied to salary income before the scale, floored at 12,000 DA/year (1,000 DA/month) and capped at 18,000 DA/year (1,500 DA/month).  _(Radio Algérienne — node/3142)_
+- **40% abattement (`Art. 104-II.3.a CIDTA`)** — Salaries, pensions and life annuities receive a **40% proportional reduction on the calculated tax (`impôt global`)** (NOT on the taxable salary base). It is floored at **12,000 DA/year (1,000 DA/month)** and capped at **18,000 DA/year (1,500 DA/month)** ([JO N° 100/2021 Art. 31](https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf)).
+- **Smoothing (`2ème abattement`)** — For monthly taxable salary (`salaire imposable`) **above 30,000 DA and below 35,000 DA**, apply a second reduction after the 40% abattement: `IRG = IRG_after_1st_abattement × (137 / 51) − (27,925 / 8)`. For disabled workers (motor, mental, blind, deaf-mute) and general-regime pensioners with taxable income **above 30,000 DA and below 42,500 DA**, apply (non-cumulatively): `IRG = IRG_after_1st_abattement × (93 / 61) − (81,213 / 41)`.
 
-### IRG base — order of operations
+### IRG — exact order of operations
 
-- **IRG base calculation order** — IRG is computed on salary net of employee social contributions (the 9% CNAS employee share is deducted first) and after the 40% abattement, then the annual scale is applied: 1. Start from monthly gross salary. 2. Subtract employee CNAS (9%) → salary after social contributions. 3. Subtract the 40% abattement (min 1,000 / max 1,500 DA per month) → monthly IRG base. 4. Annualise (× 12), apply the progressive scale (subtract-method), divide by 12 → monthly IRG. 5. If monthly gross ≤ 30,000 DA, override IRG to 0 (full exemption).  _(IRG order of operations, section 2)_
-
-> **[RESEARCH GAP — reviewer to confirm]** The exact ordering (abattement vs. social-contribution deduction) and whether the 30,000 DA exemption is a clean gate or interacts with the abattement floor should be confirmed against the DGI's IRG-Traitements-et-Salaires text before finalizing.
+- **IRG calculation order (`Arts. 73 & 104-II.3.a CIDTA`)** — 1. Start from monthly taxable gross salary (excluding exempt `Art. 68` allowances such as family allowances, travel/mission reimbursements and geographic-zone allowances). 2. Subtract employee CNAS (`9%`, plus `0.375%` CACOBATPH if construction) → **monthly IRG taxable base (`salaire imposable`)**. 3. If `salaire imposable ≤ 30,000 DA`, **IRG = 0** (total exemption). 4. Annualise (`salaire imposable × 12`), apply the progressive scale (`subtract-method`), divide by 12 → **gross monthly scale IRG (`impôt global`)**. 5. Subtract the **40% abattement** (`clamp(0.40 × gross_monthly_scale_IRG, 1,000, 1,500)`) **from the calculated scale tax** → `IRG after 1st abattement`. 6. If `30,000 < salaire imposable < 35,000 DA` (or `< 42,500 DA` for disabled/pensioners), apply the `2ème abattement` smoothing formula.  _([JO N° 100/2021 Art. 31](https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf); [Wayback DGI IRG](https://web.archive.org/web/20240811045424/http://mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires))_
+- **Non-monthly bonuses & occasional intellectual income (`Art. 104-II.3.b–c CIDTA`)** — Non-monthly bonuses, performance primes, *gratifications* and back-pay (*rappels*) are treated as a separate monthly payment and taxed at **10%** withholding. Occasional teaching/research/invigilation by salaried staff is taxed at **10% libératoire**; other occasional intellectual activities at **15% libératoire**.
 
 ## Section 3 -- Social Security -- CNAS (Employee + Employer)
 
@@ -96,9 +97,9 @@ CNAS social security runs across five branches. The total statutory rate is 35% 
 | Employer CNAS | **26%** | Gross salary (uncapped; floor = SNMG) |
 | **Total** | **35%** | — |
 
-### Branch-by-branch breakdown (CLEISS, effective 1 January 2024, unchanged into 2025)
+### Branch-by-branch breakdown (CLEISS Dec 2026, effective 1 January 2026)
 
-**Branch-by-branch breakdown**  _(CLEISS — official French inter-scheme liaison body (cleiss.fr/docs/cotisations/algerie.html))_
+**Branch-by-branch breakdown**  _(CLEISS — official French inter-scheme liaison body: https://www.cleiss.fr/docs/cotisations/algerie.html ; [AAPI Social Regimes](https://aapi.dz/en/regimes-sociaux-en/))_
 
 | Branch | Employer | Employee | Other funds | Total |
 | --- | --- | --- | --- | --- |
@@ -119,12 +120,12 @@ CNAS social security runs across five branches. The total statutory rate is 35% 
 
 ## Section 4 -- Minimum Wage — SNMG (Salaire National Minimum Garanti)
 
-**SNMG by year**  _(Algeria Invest (algeriainvest.com); Radio Algérienne (news.radioalgerie.dz/en/node/75102); WageIndicator (wageindicator.org))_
+**SNMG by year**  _([Décret présidentiel n° 26-01, JO N° 01/2026 p. 8](https://www.joradp.dz/FTP/jo-francais/2026/F2026001.pdf); [CLEISS Dec 2026](https://www.cleiss.fr/docs/cotisations/algerie.html); [Radio Algérienne](https://news.radioalgerie.dz/en/node/75102))_
 
 | Year | SNMG (DZD/month) | Status | Source |
 | --- | --- | --- | --- |
-| 2025 | **20,000** | In effect | Algeria Invest; Radio Algérienne |
-| 2026 | **24,000** (≈+20%) | Approved by Council of Ministers, effective **1 January 2026** | Algeria Invest; Radio Algérienne; WageIndicator |
+| 2025 | **20,000** | Historical (through 31 Dec 2025) | `Décret présidentiel n° 21-137` |
+| 2026 | **24,000** (`138.46 DA/hr`, 40h/wk) | In effect from **1 January 2026** | `Décret présidentiel n° 26-01` ([JO N° 01/2026](https://www.joradp.dz/FTP/jo-francais/2026/F2026001.pdf)); [CLEISS](https://www.cleiss.fr/docs/cotisations/algerie.html) |
 
 The SNMG is a single national figure applying to public and private sectors. It is the floor for CNAS contributions (contributions cannot be based on less than the SNMG).
 
@@ -136,20 +137,22 @@ The SNMG is a single national figure applying to public and private sectors. It 
 
 | Unknown | Conservative default | Why |
 | --- | --- | --- |
-| Tax year | Default to **2025** scale (FL 2022, still current) | Skill tax_year is 2025; no 2026 scale published |
+| Tax year | Default to **2026** (FL 2022 IRG scale still current; 2026 SNMG = 24,000 DA) | Skill tax_year is 2026; `LF 2026` made no change to salary scale |
 | Sector (construction add-on) | Assume **no** CACOBATPH 0.375% add-on unless told construction | Avoids over-stating; flag if sector unknown |
-| Whether gross ≤ 30,000 DA | Apply the **full IRG exemption** strictly at/below 30,000 DA | Statutory exemption |
-| Abattement amount | Apply 40% floored 1,000 / capped 1,500 DA/month | Statutory bounds |
-| CNAS base below SNMG | Floor the contribution base at the **SNMG** (20,000 DA for 2025) | Contributions cannot be below SNMG |
+| Whether `salaire imposable` ≤ 30,000 DA | Apply the **full IRG exemption** at/below 30,000 DA taxable base | Statutory exemption (`Art. 104-II.3.a CIDTA`) |
+| Abattement amount | Apply **40% on calculated IRG**, floored 1,000 / capped 1,500 DA/month | Statutory bounds (`Art. 104-II.3.a CIDTA`) |
+| CNAS base below SNMG | Floor the contribution base at the **SNMG** (24,000 DA for 2026 / 20,000 DA for 2025) | Contributions cannot be below SNMG |
 | CNAS ceiling | **None** — compute on full gross (uncapped) | General salaried regime is uncapped |
 | Currency | Algerian Dinar (DZD) | Wages are paid in Dinars |
 | Headline CNAS split | **26% employer / 9% employee / 35% total** | Operative figure per the secondary summary/Rivermate |
 
 When an input is missing or ambiguous, apply the conservative assumption (the one that does NOT understate withholding/contributions) and FLAG it for the reviewer.
 
+## Section 6 -- Required Inputs and Refusal Catalogue
+
 ### Required inputs before computing payroll
 
-- **Required inputs** — 1. Monthly gross salary in DZD (and whether it is the ordinary/fixed base). 2. Tax/fiscal year (defaults to 2025 scale). 3. Sector (to decide the CACOBATPH 0.375% construction add-on). 4. Whether the salary is at or below the SNMG floor (20,000 DA for 2025 / 24,000 DA for 2026). 5. Any non-ordinary pay components (bonuses, primes, indemnités) and their treatment.
+- **Required inputs** — 1. Monthly gross salary in DZD (and whether it is the ordinary/fixed base). 2. Tax/fiscal year (defaults to 2026; FL 2022 IRG scale remains current). 3. Sector (to decide the CACOBATPH 0.375% construction add-on). 4. Whether the salary is at or below the SNMG floor (24,000 DA for 2026 / 20,000 DA for 2025). 5. Any non-ordinary pay components (non-monthly bonuses/primes taxed at 10%, or exempt `Art. 68` allowances).
 
 ### Refusal catalogue — DO NOT compute, refuse and request input
 
@@ -195,64 +198,67 @@ Classify bank-statement lines deterministically. Match case-insensitively; longe
 
 ## Section 8 -- Worked Examples
 
-> All figures use the FL 2022 (2025-current) IRG scale, CNAS employee 9% and the 40% abattement (capped 1,500 DA/month). IRG base = (gross − 9% CNAS − abattement), annualised, scaled, ÷ 12. The 30,000 DA/month full exemption overrides to IRG = 0. Amounts rounded to the cent. Construction add-on excluded (general sector).
+> All figures use the FL 2022 (`2025–2026` current) IRG scale (`Art. 104 CIDTA`), CNAS employee 9%, and the 40% abattement **on calculated tax** (min 1,000 / max 1,500 DA/month), plus the `2ème abattement` when `30,000 < taxable base < 35,000 DA`. Taxable base ≤ 30,000 DA/month is IRG-exempt (`IRG = 0`). Amounts rounded to the cent. Construction add-on excluded (general sector).
 
 ### Example 1 — At the 2026 SNMG, fully IRG-exempt
 
 **Inputs:** Gross 24,000 DA/month (the 2026 SNMG).
 
 - Employee CNAS 9% = 0.09 × 24,000 = **2,160.00**.
-- Salary after CNAS = 24,000 − 2,160 = 21,840.00.
-- Gross ≤ 30,000 DA → **IRG = 0.00** (full monthly exemption).
+- Taxable base after CNAS = 24,000 − 2,160 = **21,840.00**.
+- Taxable base ≤ 30,000 DA → **IRG = 0.00** (full monthly exemption).
 - **Net pay** = 24,000 − 2,160 − 0 = **21,840.00 DA**.
 
 *Bank line example:* `VIR SALAIRE — MARS` credit **21,840.00 DA**.
 
-### Example 2 — Just at the 30,000 DA exemption ceiling
+### Example 2 — Gross 30,000 DA (fully IRG-exempt)
 
 **Inputs:** Gross 30,000 DA/month.
 
 - Employee CNAS 9% = 0.09 × 30,000 = **2,700.00**.
-- Salary after CNAS = 30,000 − 2,700 = 27,300.00.
-- Gross = 30,000 DA ≤ 30,000 → **IRG = 0.00** (exemption applies at and below 30,000).
-  *(Note: without the exemption, the annualised base would be (27,300 − 1,500) × 12 = 309,600, which falls in the 23% band and would otherwise yield IRG — the exemption is what zeroes it.)*
+- Taxable base after CNAS = 30,000 − 2,700 = **27,300.00**.
+- Taxable base = 27,300 DA ≤ 30,000 → **IRG = 0.00** (exemption applies whenever taxable base ≤ 30,000 DA).
+  *(Note: without the exemption, annualised base 27,300 × 12 = 327,600 would yield scale IRG 20,148/yr = 1,679.00/mo, minus 1,000.00 floor abattement = 679.00/mo; the Art. 104-II.3.a exemption zeroes it.)*
 - **Net pay** = 30,000 − 2,700 − 0 = **27,300.00 DA**.
 
-### Example 3 — Mid earner, into the 23%/27% bands
+### Example 3 — Mid earner, 27% band (40% abattement applied to tax)
 
 **Inputs:** Gross 45,000 DA/month.
 
 - Employee CNAS 9% = 0.09 × 45,000 = **4,050.00**.
-- Salary after CNAS = 45,000 − 4,050 = 40,950.00.
-- Abattement = min(0.40 × 40,950, 1,500) = **1,500.00** (capped).
-- Monthly IRG base = 40,950 − 1,500 = 39,450.00 → annualised = 39,450 × 12 = **473,400.00** (in the 23% band: 240,001–480,000).
-- IRG annual = 0.23 × 473,400 − 55,200 = 108,882.00 − 55,200 = **53,682.00**.
-- IRG monthly = 53,682.00 ÷ 12 = **4,473.50**.
-- **Net pay** = 45,000 − 4,050 − 4,473.50 = **36,476.50 DA**.
+- Monthly IRG taxable base = 45,000 − 4,050 = **40,950.00**.
+- Annualised taxable base = 40,950 × 12 = **491,400.00** (in the 27% band: 480,001–960,000).
+- Scale IRG annual = 0.27 × 491,400 − 74,400 = 132,678.00 − 74,400 = **58,278.00**.
+- Scale IRG monthly = 58,278.00 ÷ 12 = **4,856.50**.
+- 40% abattement on tax = min(0.40 × 4,856.50 = 1,942.60, 1,500) = **1,500.00** (capped).
+- IRG monthly = 4,856.50 − 1,500.00 = **3,356.50**.
+- **Net pay** = 45,000 − 4,050 − 3,356.50 = **37,593.50 DA**.
 
-### Example 4 — Higher earner, into the 27% band
+### Example 4 — Higher earner, 27% band
 
 **Inputs:** Gross 80,000 DA/month.
 
 - Employee CNAS 9% = 0.09 × 80,000 = **7,200.00**.
-- Salary after CNAS = 80,000 − 7,200 = 72,800.00.
-- Abattement = **1,500.00** (capped).
-- Monthly IRG base = 72,800 − 1,500 = 71,300.00 → annualised = 855,600.00 (in the 27% band: 480,001–960,000).
-- IRG annual = 0.27 × 855,600 − 74,400 = 231,012.00 − 74,400 = **156,612.00**.
-- IRG monthly = 156,612.00 ÷ 12 = **13,051.00**.
-- **Net pay** = 80,000 − 7,200 − 13,051.00 = **59,749.00 DA**.
+- Monthly IRG taxable base = 80,000 − 7,200 = **72,800.00**.
+- Annualised taxable base = 72,800 × 12 = **873,600.00** (in the 27% band: 480,001–960,000).
+- Scale IRG annual = 0.27 × 873,600 − 74,400 = 235,872.00 − 74,400 = **161,472.00**.
+- Scale IRG monthly = 161,472.00 ÷ 12 = **13,456.00**.
+- 40% abattement on tax = min(0.40 × 13,456.00, 1,500) = **1,500.00** (capped).
+- IRG monthly = 13,456.00 − 1,500.00 = **11,956.00**.
+- **Net pay** = 80,000 − 7,200 − 11,956.00 = **60,844.00 DA**.
 
 ### Example 5 — Top-band earner (35% marginal)
 
 **Inputs:** Gross 400,000 DA/month.
 
 - Employee CNAS 9% = 0.09 × 400,000 = **36,000.00**.
-- Salary after CNAS = 400,000 − 36,000 = 364,000.00.
-- Abattement = **1,500.00** (capped).
-- Monthly IRG base = 364,000 − 1,500 = 362,500.00 → annualised = 4,350,000.00 (above 3,840,000 → 35% band).
-- IRG annual = 0.35 × 4,350,000 − 237,600 = 1,522,500.00 − 237,600 = **1,284,900.00**.
-- IRG monthly = 1,284,900.00 ÷ 12 = **107,075.00**.
-- **Net pay** = 400,000 − 36,000 − 107,075.00 = **256,925.00 DA**.
+- Monthly IRG taxable base = 400,000 − 36,000 = **364,000.00**.
+- Annualised taxable base = 364,000 × 12 = **4,368,000.00** (above 3,840,000 → 35% band).
+- Scale IRG annual = 0.35 × 4,368,000 − 237,600 = 1,528,800.00 − 237,600 = **1,291,200.00**.
+- Scale IRG monthly = 1,291,200.00 ÷ 12 = **107,600.00**.
+- 40% abattement on tax = min(0.40 × 107,600.00, 1,500) = **1,500.00** (capped).
+- IRG monthly = 107,600.00 − 1,500.00 = **106,100.00**.
+- **Net pay** = 400,000 − 36,000 − 106,100.00 = **257,900.00 DA**.
 
 ### Example 6 — Employer total cost of an 80,000 DA/month earner
 
@@ -268,9 +274,23 @@ Building on Example 4 (gross 80,000 DA/month, general sector):
 
 *Check:* 80,000 + 20,800 = **100,800.00**. Employer-on-top burden = 20,800 = 26% of gross. (Construction add-on would add 0.375% × 80,000 = 300.00 DA on top — excluded here.)
 
+### Example 7 — Smoothing band (`2ème abattement`, taxable base 30,001–34,999 DA)
+
+**Inputs:** Gross 35,000 DA/month (general employee).
+
+- Employee CNAS 9% = 0.09 × 35,000 = **3,150.00**.
+- Monthly IRG taxable base = 35,000 − 3,150 = **31,850.00** (`30,000 < 31,850 < 35,000`).
+- Annualised taxable base = 31,850 × 12 = **382,200.00** (23% band).
+- Scale IRG annual = 0.23 × 382,200 − 55,200 = 87,906.00 − 55,200 = **32,706.00**.
+- Scale IRG monthly = 32,706.00 ÷ 12 = **2,725.50**.
+- 1st abattement (40%) = 0.40 × 2,725.50 = **1,090.20** (between 1,000 and 1,500).
+- IRG after 1st abattement = 2,725.50 − 1,090.20 = **1,635.30**.
+- `2ème abattement` (`Art. 104-II.3.a CIDTA`): 1,635.30 × (137 / 51) − (27,925 / 8) = 4,392.86 − 3,490.625 = **902.24 DA**.
+- **Net pay** = 35,000 − 3,150 − 902.24 = **30,947.76 DA**.
+
 ## Section 9 -- Tier 1 Rules (hard, non-negotiable)
 
-- **Tier 1 Rules** — 1. IRG is employer-withheld monthly (retenue à la source) and remitted to the DGI on the G50; never skip it for salaried staff (secondary summary; Rivermate). 2. Apply the IRG base order: gross → minus 9% CNAS → minus 40% abattement (1,000–1,500 DA/month) → annualise → progressive scale (subtract-method) → ÷ 12. 3. Salaries ≤ 30,000 DA/month are fully IRG-exempt — override IRG to 0 (DGI/Radio Algérienne). 4. CNAS is employee 9% + employer 26% = 35% total, on uncapped gross, floored at the SNMG (secondary summary; Rivermate; CLEISS). 5. The CNAS contribution base can never fall below the SNMG (20,000 DA for 2025; 24,000 DA for 2026). 6. Construction / public-works employers add CACOBATPH 0.375% each (employer and employee) (CLEISS). 7. Wages are paid in Algerian Dinars. 8. CNAS contributions are remitted monthly; the DAS annual return is due 31 January; the G50 is due by the 20th of the following month (Rivermate; Radio Algérienne; Fatoura). 9. Every output is an estimate pending licensed-accountant sign-off.  _(secondary summary; Rivermate; DGI/Radio Algérienne; CLEISS; Fatoura)_
+- **Tier 1 Rules** — 1. IRG is employer-withheld monthly (*retenue à la source*, `Art. 129 CIDTA`) and remitted to the DGI on the G50 (or quarterly G50 ter for IFU/BNC simplified); never skip it for salaried staff. 2. Apply the exact IRG order (`Art. 104-II.3.a CIDTA`): gross → minus 9% CNAS → if taxable base ≤ 30,000 DA/month then IRG = 0 → otherwise annualise → apply progressive scale (`subtract-method`) → ÷ 12 → subtract 40% abattement (`1,000–1,500 DA/month`) **from the calculated tax** → apply `2ème abattement` if `30,000 < taxable base < 35,000 DA/month` (or `< 42,500 DA/month` for disabled/pensioners). 3. No spouse/dependent IRG reduction exists under `Art. 104 CIDTA`; only `Art. 68` family allowances are exempt. 4. CNAS is employee 9% + employer 26% headline (25% + 0.5% FNPOS + 0.5% œuvres sociales) = 35% headline total, on uncapped gross, floored at the SNMG ([CLEISS](https://www.cleiss.fr/docs/cotisations/algerie.html)). 5. The CNAS contribution base can never fall below the SNMG (`24,000 DA` for 2026 per `Décret présidentiel n° 26-01`; `20,000 DA` for 2025). 6. Construction / public-works / hydraulics employers add CACOBATPH `0.375%` each (employer and employee). 7. Wages are paid in Algerian Dinars. 8. Remit G50 by the 20th of the following month; CNAS DAC within **30 days** (monthly `≥ 10` staff / quarterly `< 10` staff); DAS within 30 days after year-end (**by 31 January**); G29 by **30 April** (with employee NIN & e-filing); semestrial **1% + 1%** training and apprenticeship taxes by **20th of month following each semester** (`Arts. 18–21 LF 2026`). 9. Every output is an estimate pending licensed-accountant sign-off.  _([JO N° 100/2021](https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf); [JO N° 88/2025](https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf); [JO N° 01/2026](https://www.joradp.dz/FTP/jo-francais/2026/F2026001.pdf); [CLEISS](https://www.cleiss.fr/docs/cotisations/algerie.html); [AAPI](https://aapi.dz/en/regimes-sociaux-en/))_
 
 ## Section 10 -- Tier 2 Catalogue (reviewer judgement required)
 
@@ -278,14 +298,11 @@ Building on Example 4 (gross 80,000 DA/month, general sector):
 
 | Question | Why it needs a reviewer |
 | --- | --- |
-| Exact ordering of abattement vs. CNAS deduction in the IRG base | Not cleanly confirmed against DGI text |
-| Interaction of the 30,000 DA exemption with the abattement floor | Mechanic not fully documented |
-| Whether the FL 2022 scale still applies for the period in question | No 2025/2026 replacement published; verify currency |
-| Exact IRG (G50) late-payment penalty percentages | Not confirmed from a primary DGI source |
-| Precise date of the annual DGI salary recap (~30 April) | Secondary source only |
-| CACOBATPH applicability for a given employer | Sector-specific |
-| Treatment of specific primes / indemnités (taxable vs exempt) | Component-specific, needs ruling |
-| Headline 26% vs CLEISS 25.5% employer reconciliation | Two presentations of the same regime |
+| CACOBATPH applicability for a given employer | Sector-specific (construction, public works, hydraulics) |
+| Treatment of specific primes / indemnités (`Art. 68` vs `Art. 104-II.3.b` 10% non-monthly) | Component-specific payroll classification |
+| Disabled / pensioner `2ème abattement` eligibility (`30,000 < base < 42,500`) | Requires medical/pension status documentation |
+| Headline 26% vs CLEISS 25% + 0.5% FNPOS employer presentation | Social-works (`0.5%`) component shown separately by CLEISS |
+| IT-equipped tax-office coverage for mandatory G29 e-filing (`Art. 8 LF 2026`) | Depends on local DGI tax office (`CDI`/`DGE`/`CPI`) deployment |
 
 ## Section 11 -- Excel Working Paper Template
 
@@ -296,19 +313,19 @@ Building on Example 4 (gross 80,000 DA/month, general sector):
 | A | Employee name | input |
 | B | Gross monthly salary (DZD) | input |
 | C | Employee CNAS 9% | `=B*0.09` |
-| D | Salary after CNAS | `=B-C` |
-| E | Abattement | `=MIN(MAX(D*0.40,1000),1500)` |
-| F | Monthly IRG base | `=MAX(0, D-E)` |
-| G | Annual IRG base | `=F*12` |
-| H | IRG annual | nested IF on G using subtract constants (55,200 / 74,400 / 103,200 / 160,800 / 237,600) |
-| I | IRG monthly (pre-exemption) | `=H/12` |
-| J | IRG monthly (final) | `=IF(B<=30000, 0, I)` |
+| D | Monthly IRG taxable base | `=B-C` |
+| E | Annualised IRG base | `=D*12` |
+| F | Annual scale IRG | nested IF on E using subtract constants (55,200 / 74,400 / 103,200 / 160,800 / 237,600) |
+| G | Monthly scale IRG (pre-abattement) | `=F/12` |
+| H | 1st Abattement (40% of scale IRG, 1,000–1,500) | `=IF(D<=30000, 0, MIN(MAX(G*0.40,1000),1500))` |
+| I | Monthly IRG after 1st abattement | `=MAX(0, G-H)` |
+| J | Monthly IRG final (with `≤30k` exemption & `2ème abattement`) | `=IF(D<=30000, 0, IF(D<35000, MAX(0, I*(137/51)-(27925/8)), I))` |
 | K | Net pay | `=B-C-J` |
 | L | Employer CNAS 26% | `=B*0.26` |
 | M | CACOBATPH (construction only) | `=IF(construction, B*0.375%*2, 0)` |
 | N | Total employer cost | `=B+L+IF(construction, B*0.375%, 0)` |
 
-- **IRG formula for column H** — =IF(G<=240000,0, IF(G<=480000, G*0.23-55200, IF(G<=960000, G*0.27-74400, IF(G<=1920000, G*0.30-103200, IF(G<=3840000, G*0.33-160800, G*0.35-237600)))))  _(Section 11 formulas)_
+- **IRG formula for column F** — `=IF(E<=240000,0, IF(E<=480000, E*0.23-55200, IF(E<=960000, E*0.27-74400, IF(E<=1920000, E*0.30-103200, IF(E<=3840000, E*0.33-160800, E*0.35-237600)))))` *(Note: for disabled workers and pensioners with `30,000 < D < 42,500`, substitute `I*(93/61)-(81213/41)` in column J.)*  _(Section 11 formulas)_
 
 Suggested layout (one row per employee per month):
 
@@ -337,34 +354,36 @@ Suggested layout (one row per employee per month):
 
 ## Section 13 -- Onboarding Fallback
 
-- **Onboarding fallback steps** — If the engagement lacks key data: 1. No prior payroll register (livre de paie) available → request the last 3 months of payslips, G50 declarations, and CNAS bordereaux to back-solve the rates actually applied. 2. Unknown sector → default CACOBATPH off, FLAG; confirm before the first remittance. 3. Salary near the SNMG → confirm the contribution base is floored at the SNMG (20,000 DA for 2025 / 24,000 DA for 2026), never below. 4. Year ambiguity → default to the 2025 (FL 2022) scale; verify whether any new finance law has replaced it for periods after the research date. 5. Mixed self-employed income → route non-salarié income to a separate treatment; the non-salariés CNAS band (216,000–4,320,000 DZD/year, CLEISS) and IRG treatment differ.  _(CLEISS)_
+- **Onboarding fallback steps** — If the engagement lacks key data: 1. No prior payroll register (*livre de paie*) available → request the last 3 months of payslips, G50 declarations, and CNAS bordereaux to back-solve the rates actually applied. 2. Unknown sector → default CACOBATPH off, FLAG; confirm before the first remittance. 3. Salary near the SNMG → confirm the contribution base is floored at the SNMG (`24,000 DA` for 2026 / `20,000 DA` for 2025), never below. 4. Year ambiguity → default to 2026 (FL 2022 IRG scale remains current; 2026 SNMG is 24,000 DA). 5. Mixed self-employed income → route *non-salarié* income to CASNOS (`288,000–5,760,000 DZD/year` for 2026; `240,000–4,800,000` for 2025, [CLEISS](https://www.cleiss.fr/docs/cotisations/algerie.html); [CASNOS](https://www.casnos.dz/)).
 
 ## Section 14 -- Filing, Forms & Deadlines
 
-**Filing, Forms & Deadlines**
+**Filing, Forms & Deadlines**  _([Wayback DGI IRG](https://web.archive.org/web/20240811045424/http://mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires); [AAPI Social Regimes](https://aapi.dz/en/regimes-sociaux-en/); [CNAS Télédéclaration](https://teledeclaration.cnas.dz/); [JO N° 88/2025 Arts. 8, 18–21](https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf))_
 
 | Item | Detail | Source |
 | --- | --- | --- |
-| Tax year | Calendar year ending 31 Dec | DGI |
-| IRG withholding | Withheld monthly; declared/paid on the **G50** by the **20th of the following month** (quarterly possible under the régime simplifié — verify the taxpayer's regime) | Rivermate |
-| CNAS contributions | Employer withholds the employee 9% and remits the full 35% **monthly**, due in the following month | CLEISS; Radio Algérienne |
-| CNAS annual return | **DAS** (Déclaration Annuelle des Salaires), due **31 January**, filed electronically at `teledeclaration.cnas.dz` (employer file + per-employee detail file) | Radio Algérienne; Fatoura; CNAS portal |
-| Annual IRG salary recap (DGI) | États des salaires, typically by **~30 April** | Rivermate — **[RESEARCH GAP — reviewer to confirm exact DGI date]** |
+| Tax year | Calendar year ending 31 Dec | `CIDTA` |
+| IRG withholding | Withheld monthly; declared/paid on **G50** by the **20th of the following month** (quarterly on **G50 ter** for IFU and BNC simplified taxpayers, `Art. 129 CIDTA`) | `Art. 129 CIDTA` |
+| CNAS DAC (contribution declaration/payment) | Employer withholds 9% and remits 35% headline **within 30 days** after month-end (`≥ 10` employees) or quarter-end (`< 10` employees) | [AAPI](https://aapi.dz/en/regimes-sociaux-en/); `Loi n° 83-14` |
+| CNAS annual return (**DAS**) | *Déclaration Annuelle des Salaires*, due within **30 days after year-end (by 31 January)** at `https://teledeclaration.cnas.dz/` | `Art. 14 Loi n° 83-14`; [AAPI](https://aapi.dz/en/regimes-sociaux-en/) |
+| Annual IRG salary recap (**G29**) | *Série G n° 29*, due **30 April** (`Art. 75-3 CIDTA`; FY2025 extended to 30 June 2026 per [EY Alert 2026-0907](https://taxnews.ey.com/news/2026-0907-algeria-extends-filing-deadline-for-2025-annual-income-tax-and-transfer-pricing-declarations)). From 2026, requires employee **NIN** and mandatory `télédéclaration` at IT-equipped offices (`Art. 8 LF 2026`) | `Art. 75-3 CIDTA`; `Art. 8 LF 2026` |
+| Training & apprenticeship taxes (`Arts. 18–21 LF 2026`) | **1% training + 1% apprenticeship** of semestrial gross payroll (net of eligible spend), declared/paid **20th of month following each semester** (even if nil) | `Arts. 196 bis–sexies CIDTA` |
 
 ## Section 15 -- Registration
 
-- **Registration requirements** — Employers must register with CNAS as an affilié employeur and obtain an employer number before the first payroll; each employee is registered and assigned a social security number. Registration is triggered by hiring the first employee — there is no monetary threshold; any employer of salaried staff must register (CNAS employer portal, cnas.dz/en/employer/). Tax registration (NIF — numéro d'identification fiscale) with the DGI is required for the G50.  _(CNAS employer portal, cnas.dz/en/employer/)_
+- **Registration requirements** — Employers must submit an **Activity Declaration** to CNAS within **10 days** of hiring the first employee (`Art. 6 Loi n° 83-14`) and file an **Employee Affiliation** within **10 days** of hiring each worker (`Art. 10 Loi n° 83-14`), using `https://teledeclaration.cnas.dz/` ([AAPI](https://aapi.dz/en/regimes-sociaux-en/)). Tax registration (`NIF` — *numéro d'identification fiscale*) and declaration of existence (`G8`, within 30 days under `Art. 183 CIDTA`) with the DGI are required for G50/G29 filings.
 
 ## Section 16 -- Penalties (late filing / late payment)
 
-**Penalties**
+**Penalties**  _([JO N° 72/2004](https://www.joradp.dz/FTP/jo-francais/2004/F2004072.pdf); [JO N° 84/2024 Art. 16](https://www.joradp.dz/FTP/jo-francais/2024/F2024084.pdf); [AAPI](https://aapi.dz/en/regimes-sociaux-en/); [Wayback DGI IRG](https://web.archive.org/web/20240811045424/http://mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires))_
 
 | Item | Detail | Source |
 | --- | --- | --- |
-| CNAS — late / non-declaration of contributions | **15% of contributions due** (base penalty) **plus a 2%-per-month surcharge (majoration de retard)** for the period of delay | Fatoura / CNAS rules (fatoura.app), corroborated by multiple payroll guides |
-| IRG (G50) — late payment | Standard DGI late-payment penalties apply (typically **10% if paid within the month after the deadline, rising thereafter, plus monthly interest / indemnité de retard**) | Rivermate / general — **[RESEARCH GAP — reviewer to confirm exact percentages against the Code des Procédures Fiscales]** |
-
-> **[RESEARCH GAP — reviewer to confirm]** The exact IRG late-payment penalty percentages were not confirmed from a primary DGI source in this research. Read them directly from the *Code des Procédures Fiscales* before relying on specific figures.
+| CNAS — late payment of contributions | **5% initial surcharge + 1% per month** of delay | `Art. 24 Loi n° 83-14` |
+| CNAS — late DAS declaration | **15% of contributions due + 5% per month** of delay (+ **1,000 DA** per omitted or inaccurate worker) | `Arts. 16 & 16 bis Loi n° 83-14` (`Loi n° 04-17`) |
+| CNAS — failure to declare activity / affiliate workers | **5,000 DA + 20% per month** for activity declaration; **1,000 DA** per unaffiliated worker (`Art. 13`, plus judicial fines `10,000–20,000 DA` / prison under `Art. 41`) | `Arts. 7, 13 & 41 Loi n° 83-14` (`Loi n° 04-17`) |
+| IRG (G50 / G50 ter) — late filing or payment | **10%** surcharge, raised to **25%** after registered *mise en demeure* with 1-month grace | `Art. 134-2 CIDTA` |
+| G29 annual salary recap — late filing | **5% of annual payroll** | `Art. 194-8 CIDTA` (`Art. 16 LF 2025`) |
 
 ## Section 17 -- Summary Employer/Employee Burden (general sector)
 
@@ -380,53 +399,110 @@ Suggested layout (one row per employee per month):
 
 ## Section 18 -- Reference Material
 
-**Reference Material**
+**Reference Material**  _([JO N° 100/2021](https://www.joradp.dz/FTP/jo-francais/2021/F2021100.pdf); [JO N° 84/2024](https://www.joradp.dz/FTP/jo-francais/2024/F2024084.pdf); [JO N° 88/2025](https://www.joradp.dz/FTP/jo-francais/2025/F2025088.pdf); [JO N° 01/2026](https://www.joradp.dz/FTP/jo-francais/2026/F2026001.pdf); [JO N° 72/2004](https://www.joradp.dz/FTP/jo-francais/2004/F2004072.pdf); [CLEISS Dec 2026](https://www.cleiss.fr/docs/cotisations/algerie.html); [AAPI](https://aapi.dz/en/regimes-sociaux-en/); [Wayback DGI IRG](https://web.archive.org/web/20240811045424/http://mfdgi.gov.dz/fr/particuliers/irg-traitements-et-salaires))_
 
 | Topic | Figure | Source |
 | --- | --- | --- |
-| IRG scale (current) | 0% / 23% / 27% / 30% / 33% / 35%, FL 2022 | secondary summary; DGI/Radio Algérienne |
-| IRG exempt threshold (annual) | 240,000 DZD | secondary summary; Radio Algérienne |
-| IRG monthly full exemption | ≤ 30,000 DA/month | DGI / Radio Algérienne (node/3142) |
-| Salary abattement | 40%, floor 12,000 / cap 18,000 DZD per year | Radio Algérienne (node/3142) |
-| CNAS split | 9% employee / 26% employer / 35% total | secondary summary; Rivermate |
-| CNAS branch detail | 25% er + 9% ee + 0.5% other = 34.5% | CLEISS (effective 1 Jan 2024) |
-| CACOBATPH (construction) | 0.375% each | CLEISS |
-| SNMG 2025 / 2026 | 20,000 / 24,000 DZD/month | Algeria Invest; Radio Algérienne; WageIndicator |
-| G50 deadline | 20th of following month | Rivermate |
-| DAS deadline | 31 January | Radio Algérienne; Fatoura; CNAS portal |
-| CNAS penalty | 15% + 2%/month surcharge | Fatoura / CNAS |
+| IRG scale (current) | 0% / 23% / 27% / 30% / 33% / 35% | `Art. 104-I CIDTA`, `Art. 31 LF 2022` |
+| IRG exempt threshold (annual / monthly) | 240,000 DZD/yr scale; ≤ 30,000 DA/month taxable salary | `Art. 104-II.3.a CIDTA` |
+| Salary abattement | 40% **on calculated tax**, floor 12,000 / cap 18,000 DZD/year (1,000–1,500 DA/mo) | `Art. 104-II.3.a CIDTA` |
+| `2ème abattement` smoothing | `IRG×(137/51)−(27,925/8)` (`30k<base<35k`); `IRG×(93/61)−(81,213/41)` (`<42.5k` disabled/ret.) | `Art. 104-II.3.a CIDTA` |
+| CNAS split | 9% employee / 26% employer headline / 35% total | `AAPI`; `CLEISS Dec 2026` |
+| CNAS branch detail | 25% er + 9% ee + 0.5% FNPOS = 34.5% (+0.5% œuvres sociales) | [CLEISS](https://www.cleiss.fr/docs/cotisations/algerie.html) |
+| CACOBATPH (construction) | 0.375% each | [CLEISS](https://www.cleiss.fr/docs/cotisations/algerie.html) |
+| SNMG 2025 / 2026 | 20,000 / 24,000 DZD/month (`138.46 DA/hr`) | `Décret présidentiel n° 26-01` |
+| G50 / G50 ter / G29 deadlines | 20th of following month (or quarter); G29 30 April (NIN + e-filing) | `Arts. 75-3, 129 CIDTA`; `Art. 8 LF 2026` |
+| CNAS DAC / DAS deadlines | DAC within 30 days (monthly ≥10 / quarterly <10); DAS by 31 January | `Loi n° 83-14`; [AAPI](https://aapi.dz/en/regimes-sociaux-en/); [CNAS portal](https://teledeclaration.cnas.dz/) |
+| CNAS & G50 penalties | CNAS late payment 5% + 1%/mo; DAS 15% + 5%/mo; G50 10%/25%; G29 5% payroll | `Arts. 16, 24 Loi n° 83-14`; `Arts. 134-2, 194-8 CIDTA` |
 
-Key authorities: DGI (`mfdgi.gov.dz`), CNAS (`cnas.dz`, `teledeclaration.cnas.dz`), CLEISS (`cleiss.fr`). Big-4 / secondary: a secondary practitioner summary, Rivermate, Algeria Invest, Radio Algérienne, WageIndicator, Fatoura.
+Key authorities: DGI (`mfdgi.gov.dz`, archived IRG page via Wayback), JORADP (`joradp.dz`), AAPI (`aapi.dz`), CNAS (`teledeclaration.cnas.dz`), CLEISS (`cleiss.fr`).
 
 ## Section 19 -- Test Suite
 
-Each test recomputes end-to-end. Expected values use the FL 2022 (2025-current) scale, CNAS
-employee 9%, and the 40% abattement (capped 1,500 DA/month).
+Each test recomputes end-to-end. Expected values use the FL 2022 (`2025–2026` current) scale (`Art. 104 CIDTA`), CNAS employee 9%, and the 40% abattement **on calculated tax** (1,000–1,500 DA/month) plus `2ème abattement`.
 
-- **Test 1: 2026 SNMG, exempt** — Gross 24,000 DA/mo. Employee CNAS = 2,160.00; IRG = 0.00 (≤ 30,000 exemption); net = 21,840.00.  _(Section 19 -- Test Suite)_
-- **Test 2: Exemption ceiling** — Gross 30,000 DA/mo. Employee CNAS = 2,700.00; IRG = 0.00 (exemption applies at 30,000); net = 27,300.00.  _(Section 19 -- Test Suite)_
-- **Test 3: 23% band** — Gross 45,000 DA/mo. After CNAS 40,950; abattement 1,500; annual base 473,400; IRG annual 53,682.00; IRG monthly 4,473.50; net 36,476.50.  _(Section 19 -- Test Suite)_
-- **Test 4: 27% band** — Gross 80,000 DA/mo. After CNAS 72,800; annual base 855,600; IRG annual 156,612.00; IRG monthly 13,051.00; net 59,749.00.  _(Section 19 -- Test Suite)_
-- **Test 5: 35% band** — Gross 400,000 DA/mo. After CNAS 364,000; annual base 4,350,000; IRG annual 1,284,900.00; IRG monthly 107,075.00; net 256,925.00.  _(Section 19 -- Test Suite)_
+- **Test 1: 2026 SNMG, exempt** — Gross 24,000 DA/mo. Employee CNAS = 2,160.00; taxable base = 21,840.00 ≤ 30,000 ⇒ IRG = 0.00; net = 21,840.00.  _(Section 19 -- Test Suite)_
+- **Test 2: Gross 30,000 DA, exempt** — Gross 30,000 DA/mo. Employee CNAS = 2,700.00; taxable base = 27,300.00 ≤ 30,000 ⇒ IRG = 0.00; net = 27,300.00.  _(Section 19 -- Test Suite)_
+- **Test 3: 27% band (gross 45,000)** — Gross 45,000 DA/mo. Taxable base = 40,950.00; annual base = 491,400.00; scale IRG annual = 58,278.00; scale IRG monthly = 4,856.50; 40% abattement capped at 1,500.00; IRG monthly = 3,356.50; net = 37,593.50.  _(Section 19 -- Test Suite)_
+- **Test 4: 27% band (gross 80,000)** — Gross 80,000 DA/mo. Taxable base = 72,800.00; annual base = 873,600.00; scale IRG annual = 161,472.00; scale IRG monthly = 13,456.00; 40% abattement = 1,500.00; IRG monthly = 11,956.00; net = 60,844.00.  _(Section 19 -- Test Suite)_
+- **Test 5: 35% band (gross 400,000)** — Gross 400,000 DA/mo. Taxable base = 364,000.00; annual base = 4,368,000.00; scale IRG annual = 1,291,200.00; scale IRG monthly = 107,600.00; 40% abattement = 1,500.00; IRG monthly = 106,100.00; net = 257,900.00.  _(Section 19 -- Test Suite)_
 - **Test 6: Employer cost** — Gross 80,000 DA/mo, general sector. Employer CNAS 26% = 20,800.00; total employer cost = 100,800.00.  _(Section 19 -- Test Suite)_
-- **Test 7: Bracket continuity** — Annual base 480,000 → IRG 55,200.00; 960,000 → 184,800.00; 1,920,000 → 472,800.00; 3,840,000 → 1,106,400.00 (subtract constants tie out).  _(Section 19 -- Test Suite)_
-- **Test 8: Branch totals** — CLEISS employer column = 25.0%, employee column = 9.0%, grand total = 34.5%.  _(Section 19 -- Test Suite)_
-- **Test 9: SNMG floor** — Contribution base for a 15,000 DA/mo nominal wage is floored at the SNMG (20,000 DA for 2025) → REFUSE a base below SNMG and flag.  _(Section 19 -- Test Suite)_
-- **Test 10: Currency refusal** — Salary stated in EUR with no DZD conversion → REFUSE and request the Dinar figure.  _(Section 19 -- Test Suite)_
+- **Test 7: Bracket continuity** — Annual base 480,000 → scale IRG 55,200.00; 960,000 → 184,800.00; 1,920,000 → 472,800.00; 3,840,000 → 1,106,400.00 (subtract constants tie out).  _(Section 19 -- Test Suite)_
+- **Test 8: Branch totals** — CLEISS employer column = 25.0%, employee column = 9.0%, other = 0.5% FNPOS, grand total = 34.5%.  _(Section 19 -- Test Suite)_
+- **Test 9: SNMG floor** — Contribution base for a 15,000 DA/mo nominal wage is floored at the 2026 SNMG (24,000 DA/mo; 20,000 DA for 2025) → REFUSE a base below SNMG and flag.  _(Section 19 -- Test Suite)_
+- **Test 10: Smoothing (`2ème abattement`)** — Gross 35,000 DA/mo. Taxable base = 31,850.00 (`30,000 < base < 35,000`); scale IRG monthly = 2,725.50; 1st abattement = 1,090.20; after 1st abattement = 1,635.30; `2ème abattement` = 1,635.30 × (137/51) − (27,925/8) = 902.24; net = 30,947.76.  _(Section 19 -- Test Suite)_
+
+```oa-check
+name: DZ payroll IRG at 80,000 DA/month (27% band, 40% abattement on tax)
+inputs:
+  gross: 80000
+  cnas_rate: 9
+  band3_rate: 27
+  band3_subtract: 74400
+  abat_rate: 40
+  abat_min: 1000
+  abat_max: 1500
+steps:
+  - cnas_employee: pct(gross, cnas_rate)
+  - taxable_base_mo: gross - cnas_employee
+  - taxable_base_yr: taxable_base_mo * 12
+  - scale_irg_yr: pct(taxable_base_yr, band3_rate) - band3_subtract
+  - scale_irg_mo: scale_irg_yr / 12
+  - abattement: clamp(pct(scale_irg_mo, abat_rate), abat_min, abat_max)
+  - irg_monthly: scale_irg_mo - abattement
+  - net_pay: gross - cnas_employee - irg_monthly
+expected:
+  cnas_employee: 7200
+  taxable_base_mo: 72800
+  scale_irg_mo: 13456
+  abattement: 1500
+  irg_monthly: 11956
+  net_pay: 60844
+```
+
+```oa-check
+name: DZ payroll smoothing 2eme abattement at 35,000 DA/month gross
+inputs:
+  gross: 35000
+  cnas_rate: 9
+  band2_rate: 23
+  band2_subtract: 55200
+  abat_rate: 40
+  abat_min: 1000
+  abat_max: 1500
+steps:
+  - cnas_employee: pct(gross, cnas_rate)
+  - taxable_base_mo: gross - cnas_employee
+  - taxable_base_yr: taxable_base_mo * 12
+  - scale_irg_yr: pct(taxable_base_yr, band2_rate) - band2_subtract
+  - scale_irg_mo: scale_irg_yr / 12
+  - abattement: clamp(pct(scale_irg_mo, abat_rate), abat_min, abat_max)
+  - irg_after_1st: scale_irg_mo - abattement
+  - irg_monthly: round(irg_after_1st * (137 / 51) - (27925 / 8), 2)
+  - net_pay: gross - cnas_employee - irg_monthly
+expected:
+  cnas_employee: 3150
+  taxable_base_mo: 31850
+  scale_irg_mo: 2725.50
+  abattement: 1090.20
+  irg_after_1st: 1635.30
+  irg_monthly: 902.24
+  net_pay: 30947.76
+```
 
 ## PROHIBITIONS
 
-- **Withholding obligation** — NEVER skip IRG withholding for salaried employees — the employer is the legal withholding agent.  _(PROHIBITIONS)_
-- **Exemption threshold** — NEVER apply IRG to a salary of 30,000 DA/month or less — it is fully exempt.  _(PROHIBITIONS)_
-- **Abattement requirement** — NEVER omit the 40% abattement (capped 1,500 DA/month) before applying the IRG scale.  _(PROHIBITIONS)_
-- **CNAS floor** — NEVER apply a CNAS contribution base below the SNMG (20,000 DA for 2025 / 24,000 DA for 2026).  _(PROHIBITIONS)_
+- **Withholding obligation** — NEVER skip IRG withholding for salaried employees — the employer is the legal withholding agent (`Art. 129 CIDTA`).  _(PROHIBITIONS)_
+- **Exemption threshold** — NEVER apply IRG to a taxable salary (`salaire imposable`) of 30,000 DA/month or less — it is fully exempt (`Art. 104-II.3.a CIDTA`).  _(PROHIBITIONS)_
+- **Abattement application** — NEVER deduct the 40% abattement (`1,000–1,500 DA/month`) from the taxable salary base — apply it **to the calculated scale IRG**, and apply the `2ème abattement` for `30,000 < base < 35,000 DA`.  _(PROHIBITIONS)_
+- **No spouse/dependent reduction** — NEVER apply a spouse or dependent IRG reduction — none exists under `Art. 104 CIDTA`.  _(PROHIBITIONS)_
+- **CNAS floor** — NEVER apply a CNAS contribution base below the SNMG (`24,000 DA` for 2026 / `20,000 DA` for 2025).  _(PROHIBITIONS)_
 - **CNAS uncapped** — NEVER cap CNAS contributions — the general salaried regime is uncapped.  _(PROHIBITIONS)_
-- **Employer CNAS share** — NEVER forget the employer's 26% CNAS share on top of the employee's 9%.  _(PROHIBITIONS)_
-- **CACOBATPH restriction** — NEVER add CACOBATPH 0.375% outside the construction / public-works sectors.  _(PROHIBITIONS)_
-- **G50 penalty uncertainty** — NEVER state an exact IRG (G50) late-payment penalty — the precise figure is an unconfirmed research gap.  _(PROHIBITIONS)_
+- **Employer CNAS share** — NEVER forget the employer's 26% headline CNAS share on top of the employee's 9%.  _(PROHIBITIONS)_
+- **CACOBATPH restriction** — NEVER add CACOBATPH 0.375% outside the construction / public-works / hydraulics sectors.  _(PROHIBITIONS)_
 - **Currency restriction** — NEVER pay or compute wages in a foreign currency — Algerian Dinars only.  _(PROHIBITIONS)_
-- **Deadline compliance** — NEVER miss the monthly G50 (20th) / CNAS remittance or the 31 January DAS deadline.  _(PROHIBITIONS)_
-- **Professional review requirement** — NEVER present payroll computations as definitive — always label as estimated and direct to a licensed Algerian expert-comptable.  _(PROHIBITIONS)_
+- **Deadline compliance** — NEVER miss the monthly G50 (20th), CNAS DAC (30 days), DAS (31 January) or G29 (30 April) deadlines.  _(PROHIBITIONS)_
+- **Professional review requirement** — NEVER present payroll computations as definitive — always label as estimated and direct to a licensed Algerian *expert-comptable*.  _(PROHIBITIONS)_
 
 ## Disclaimer
 
