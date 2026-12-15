@@ -4,8 +4,8 @@ description: "Madagascar company formation and reporting in 2026, including SARL
 jurisdiction: MG
 category: formation
 tax_year: 2026
-last_updated: 2026-11-30
-version: 1.4
+last_updated: 2026-12-15
+version: 1.5
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
