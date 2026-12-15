@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-15 | [Eswatini 2026 tax, payroll, VAT and company-formation guides](2026-12-15-sz-coverage.md) |
 | 2026-12-15 | [Eritrea 2026 tax, payroll and company formation](2026-12-15-er-coverage.md) |
 | 2026-12-15 | [Algeria 2026 income tax, payroll, social contributions and VAT verification](2026-12-15-dz-coverage.md) |
 | 2026-12-15 | [Macao corporate income tax, indirect tax and company formation in 2026](2026-12-15-mo-cit-vat-formation.md) |
