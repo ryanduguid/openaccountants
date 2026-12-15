@@ -5,8 +5,8 @@ jurisdiction: BI
 category: international
 tax_year: 2026
 tax_year_notes: "Ordinary income tax uses the taxpayer's fiscal year, generally the calendar year. The Finance Law measures identified below apply in the 2026-27 budget context."
-version: 0.3
-last_updated: 2026-11-28
+version: 0.4
+last_updated: 2026-12-15
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -44,7 +44,7 @@ The ordinary compulsory VAT threshold for 2026-27 is taxable turnover of BIF 25 
 | Taxable rental income | The 2026-27 Finance Law requires one annual rental declaration by 31 March following the year the rent was received. An advance of at least a quarter of the preceding year's rental income tax is normally due by 30 September. [Finance Law arts 78 and 81](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf#page=25). |
 | Ordinary employment withholding and VAT | File and pay by the 15th of the following month. Confirm applicable exceptions by category. [Income Tax Law art 24](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf), [VAT Law arts 52 and 54](https://www.obr.bi/images/LOI_N1_10_DU_16_NOVEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_12_DU_29_JUILLET_2013_PORTANT_REVISION_DE_LA_LOI_N1_02_DU_17_FEVRIER_2009_PORTANT_INSTITUTION_DE_LA_TAXE_SUR_LA_VALEUR_AJOUTEE_TVA_.pdf#page=19). |
 
-The OBR listed 31 March 2026 for the 2025 annual income tax and rental income tax declarations and payments. It also extended specified online declarations and payments, including individual income tax, VAT and employment withholding originally due 15 October 2026, and business and rental income advances originally due 30 September 2026 to 31 October 2026 for users of UMUTANGAKORI II. Check the notice for the covered obligations. [OBR 2026 filing calendar](https://www.obr.bi/images/Magasine_N_035_Fra_et_Kir._compressed.pdf), [OBR October 2026 notice](https://www.obr.bi/images/Francais.png).
+The OBR listed 31 March 2026 for the 2025 annual income tax and rental income tax declarations and payments. It also extended specified online declarations and payments, including individual income tax, VAT and employment withholding originally due 15 October 2026, and business and rental income advances originally due 30 September 2026 to 31 October 2026 for users of UMUTANGAKORI II. Check the notice for the covered obligations. [OBR 2026 filing calendar (archived PDF)](https://web.archive.org/web/20260417040322/https://obr.bi/images/Magasine_N_035_Fra_et_Kir._compressed.pdf) ([OBR issue 035 page](https://www.obr.bi/index.php/nos-publications/magazines/magazines-trimestriels/2447-la-voix-du-contribuable-n-035-janvier-2026)), [OBR October 2026 notice](https://www.obr.bi/images/Francais.png).
 
 ## Matters for local review
 

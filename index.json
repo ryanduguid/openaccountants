@@ -5632,7 +5632,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2025",
-   "last_updated": "2026-11-10"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "bi-tax-overview",
@@ -5645,7 +5645,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-11-28"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "bi-vat-gst",
