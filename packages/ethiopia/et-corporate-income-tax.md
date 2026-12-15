@@ -4,8 +4,8 @@ description: "Ethiopia corporate income tax for 2026, covering Schedule C, minim
 jurisdiction: ET
 category: international
 tax_year: 2026
-version: 0.4
-last_updated: 2026-12-01
+version: 0.5
+last_updated: 2026-12-15
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -66,7 +66,7 @@ Keep dividend, interest, royalty, retained-profit, repatriated-profit and treaty
 [income]: https://www.refworld.org/sites/default/files/2026-04/proclamation_979_2016.pdf
 [amendment]: https://www.ffic.gov.et/Portals/0/1395-2017.pdf
 [income-reg]: https://justice.gov.et/wp-content/uploads/2026/11/%E1%8B%B0%E1%8A%95%E1%89%A5-%E1%89%81%E1%8C%A5%E1%88%AD-597-2019.pdf
-[gazeta-rule]: https://justice.gov.et/en/law/federal-negarit-gazeta-establishment-proclamation/
+[gazeta-rule]: https://justice.gov.et/wp-content/uploads/2025/02/%E1%8A%A0%E1%8B%8B%E1%8C%85-%E1%89%81%E1%8C%A5%E1%88%AD-3-1987.pdf
 
 <!-- openaccountants-cta-block -->
 
