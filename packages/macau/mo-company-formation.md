@@ -43,7 +43,7 @@ The Commerce and Investment Promotion Institute (IPIM) Investor's One-Stop Servi
 
 Statutory fixed annual Industrial Tax rates under `Law 15/77/M` are generally **MOP 300** (`Mapa I`), with special rates in `Mapa II` (such as MOP 500 for construction, hotels and real estate, MOP 1,500 for import/export, and MOP 80,000 for commercial banks) and a **50%** reduction for establishments in Taipa and Coloane. `Law 24/2024` removed all surcharges (older DSF English summaries still mention a repealed 5% voucher stamp duty). [Industrial Tax Regulation, arts 4(2), 6(5) and Mapas I–II][ind] · [Law 24/2024, art 4][law24] · [DSF Business Tax guidance][dsf-bus]
 
-For **2026**, `Budget Law 13/2025` waives collection of Industrial Tax (`art 10(1)`), **but M/1 commencement, amendment (within 15 days) and closure (within 15 days) declarations remain mandatory** (`art 10(2)–(3)`). Under `Law 15/77/M art 8(4)`, amendments to capital, company name, partners or corporate officers filed at CRCBM do not require a duplicate M/1 filing with DSF. [Budget Law 13/2025, art 10][budget] · [Industrial Tax Regulation, art 8(2)–(4)][ind] · [Law 24/2024, art 4][law24]
+For **2026**, `Budget Law 13/2025` waives collection of Industrial Tax (`art 10(1)`), **but M/1 commencement, amendment (within 15 days) and closure (within 15 days) declarations remain mandatory** (`art 10(2)–(3)`). Under `Law 15/77/M art 8(4)`, amendments to capital, company name, partners or corporate officers filed at CRCBM do not require a duplicate M/1 filing with DSF. [Budget Law 13/2025, art 10][budget] · [Industrial Tax Regulation, arts 8(2)–(4) and 22(1)][ind] · [Law 24/2024, art 4][law24]
 
 ## Ongoing tax and payroll compliance
 

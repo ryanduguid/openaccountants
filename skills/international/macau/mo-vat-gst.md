@@ -45,9 +45,9 @@ Stamp duty (*Imposto do Selo*) applies to listed acts, contracts and property tr
 
 ## Tourism tax
 
-A **5%** tourism tax applies to taxable goods and services supplied by hotels, nightclubs, bars, health clubs, saunas, massage parlours and karaoke venues; service charges up to 10%, communications, laundry and 6 exempt venue categories (such as 2-star hotels, budget accommodation and casual dining) are excluded. [Tourism Tax Regulation, arts 1, 4 and 6][tour] · [Law 11/2022, art 1][tour22] · [DSF Tourism Tax guidance][dsf-tour]
+A **5%** tourism tax applies to taxable goods and services supplied by hotels, nightclubs, bars, health clubs, saunas, massage parlours and karaoke venues; service charges up to 10%, communications, laundry and **5 exempt venue categories** (`art 4(a)–(e)`: 2-star hotels, budget accommodation, casual dining venues, food-court stalls and food and beverage establishments) are excluded under the consolidated `Tourism Tax Regulation` (`Law 19/96/M` as amended by `Law 11/2022` and `Law 5/2026`, which consolidated food and beverage establishments into `art 4(e)` and revoked `art 4(f)`, whilst DSF's March 2026 English webpage still lists 6 categories). [Tourism Tax Regulation, arts 1, 4 and 6][tour] · [Law 11/2022, art 1][tour22] · [DSF Tourism Tax guidance][dsf-tour]
 
-For **2026**, `Budget Law 13/2025` exempts licensed restaurants (`art 16`), though unlicensed operators and anyone improperly charging tax on an invoice remain liable (`art 16(2)` and `Tourism Tax Regulation art 2(b)`). Taxable operators file monthly Form M/7 and remit by the end of the following month. [Budget Law 13/2025, art 16][budget] · [Tourism Tax Regulation, arts 2(b) and 7][tour]
+Alongside `art 4(e)`, for **2026**, `Budget Law 13/2025` exempts licensed restaurants (`art 16`), though unlicensed operators and anyone improperly charging tax on an invoice remain liable (`art 16(2)` and `Tourism Tax Regulation art 2(b)`). Taxable operators file monthly Form M/7 and remit by the end of the following month. [Budget Law 13/2025, art 16][budget] · [Tourism Tax Regulation, arts 2(b) and 7][tour]
 
 [basic]: https://bo.dsaj.gov.mo/bo/i/1999/leibasicapt/
 [trade]: https://bo.dsaj.gov.mo/bo/i/2003/25/lei07.asp?printer=1
