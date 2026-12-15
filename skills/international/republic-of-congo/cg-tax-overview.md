@@ -1,33 +1,40 @@
 ---
 name: cg-tax-overview
-description: "Source-cited draft: tax overview for Republic of Congo (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Republic of the Congo tax overview for 2026 covering income tax, minimum company tax, VAT and filing. Source-cited draft pending practitioner review."
 jurisdiction: CG
 category: international
-tax_year: 2025
-last_updated: 2026-11-10
-version: 1.2
+tax_year: 2026
+last_updated: 2026-12-15
+version: 1.3
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 ---
 
-# Republic of Congo Tax Overview
+# Republic of the Congo tax overview
 
-## The Congolese tax system at a glance
+This guide covers the ordinary rules in the Republic of the Congo under the initial 2026 Finance Law. Check the taxpayer and income category and any applicable later instrument before filing. Local practitioner review is pending.
 
-The Republic of Congo (Congo-Brazzaville) is a CEMAC and OHADA member state whose taxes are governed by the Code Général des Impôts (CGI), updated annually by the Loi de Finances. The currency is the Central African CFA franc (XAF) and the tax authority is the Direction Générale des Impôts et des Domaines (DGID).
+## Companies and outbound payments
 
-- **Standard tax year** — Calendar year: companies close their accounts on 31 December and the CIT is assessed each year on the previous year's profits  _(Loi n° 42-2025 du 31 décembre 2025 portant loi de finances pour 2026, Journal officiel édition spéciale n° 3-2026, CGI tome 1 arts 9 and 86 — https://sgg.cg/JO/2026/congo-jo-2026-3-2.pdf)_
-- **Currency** — Central African CFA franc (XAF), pegged to the euro  _(CEMAC monetary union framework)_
-- **Tax authority** — Direction Générale des Impôts et des Domaines (DGID)  _(Code Général des Impôts (CGI))_
-- **Basis of taxation** — Residents are taxed on their worldwide income (business profits of persons domiciled or habitually resident in Congo, art. 93 B; salaries of persons domiciled in Congo wherever the work is done, art. 114 D; investment income of residents whatever its source, art. 107); non-residents are taxed on Congolese-source income only  _(Loi n° 42-2025 du 31 décembre 2025 portant loi de finances pour 2026, Journal officiel édition spéciale n° 3-2026, CGI tome 1 arts 93 B, 107 and 114 D — https://sgg.cg/JO/2026/congo-jo-2026-3-2.pdf)_
-- **Standard corporate income tax rate** — 30% for financial years to 31 December 2025 (CGI art. 122 as restored by Loi 47-2024); 28% from 1 January 2026 (CGI art. 86 A(2) as rewritten by Loi 42-2025)  _(Loi n° 47-2024 du 30 décembre 2024 portant loi de finances pour 2025, Journal officiel n° 15-2024, art. 122 (nouveau) — https://www.sgg.cg/JO/2024/congo-jo-2024-15-sp.pdf; Loi n° 42-2025 du 31 décembre 2025 portant loi de finances pour 2026, Journal officiel édition spéciale n° 3-2026, CGI tome 1 art. 86 A — https://sgg.cg/JO/2026/congo-jo-2026-3-2.pdf)_
-- **Top marginal personal income tax rate** — To 2025 the IRPP schedule of the 2021 code runs to 50% above XAF 8,000,000 per family-quotient part (art. 95); the 1% to 40% schedule quoted by commercial summaries for 2025 was not read in a gazette text `[RESEARCH GAP — the 2022 to 2024 finance laws were not read]`. From 1 January 2026 the IRPP is replaced by the impôt sur les traitements et salaires (ITS; top rate 30% above XAF 5,000,000 per part, art. 116 G), the impôt sur les bénéfices d'affaires (IBA, 30%, art. 95), the IRCM (15%, art. 110) and the impôt sur les revenus fonciers (9%, art. 113)  _(Code Général des Impôts tome 1, édition du 28 mars 2021 (Ministère des finances, du budget et du portefeuille public), art. 95 — https://www.finances.gouv.cg/sites/default/files/documents/CGI%20Tome%20I.pdf; Loi n° 42-2025 du 31 décembre 2025 portant loi de finances pour 2026, Journal officiel édition spéciale n° 3-2026, CGI tome 1 arts 95, 110, 113 and 116 G — https://sgg.cg/JO/2026/congo-jo-2026-3-2.pdf)_
-- **VAT in force** — Yes — standard rate 18% (TVA law art. 17), zero rate on exports, plus centimes additionnels of 5% of the VAT, a combined 18.9%; a 5% reduced rate applies to listed everyday goods since Loi 47-2024  _(Code Général des Impôts tome 1, édition du 28 mars 2021 (Ministère des finances, du budget et du portefeuille public), loi TVA art. 17 — https://www.finances.gouv.cg/sites/default/files/documents/CGI%20Tome%20I.pdf; Loi n° 47-2024 du 30 décembre 2024 portant loi de finances pour 2025, Journal officiel n° 15-2024, art. 22.2.C and budget annex 3.a — https://www.sgg.cg/JO/2024/congo-jo-2024-15-sp.pdf; Loi n° 42-2025 du 31 décembre 2025 portant loi de finances pour 2026, Journal officiel édition spéciale n° 3-2026, CGI tome 1 budget annex 4.d — https://sgg.cg/JO/2026/congo-jo-2026-3-2.pdf)_
-- **Additional surtax (centimes additionnels)** — Loi 47-2024 created centimes additionnels à la patente of 5% of the principal business licence tax (art. 369 bis, 80% to local authorities, 20% to chambers of commerce) and the 5% centimes additionnels on VAT continue; no surtax on total tax due was found in the 2025 or 2026 finance laws  _(Loi n° 47-2024 du 30 décembre 2024 portant loi de finances pour 2025, Journal officiel n° 15-2024, arts 368 and 369 bis (nouveaux) — https://www.sgg.cg/JO/2024/congo-jo-2024-15-sp.pdf; Loi n° 42-2025 du 31 décembre 2025 portant loi de finances pour 2026, Journal officiel édition spéciale n° 3-2026, CGI tome 1 budget annex 4.d — https://sgg.cg/JO/2026/congo-jo-2026-3-2.pdf)_
-- **Annual corporate income tax return deadline** — Within four months of the close of the financial year (30 April for a 31 December year-end); 20 May for individuals' business-profit (IBA) declarations  _(Loi n° 42-2025 du 31 décembre 2025 portant loi de finances pour 2026, Journal officiel édition spéciale n° 3-2026, CGI tome 1 arts 86 F and 128 to 130 — https://sgg.cg/JO/2026/congo-jo-2026-3-2.pdf)_
-- **VAT return frequency** — Monthly, within the first 15 days of the following month, with spontaneous payment (the 20th quoted by commercial summaries was not found in the text)  _(Code Général des Impôts tome 1, édition du 28 mars 2021 (Ministère des finances, du budget et du portefeuille public), loi TVA art. 31 — https://www.finances.gouv.cg/sites/default/files/documents/CGI%20Tome%20I.pdf)_
-- **Corporate and accounting law framework** — OHADA Uniform Acts (company law, SYSCOHADA accounting) apply  _(OHADA Uniform Act on Commercial Companies and Economic Interest Groups)_
+- **Company income tax** — In the initial 2026 Finance Law, the ordinary company income tax (IS) rate is 28%. Article 86 A provides separate rates for specified sectors and foreign entities. Article 86 F requires the profit or loss declaration within 4 months after the year closes, subject to article 86. For a calendar 2026 exercise the ordinary cutoff is 30 April 2027. [Law 42-2025, Code arts. 86, 86 A and 86 F](https://sgg.cg/JO/2026/congo-jo-2026-3-3.pdf).
+- **Company minimum collection** — Under the initial 2026 law, the minimum is 1% of operating, financial and non-ordinary income, excluding receipts subject to final withholding. The initial calculation uses the prior-year or last closed exercise base pending the accounts for the relevant year. The ordinary declaration is due by 15 March and the instalments by 15 March, 15 June, 15 September and 15 December of the relevant year. The minimum offsets company tax of that year in the statutory calculation. [Law 42-2025, Code art. 86 C](https://sgg.cg/JO/2026/congo-jo-2026-3-3.pdf).
+- **Non-resident services and royalties** — Article 86 D of the initial 2026 law imposes 20% domestic withholding on covered non-resident service and royalty payments by a resident company or on behalf of the permanent establishment of a non-resident company, subject to applicable treaties. Classify the payment and check the treaty and establishment facts. [Law 42-2025, Code art. 86 D](https://sgg.cg/JO/2026/congo-jo-2026-3-3.pdf).
+
+## Individuals
+
+- **Salary tax** — The 2026 salary tax (ITS) law covers remuneration, pensions and annuities in its scope and generally requires monthly withholding by employers. The top rate is 30% on the annual taxable fraction above XAF 5 million per family-quotient part. Check domicile, the applicable quotient and exemptions. [Law 42-2025, Code arts. 114, 114 D and 116 A–116 H](https://sgg.cg/JO/2026/congo-jo-2026-3-3.pdf).
+- **Business profits** — Under the initial 2026 law, the individual business profits tax (IBA) has a 30% rate and a 1.5% minimum on specified operating, financial and non-ordinary products. Check residence, the business classification and applicable regime. [Law 42-2025, Code arts. 93 A–93 B and 95](https://sgg.cg/JO/2026/congo-jo-2026-3-3.pdf).
+- **Investment and property income** — The initial 2026 code sets a general 15% rate on investment income, with a separate rate for concealed income. The property-income tax rates are 9% on rental income and 10% on gains in its scope. Confirm the asset, base, withholding and treaty facts for the transaction. [Law 42-2025, Code arts. 110 and 113](https://sgg.cg/JO/2026/congo-jo-2026-3-3.pdf).
+- **Annual personal returns** — Article 132 of the initial 2026 law distinguishes the 20 March cutoff for filers with only the listed non-business income, 20 May for the specified business-only return with OHADA financial statements and 20 June for a combined return. These dates fall in the year following the relevant income. Check the category and any applicable extension. [Law 42-2025, Code art. 132](https://sgg.cg/JO/2026/congo-jo-2026-3-3.pdf).
+
+## VAT
+
+- **Ordinary VAT and additional centimes** — The 2026 Finance Law's ordinary invoice rules show 18% VAT on the amount before tax and additional centimes of 5% of the VAT. Where both ordinary charges apply, they total 18.9% of that amount. Check any reduced rate, exemption, export treatment or special regime for the supply. [Law 42-2025, invoice provisions, para. 4.d](https://sgg.cg/JO/2026/congo-jo-2026-3-3.pdf).
+
+## Evidence to obtain
+
+Confirm the gazetted 2026 supplementary Finance Law and its effects, any regime-specific collection notice and filing or payment extension, the taxpayer's residence, family quotient, classification, actual transactions and accepted records. Payroll remittance, contributions, formation, VAT returns and special supplies, treaty relief and other property transactions require separate case evidence.
 
 <!-- openaccountants-cta-block -->
 

@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-15 | [Republic of the Congo, Guinea and Chad tax systems](2026-12-15-cg-gn-td-tax-systems.md) |
 | 2026-12-15 | [Liberia, Mauritania and São Tomé and Príncipe tax systems](2026-12-15-lr-mr-st-tax-systems.md) |
 | 2026-12-10 | [Tunisia and Djibouti tax systems](2026-12-10-tunisia-djibouti-tax-systems.md) |
 | 2026-12-05 | [Singapore reporting and filing compliance](2026-12-05-singapore-reporting-and-compliance.md) |
