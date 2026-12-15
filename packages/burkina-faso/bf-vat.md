@@ -5,8 +5,8 @@ jurisdiction: BF
 category: international
 tax_year: 2026
 tax_year_notes: "Statutory rules under the initial 2026 Finance Law. Check later enactments and dated extensions before applying to a particular period."
-last_updated: 2026-11-28
-version: 1.1
+last_updated: 2026-12-15
+version: 1.2
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -35,7 +35,7 @@ From 1 January 2026, eligible exporters and companies administered by the Direct
 Keep the applicable invoices and supporting evidence. Review the statutory exclusions, mixed-use apportionment and timing rules before claiming input VAT or seeking a credit refund. Late payment and failure to file have separate penalties under articles 777 and 778. [General Tax Code, arts 318–332 and 777–778][code]
 
 [code]: https://dgi.bf/wp-content/uploads/2026/10/CGI-2026-v2.pdf
-[budget]: https://www.finances.gov.bf/fileadmin/user_upload/storage/fichiers/jo-N__01-special_Loi_de_finances_2026.pdf
+[budget]: https://dgi.bf/wp-content/uploads/2026/01/JOURNAL-OFFICIEL-N%C2%B001-SPECIAL-LOI-DE-FINANCES-2026.pdf
 [supplement]: https://jobf.gov.bf/newspapers/2026/special/34
 [esintax]: https://service-public.gov.bf/actualites/esintax-declarez-vos-impots-en-ligne
 
