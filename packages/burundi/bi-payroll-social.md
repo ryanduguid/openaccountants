@@ -4,8 +4,8 @@ description: "Source-cited draft for Burundi payroll and social contributions. C
 jurisdiction: BI
 category: payroll
 tax_year: 2025
-version: 0.4
-last_updated: 2026-11-10
+version: 0.5
+last_updated: 2026-12-15
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -42,8 +42,8 @@ current regime or of the complete amendment chain.
 >
 > **The period this Act governs is not the period in this guide's frontmatter.** It was
 > promulgated **30 June 2026** for *l'exercice 2026/2027*, and the guide is marked
-> `tax_year: 2025`. The commencement article was not located, so exactly which dates the
-> exercice spans is **not** asserted here.
+> `tax_year: 2025`. Under article 277 ([PDF page 267](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf#page=267)),
+> the 2026/2027 Finance Act took effect on **1 July 2026**. Check its application to other periods.
 >
 > *Reading note: the law's number and the day of the month — "N°1/**10**" and "DU **30**
 > JUIN 2026" — are **handwritten** into blanks on the printed title page. The month, the
@@ -89,20 +89,20 @@ current regime or of the complete amendment chain.
 
 ## Health and social contributions
 
-- **Social Protection Code and amendment gap**: the governing title is Loi n°1/12 du 12 mai 2020 portant Code de la Protection Sociale au Burundi. The contribution provisions in articles 134–147 were read from a scan of that Code. The 2026/2027 Finance Act names amendments by Loi n°1/09 du 14 mars 2022 and Loi n°1/05 du 30 avril 2026. Their texts have not been read, so changes they make to these provisions remain unverified. [2020 Code, reproduced by P4H](https://p4h.world/app/uploads/2023/02/CODE20de2020Protection20Sociale20du20Burundi.x24228.pdf), [2026/2027 Finance Act, recitals](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf).
+- **Social Protection Code and amendment gap**: the governing title is Loi n°1/12 du 12 mai 2020 portant Code de la Protection Sociale au Burundi. The contribution provisions in articles 134–147 were read from a scan of that Code. The 2026/2027 Finance Act names amendments by Loi n°1/09 du 14 mars 2022 and Loi n°1/05 du 30 avril 2026. Their texts have not been read, so changes they make to these provisions remain unverified. [2020 Code, Refworld repository](https://www.refworld.org/legal/legislation/natlegbod/2020/123748), [2026/2027 Finance Act, recitals](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf).
 - **INSS publishes its schedule at inss.gov.bi**: its contribution-calculation page gives ordinary and difficult-work pension rates, separate pension and occupational-risk earnings caps, and the contribution base. The earlier unsuccessful requests to inss.bi did not establish that the institution's published rates were unavailable. [INSS, Calcul des cotisations](https://inss.gov.bi/calcul-des-cotisations/).
 - **Carte d'Assistance Maladie — BIF 3,000, and it is a tax collected by the OBR** — Article 153: acquiring a *Carte d'Assistance Maladie* is **compulsory for any household not affiliated to any other health mutual**, and the obligation extends to **every household member who has turned eighteen (18)**. The card is valid **twelve (12) months** and costs **trois mille francs burundais (3 000 BIF)** — words and digits together. It must be acquired **by 31 March each year**. Proceeds go to **State taxation managed by the Office Burundais des Recettes**, not to a health fund, which is why it appears in a Finance Act at all. A joint finance-and-health ministerial ordinance sets the modalities  _([Loi n°1/10 du 30 juin 2026, art. 153](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf))_
 - **Insurance companies: 1.5% of prior-year gross premiums, non-deductible, due 31 March** — Article 152: insurance companies pay an **annual** contribution of **1.5%** of turnover, being total **gross premiums of the previous year net of cancellations**. It is **not deductible** from taxable income, and is declared and paid **no later than 31 March following the taxable period**, with late-filing and understatement penalties under the tax procedures law. Included here because it is a payroll-adjacent employer levy that this pack carried nowhere  _([Loi n°1/10 du 30 juin 2026, art. 152](https://www.obr.bi/images/LOI_DE_FINANCES_2026-2027_PROMULGUEE_compressed.pdf))_
 - **Ordinary pension contributions**: 6% employer and 4% employee, on monthly contributory earnings capped at BIF 450,000 per employee. The ordinary combined pension rate is 10%. [INSS, Calcul des cotisations](https://inss.gov.bi/calcul-des-cotisations/).
 - **Difficult-work pension category**: INSS separately publishes 8.8% employer and 5.8% employee for workers in arduous conditions, giving military and police personnel as examples. Check the employee's regime before applying the ordinary rates. [INSS, Calcul des cotisations](https://inss.gov.bi/calcul-des-cotisations/).
-- **Contribution base**: INSS includes remuneration, housing allowances, bonuses and indemnities, excludes expense reimbursements and states a minimum base equal to the SMIG. The Code's article 134 permits different caps by regime; article 135 delegates rate-setting to an ordinance. The Code itself does not supply the schedule's numerical rates and caps. [INSS, Calcul des cotisations](https://inss.gov.bi/calcul-des-cotisations/), [2020 Code, arts. 134–135](https://p4h.world/app/uploads/2023/02/CODE20de2020Protection20Sociale20du20Burundi.x24228.pdf).
+- **Contribution base**: INSS includes remuneration, housing allowances, bonuses and indemnities, excludes expense reimbursements and states a minimum base equal to the SMIG. The Code's article 134 permits different caps by regime; article 135 delegates rate-setting to an ordinance. The Code itself does not supply the schedule's numerical rates and caps. [INSS, Calcul des cotisations](https://inss.gov.bi/calcul-des-cotisations/), [2020 Code, arts. 134–135](https://www.refworld.org/legal/legislation/natlegbod/2020/123748).
 - **Occupational risk**: the employer pays 3% on monthly contributory earnings capped at BIF 80,000 per employee. BIF 80,000 is the earnings cap; the maximum monthly contribution is BIF 2,400. The employee pays no share. [INSS, Calcul des cotisations](https://inss.gov.bi/calcul-des-cotisations/).
 - **Health-insurance rate remains unverified**: the previous secondary source gives an employee rate of 3%. The INSS pension and risk schedule does not establish that rate or the health scheme to which it belongs. Obtain the applicable scheme's authority before deducting it. [Previous secondary source](https://remotepeople.com/countries/burundi/hire-employees/payroll-tax/).
 - **Training levy remains unverified**: the previous secondary source gives an employer levy of 1%. The INSS schedule and the Code provisions read here do not establish that charge. Its legal basis and employer coverage remain open. [Previous secondary source](https://remotepeople.com/countries/burundi/hire-employees/payroll-tax/).
 - **Payroll tax remittance** is due within 15 days after the month end under
   article 115.
   [Income tax law, art. 115](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf).
-- **INSS payment and declaration under the 2020 Code**: article 139 requires the employer to pay both shares monthly or quarterly, as applicable, by the 15th of the following month. Article 141 requires the earnings and work-duration declaration on the same cycle and deadline. Article 145 makes the employer liable for an employee share it failed to deduct when paying remuneration. The effect of the unread 2022 and 2026 amendments and the employer's applicable filing cycle still need confirmation. [2020 Code, arts. 139, 141 and 145](https://p4h.world/app/uploads/2023/02/CODE20de2020Protection20Sociale20du20Burundi.x24228.pdf).
+- **INSS payment and declaration under the 2020 Code**: article 139 requires the employer to pay both shares monthly or quarterly, as applicable, by the 15th of the following month. Article 141 requires the earnings and work-duration declaration on the same cycle and deadline. Article 145 makes the employer liable for an employee share it failed to deduct when paying remuneration. The effect of the unread 2022 and 2026 amendments and the employer's applicable filing cycle still need confirmation. [2020 Code, arts. 139, 141 and 145](https://www.refworld.org/legal/legislation/natlegbod/2020/123748).
 - **Annual employer declaration**: article 115 requires the annual summary
   within 30 days after year end. [Income tax law, art. 115](https://www.obr.bi/images/LOI_N1_14_DU_24_DECEMBRE_2020_PORTANT_MODIFICATION_DE_LA_LOI_N1_02_DU_24_JANVIER_2013_RELATIVE_AUX_IMPOTS_SUR_LES_REVENUS_1.pdf).
 

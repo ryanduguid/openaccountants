@@ -1,11 +1,11 @@
 ---
 name: ivory-coast-income-tax
 description: Use this skill whenever asked about Côte d'Ivoire (Ivory Coast) personal income tax, salary tax, or self-employed/business income tax. Trigger on phrases like "how much tax do I pay in Côte d'Ivoire", "Ivory Coast income tax", "ITS", "impôt sur les traitements et salaires", "salaire net", "net pay Abidjan", "CNPS contributions", "régime de l'entreprenant", "microentreprise tax", "BIC", "BNC", "taxe sur salaires", "RICF family reduction", "DGI", or any question about computing or filing income tax for an employee, self-employed person, or small business in Côte d'Ivoire. Also trigger when reading an Ivorian payslip or bank statement (FCFA / XOF), computing employer payroll tax, or advising on the entreprenant / microentreprise / réel regimes. This skill covers the post-2024-reform monthly ITS progressive scale, the RICF family-responsibility reduction, employer payroll tax, CNPS social security, business income regimes by turnover, withholding on BNC, filing deadlines, and penalties. ALWAYS read this skill before touching any Ivorian income tax work.
-version: 0.3
+version: 0.4
 jurisdiction: CI
 tax_year: 2025
 tax_year_notes: "Existing examples use the 2025 reference period unless dated separately. The 2026 TEE example and income and BIC filing updates identify their periods."
-last_updated: 2026-11-29
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - income-tax-workflow-base
@@ -16,7 +16,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Côte d'Ivoire (Ivory Coast) Income Tax
 
-## Côte d'Ivoire (Ivory Coast) Income Tax -- Skill v0.3
+## Côte d'Ivoire (Ivory Coast) Income Tax -- Skill v0.4
 
 > **Tier 2 — research-verified, NOT yet professionally verified.** All figures are sourced inline to the consolidated Code général des Impôts and Livre de Procédures fiscales (the DGI's 2026 online edition), the annexes fiscales published by the DGBF, the DGI's 2025 tax booklet and fiscal calendar, the CNPS and CLEISS. Items with weak provenance are flagged `[RESEARCH GAP — reviewer to confirm]`. A warranted Ivorian tax practitioner (expert-comptable / conseil fiscal) must sign off before filing.
 
@@ -38,7 +38,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Ordinary BIC results deadline | 30 May for businesses subject to prior visa and 30 June for businesses subject to statutory audit certification. See the separate payment calendar below. [CGI art. 35](https://cgici.com/V2026/page-5.html?V=2020276) and [art. 50](https://cgici.com/V2026/page-6.html?V=2020276) |
 | Validated by | Pending — requires sign-off by a warranted Ivorian tax practitioner |
 | Validation date | Pending |
-| Skill version | 0.3 |
+| Skill version | 0.4 |
 
 > **Côte d'Ivoire DOES have a personal income tax.** Salaries are taxable when the earner is domiciled in Côte d'Ivoire, wherever the work is done or the employer sits, and when an earner domiciled abroad works in Côte d'Ivoire; pensions and annuities can be taxable by the beneficiary's Ivorian domicile or the payer's Ivorian domicile or establishment, subject to treaties  _(CGI art. 115, DGI online consolidated edition (DGI Code général des Impôts, 2026 edition) — https://cgici.com/)_
 
@@ -354,8 +354,8 @@ All amounts in **FCFA (XOF)**. ITS scale and RICF per Section 1.
 
 ### 5.5 Minimum wage (SMIG)
 
-- **SMIG** — 75,000 FCFA/month FCFA/month  _(Décret n°2022-986, in force since 1 Jan 2023; no revaluation as of 2026 (guidedufonctionnaire.com; sikafinance.com))_
-- **SMAG (agricultural minimum)** — 39,960 FCFA/month FCFA/month  _(guidedufonctionnaire.com; sikafinance.com)_
+- **SMIG** — 75,000 FCFA/month  _(Décret n°2022-986, in force since 1 Jan 2023; no revaluation as of 2026 (guidedufonctionnaire.com; sikafinance.com))_
+- **SMAG (agricultural minimum)** — 39,960 FCFA/month  _(guidedufonctionnaire.com; sikafinance.com)_
 - **SMIG equals 0% ITS band ceiling** — SMIG equals the 0% ITS band ceiling, so minimum-wage earners pay no ITS.
 
 ### 5.6 Business income regimes (by annual turnover, CA TTC)
