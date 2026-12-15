@@ -15,6 +15,8 @@ Checked on 15 December 2026. The extracts below come from the [2026 payroll guid
 
 > To calculate annual tax, exclude the amounts listed in article 4(a)–(n), then deduct **25% of the remaining employment income**. Apply the progressive rates to the excess over the 2026 annual exemption of MOP 144,000. The exemption rises to MOP 198,000 for workers over 65 or with a certified permanent disability of at least 60%. Reduce the resulting tax by **30%**. [Regulation, arts 4(o) and 7](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1) · [Budget Law 13/2025, art 18(1)–(5)](https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1)
 
+> Round salaries tax and both ordinary and special withholding **up to the next whole pataca** whenever the amount includes a fraction. For example, round MOP 500.05 up to MOP 501. [Regulation, art 8(2)](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1)
+
 > Remit the previous quarter’s withholding on the revenue payment slip (form B) by 15 January, 15 April, 15 July or 15 October. The October to December 2026 payment is due by **15 January 2027**. [Regulation, art 32(4)–(6)](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1) · [Budget Law 13/2025, art 18(6)](https://bo.dsaj.gov.mo/bo/i/2025/52/lei13.asp?printer=1)
 
 > In January 2027, employers must also compare total 2026 withholding with tax due for the year. If the amounts differ, submit the adjustment on form B that month. [Regulation, art 32(5)](https://bo.dsaj.gov.mo/bo/i/78/08/lei02.asp?printer=1)
