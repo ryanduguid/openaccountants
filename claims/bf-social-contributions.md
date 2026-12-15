@@ -1,6 +1,6 @@
 # Claims for bf-social-contributions
 
-Checked on 15 December 2026 against the live CNSS Burkina Faso contribution schedule ([CNSS cotisations sociales](https://cnssbf.org/cotisations-sociales/), confirming `Décret n°2023-0129/PRES-TRANS/PM/MFPTPS/MEFP` of 24 February 2023, `Arrêté n°2022-067/MFPTPS/SG/DGPS` of 30 August 2022, 21.5% total rate split 16% employer / 5.5% employee, 14% voluntary rate, XAF 800,000 monthly ceiling, and 15-day monthly / 30-day quarterly due dates).
+Checked on 15 December 2026 against the live CNSS Burkina Faso contribution schedule ([CNSS cotisations sociales](https://cnssbf.org/cotisations-sociales/), confirming `Décret n°2023-0129/PRES-TRANS/PM/MFPTPS/MEFP` of 24 February 2023, `Arrêté n°2022-067/MFPTPS/SG/DGPS` of 30 August 2022, 21.5% total rate split 16% employer / 5.5% employee, 14% voluntary rate, XOF 800,000 monthly ceiling, and 15-day monthly / 30-day quarterly due dates).
 
 > - **Rates basis and employee-funded branch** — Rates per Décret n°2023-0129 du 24 février 2023. Only the pension branch is employee-funded. The occupational-risk 1.5% is the standard/general rate.  _(Décret n°2023-0129 du 24 février 2023)_
 

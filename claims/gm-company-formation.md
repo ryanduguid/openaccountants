@@ -6,7 +6,7 @@ Checked on 15 December 2026 against the Attorney General's Chambers & Ministry o
 
 > - **Step 1 — Name reservation** — Verify and reserve the proposed company name with the Registrar of Companies  _(Companies Act, 2013 (https://www.moj.gm/company-registration))_
 
-> - **Step 2 — Incorporation filing** — Submit Form SWR 7 (companies and partnerships) or Form SWR 3 (sole proprietorships) with the Memorandum and Articles of Association and company TIN Card to the Companies Department / Single Window Registry  _(Companies Act, 2013; MoJ Company Registration (https://www.moj.gm/company-registration))_
+> - **Step 2 — Incorporation filing** — File application forms and required attachments with the Companies Department / Single Window Registry: for companies, Form SWR 7 with the Memorandum and Articles of Association and company TIN Card; for partnerships, Form SWR 7 with a registered Partnership Deed / Agreement and partnership TIN Card; for sole proprietorships, Form SWR 3 with proprietor ID and proprietor TIN Card  _(Companies Act, 2013; MoJ Company Registration (https://www.moj.gm/company-registration); MoJ Companies Department (https://www.moj.gm/companies-division))_
 
 > - **Step 3 — Tax registration** — Register with the Gambia Revenue Authority (GRA) to obtain a Tax Identification Number (TIN)  _(Income and Value Added Tax Act (https://www.moj.gm/company-registration))_
 
