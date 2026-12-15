@@ -79,6 +79,11 @@ skills/international/holy-see/va-customs-fees-reference.md
 skills/international/italy/it-irap.md
 skills/international/italy/italy-tax-optimization.md
 skills/international/kiribati/ki-vat-reference.md
+skills/international/liberia/lr-company-formation.md
+skills/international/liberia/lr-corporate-income-tax.md
+skills/international/liberia/lr-income-tax.md
+skills/international/liberia/lr-payroll-social.md
+skills/international/liberia/lr-vat-gst.md
 skills/international/micronesia/fm-national-tax-social-reference.md
 skills/international/nauru/nr-business-tax-charge-rate-reference.md
 skills/international/nauru/nr-employment-services-charge-reference.md
