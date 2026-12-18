@@ -1,10 +1,10 @@
 ---
 name: hk-mpf
 description: Use this skill whenever asked about Hong Kong Mandatory Provident Fund (MPF) contributions. Trigger on phrases like "MPF", "Mandatory Provident Fund", "強積金", "employer contribution Hong Kong", "employee contribution HK", "MPF self-employed", "TVC", "voluntary contributions", "MPF cap", "relevant income MPF", "MPFA", or any question about MPF contribution rates, caps, voluntary contributions, tax deductions, and self-employed obligations. ALWAYS read this skill before advising on MPF matters.
-version: 1.4
+version: 1.5
 jurisdiction: HK
 tax_year: 2026
-last_updated: 2026-12-03
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - hk-salaries-tax
@@ -37,7 +37,7 @@ For an ordinary monthly paid employee beyond the initial contribution holiday, u
 
 For a new ordinary employee, compute the employer's contribution from the first day of employment. The employee's initial contribution holiday covers the first 30 days and any immediately following incomplete wage period for a monthly or shorter wage period. For a longer wage period, the employee holiday runs through the end of the calendar month containing day 30. For a regular employee, use the 10th day after the later of the month in which the contribution period ends and the month containing the actual 60th day of employment. An enrolment extension leaves day 60 fixed for this calculation. Apply the separate adjustment if the contribution day itself falls on an excluded day. [MPFA contribution timing](https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/employees) · [MPFA first-payroll example](https://www.mpfa.org.hk/en/info-centre/publications-articles/mpfa-articles/2026_01_28) [MPFA Guidelines IV.8, paragraphs 10–11](https://www.mpfa.org.hk/en/-/media/files/information-centre/legislation-and-regulations/guidelines/current-version/part-iv/iv-8/iv_8-2024-6.pdf#page=3).
 
-For ordinary ongoing monthly payroll, pay and submit the remittance statement via the eMPF Platform by the contribution day, generally the 10th of the following month. Check the official calendar and any applicable extension for holidays, warnings or disruption. Include the required employees and relevant income on the statement. Give each employee the monthly pay record within 7 working days after remittance. [MPFA employee contributions and statement](https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/employees) · [MPFA contribution-day calendar](https://www.mpfa.org.hk/en/contribution-day)
+For ongoing regular monthly payroll, pay and submit the remittance statement via the eMPF Platform (all MPF schemes completed onboarding to eMPF by 30 April 2026) by the contribution day, generally the 10th of the following month. Check the official calendar and any applicable extension for holidays, warnings or disruption. Include the required employees and relevant income on the statement. Give each employee the monthly pay record within 7 working days after remittance. [MPFA employee contributions and statement](https://www.mpfa.org.hk/en/mpf-system/mandatory-contributions/employees) · [MPFA contribution-day calendar](https://www.mpfa.org.hk/en/contribution-day) · [eMPF overview](https://www.mpfa.org.hk/en/empf/overview)
 
 For a departing regular employee, notify the eMPF Platform of cessation by the 10th day of the next month. Pay the last contribution by the next applicable contribution day. [MPFA terminating MPF accounts](https://www.mpfa.org.hk/en/mpf-system/enrolment-and-termination/terminating-mpf-accounts)
 
@@ -71,7 +71,9 @@ For 2025/26 and 2026/27, the ordinary individual deduction for qualifying mandat
 
 From 2019/20, qualifying tax-deductible MPF voluntary contributions and qualifying annuity premiums share a HKD 60,000 deduction per person per assessment year. Check the designated account, annual statement and actual qualifying payments. Distinguish ordinary voluntary scheme payments from qualifying tax-deductible payments. [IRD annuity and voluntary contributions FAQ](https://www.ird.gov.hk/eng/faq/annuity_qp.htm)
 
-From 1 May 2025, employer mandatory MPF benefits generally cannot offset the post-transition portion of statutory severance or long service pay. In a straddling employment, confirm the separate pre-transition portion. Employer voluntary benefits and some other amounts have separate offsetting rules. Obtain an individual calculation for an actual termination. [Labour Department transition and offset rules](https://www.labour.gov.hk/eng/news/aoa.htm)
+From 1 May 2025, employer mandatory MPF benefits generally cannot offset the post-transition portion of statutory severance or long service pay. In a straddling employment, confirm the separate pre-transition portion. Employer voluntary benefits and some other amounts have separate offsetting rules. Under sections 8(2)(cd)–(cf) and 8(2B) of the Inland Revenue Ordinance, statutory severance and statutory long service payments are not chargeable to salaries tax (even where un-offset), whilst any excess over statutory long service pay is chargeable under sections 9(1)(af) and 9(1)(ag). Obtain an individual calculation for an actual termination. [Labour Department transition and offset rules](https://www.labour.gov.hk/eng/news/aoa.htm) · [IRD, abolition of offsetting salaries tax guidance](https://www.ird.gov.hk/eng/tax/abo_offset.htm)
+
+Phase One MPF Full Portability commences on 21 December 2026 for employees whose employment commenced on or after 1 May 2025, allowing them to transfer accrued benefits derived from employer mandatory contributions under current employment (in addition to employee mandatory contributions) to a personal account in an MPF scheme of their choice in full once per calendar year. Phase Two for employments commenced before 1 May 2025 awaits legislative amendment. [MPFA, introduction to MPF Full Portability](https://www.mpfa.org.hk/en/mpf-system/mpf-full-portability/introduction-to-mpf-full-portability) · [eMPF, Phase One implementation news](https://www.empf.org.hk/latestNews/news/implementation-of-phase-one-mpf-full-portability-on-21-december-2026)
 
 ## Ending self-employment
 
@@ -83,7 +85,7 @@ In December 2026, check the statutory exemptions for domestic work in the employ
 
 For an employee entering Hong Kong for work under section 11 of the Immigration Ordinance, the exemption covers permission to stay for no more than 13 months or membership of a retirement scheme outside Hong Kong. If an extension takes the total permitted stay over 13 months and the employee has no other exemption, enrol within 60 days after the first 13 months. Check the visa type, dates and any overseas scheme membership. [MPFA coverage and examples for employees from outside Hong Kong](https://www.mpfa.org.hk/en/mpf-system/mpf-coverage).
 
-The 2026–27 government estimates fund Comprehensive Social Security Assistance and the Social Security Allowance through the non-contributory welfare system. Neither programme creates an employee, employer or self-employed contribution to collect. An employer separately needs employees' compensation insurance for its employees under section 40 of the Employees' Compensation Ordinance, including part-time and temporary staff. [Government estimates, Head 170, programme 2](https://www.budget.gov.hk/2026/eng/pdf/head170.pdf#page=5) and [Labour Department insurance guidance](https://www.labour.gov.hk/eng/faq/cap282a_whole.htm).
+The 2026–27 government estimates fund Comprehensive Social Security Assistance and the Social Security Allowance through the non-contributory welfare system. Neither programme creates an employee, employer or self-employed contribution to collect. An employer separately needs employees' compensation insurance for its employees under section 40 of the Employees' Compensation Ordinance, including part-time and temporary staff. Under the Minimum Wage Ordinance (Cap. 608), the Statutory Minimum Wage rose from HKD 42.10 per hour (1 May 2025 to 30 April 2026, with a HKD 17,200 monthly hours-record cap) to HKD 43.10 per hour effective 1 May 2026, with the monthly monetary cap on the employer's exemption from recording total hours worked raised to HKD 17,600 per month. [Government estimates, Head 170, programme 2](https://www.budget.gov.hk/2026/eng/pdf/head170.pdf#page=5), [Labour Department insurance guidance](https://www.labour.gov.hk/eng/faq/cap282a_whole.htm) and [Labour Department Statutory Minimum Wage](https://www.labour.gov.hk/eng/news/mwo.htm).
 
 ## Wage periods and employees turning 18 or 65
 
@@ -143,6 +145,7 @@ Obtain the employment dates, duties, age, permit and overseas scheme membership,
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.5 | 15 December 2026 | Added eMPF onboarding completion (30 April 2026), Phase One MPF Full Portability (21 December 2026), Statutory Minimum Wage (HKD 43.10/hr effective 1 May 2026), and IRD SP/LSP salaries tax exemption cross-reference |
 | 1.4 | 3 December 2026 | Clarified split wages and contribution periods for employees turning 18 or 65 |
 | 1.3 | 3 December 2026 | Checked exemptions, non-monthly and casual employee scales and statutory payment periods |
 | 1.2 | 2 December 2026 | Verified current thresholds, separated enrolment and remittance timing and checked the self-employed and tax deduction rules |

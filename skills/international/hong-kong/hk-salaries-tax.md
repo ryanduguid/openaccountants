@@ -1,10 +1,10 @@
 ---
 name: hk-salaries-tax
 description: "Prepare ordinary Hong Kong salaries tax and BIR60 for 2025/26 and check the 2026/27 provisional assessment. Apply the two tax computations, allowances and deductions for each assessment year."
-version: 1.2
+version: 1.3
 jurisdiction: HK
 tax_year: 2026
-last_updated: 2026-12-02
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - income-tax-workflow-base
@@ -23,7 +23,7 @@ Use this guide for an ordinary employee preparing the 2025/26 final return and c
 
 ## Income and deductions
 
-Salaries tax under section 8 of the Inland Revenue Ordinance applies to income arising in or derived from Hong Kong from an office, employment or pension. Reconcile salary, bonuses, commission and other employment benefits to employer statements, including IR56B where issued. Check the period and treatment of share awards, termination or retirement payments and any reimbursement before including or excluding it. [IRD employee income guidance](https://www.ird.gov.hk/eng/tax/ere_inc.htm)
+Salaries tax under section 8 of the Inland Revenue Ordinance applies to income arising in or derived from Hong Kong from an office, employment or pension. Reconcile salary, bonuses, commission and other employment benefits to employer statements, including IR56B where issued. Check the period and treatment of share awards, termination or retirement payments and any reimbursement before including or excluding it. Following the 1 May 2025 abolition of MPF and recognised occupational retirement offsetting, statutory severance payments under section 8(2)(cd) and statutory long service payments under sections 8(2)(ce), 8(2)(cf) and 8(2B) are not chargeable to salaries tax (even where un-offset), whilst any excess over the statutory long service payment is chargeable under sections 9(1)(af) and 9(1)(ag). [IRD employee income guidance](https://www.ird.gov.hk/eng/tax/ere_inc.htm) · [IRD, abolition of offsetting salaries tax guidance](https://www.ird.gov.hk/eng/tax/abo_offset.htm)
 
 Where an employer or associated corporation provides a residence that gives rise to assessable rental value, the usual residential unit rate is 10%. The 4% or 8% rate depends on the number of rooms supplied in a hotel, hostel or boarding house. Apply the rate to the relevant employment income after allowable outgoings and expenses, excluding self-education expenses from that reduction. Confirm rent paid by the employee, reimbursements and the applicable accommodation treatment. [IRD housing benefits](https://www.ird.gov.hk/eng/tax/ere_house.htm)
 
@@ -31,7 +31,7 @@ For 2025/26 and 2026/27, the ordinary annual maximum is HKD 18,000 for eligible 
 
 For an ordinary employee, approved charitable donations must total at least HKD 100. The deduction is capped at 35% of income after allowable expenses and depreciation allowances. Verify eligible recipients and receipts. [IRD BIR60 salaries tax guidance](https://itp.etax.ird.gov.hk/fe/pw/ntp/static/itp/en_us/st.htm)
 
-For both years, the ordinary domestic rent and home loan interest deductions each have a basic ceiling of HKD 100,000 under their separate rules. The domestic rent rules ordinarily require a written and stamped qualifying tenancy, with a statutory route for government lettings. Apportion the ceiling for the tenancy period and confirm joint tenants or spouse allocation, employer housing, property ownership and any enhanced ceiling. Home loan interest relief is limited to 20 eligible years of assessment from the 2017/18 extension. Verify earlier claims and loan and property eligibility. [IRD rates and deductions table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf) · [IRD domestic rent questions](https://www.ird.gov.hk/eng/faq/domestic_rent.htm) · [IRD home loan interest questions](https://www.ird.gov.hk/eng/faq/hli_basic.htm)
+For both years, the ordinary domestic rent and home loan interest deductions each have a basic ceiling of HKD 100,000 under their separate rules. From 2024/25 onwards, a taxpayer who elects in writing and resides in Hong Kong with an eligible child (born on or after 25 October 2023 and under age 18 during the year of assessment) for a continuous period of at least 6 months (or a shorter period the Commissioner considers reasonable) may claim an additional HKD 20,000 ceiling (total HKD 120,000) for either domestic rent or home loan interest for an aggregate of 19 years of assessment, subject to the 20-year lifetime limit on basic home loan interest from 2017/18. The domestic rent rules ordinarily require a written and stamped qualifying tenancy, with a statutory route for government lettings; apportion the ceiling for the tenancy period and confirm joint tenants or spouse allocation, employer housing and property ownership. Separately, from 2024/25 onwards (Ordinance No. 2 of 2025), qualifying assisted reproductive service expenses paid by the taxpayer or a non-separated spouse for medical reasons at licensed centres are deductible up to HKD 100,000 per year. [IRD rates and deductions table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf) · [IRD 2025–26 brief guide](https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf) · [IRD domestic rent questions](https://www.ird.gov.hk/eng/faq/domestic_rent.htm) · [IRD home loan interest questions](https://www.ird.gov.hk/eng/faq/hli_basic.htm) · [IRD, IRO amendment register](https://www.ird.gov.hk/eng/ppr/iro.htm)
 
 ## Allowances and computation
 
@@ -51,7 +51,7 @@ Use the allowances for the year being assessed. The May 2026 legislation revised
 
 For a qualifying dependant living with the taxpayer continuously throughout the year, the additional dependent parent or grandparent allowance equals the applicable ordinary amount. Check the separate rules for an eligible dependant under the Disability Allowance Scheme. [IRD 2026-27 budget measures](https://www.ird.gov.hk/eng/faq/budget2026_27.htm)
 
-The additional child allowance was HKD 130,000 for a qualifying birth in 2025/26. From 2026/27 the May 2026 changes allow the additional HKD 140,000 in the first 2 years for qualifying children under 2 at the end of the assessment year. In 2026/27 that can include a child born on or after 1 April 2025. Check who claims the allowance and the birth date. [IRD 2026-27 budget measures](https://www.ird.gov.hk/eng/faq/budget2026_27.htm)
+The additional child allowance was HKD 130,000 for a qualifying birth in 2025/26. From 2026/27 the May 2026 changes allow the additional HKD 140,000 in the first 2 years for qualifying children under 2 at the end of the assessment year. In 2026/27 that can include a child born on or after 1 April 2025. Check who claims the allowance and the birth date. Separately, the 16 September 2026 Policy Address proposed raising both the child allowance and the additional child allowance from HKD 140,000 to HKD 160,000 from 2026/27 for a taxpayer's second and subsequent children born on or after 16 September 2026; that proposal remains subject to legislative enactment as of December 2026. [IRD 2026-27 budget measures](https://www.ird.gov.hk/eng/faq/budget2026_27.htm) · [IRD, 2026 Policy Address tax proposals](https://www.ird.gov.hk/eng/tax/policyaddress2026.htm) · [IRD, 2026 Policy Address FAQ](https://www.ird.gov.hk/eng/faq/policyaddress2026.htm)
 
 Calculate net income after allowable deductions and net chargeable income after allowances. Apply progressive rates of 2%, 6%, 10% and 14% to the first 4 bands of HKD 50,000 of net chargeable income and 17% to the balance. For 2025/26 and 2026/27, the standard calculation uses 15% of the first HKD 5 million of net income and 16% above that. Before applicable reductions, use the lower calculation. [IRD rates and deductions table](https://www.ird.gov.hk/eng/pdf/pam61e.pdf)
 
@@ -80,7 +80,7 @@ For an ordinary assessment objection, lodge written grounds within 1 month after
 
 ## Evidence still required
 
-Verify the taxpayer's employment and source, foreign duties and relief, actual allowances, deductions and employer records, accepted BIR60 and assessment or holdover decisions. Check separate tests for rental value, qualifying tenancies, home loan interest, multiple employment, awards, termination, relocation, treaty and personal assessment cases. Obtain local practitioner review before relying on an amended calculation.
+Verify the taxpayer's employment and source, foreign duties and relief, actual allowances, deductions and employer records, accepted BIR60 and assessment or holdover decisions. Confirm enactment status of the 16 September 2026 Policy Address child-allowance proposal before applying it to 2026/27 calculations. Check separate tests for rental value, qualifying tenancies, home loan interest and the HKD 20,000 additional ceiling conditions, assisted reproductive service receipts, statutory versus excess severance or long service payments, multiple employment, awards, termination, relocation, treaty and personal assessment cases. Obtain local practitioner review before relying on an amended calculation.
 
 ## Disclaimer
 

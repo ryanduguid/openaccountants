@@ -11794,7 +11794,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-12-02"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "hk-corporate-income-tax",
@@ -11806,8 +11806,8 @@
    "verified_by": null,
    "reviewed_by": null,
    "review_status": "pending_review",
-   "tax_year": "2025",
-   "last_updated": "2026-12-01"
+   "tax_year": "2026",
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "hk-mpf",
@@ -11820,7 +11820,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-12-03"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "hk-salaries-tax",
@@ -11833,7 +11833,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-12-02"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "hk-tax-overview",
@@ -11846,7 +11846,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-12-02"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "hk-vat-gst",
@@ -11859,7 +11859,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-12-02"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "hong-kong-tax",
@@ -11872,7 +11872,7 @@
    "reviewed_by": null,
    "review_status": "pending_review",
    "tax_year": "2026",
-   "last_updated": "2026-12-03"
+   "last_updated": "2026-12-15"
   },
   {
    "slug": "hu-income-tax",

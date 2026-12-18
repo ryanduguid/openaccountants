@@ -6,6 +6,7 @@ To add an entry, write `YYYY-MM-DD-<topic>.md` in this directory with the entry'
 
 | Date | Entry |
 |---|---|
+| 2026-12-15 | [Hong Kong SAR 2026 tax, MPF, indirect tax and company formation verification](2026-12-15-hk-coverage.md) |
 | 2026-12-15 | [Mozambique 2026 tax overview, income tax, payroll, social contributions and VAT verification](2026-12-15-mz-coverage.md) |
 | 2026-12-15 | [Malawi 2026 tax, payroll, VAT and company formation](2026-12-15-mw-coverage.md) |
 | 2026-12-15 | [Liberia income tax, corporate tax, GST/VAT, payroll and company formation in 2026](2026-12-15-lr-coverage.md) |
