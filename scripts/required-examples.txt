@@ -85,6 +85,10 @@ skills/international/liberia/lr-income-tax.md
 skills/international/liberia/lr-payroll-social.md
 skills/international/liberia/lr-vat-gst.md
 skills/international/micronesia/fm-national-tax-social-reference.md
+skills/international/mozambique/mozambique-income-tax.md
+skills/international/mozambique/mozambique-payroll.md
+skills/international/mozambique/mozambique-social-contributions.md
+skills/international/mozambique/mozambique-vat.md
 skills/international/nauru/nr-business-tax-charge-rate-reference.md
 skills/international/nauru/nr-employment-services-charge-reference.md
 skills/international/nauru/nr-tax-administration-reference.md

@@ -1,10 +1,10 @@
 ---
 name: mozambique-income-tax
-description: Use this skill whenever asked about Mozambique personal income tax (IRPS) for employees, self-employed individuals, and small businesses. Trigger on phrases like "how much IRPS do I pay", "Modelo 10", "income tax return Mozambique", "IRPS rates", "PAYE Mozambique", "INSS contributions", "ISPC simplified regime", "first category income", "second category income", "imposto sobre o rendimento", "rendimento colectável", "self-employed tax Mozambique", "pagamentos por conta", or any question about filing or computing IRPS for a resident or non-resident individual. Also trigger when preparing or reviewing a Modelo 10 return, computing INSS payroll deductions, applying the progressive IRPS scale, or advising on the 2026 Law 11/2025 reform. This skill covers IRPS rate brackets, income categories, personal/dependent deductions, INSS social security, ISPC, sector minimum wages, filing deadlines, penalties, and the Law 11/2025 reform. ALWAYS read this skill before touching any Mozambique income tax or payroll work.
-version: 0.5
+description: Use this skill whenever asked about Mozambique personal income tax (IRPS) for employees, self-employed individuals, and small businesses in 2026. Trigger on phrases like "how much IRPS do I pay", "Modelo 10", "income tax return Mozambique", "IRPS rates", "PAYE Mozambique", "INSS contributions", "ISPC simplified regime", "first category income", "second category income", "imposto sobre o rendimento", "rendimento colectável", "self-employed tax Mozambique", "pagamentos por conta", or any question about filing or computing IRPS for a resident or non-resident individual. Also trigger when preparing or reviewing a Modelo 10 return, computing INSS payroll deductions, applying the progressive IRPS scale with the MZN 225,000 minimum non-taxable floor, or advising on the 2026 Law 11/2025 and Law 9/2025 reforms. Pending local practitioner review.
+version: 0.6
 jurisdiction: MZ
-tax_year: 2025
-last_updated: 2026-11-28
+tax_year: 2026
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - income-tax-workflow-base
@@ -15,6 +15,8 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Mozambique Personal Income Tax (IRPS)
 
+> **Tier 2 (primary-source verified) — pending local Mozambican practitioner sign-off.** Verified against [Law 19/2017 (CIRPS republication)](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf), [BR I Série n.º 248, Supl. n.º 1 (Laws 9–12/2025)](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FLEI%2FBR_248_I_SERIE_SUPLEMENTO_2025.pdf), [AT CIRPS 100 Questões](https://media.base44.com/files/public/6a10556912996cfabed12a84/d933269e8_CdigodoImpostoSobreoRendimentodePessoasSingularesCIRPS1.pdf), [OCAM IRPS Manual](https://ocam.org.mz/wp-content/uploads/2024/06/4_Edio_de_Formao_Continua_IRPS_.pdf), [Decree 73/2026 (RCIRPS)](https://mooremz.co.mz/wp-content/uploads/2026/11/Regulamento-do-IRPS-Moore_2026.pdf), [Decree 51/2018 (prior RCIRPS)](https://web.archive.org/web/2/https://archive.gazettes.africa/archive/mz/2018/mz-government-gazette-series-i-dated-2018-08-31-no-172.pdf), [AT Comunicado N.º 9/2026](https://www.at.gov.mz/api/webdav?path=%2FINFORMA%C3%87%C3%95ES%2FCOMUNICADO%20DE%20IMPRENSA%2FCUMPRIMENTO%20DAS%20OBRIGA%C3%87%C3%95ES%20DECLARATIVAS%20E%20DE%20PAGAMENTO%20DO%20ISPC.pdf), [RGIT Decree 46/2002](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FDECRETO%2FDecreto%2046%202002%20de%2026%20Dezembro%20codigo%20RGIT.pdf) and [Decree 51/2017 (INSS)](https://fracessoriasa.co.mz/wp-content/uploads/2021/05/41-Decreto-51-2017-Aprova-o-regulamento-de-seguranca-social-obrigatoria.pdf).
+
 ## Section 1 -- Quick Reference
 
 **Section 1 -- Quick Reference**
@@ -22,48 +24,63 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 | Field | Value |
 | --- | --- |
 | Country | Mozambique (República de Moçambique) |
-| Tax | IRPS -- Imposto sobre o Rendimento das Pessoas Singulares (personal income tax) |
+| Tax | IRPS — *Imposto sobre o Rendimento das Pessoas Singulares* (personal income tax) |
 | Currency | Metical (MZN / MT) only |
-| Tax year | Calendar year (1 January -- 31 December) |
-| Primary legislation | Código do IRPS (CIRPS); reformed by Law No. 11/2025 of 29 December 2025 (in force 1 Jan 2026) |
-| Tax authority | Autoridade Tributária de Moçambique (AT) -- at.gov.mz |
-| Social security | Instituto Nacional de Segurança Social (INSS) -- inss.gov.mz |
-| Annual return form | Modelo 10 (declaração anual de rendimentos) |
-| Filing portal | eDeclaração -- edeclaracao.at.gov.mz |
-| Filing deadline | Check the income year and category. See the 2025 rules in Section 7 and the 2026–27 transition in Section 11. |
-| Validated by | Pending -- requires sign-off by a Mozambican tax professional |
-| Validation date | Pending |
-| Skill version | 0.5 |
+| Tax year | Calendar year (1 January – 31 December) (`Decree 51/2018 Art. 53`; `Decree 73/2026 Art. 53`) |
+| Primary legislation | `CIRPS` (`Law 33/2007`, repub. `Law 19/2017`), amended by `Law 11/2025` (eff. 1 Jan 2026); `RCIRPS` (`Decree 51/2018`; replaced 11 Jan 2027 by `Decree 73/2026`); `ISPC` (`Law 9/2025`) |
+| Tax authority | Autoridade Tributária de Moçambique (AT) — [at.gov.mz](https://www.at.gov.mz/) |
+| Social security | Instituto Nacional de Segurança Social (INSS) — [Wayback INSS](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/duvidas/) |
+| Annual return form | **Modelo 10** (*declaração anual de rendimentos*) |
+| Filing portals | [eDeclaração](https://edeclaracao.at.gov.mz/) (IRPS/income tax) and [Portal do Contribuinte](https://portaldocontribuinte.at.gov.mz/) |
+| Filing deadlines | Check income year and category (`Decree 51/2018 Art. 10` for 2025; `Decree 73/2026 Arts. 4(1), 10` for 2026+ — see Section 10 and Section 11) |
+| Validated by | Pending — requires sign-off by a Mozambican tax professional |
 
-**Effective periods.** Law 11/2025 took effect on 1 January 2026. It changes residence, moves affected second-category taxpayers into organised accounting and removes the employment-only annual filing waiver. See Section 11 for the regulation commencing in January 2027. [Law 11/2025, arts 1 and 3–6](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
+**Effective periods.** `Law 11/2025` and `Law 9/2025` took effect on **1 January 2026**. `Decree 73/2026` (promulgated in BR I Série n.º 216 of 12 November 2026) enters into force 60 days after publication (**11 January 2027**). See Section 11 for the 2026–27 filing and `Art. 4(1)` form-approval transition. [BR I Série n.º 248, Supl. n.º 1](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FLEI%2FBR_248_I_SERIE_SUPLEMENTO_2025.pdf) · [Decree 73/2026, arts 4 and 6](https://mooremz.co.mz/wp-content/uploads/2026/11/Regulamento-do-IRPS-Moore_2026.pdf)
 
-### IRPS Rate Brackets (Resident -- 2025, continuing under 2026 reform)
+### IRPS Rate Brackets (Resident — CIRPS Arts. 54, 56 and 60)
 
-**IRPS Rate Brackets (Resident -- 2025, continuing under 2026 reform)**  _(a secondary practitioner summary (last reviewed 04 Mar 2026); AT IRPS rate page — https://www.at.gov.mz/por/Comercio-Internacional/Procedimento-Fiscais/Taxas-IRPS (AT page returned a TLS error to the fetcher; secondary summary, corroborates the same schedule).)_
+> 1. Não é tributado o rendimento colectável anual inferior ou igual a 225.000,00MT, ficando o excedente sujeito a imposto. (`CIRPS Art. 56(1)`, [Law 19/2017](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf))
 
-| Annual taxable income (MZN) | Rate | Deductible amount (parcela a abater, MZN) | Cumulative tax at bracket top (MZN) |
+**Annual calculation order (`CIRPS Arts. 29, 54, 56, 60`):**
+1. For **1st-category employment income**, gross taxable remuneration equals taxable income — **no employee 3% INSS deduction applies** (`CIRPS Art. 29`: *"não sendo efectuada quaisquer deduções"*). For 2nd-category business income, deduct allowable business expenses under organised accounting (`Arts. 34, 72`).
+2. Subtract the **MZN 225,000.00** statutory minimum non-taxable amount (`mínimo não tributável`, `Art. 56(1)`). If annual taxable income is `≤ 225,000.00 MZN`, IRPS = **0.00**.
+3. Apply the **`Art. 54` progressive scale** and *parcela a abater* to the **excess above MZN 225,000.00**: `colecta = excess × bracket_rate − parcela_a_abater`.
+4. Subtract **`Art. 60(1)` collection deductions** (`1,800.00 MZN` per taxpayer + `600 / 900 / 1,200 / 1,800 MZN` for `1 / 2 / 3 / 4+` dependents), floored at `0.00`.
+
+**IRPS Annual Scale (`CIRPS Art. 54`, applied to excess over MZN 225,000.00)**  _([Law 19/2017](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf); [AT CIRPS 100 Questões](https://media.base44.com/files/public/6a10556912996cfabed12a84/d933269e8_CdigodoImpostoSobreoRendimentodePessoasSingularesCIRPS1.pdf); [OCAM IRPS Manual](https://ocam.org.mz/wp-content/uploads/2024/06/4_Edio_de_Formao_Continua_IRPS_.pdf))_
+
+| Excess taxable income above MZN 225,000 (MZN) | Rate | Parcela a abater (MZN) | Cumulative tax at bracket top (MZN) |
 | --- | --- | --- | --- |
-| 0 -- 42,000 | 10% | 0 | 4,200 |
-| 42,000 -- 168,000 | 15% | 2,100 | 23,100 |
-| 168,000 -- 504,000 | 20% | 10,500 | 90,300 |
-| 504,000 -- 1,512,000 | 25% | 35,700 | 342,300 |
+| 0 – 42,000 | 10% | 0 | 4,200 |
+| 42,000 – 168,000 | 15% | 2,100 | 23,100 |
+| 168,000 – 504,000 | 20% | 10,500 | 90,300 |
+| 504,000 – 1,512,000 | 25% | 35,700 | 342,300 |
 | Over 1,512,000 | 32% | 141,540 | -- |
 
-- **IRPS calculation mechanism** — tax = (annual income × bracket rate) − deductible amount (parcela a abater) for the bracket  _(secondary practitioner summary, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
+*Continuity check:* At `42,000`, `42,000 × 10% = 4,200` and `42,000 × 15% − 2,100 = 4,200`. At `168,000`, `168,000 × 15% − 2,100 = 23,100` and `168,000 × 20% − 10,500 = 23,100`. At `504,000`, `504,000 × 20% − 10,500 = 90,300` and `504,000 × 25% − 35,700 = 90,300`. At `1,512,000`, `1,512,000 × 25% − 35,700 = 342,300` and `1,512,000 × 32% − 141,540 = 342,300`. All five bands are strictly continuous with `parcela = 35,700` (`OCAM IRPS Manual`, p. 372–391; `AT 100 Questões`, Tables 2–16).
 
-The 25% bracket's parcela a abater is MZN 35,700: that value makes the schedule continuous at 504,000 (both formulas give 90,300) and at 1,512,000 (both give 342,300), and the 32% parcela of 141,540 is derived from it. The secondary summary print 37,500, a digit transposition that `scripts/check-quick-formula.py` and `scripts/check-derived-columns.py` flagged; the Ordem dos Contabilistas e Auditores de Moçambique applies 35,700 in its IRPS manual (worked example: 1,103,870 × 25% − 35,700 = 240,267.50)  _([OCAM, Formação Contínua IRPS, 4.ª edição](https://ocam.org.mz/wp-content/uploads/2024/06/4_Edio_de_Formao_Continua_IRPS_.pdf))_
->
-> **The authority still cannot be reached.** The citation above records a TLS error from an
-> earlier attempt; retried on **11 September 2026**, `www.at.gov.mz` now **resets the
-> connection** — both the site root and the IRPS rates page — so the failure mode has
-> changed but the result has not. The parcelas remain corroborated only by a commercial
-> summary, and the research gap stands.
+- **Non-residents withholding rate** — **20%** flat final withholding on Mozambique-source income (`CIRPS Art. 57(2)`), except **10%** final withholding on digital goods/services and e-money agent commissions (`Art. 57(3)(e)–(f)`, `Law 11/2025`).
 
-- **Non-residents withholding rate** — 20% percent (flat withholding on Mozambique-source income (including employment))  _(secondary practitioner summary, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
+### Monthly Payroll PAYE Table (`CIRPS Art. 65-A`, `Law 11/2025`)
+
+Formula: `IRPS_mensal = Valor_tabela(salário bruto, dependentes) + Coeficiente × (salário bruto − limite inferior)` (`Law 11/2025 Art. 65-A`, [BR I Série n.º 248](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FLEI%2FBR_248_I_SERIE_SUPLEMENTO_2025.pdf)). `Art. 65-A` reconciles to the centavo with `Arts. 54, 56, 60`: at `MZN 20,250.00/month` (`243,000.00/year`, 0 dependents), `(243,000 − 225,000) × 10% − 1,800 = 0.00`.
+
+| Gross monthly salary (MZN) | 0 dep | 1 dep | 2 dep | 3 dep | 4+ dep | Coefficient |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Up to 20,249.99 | — | — | — | — | — | — |
+| 20,250.00 – 20,749.99 | 0.00 | — | — | — | — | 0.10 |
+| 20,750.00 – 20,999.99 | 50.00 | 0.00 | — | — | — | 0.10 |
+| 21,000.00 – 21,249.99 | 75.00 | 25.00 | 0.00 | — | — | 0.10 |
+| 21,250.00 – 21,749.99 | 100.00 | 50.00 | 25.00 | 0.00 | — | 0.10 |
+| 21,750.00 – 22,249.99 | 150.00 | 100.00 | 75.00 | 50.00 | 0.00 | 0.10 |
+| 22,250.00 – 32,749.99 | 200.00 | 150.00 | 125.00 | 100.00 | 50.00 | 0.15 |
+| 32,750.00 – 60,749.99 | 1,775.00 | 1,725.00 | 1,700.00 | 1,675.00 | 1,625.00 | 0.20 |
+| 60,750.00 – 144,749.99 | 7,375.00 | 7,325.00 | 7,300.00 | 7,275.00 | 7,225.00 | 0.25 |
+| 144,750.00 and above | 28,375.00 | 28,325.00 | 28,300.00 | 28,275.00 | 28,225.00 | 0.32 |
 
 ### INSS Social Security Contributions
 
-**INSS Social Security Contributions**  _(secondary summary; INSS — https://www.inss.gov.mz/duvidas/)_
+**INSS Social Security Contributions**  _([Decree 51/2017](https://fracessoriasa.co.mz/wp-content/uploads/2021/05/41-Decreto-51-2017-Aprova-o-regulamento-de-seguranca-social-obrigatoria.pdf); [Wayback INSS Taxa](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/taxa-contributiva-contribuinte/))_
 
 | Party | Rate of monthly salary |
 | --- | --- |
@@ -71,7 +88,7 @@ The 25% bracket's parcela a abater is MZN 35,700: that value makes the schedule 
 | Employer | 4% |
 | **Total** | **7%** |
 
-- **INSS base** — Base: all salaries, wages, regular bonuses and other regular income; meal subsidy excluded. No contribution ceiling identified from authoritative sources (state explicitly: no ceiling found). Employer withholds the employee's 3% and remits the full 7%.  _(secondary summary; INSS — https://www.inss.gov.mz/duvidas/)_
+- **INSS base** — `Decree 51/2017 Art. 11(1)`: basic salary, seniority bonuses, management bonuses, regular productivity/attendance premiums, substitution pay, night-work pay, and regular allowances/commissions. Meal subsidy is excluded. No statutory floor or ceiling exists in `Decree 51/2017`. Employer withholds the 3% employee share and remits the combined 7% between the **20th of the reference month and the 10th of the following month** (`Arts. 12(2), 14(3)`). **Note on 13th month:** INSS `Dúvidas` Q7 includes the 13th month in the month received, whereas `RSM 2025` cites INSS Note `246/INSS/GAB-DG/432/2024` as excluding holiday pay and irregular payments (confirm text of Note `246/2024` before advising on 13th-month INSS).
 
 Arithmetic check: employee 3% + employer 4% = total 7%. ✓
 
@@ -81,39 +98,39 @@ Arithmetic check: employee 3% + employer 4% = total 7%. ✓
 
 | Ambiguity | Default |
 | --- | --- |
-| Unknown residency | STOP -- residency determines whole-scale vs 20% flat; do not compute |
-| Unknown income category (1st vs 2nd) | STOP -- ask before classifying |
-| Unknown whether item is "regular income" for INSS | Treat as INSIDE the INSS base (only meal subsidy is confirmed excluded) |
-| Unknown number of dependents | 0 dependents (no dependent deduction) |
-| Unknown ISPC vs organised accounting | Confirm separate ISPC eligibility under Law 9/2025 before selecting a regime. See Sections 6.5 and 11. |
+| Unknown residency | STOP — residency determines whole-scale vs 20% flat; do not compute (`Law 11/2025 Art. 21`) |
+| Unknown income category (1st vs 2nd) | STOP — ask before classifying |
+| Unknown whether item is regular remuneration for INSS | Treat as INSIDE the INSS base (except confirmed meal subsidy) |
+| Unknown number of dependents | 0 dependents (MZN 1,800.00 personal deduction only under `Art. 60(1)(a)`) |
+| Unknown ISPC vs organised accounting | Confirm ISPC eligibility under `Law 9/2025` (MZN 4,000,000 ceiling) before selecting a regime |
 | Unknown expense business-use % (2nd category) | 0% deduction |
-| Unknown INSS payment deadline | Use the earlier INSS-site date (10th of following month) — see Section 6 |
+| INSS payment deadline | 20th of reference month to **10th of following month** (`Decree 51/2017 Arts. 12(2), 14(3)`) |
 
 ## Section 2 -- Required Inputs and Refusal Catalogue
 
 ### Required Inputs
 
-Minimum viable -- residency status (resident / non-resident), income category (1st = employment, 2nd = business/self-employment), and either a payroll summary (employment) or a bank statement for the full tax year (self-employment), plus number of dependents.
+Minimum viable — residency status (resident / non-resident), income category (1st = employment, 2nd = business/self-employment), and either a payroll summary (employment) or full-year bank statement (self-employment), plus number of dependents.
 
-Recommended -- monthly PAYE withholding records, INSS contribution records, all invoices/receipts (2nd category), prior-year Modelo 10 or assessment.
+Recommended — monthly PAYE (`M/19`) withholding records, INSS contribution records, all invoices/receipts (2nd category), prior-year Modelo 10 or assessment.
 
-Ideal -- complete income and expenditure account with organized accounting, advance-payment (pagamentos por conta) confirmations, double-taxation relief documentation.
+Ideal — complete income and expenditure account with organised accounting (`CIRPS Art. 72`), advance-payment (*pagamentos por conta*) confirmations, double-taxation relief documentation.
 
-Refusal if minimum is missing -- SOFT WARN. No income evidence at all = hard stop. Bank statement without invoices (2nd category) = proceed with reviewer warning: "This computation was produced from bank statement alone. The reviewer must verify that all deductions are supported by organized-accounting records."
+Refusal if minimum is missing — SOFT WARN. No income evidence at all = hard stop. Bank statement without invoices (2nd category) = proceed with reviewer warning: "This computation was produced from bank statement alone. The reviewer must verify that all deductions are supported by organised-accounting records."
 
 ### Refusal Catalogue
 
-- **R-MZ-1 -- Residency unknown** — Residency determines whether the progressive 10%–32% scale or the flat 20% non-resident rate applies, and Law 11/2025 redefined residency from 2026. This skill cannot compute IRPS without residency status. Confirm before proceeding.
-- **R-MZ-2 -- Companies / IRPC** — This skill covers individuals (IRPS) only. Corporate income tax (IRPC) is a separate regime. Escalate to a Mozambican tax professional.
-- **R-MZ-3 -- Non-resident complex source rules** — Non-resident source-of-income and treaty questions require specialised analysis. Out of scope. Escalate to a Mozambican tax professional.
-- **R-MZ-4 -- Capital gains** — Capital gains under the new autonomous regime (Art. 54-A, from 2026) require specialised analysis. Escalate to a Mozambican tax professional.
-- **R-MZ-5 -- Arrears / enforcement** — Client has outstanding tax arrears or is subject to AT enforcement. Default interest (juros de mora) accrues immediately and statutory fines apply. Do not advise. Escalate immediately.
-- **R-MZ-6 -- VAT (IVA) requested** — This skill covers IRPS only. Mozambique VAT (IVA) is a separate skill.
-- **R-MZ-7 -- 2026 implementation details held** — The republished regulation begins on 11 January 2027. Section 11 identifies the condition on first-category-only filing. Confirm deductions, final payment and transition with AT before using a computation that depends on them.
+- **R-MZ-1 -- Residency unknown** — Residency determines whether the progressive 10%–32% scale or flat 20% non-resident rate applies, and `Law 11/2025` redefined residency from 1 January 2026 (removing the 180-day rule). Confirm before proceeding.
+- **R-MZ-2 -- Companies / IRPC** — This skill covers individuals (IRPS / ISPC) only. Corporate income tax (IRPC, 32%) is a separate regime. Escalate to a Mozambican tax professional.
+- **R-MZ-3 -- Non-resident complex source rules** — Non-resident source-of-income and treaty questions require specialised analysis. Escalate to a Mozambican tax professional.
+- **R-MZ-4 -- Capital gains** — Capital gains under `Law 11/2025 Art. 54-A` (autonomous 10%–32% scale, 30-day payment under `Decree 73/2026 Art. 24(3)`) require specialised analysis. Escalate to a Mozambican tax professional.
+- **R-MZ-5 -- Arrears / enforcement** — Client has outstanding tax arrears or is subject to AT enforcement. Compensatory/default interest and `RGIT Decree 46/2002` fines apply. Escalate immediately.
+- **R-MZ-6 -- VAT (IVA) requested** — This skill covers IRPS and ISPC context only. See the Mozambique VAT guide for IVA rules.
+- **R-MZ-7 -- 2026 employee-only annual filing transition** — `Decree 73/2026 Art. 4(1)` defers first-category-only annual filing until the revised form is approved, and `Art. 24(1)` retains May payment while `Art. 10(1)(a)` sets June filing. Confirm operational transition with AT before advising on a 2026 employee-only return.
 
 ## Section 3 -- Transaction Pattern Library
 
-Deterministic pre-classifier. Match by case-insensitive substring on the counterparty/description as it appears on the bank statement (Portuguese terms common in MZ). Most specific match wins. If none match, fall through to Tier 1 rules (Section 5). Terms are in Portuguese as they appear in Mozambican statements.
+Deterministic pre-classifier. Match by case-insensitive substring on the counterparty/description as it appears on the bank statement (Portuguese terms common in MZ). Most specific match wins.
 
 ### 3.1 Income Patterns (Credits)
 
@@ -121,13 +138,13 @@ Deterministic pre-classifier. Match by case-insensitive substring on the counter
 
 | Pattern | Category | Treatment | Notes |
 | --- | --- | --- | --- |
-| SALÁRIO, ORDENADO, VENCIMENTO, REMUNERAÇÃO | 1st category (employment) | PAYE income | Subject to monthly PAYE 0%–32% |
+| SALÁRIO, ORDENADO, VENCIMENTO, REMUNERAÇÃO | 1st category (employment) | PAYE income (`Art. 65-A`) | Gross salary is IRPS taxable base (`Art. 29`); no 3% INSS deduction |
 | SUBSÍDIO (regular) | 1st category | Employment income | Regular subsidies in IRPS base; meal subsidy excluded from INSS base |
-| HONORÁRIOS, PRESTAÇÃO DE SERVIÇOS, FACTURA, RECIBO | 2nd category (business/professional) | Self-employment income | Organized accounting required |
-| COMISSÃO, COMISSÕES | 2nd category | Commission income | E-money agent commissions: 10% final WHT from 2026 (Section 11) |
-| RENDA RECEBIDA, ARRENDAMENTO | Property/rental income | Same scale | Rental income on the IRPS scale |
-| JUROS RECEBIDOS, JUROS | Investment income | Same scale | Interest income |
-| DIVIDENDOS | Investment income | Same scale | Dividend income |
+| HONORÁRIOS, PRESTAÇÃO DE SERVIÇOS, FACTURA, RECIBO | 2nd category (business/professional) | Self-employment income | Organised accounting mandatory (`Art. 72`) unless under ISPC (`Law 9/2025`) |
+| COMISSÃO, COMISSÕES | 2nd category | Commission income | E-money agent commissions: 10% final WHT from 2026 (`Art. 57(3)(e)`) |
+| RENDA RECEBIDA, ARRENDAMENTO | 4th category (rental) | Englobamento / WHT | Maintenance deduction capped at 30% + eligible home-loan interest (`Art. 48(1)`) |
+| JUROS RECEBIDOS, JUROS | 3rd category (capital) | Capital income | Check `Art. 57` final WHT vs englobamento |
+| DIVIDENDOS | 3rd category (capital) | Capital income | Check `Art. 57` final WHT |
 | REEMBOLSO IMPOSTO, RESTITUIÇÃO AT | EXCLUDE | Not income | Tax refund from prior year |
 
 ### 3.2 Expense Patterns (Debits) -- 2nd Category, Fully Deductible
@@ -137,10 +154,10 @@ Deterministic pre-classifier. Match by case-insensitive substring on the counter
 | Pattern | Category | Treatment | Notes |
 | --- | --- | --- | --- |
 | RENDA ESCRITÓRIO, ARRENDAMENTO COMERCIAL | Office rent | Deductible | Dedicated business premises |
-| CONTABILISTA, CONTABILIDADE, TOC | Accountancy fees | Deductible | Organized accounting is mandatory (2nd category) |
+| CONTABILISTA, CONTABILIDADE, TOC | Accountancy fees | Deductible | Organised accounting mandatory (`Art. 72`; *técnico de contas* deferred to May 2027 per `Decree 73/2026 Art. 4(3)`) |
 | ADVOGADO, JURÍDICO, NOTÁRIO (business) | Legal fees | Deductible | Must be business-related |
 | MATERIAL ESCRITÓRIO, PAPELARIA | Office supplies | Deductible |  |
-| PUBLICIDADE, MARKETING, GOOGLE ADS, META | Marketing/advertising | Deductible |  |
+| PUBLICIDADE, MARKETING, GOOGLE ADS, META | Marketing/advertising | Deductible | Check 16% digital reverse charge (`CIVA Art. 26(4)`) |
 | COMISSÃO BANCÁRIA, ENCARGOS, MANUTENÇÃO CONTA | Bank charges | Deductible | Business account only |
 | FORMAÇÃO, CURSO, SEMINÁRIO | Training | Deductible | Must relate to current activity |
 | SOFTWARE, ASSINATURA, MICROSOFT, GOOGLE WORKSPACE | Software subscription | Deductible | Recurring operating expense |
@@ -174,8 +191,8 @@ Deterministic pre-classifier. Match by case-insensitive substring on the counter
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| INSS, SEGURANÇA SOCIAL | INSS contribution | Employer remits 7% (3% employee + 4% employer) |
-| PAGAMENTO POR CONTA, PPC | Advance payment | Credit against final IRPS, not an expense |
+| INSS, SEGURANÇA SOCIAL | INSS contribution | Employer remits 7% (3% employee + 4% employer); 3% NOT deductible from 1st-cat IRPS (`Art. 29`) |
+| PAGAMENTO POR CONTA, PPC | Advance payment | Credit against final IRPS, not an expense (`Decree 73/2026 Art. 29`) |
 | TRANSFERÊNCIA INTERNA, CONTA PRÓPRIA | EXCLUDE | Own-account transfer |
 | EMPRÉSTIMO, REEMBOLSO EMPRÉSTIMO | EXCLUDE | Loan principal movement |
 
@@ -193,69 +210,70 @@ Deterministic pre-classifier. Match by case-insensitive substring on the counter
 
 ## Section 4 -- Worked Examples
 
-All amounts in MZN. IRPS computed as: annual tax = annual income × bracket rate − parcela a abater, then subtract personal/dependent collection deductions (Section 2/Section 5). Figures recomputed end-to-end.
+All amounts in MZN. Resident annual IRPS: subtract `MZN 225,000.00` (`Art. 56(1)`), compute `(excess × bracket rate) − parcela a abater` (`Art. 54`), then subtract `Art. 60(1)` collection deductions (`1,800.00` personal + `600 / 900 / 1,200 / 1,800` dependent). Employment income receives **no** INSS deduction (`Art. 29`).
 
-### Example 1 -- Resident employee, mid-range salary
-
-Input line:
-`25/03/2025 ; BCI TRANSFERÊNCIA ; EMPRESA XYZ LDA ; SALÁRIO MARÇO ; +50,000.00 ; MZN`
-
-Reasoning:
-Monthly gross salary MZN 50,000 → annualised MZN 600,000 (1st category). Falls in the 504,000–1,512,000 (25%) bracket.
-Gross IRPS = 600,000 × 25% − 35,700 = 150,000 − 35,700 = 114,300.
-Less personal deduction (single/married taxpayer) MZN 1,800 → 114,300 − 1,800 = 112,500 annual IRPS.
-INSS employee contribution = 3% × 50,000 = MZN 1,500/month.
-
-Classification: 1st category. Annual gross IRPS MZN 114,300; after MZN 1,800 personal deduction, MZN 112,500. INSS employee MZN 1,500/month. (Personal deduction per the secondary summary)
-
-### Example 2 -- Resident employee, lower salary, two dependents
+### Example 1 -- Resident employee, mid-range salary (AT Table 7–8 reconciliation)
 
 Input line:
-`25/03/2025 ; MILLENNIUM BIM ; ORGANIZAÇÃO ABC ; ORDENADO ; +14,000.00 ; MZN`
+`25/03/2026 ; BCI TRANSFERÊNCIA ; EMPRESA XYZ LDA ; SALÁRIO MARÇO ; +50,000.00 ; MZN`
 
 Reasoning:
-Gross salary MZN 14,000/month → annual MZN 168,000 (1st category). At the top of the 42,000–168,000 (15%) bracket.
-Gross IRPS = 168,000 × 15% − 2,100 = 25,200 − 2,100 = 23,100.
-Less personal deduction MZN 1,800; less 2-dependent deduction MZN 900 → 23,100 − 1,800 − 900 = 20,400 annual IRPS.
-INSS employee = 3% × 14,000 = MZN 420/month.
+Monthly gross salary MZN 50,000.00 → annualised `50,000 × 12 = 600,000.00 MZN` (1st category; no INSS deduction under `Art. 29`).
+1. Subtract `Art. 56(1)` minimum non-taxable: `600,000.00 − 225,000.00 = 375,000.00 MZN` (falls in `168,000–504,000` 20% bracket, parcela `10,500.00`).
+2. `Colecta` (`Art. 54`) = `375,000.00 × 20% − 10,500.00 = 75,000.00 − 10,500.00 = 64,500.00 MZN`.
+3. Less `Art. 60(1)(a)` personal deduction `1,800.00 MZN` → `64,500.00 − 1,800.00 = 62,700.00 MZN` annual IRPS.
+4. Monthly PAYE cross-check (`Art. 65-A`, `32,750–60,749.99`, 0 dep): `1,775.00 + 0.20 × (50,000.00 − 32,750.00) = 1,775.00 + 3,450.00 = 5,225.00 MZN/month` (`5,225.00 × 12 = 62,700.00`, zero year-end variance).
+5. INSS employee contribution = `3% × 50,000.00 = 1,500.00 MZN/month` (not deducted from IRPS).
 
-Classification: 1st category. Annual IRPS MZN 20,400 after deductions. INSS employee MZN 420/month.
+Classification: 1st category. Annual IRPS `MZN 62,700.00` (`MZN 5,225.00/month` PAYE). INSS employee `MZN 1,500.00/month`. Net pay `50,000.00 − 5,225.00 − 1,500.00 = 43,275.00 MZN/month`.
+
+### Example 2 -- Resident employee below MZN 225,000.00 annual threshold
+
+Input line:
+`25/03/2026 ; MILLENNIUM BIM ; ORGANIZAÇÃO ABC ; ORDENADO ; +14,000.00 ; MZN`
+
+Reasoning:
+Gross salary `14,000.00 MZN/month` → annual `14,000 × 12 = 168,000.00 MZN` (1st category, 2 dependents).
+Since `168,000.00 ≤ 225,000.00` (`CIRPS Art. 56(1)`), taxable excess = `0.00 MZN` → **annual IRPS = 0.00 MZN** (and monthly PAYE = `0.00`, below `20,250.00` floor).
+INSS employee = `3% × 14,000.00 = 420.00 MZN/month`.
+
+Classification: 1st category. Annual IRPS `MZN 0.00` (`Art. 56(1)`). INSS employee `MZN 420.00/month`.
 
 ### Example 3 -- Non-resident consultant
 
 Input line:
-`10/04/2025 ; STANDARD BANK ; CLIENTE INTERNACIONAL ; HONORÁRIOS ; +200,000.00 ; MZN`
+`10/04/2026 ; STANDARD BANK ; CLIENTE INTERNACIONAL ; HONORÁRIOS ; +200,000.00 ; MZN`
 
 Reasoning:
-Payment to a non-resident for Mozambique-source services. Non-residents are taxed at a flat 20% withholding on MZ-source income (secondary summary). The progressive scale and personal deductions do NOT apply.
-IRPS withheld = 200,000 × 20% = 40,000.
+Payment to a non-resident for Mozambique-source services (`CIRPS Art. 57(2)`). Non-residents are taxed at a flat 20% final withholding on MZ-source income; progressive brackets and `Arts. 56 / 60` do NOT apply.
+IRPS withheld = `200,000.00 × 20% = 40,000.00 MZN`.
 
-Classification: Non-resident, flat 20%. IRPS MZN 40,000. No personal deductions.
+Classification: Non-resident, flat 20%. IRPS `MZN 40,000.00`.
 
 ### Example 4 -- Self-employed (2nd category), deductible expense
 
 Input line:
-`05/05/2025 ; BCI DÉBITO ; CONTABILISTA LDA ; HONORÁRIOS CONTABILIDADE ; -8,000.00 ; MZN`
+`05/05/2026 ; BCI DÉBITO ; CONTABILISTA LDA ; HONORÁRIOS CONTABILIDADE ; -8,000.00 ; MZN`
 
 Reasoning:
-Accountancy fee for a 2nd-category (business/professional) taxpayer with organized accounting (mandatory). Fully deductible against business income.
+Accountancy fee for a 2nd-category taxpayer under mandatory organised accounting (`CIRPS Art. 72`, `Law 11/2025`). Fully deductible against business income.
 
-Classification: 2nd category deductible expense MZN 8,000.
+Classification: 2nd category deductible expense `MZN 8,000.00`.
 
 ### Example 5 -- INSS contribution remittance
 
 Input line:
-`08/04/2025 ; MILLENNIUM BIM ; INSS ; CONTRIBUIÇÃO MARÇO ; -3,500.00 ; MZN`
+`08/04/2026 ; MILLENNIUM BIM ; INSS ; CONTRIBUIÇÃO MARÇO ; -3,500.00 ; MZN`
 
 Reasoning:
-For a MZN 50,000 monthly payroll: total INSS = 7% × 50,000 = MZN 3,500 (employee 3% = 1,500 + employer 4% = 2,000). Employer remits the full 7%. Per the INSS site the remittance window runs from the 20th of the current month to the 10th of the following month; the secondary summary states the 15th — flag the discrepancy (Section 6).
+For a `50,000.00 MZN` monthly payroll: total INSS = `7% × 50,000.00 = 3,500.00 MZN` (employee 3% = `1,500.00` + employer 4% = `2,000.00`). Remitted between the 20th of the reference month and the 10th of the following month (`Decree 51/2017 Arts. 12(2), 14(3)`).
 
-Classification: INSS remittance MZN 3,500 (1,500 employee + 2,000 employer). Statutory, not a Box-2 business expense.
+Classification: INSS remittance `MZN 3,500.00`. Statutory payroll remittance, not a Box-2 expense.
 
 ### Example 6 -- Internal transfer (exclude)
 
 Input line:
-`15/05/2025 ; BCI TRANSFERÊNCIA ; CONTA PRÓPRIA - POUPANÇA ; ; -20,000.00 ; MZN`
+`15/05/2026 ; BCI TRANSFERÊNCIA ; CONTA PRÓPRIA - POUPANÇA ; ; -20,000.00 ; MZN`
 
 Reasoning:
 Transfer between the client's own accounts. Neither income nor expense. Exclude entirely.
@@ -266,41 +284,45 @@ Classification: EXCLUDE.
 
 ### 5.1 Residency Determines the Regime
 
-- **Residence and source.** Residents generally include worldwide income. Non-residents generally include Mozambique-source income. Determine the income type and any treaty before selecting a withholding rate. The 2026 residence tests are in Section 11. [Republished IRPS Code, arts 20–22 and 57](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf) · [Law 11/2025, amended arts 21, 22 and 57](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
+- **Residence and source (`CIRPS Arts. 20–22, 57`, `Law 11/2025`)** — Effective 1 January 2026, the former 180-day test is replaced: residents include anyone with primary residence in Mozambique, professional activity in Mozambique (unless shown to be secondary), centre of economic interests in Mozambique, or crew of Mozambican-resident ships/aircraft (`Art. 21(1)`), plus household members and nationals on foreign postings not taxed on worldwide income abroad (`Art. 21(2)–(3)`). Non-residents pay flat 20% final withholding (`Art. 57(2)`) or 10% on digital supplies/e-money commissions (`Art. 57(3)`).
 
-### 5.2 The Progressive Scale (resident)
+### 5.2 The Progressive Scale and Minimum Non-Taxable (Resident)
 
-- **Annual scale and monthly payroll.** Apply the annual scale and separate statutory minimum under arts 54 and 56. For employment withholding, use the monthly art 65-A table and its coefficients. Verify any deduction or exception for the relevant period before using a worked example. [Republished IRPS Code, arts 54, 56 and 65-A](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf) · [Law 11/2025, amended art 65-A](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
+- **No deduction on 1st-category income (`CIRPS Art. 29`)** — *"Os rendimentos de trabalho dependente sujeitos a imposto são colocados à disposição do seu titular, não sendo efectuada quaisquer deduções."* Employee 3% INSS does NOT reduce IRPS.
+- **Minimum non-taxable (`CIRPS Art. 56(1)`)** — Subtract **MZN 225,000.00** from annual taxable income before applying `Art. 54` brackets and *parcelas* (`0 / 2,100 / 10,500 / 35,700 / 141,540`).
+- **Monthly payroll withholding (`CIRPS Art. 65-A`)** — Apply the 10-band × 5-dependent table in Section 1 to gross monthly salary (`salário bruto mensal`). `Art. 65-A(5)` taxes 13th/14th-month and holiday subsidies autonomously under the same table.
 
-### 5.3 Income Categories
+### 5.3 Income Categories (`CIRPS Arts. 1–17`, `Decree 73/2026 Art. 1`)
 
-**5.3 Income Categories**  _(secondary practitioner summary, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
+**5.3 Income Categories**
 
 | Category | Scope | Notes |
 | --- | --- | --- |
-| 1st (Primeira) | Dependent/employment income | Monthly PAYE 0%–32% |
-| 2nd (Segunda) | Business and professional/self-employed income | Organized accounting mandatory (Law 11/2025) |
-| Other | Capital/investment, rental, commissions, independent work | Same 10%–32% scale |
+| 1st (Primeira) | Dependent / employment income | No INSS deduction (`Art. 29`); monthly PAYE `Art. 65-A` |
+| 2nd (Segunda) | Business and professional / self-employed income | Organised accounting mandatory (`Art. 72`, `Law 11/2025`), unless opted into ISPC (`Law 9/2025`) |
+| 3rd (Terceira) | Capital income and capital gains | Autonomous capital gains 10%–32% (`Art. 54-A`, `Law 11/2025`) |
+| 4th (Quarta) | Rental income (*rendimentos prediais*) | Up to 30% documented maintenance + own-housing loan interest (`Art. 48(1)`) |
+| 5th (Quinta) | Other income | No deductions (`Decree 73/2026 Art. 8`) |
 
-### 5.4 Personal / Dependent Collection Deductions
+### 5.4 Personal / Dependent Collection Deductions (`CIRPS Art. 60(1)`)
 
-**5.4 Personal / Dependent Collection Deductions**  _(secondary practitioner summary, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
+`Law 11/2025` neither amended nor repealed `Art. 60(1)`, and re-enacted the `Art. 65-A` monthly table incorporating these exact credits (`1,800 + 600/900/1,200/1,800`):
 
-| Item | Annual deduction (MZN) |
-| --- | --- |
-| Each taxpayer (married or single) | 1,800 |
-| 1 dependent | 600 |
-| 2 dependents | 900 |
-| 3 dependents | 1,200 |
-| 4+ dependents | 1,800 |
+**5.4 Personal / Dependent Collection Deductions (`CIRPS Art. 60(1)`)**
 
-- **Double-taxation relief credit** — Double-taxation relief credit is also available.  _(secondary practitioner summary, as reported `[RESEARCH GAP — the statute's text was not read for this change; the secondary summary that carried the figure is no longer cited]`)_
+| Item | Annual deduction from *colecta* (MZN) |
+| --- | ---: |
+| Each taxpayer (married or single) | 1,800.00 |
+| 1 dependent | 600.00 |
+| 2 dependents | 900.00 |
+| 3 dependents | 1,200.00 |
+| 4 or more dependents | 1,800.00 |
 
-[RESEARCH GAP — reviewer to confirm] **Status as at September 2026.** These are legacy values. **Lei n.º 11/2025, de 29 de dezembro** (Boletim da República n.º 248), which amends the IRPS Code approved by Lei n.º 33/2007, **entered into force on 1 January 2026** — it is no longer "pending". The Government had **180 days, to June 2026**, to approve the complementary regulations, and that window has now closed. So these deductions are not merely unconfirmed for 2026: the law that may have changed them has been in force for the whole of the year, and the regulation deadline has passed. Confirm against the amended IRPS Code and the Autoridade Tributária before applying any figure in this table to a 2026 computation, and note that the companion **Lei n.º 12/2025** made the equivalent amendments to the IRPC Code.
+- **Double-taxation relief credit** — Foreign tax credit available under `CIRPS Art. 61` / applicable double tax treaties.
 
 ### 5.5 The Wholly-and-Exclusively Test (2nd category)
 
-- **Wholly-and-exclusively test** — A business expense is deductible only if incurred for the business activity, supported by organized accounting. Mixed-use expenses must be apportioned reasonably and documented.
+- **Organised accounting (`CIRPS Arts. 34, 72`)** — Effective 1 January 2026, `Law 11/2025` repealed the IRPS simplified bookkeeping and simplified determination regimes (`Arts. 30(1)(b)–(c), 33, 73, 74`); 2nd-category IRPS taxpayers determine taxable profit under `CIRPC` rules (`Art. 34`).
 
 ### 5.6 Non-Deductible Items
 
@@ -308,107 +330,91 @@ Classification: EXCLUDE.
 
 | Item | Reason |
 | --- | --- |
-| Entertainment / personal meals | Private |
+| Entertainment / personal meals | Private (`CIRPC Art. 36`) |
 | Personal living expenses | Not business-related |
-| Fines and penalties | Public policy |
+| Fines and penalties | Public policy (`CIRPC Art. 36`) |
 | IRPS itself | Tax on income |
 | Drawings / personal withdrawals | Not an expense |
+| Undocumented / confidential expenses | 35% autonomous tax (`Art. 54-A(2)`, `Law 11/2025`) |
 
 ### 5.7 INSS (Social Security)
 
-- **INSS rules** — Employee 3% + employer 4% = 7% of monthly salary (Section 1). Base excludes the meal subsidy. No ceiling identified. Employer withholds the 3% employee share and remits the full 7%. Worker registration: within 30 days of the start of the employment relationship. Foreign employees may apply for exemption from registration if contributing to a comparable scheme in their home country.  _(secondary summary; INSS — https://www.inss.gov.mz/duvidas/)_
+- **INSS rules (`Decree 51/2017`)** — Employee **3%** + employer **4%** = **7%** of monthly regular remuneration (`Art. 11(1)`). Meal subsidy excluded; no statutory ceiling. Employer registers within 15 days (`Art. 7`); workers within 30 days (`Art. 9(2)`); changes within 30 days (`Art. 10`). Payment window: **20th of reference month to 10th of following month** (`Arts. 12(2), 14(3)`). Foreign workers exempt only with consular/certified proof of comparable home-country coverage (`Art. 4`).
 
 ## Section 6 -- Tier 2 Catalogue (Reviewer Judgement Required)
 
 ### 6.1 Home Office Apportionment (2nd category)
 
-- **Home office apportionment** — Apportion electricity (EDM), water (FIPAG), internet by business-use proportion of the home. Must be a genuinely dedicated workspace. Conservative default: 0% until reviewer confirms arrangement.
+- **Home office apportionment** — Apportion electricity (EDM), water (FIPAG), internet by business-use proportion of the home. Conservative default: 0% until reviewer confirms arrangement.
 
 ### 6.2 Vehicle Business Use (2nd category)
 
-- **Vehicle business use** — Only the business-use percentage of fuel and running costs is deductible; mileage log required. Conservative default: 0% until log provided.
+- **Vehicle business use** — Business-use percentage of fuel and running costs only; mileage log required. Conservative default: 0%.
 
 ### 6.3 Phone / Internet Mixed Use
 
-- **Phone/internet mixed use** — Business portion only (TMCEL / Vodacom / Movitel). Conservative default: 0% until business percentage confirmed.
+- **Phone/internet mixed use** — Business portion only (TMCEL / Vodacom / Movitel). Conservative default: 0%.
 
-### 6.4 INSS Payment Deadline Conflict
+### 6.4 ISPC Continuation and Reform from 2026 (`Law 9/2025`)
 
-[RESEARCH GAP — reviewer to confirm] The INSS official site states the remittance window runs from the 20th of the current month to the 10th of the following month; the secondary summary states contributions are due by the 15th of the following month. The INSS site is the primary authority — default to the 10th and flag for the reviewer to resolve against INSS legislation. Sources: INSS — https://www.inss.gov.mz/duvidas/
+- **ISPC was NOT abolished in 2026.** `Law 9/2025` (effective 1 January 2026; [AT Comunicado N.º 9/2026](https://www.at.gov.mz/api/webdav?path=%2FINFORMA%C3%87%C3%95ES%2FCOMUNICADO%20DE%20IMPRENSA%2FCUMPRIMENTO%20DAS%20OBRIGA%C3%87%C3%95ES%20DECLARATIVAS%20E%20DE%20PAGAMENTO%20DO%20ISPC.pdf)) raises the annual turnover ceiling to **MZN 4,000,000.00**, repeals the `Art. 7` exemption, and sets: **3% / 4% / 5%** progressive rates on goods/agriculture/industry/commerce (`≤ 1M` / `1M–2.5M` / `2.5M–4M`), **12%** on general services, **15%** on liberal professions (maximum 5 years under `Art. 9-A`), and **20%** on turnover above MZN 4,000,000.00. Quarterly payments are due in **January, April, July, October** (waived if `< MZN 500.00`, though return required, `Art. 10-A(2)`) via **Modelo B – Geral**.
 
-### 6.5 ISPC and organised accounting from 2026
+### 6.5 Residency Reclassification (2026)
 
-From 1 January 2026, the affected second-category IRPS taxpayers move from the former simplified or exemption regimes to organised accounting. The separate ISPC continues under Law 9/2025. Confirm the taxpayer's eligibility with AT. [Law 11/2025, art 4 and Law 9/2025](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf).
+- **Residency reclassification** — `Law 11/2025 Art. 21` removed the 180-day test. Confirm residency under the new criteria for any 2026 computation.
 
-### 6.6 Residency Reclassification (2026)
+### 6.6 2026 Employee-Only Filing Transition (`Decree 73/2026`)
 
-- **Residency reclassification** — Law 11/2025 may make foreign workers resident regardless of days present (Section 11). Flag for reviewer: confirm residency under the new test for any 2026 computation.
-
-### 6.7 Survival of Personal/Dependent Deductions (2026)
-
-Whether the MZN 1,800 personal deduction and dependent deductions survive Law 11/2025 is not confirmed. Flag for reviewer before relying on them for 2026.
+- `Law 11/2025 Art. 3` repealed the employment-only annual filing exemption (`Art. 52(2)(b)`). `Decree 73/2026 Art. 4(1)` defers submission of the 1st-category-only annual return (`Art. 10(1)(a)`) until AT approves the new form, while `Art. 24(1)` sets May payment against `Art. 10(1)(a)` June filing and `Art. 26(6)` retains legacy final-withholding wording. Confirm AT operational guidance before advising on a 2026 employee-only return.
 
 ## Section 7 -- Excel Working Paper Template
 
 ```
 MOZAMBIQUE IRPS -- WORKING PAPER (MZN)
-Tax Year: 2025
+Tax Year: 2026
 Client: ___________________________
 Residency: Resident / Non-resident
 Income category: 1st (employment) / 2nd (business) / Other
 Number of dependents: ____
 
 A. INCOME
-  A1. Employment income (1st category, annual)   ___________
-  A2. Business/professional income (2nd cat.)     ___________
-  A3. Rental income                                ___________
-  A4. Investment income (interest/dividends)       ___________
-  A5. TOTAL annual income                          ___________
+  A1. Employment income (1st cat., gross; NO INSS deduction per Art. 29)  ___________
+  A2. Business/professional net income (2nd cat., Art. 72)                 ___________
+  A3. Rental net income (4th cat., Art. 48)                                ___________
+  A4. Other / investment income (if englobado)                             ___________
+  A5. TOTAL annual taxable income                                          ___________
 
-B. ALLOWABLE EXPENSES (2nd category only)
-  B1. Office rent                                  ___________
-  B2. Accountancy / legal fees                     ___________
-  B3. Office supplies / software                    ___________
-  B4. Marketing / advertising                       ___________
-  B5. Bank charges                                  ___________
-  B6. Training                                      ___________
-  B7. Utilities (home office %)                     ___________
-  B8. Vehicle (business %)                          ___________
-  B9. Telecoms (business %)                         ___________
-  B10. TOTAL allowable expenses                     ___________
+B. MINIMUM NON-TAXABLE (Resident only, Art. 56(1))
+  B1. Less statutory minimum non-taxable (MZN 225,000.00)                  ___________
+  B2. Excess taxable income = MAX(0, A5 - 225,000.00)                      ___________
 
-C. TAXABLE INCOME (A5 - B10)                       ___________
+C. IRPS COMPUTATION (pass to deterministic engine)
+  Resident: colecta = (B2 × bracket rate) − parcela a abater (Art. 54)
+  Non-resident: tax = A5 × 20% (Art. 57(2))
+  C1. Gross IRPS (colecta)                                                 ___________
 
-D. IRPS COMPUTATION (pass to deterministic engine)
-  Resident: tax = (C × bracket rate) − parcela a abater
-  Non-resident: tax = C × 20%
-  D1. Gross IRPS                                    ___________
+D. COLLECTION DEDUCTIONS (Resident only, Art. 60(1))
+  D1. Personal deduction (MZN 1,800.00)                                    ___________
+  D2. Dependent deduction (600 / 900 / 1,200 / 1,800)                      ___________
+  D3. Double-taxation relief credit (Art. 61)                              ___________
+  D4. TOTAL collection deductions                                          ___________
 
-E. COLLECTION DEDUCTIONS (resident only)
-  E1. Personal deduction (MZN 1,800)               ___________
-  E2. Dependent deduction (per table)              ___________
-  E3. Double-taxation relief credit                ___________
-  E4. TOTAL collection deductions                  ___________
+E. IRPS PAYABLE = MAX(0, C1 - D4)                                          ___________
+  E1. Less: PAYE withheld / pagamentos por conta                           ___________
+  E2. IRPS due / refund                                                    ___________
 
-F. IRPS PAYABLE (D1 - E4, not below 0)            ___________
-  F1. Less: PAYE withheld / pagamentos por conta   ___________
-  F2. IRPS due / refund                            ___________
-
-G. INSS (employment)
-  G1. Employee 3% of monthly salary                ___________
-  G2. Employer 4% of monthly salary                ___________
-  G3. Total 7% remitted by employer                ___________
+F. INSS (employment, separate from IRPS base)
+  F1. Employee 3% of monthly regular salary                                ___________
+  F2. Employer 4% of monthly regular salary                                ___________
+  F3. Total 7% remitted by employer (window: 20th to 10th)                 ___________
 
 REVIEWER FLAGS:
-  [ ] Residency confirmed?
-  [ ] Income category confirmed?
-  [ ] Dependent count confirmed?
-  [ ] Home office / vehicle / telecoms % confirmed?
-  [ ] INSS payment deadline resolved (10th vs 15th)?
-  [ ] ISPC/exemption regime status confirmed for 2026?
-  [ ] Personal/dependent deductions confirmed for the tax year?
-  [ ] Entertainment / personal items excluded?
-  [ ] Meal subsidy excluded from INSS base?
+  [ ] Residency confirmed under Law 11/2025 Art. 21?
+  [ ] ISPC eligibility under Law 9/2025 checked (if small business)?
+  [ ] Art. 56 MZN 225,000 minimum applied before Art. 54 scale?
+  [ ] 3% employee INSS NOT deducted from 1st-category IRPS (Art. 29)?
+  [ ] Decree 73/2026 Art. 4(1) form approval checked for 1st-cat-only filing?
+  [ ] Meal subsidy excluded from INSS base (and 13th month Note 246/2024 checked)?
 ```
 
 ## Section 8 -- Bank Statement Reading Guide
@@ -438,8 +444,8 @@ REVIEWER FLAGS:
 | LEVANTAMENTO | Cash withdrawal | Ask what cash was spent on |
 | ENCARGOS / COMISSÃO BANCÁRIA | Bank charges | Deductible (2nd category) |
 | JUROS | Interest | Interest income or bank charge |
-| COMPRA POS | Card purchase | Expense -- check merchant |
-| INSS / SEGURANÇA SOCIAL | Social security | Statutory contribution |
+| COMPRA POS | Card purchase | Expense — check merchant |
+| INSS / SEGURANÇA SOCIAL | Social security | Statutory contribution (not IRPS-deductible) |
 | SUBSÍDIO REFEIÇÃO | Meal subsidy | Excluded from INSS base |
 
 ## Section 9 -- Onboarding Fallback
@@ -447,21 +453,21 @@ REVIEWER FLAGS:
 If the client provides a bank statement but cannot answer onboarding questions immediately:
 
 1. Classify all transactions using the pattern library (Section 3).
-2. Mark all Tier 2 items as "PENDING -- reviewer must confirm".
+2. Mark all Tier 2 items as "PENDING — reviewer must confirm".
 3. Apply conservative defaults (Section 1).
 4. Generate the working paper (Section 7) with clear flags.
 5. Present the following questions:
 
 ```
 ONBOARDING QUESTIONS -- MOZAMBIQUE IRPS
-1. Residency: resident or non-resident in Mozambique?
+1. Residency: do you meet the Law 11/2025 Art. 21 criteria for Mozambique residence?
 2. Income category: employment (1st), business/self-employed (2nd), or other?
-3. Number of dependents?
-4. For self-employed: do you keep organized accounting? Are you (or were you) under ISPC?
+3. Number of dependents (0–4+)?
+4. For self-employed: do you keep organised accounting (Art. 72) or qualify for ISPC (Law 9/2025)?
 5. Home office: dedicated space? If yes, what % of the home?
 6. Vehicle: used for business? What % is business use? Mileage log?
 7. Phone/internet: what % is business use?
-8. INSS: are you registered? Are contributions up to date?
+8. INSS: are you registered? Are contributions up to date (10th deadline)?
 9. Any foreign income / double-taxation relief to claim?
 10. Any advance payments (pagamentos por conta) or PAYE already withheld?
 ```
@@ -474,58 +480,65 @@ ONBOARDING QUESTIONS -- MOZAMBIQUE IRPS
 
 | Topic | Reference |
 | --- | --- |
-| IRPS rates | Código do IRPS; secondary summary |
-| AT rate page | https://www.at.gov.mz/por/Comercio-Internacional/Procedimento-Fiscais/Taxas-IRPS (TLS error to fetcher) |
-| Personal/dependent deductions | secondary summary |
-| INSS contributions & rules | secondary summary; INSS — https://www.inss.gov.mz/duvidas/ |
-| Filing & administration | AT IRPS FAQ — https://www.at.gov.mz/por/Perguntas-Frequentes2/IRPS |
-| Law 11/2025 reform | DLA Piper — https://www.dlapiperafrica.com/en/mozambique/insights/2026/Changes-to-the-Personal-Income-Tax-Code ; EY — https://www.ey.com/pt_mz/technical/tax-alerts/alteracoes-do-codigo-do-irps-em-mocambique ; Law text — https://www.lexlink.eu/conteudo/geral/mocambique/4123555/lei-no-112025/147/por-tema |
+| CIRPS (`Law 19/2017`) | [Lei n.º 19/2017](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf) |
+| 2026 Amendments (`Laws 9–12/2025`) | [BR I Série n.º 248, Supl. n.º 1 (AT WebDAV)](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FLEI%2FBR_248_I_SERIE_SUPLEMENTO_2025.pdf) · [Miramar mirror (Wayback)](https://web.archive.org/web/2/https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf) |
+| RCIRPS (`Decree 73/2026` & `Decree 51/2018`) | [Decree 73/2026 (Moore)](https://mooremz.co.mz/wp-content/uploads/2026/11/Regulamento-do-IRPS-Moore_2026.pdf) · [Decree 51/2018 (Wayback)](https://web.archive.org/web/2/https://archive.gazettes.africa/archive/mz/2018/mz-government-gazette-series-i-dated-2018-08-31-no-172.pdf) |
+| AT CIRPS Guidance & Worked Tables | [AT 100 Questões](https://media.base44.com/files/public/6a10556912996cfabed12a84/d933269e8_CdigodoImpostoSobreoRendimentodePessoasSingularesCIRPS1.pdf) · [OCAM IRPS Manual](https://ocam.org.mz/wp-content/uploads/2024/06/4_Edio_de_Formao_Continua_IRPS_.pdf) |
+| ISPC (`Law 9/2025` & AT `Comunicado N.º 9/2026`) | [AT Comunicado N.º 9/2026](https://www.at.gov.mz/api/webdav?path=%2FINFORMA%C3%87%C3%95ES%2FCOMUNICADO%20DE%20IMPRENSA%2FCUMPRIMENTO%20DAS%20OBRIGA%C3%87%C3%95ES%20DECLARATIVAS%20E%20DE%20PAGAMENTO%20DO%20ISPC.pdf) |
+| INSS Regulation & Guidance | [Decree 51/2017](https://fracessoriasa.co.mz/wp-content/uploads/2021/05/41-Decreto-51-2017-Aprova-o-regulamento-de-seguranca-social-obrigatoria.pdf) · [Wayback INSS Dúvidas](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/duvidas/) |
+| RGIT Penalties & Policy Rate | [Decree 46/2002 (AT WebDAV)](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FDECRETO%2FDecreto%2046%202002%20de%2026%20Dezembro%20codigo%20RGIT.pdf) · [Banco de Moçambique MIMO](https://www.bancomoc.mz/pt/media/noticias/taxa-mimo-mantida-em-9-25-30-novembro-2026/) |
 
-### Filing -- Forms & Deadlines (2025 regime)
+### Filing -- Forms & Deadlines (`Decree 51/2018` for 2025 vs `Decree 73/2026` eff. 11 Jan 2027)
 
-**Filing -- Forms & Deadlines (2025 regime)**
+**Filing -- Forms & Deadlines**
+
+| Item | 2025 tax year (`Decree 51/2018`) | 2026+ (`Law 11/2025` & `Decree 73/2026`, eff. 11 Jan 2027) | Source |
+| --- | --- | --- | --- |
+| Annual return | **Modelo 10** | **Modelo 10** (online via [eDeclaração](https://edeclaracao.at.gov.mz/)) | AT / `Decree 73/2026 Art. 11` |
+| 1st-category employment only | **Exempt** (`former Art. 52(2)(b)`) | Waiver repealed; **June** filing (`Art. 10(1)(a)`), **deferred until form approved** (`Art. 4(1)`) | `Law 11/2025 Art. 3`; `Decree 73/2026 Arts. 4(1), 10(1)(a)` |
+| 2nd-category (with or without others) | **30 April** (`Art. 10(1)`) | **May** (`Art. 10(1)(b)`) | `Decree 51/2018 Art. 10`; `Decree 73/2026 Art. 10(1)(b)` |
+| Other ordinary categories | **30 April** (`Art. 10(1)`) | **April** (`Art. 10(1)(d)`) | `Decree 51/2018 Art. 10`; `Decree 73/2026 Art. 10(1)(d)` |
+| Capital gains (`Art. 54-A`) | Included in annual return | **30 days** from disposal (return & payment) | `Decree 73/2026 Arts. 10(1)(c), 24(3)` |
+| Final IRPS payment | **31 May** (`a`) / **30 June** (`b`) / **31 Aug** (`c`) | **May** (`a` & `b`) / **August** (`c`) | `Decree 51/2018 Art. 24(1)`; `Decree 73/2026 Art. 24(1)` |
+| Advance payments (*pagamentos por conta*) | **20 June, 20 September, 20 November** | **20 June, 20 September, 20 November** (80% of prior-yr 2nd-cat IRPS) | `Decree 51/2018 Art. 29`; `Decree 73/2026 Art. 29` |
+| Employer PAYE (`M/19`) & WHT | **20th** of following month | **20th** of following month (**10th** for digital WHT `Art. 28-A`) | `Decree 73/2026 Arts. 25(3), 28(6), 28-A` |
+
+*Note:* AT's legacy web calendar still displays `31 March` for employee-only Modelo 10, whereas `Decree 51/2018 Art. 10` exempted employment-only earners and set `30 April` for other categories.
+
+### Penalties & Interest (IRPS — `RGIT Decree 46/2002` & `Decree 73/2026`)
+
+**Penalties & Interest (IRPS)**  _([RGIT Decree 46/2002](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FDECRETO%2FDecreto%2046%202002%20de%2026%20Dezembro%20codigo%20RGIT.pdf); [Decree 73/2026](https://mooremz.co.mz/wp-content/uploads/2026/11/Regulamento-do-IRPS-Moore_2026.pdf))_
+
+| Item | Statutory Rule | Source |
+| --- | --- | --- |
+| Missing / late tax return | **MZN 3,000.00 – MZN 65,000.00** (doubled for legal persons under `Art. 13(4)`) | `RGIT Decree 46/2002 Art. 25` |
+| Unpaid / unremitted withheld tax or missed *pagamentos por conta* | **1× to 2×** the unpaid tax (up to statutory cap) | `RGIT Decree 46/2002 Art. 24(1), (4)(f)` |
+| Voluntary disclosure before audit/notice | **50% of minimum** within 30 days (**5%** individuals / **10%** companies if proportional); **100% of minimum** after 30 days | `RGIT Decree 46/2002 Arts. 16–18` |
+| Compensatory / indemnity interest | `12-month MAIBOR + 2 p.p.` (2018–2026 baseline) → **national policy rate (*taxa de juro directora*, `taxa MIMO` 9.25% at 30 Nov 2026) + 2 p.p.** (from 11 Jan 2027) | `Decree 51/2018 Art. 20(6)`; `Decree 73/2026 Arts. 20(6), 23` |
+
+*(Pre-2006 MT figures in `Decree 46/2002` are converted at ÷1,000 to MZN; confirm post-2006 RGIT consolidation locally.)*
+
+### INSS Penalties (`Decree 51/2017 Arts. 90, 94, 98`)
+
+**INSS Penalties**  _([Decree 51/2017](https://fracessoriasa.co.mz/wp-content/uploads/2021/05/41-Decreto-51-2017-Aprova-o-regulamento-de-seguranca-social-obrigatoria.pdf); [Wayback INSS Dúvidas](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/duvidas/))_
 
 | Item | Detail | Source |
 | --- | --- | --- |
-| Tax year | Calendar year | secondary summary |
-| Annual return | Modelo 10 (declaração anual de rendimentos) | AT IRPS process page |
-| Filing — employment only in 2025 | Annual filing waiver where the only income was employment subject to art 65-A. | [IRPS Code, former art 52(2)(b)](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf) |
-| Ordinary required 2025 filing | By 30 April of the following year. Check the final-withholding exemption. | [Decree 51/2018, art 10](https://archive.gazettes.africa/archive/mz/2018/mz-government-gazette-series-i-dated-2018-08-31-no-172.pdf) |
-| 2025 IRPS payment | 31 May for the art 24(1)(a) route. Check the separate assessment and payment routes in arts 21 and 24. | [Decree 51/2018, arts 21 and 24](https://archive.gazettes.africa/archive/mz/2018/mz-government-gazette-series-i-dated-2018-08-31-no-172.pdf) |
-| Self-employed advance payments | 3 equal instalments: **20 June, 20 September, 20 November** | AT IRPS process page |
-| Employer PAYE remittance | By the **20th** of the following month | secondary summary |
-| Online platform | eDeclaração — https://edeclaracao.at.gov.mz/ | AT |
+| Late-payment interest (*juros de mora*) | **2% per month or fraction thereof** (reducible up to 50% or waivable for proven force majeure / production drop) | `Decree 51/2017 Art. 98` |
+| Non-registration / missing docs / false declarations | **1 to 5** sector minimum salaries × affected workers | `Decree 51/2017 Art. 94(1)(a), (2)–(3)` |
+| Missing remuneration declaration | **1 to 3** sector minimum salaries × affected workers | `Decree 51/2017 Art. 94(1)(b), (2)–(3)` |
+| Late docs / late declaration / omitted worker | **1 to 2** sector minimum salaries × affected workers | `Decree 51/2017 Art. 94(1)(c), (2)–(3)` |
+| Retaining deducted 3% employee INSS | Punishable as *abuso de confiança* under the Penal Code | `Decree 51/2017 Art. 90` |
 
-### Penalties (IRPS)
+### Sector Minimum Wages (2025 from 1 July 2025; 2026 from 1 April 2026)
 
-**Penalties (IRPS)**  _(AT IRPS FAQ — https://www.at.gov.mz/por/Perguntas-Frequentes2/IRPS)_
-
-| Item | Detail |
-| --- | --- |
-| Late payment | Juros de mora (default interest) accrues immediately from the due date |
-| Taxpayer-caused under-assessment | Juros compensatórios (compensatory interest) |
-| Statutory interest rates / fixed fines (RGIT) | **[RESEARCH GAP — reviewer to confirm]** — exact juros de mora % and fixed fines under the Regime Geral das Infracções Tributárias were not obtainable from an authoritative fetched source; do not state numbers without verification |
-
-### INSS Penalties
-
-**INSS Penalties**
-
-| Item | Detail | Source |
-| --- | --- | --- |
-| Non-payment / late submission | Fine of **1 to 3 minimum salaries × number of workers** on the declaration | INSS — https://www.inss.gov.mz/duvidas/ |
-| Failure to register a worker | **1 to 5 minimum salaries** | INSS — https://www.inss.gov.mz/duvidas/ |
-
-### Sector Minimum Wages (2025 from 1 July 2025; 2026 from 1 April 2026; both retroactive)
-
-Set by Ministerial Diplomas Nos. 87–94/2025 (approved 22 Sep 2025). There is no single national minimum — it is sector-based. The 2026 revision was approved by the Council of Ministers on 28 April 2026 (rises of 3% to 9.8%; public administration and kapenta fishing unchanged); its diplomas have not been sourced (AIM report via Club of Mozambique, 29 April 2026).
-
-**Sector Minimum Wages table**  _(DLA Piper Africa / SAL & Caldeira — https://www.dlapiperafrica.com/pt/mozambique/insights/2025/Approval-of-New-Minimum-Wages-2025 ; Club of Mozambique — https://clubofmozambique.com/news/mozambique-minimum-wages-increase-2-9-to-9-depending-on-sector-with-retroactive-effect-from-1-july/ ; AIM report via Club of Mozambique, 29 Apr 2026 — https://clubofmozambique.com/news/mozambique-minimum-wages-rise-between-3-and-9-8-across-sectors/)_
+2025 values set by `Diplomas Ministeriais 87–94/2025` (published on [Wayback INSS Salários Mínimos](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/salarios-minimos-em-vigor/) and [DLA Piper](https://www.dlapiperafrica.com/pt/mozambique/insights/2025/Approval-of-New-Minimum-Wages-2025)). 2026 values set by `Diplomas Ministeriais 34–41/2026` (BR I Série n.º 94 of 20 May 2026, retroactive to **1 April 2026**; public administration and kapenta fishing unchanged).
 
 | Sector | 2025 monthly minimum (MZN) | 2026 monthly minimum (MZN, from 1 Apr 2026) |
-| --- | --- | --- |
+| --- | ---: | ---: |
 | Agriculture, livestock, hunting, forestry | 6,688.00 | 7,072.00 |
 | Maritime/industrial/semi-industrial fishing | 6,726.88 | 7,063.22 |
-| Kapenta fishing | 4,991.09 | 4,991.09 (unchanged; no consensus) |
+| Kapenta fishing | 4,991.09 | 4,991.09 |
 | Mineral extraction — large companies | 15,176.66 | 16,239.06 |
 | Mineral extraction — medium enterprises | 8,008.00 | 8,488.48 |
 | Mineral extraction — micro/small (incl. salt) | 6,538.44 | 6,824.17 |
@@ -537,74 +550,107 @@ Set by Ministerial Diplomas Nos. 87–94/2025 (approved 22 Sep 2025). There is n
 | Construction | 8,400.00 | 8,652.00 |
 | Non-financial services | 10,310.00 | 10,845.00 |
 | Hotels/tourism | 9,700.00 | 10,600.00 |
-| Private security | 8,465.00 | [RESEARCH GAP — AIM reports one 2026 figure, 10,079.00, for private security and fuel retail together] |
-| Fuel retail | 9,739.00 | 10,079.00 |
-| Banking & insurance | 19,043.61 | 20,361.43 |
-| Microfinance & micro-insurance | 16,764.47 | 17,924.57 |
+| Private security (`Diploma 40/2026`) | 8,465.00 | 8,690.00 |
+| Fuel retail (`Diploma 39/2026`) | 9,739.00 | 10,079.00 |
+| Banking & insurance (`Diploma 41/2026`) | 19,043.61 | 20,361.43 |
+| Microfinance & micro-insurance (`Diploma 41/2026`) | 16,764.47 | 17,924.17 |
 
-### Municipal Personal Tax (Imposto Pessoal Autárquico)
+### Municipal Personal Tax (*Imposto Pessoal Autárquico*, `Decree 63/2009 Art. 8`)
 
-Small annual flat tax that varies by municipality (e.g., Maputo cited ~MZN 510 for 2024 per the secondary summary). [RESEARCH GAP — reviewer to confirm] current-year value per municipality. Source: the secondary summary.
+Annual municipal tax withheld from 1st-category employees' pay (`Decree 63/2009 Art. 14(2)`), set at **1% to 4%** (`Level A = 4%`, `Level D = 1%`) of the highest sectoral minimum wage in force on **30 June of the prior year** ([Decree 63/2009](https://fracessoriasa.co.mz/wp-content/uploads/2021/03/19-Decreto-63-2009-Codigo-Tributario-Autartico.pdf)). For 2026 Level A (e.g., Maputo), `4% × 19,043.61 = 761.74 MZN` — confirm current municipal notice locally.
 
 ### Test Suite
 
-Input: Resident, annual employment income 600,000, single (no dependents).
-Expected: 25% bracket → 600,000 × 25% − 35,700 = 150,000 − 35,700 = 114,300 gross IRPS; less personal deduction 1,800 = 112,500.
+Input: Resident, annual employment income 600,000.00, single (0 dependents).
+Expected: Excess above 225,000.00 = `375,000.00` (20% band) → `375,000 × 20% − 10,500 = 64,500.00` colecta; less 1,800.00 personal deduction = **62,700.00** (equals `5,225.00/mo × 12` under `Art. 65-A`).
 
-Input: Resident, annual 168,000, 2 dependents.
-Expected: 15% bracket → 168,000 × 15% − 2,100 = 25,200 − 2,100 = 23,100; less 1,800 personal − 900 (2 dependents) = 20,400.
+Input: Resident, annual 168,000.00, 2 dependents.
+Expected: Below MZN 225,000.00 `Art. 56(1)` floor → **0.00** IRPS.
 
-Input: Resident, annual 42,000, single.
-Expected: 10% bracket → 42,000 × 10% − 0 = 4,200; less 1,800 = 2,400.
+Input: Resident, annual 42,000.00, single.
+Expected: Below MZN 225,000.00 `Art. 56(1)` floor → **0.00** IRPS.
 
-Input: Resident, annual 2,000,000, single.
-Expected: 32% bracket → 2,000,000 × 32% − 141,540 = 640,000 − 141,540 = 498,460; less 1,800 = 496,660.
+Input: Resident, annual 2,000,000.00, single (0 dependents).
+Expected: Excess above 225,000.00 = `1,775,000.00` (32% band) → `1,775,000 × 32% − 141,540 = 426,460.00` colecta; less 1,800.00 personal deduction = **424,660.00**.
 
-Input: Non-resident, 200,000.
-Expected: 200,000 × 20% = 40,000. No personal deductions.
+Input: Non-resident, 200,000.00.
+Expected: `200,000 × 20% = 40,000.00`. No personal deductions (`Art. 57(2)`).
 
-Input: Monthly salary 50,000.
-Expected: Employee 3% = 1,500; employer 4% = 2,000; total 7% = 3,500 remitted by employer. (1,500 + 2,000 = 3,500. ✓)
+Input: Monthly salary 50,000.00.
+Expected: Employee 3% = `1,500.00`; employer 4% = `2,000.00`; total 7% = `3,500.00` remitted by employer (`1,500 + 2,000 = 3,500`).
 
-Input: Salary 30,000 + meal subsidy 4,000.
-Expected: INSS base = 30,000 (meal subsidy excluded). Employee 3% = 900; employer 4% = 1,200; total = 2,100.
+Input: Salary 30,000.00 + meal subsidy 4,000.00.
+Expected: INSS base = `30,000.00` (meal subsidy excluded). Employee 3% = `900.00`; employer 4% = `1,200.00`; total = `2,100.00`.
 
-## Section 11 -- Law No. 11/2025 (IRPS reform, in force 1 January 2026)
+```oa-check
+name: MZ IRPS annual resident reconciliation (600,000 MZN, 0 dependents)
+inputs:
+  annual_salary: 600000
+  art56_min: 225000
+  band3_rate: 20
+  band3_parcela: 10500
+  personal_ded: 1800
+  paye_band_base: 1775
+  paye_band_floor: 32750
+  paye_coef: 20
+steps:
+  - excess: annual_salary - art56_min
+  - colecta: pct(excess, band3_rate) - band3_parcela
+  - annual_irps: colecta - personal_ded
+  - monthly_gross: annual_salary / 12
+  - monthly_paye: paye_band_base + pct(monthly_gross - paye_band_floor, paye_coef)
+  - paye_annualised: monthly_paye * 12
+expected:
+  excess: 375000
+  colecta: 64500
+  annual_irps: 62700
+  monthly_paye: 5225
+  paye_annualised: 62700
+```
 
-The Code changes apply from 1 January 2026. The new regulation has a separate commencement date.
+```oa-check
+name: MZ IRPS top bracket vs Art 56 floor (2,000,000 MZN and 168,000 MZN)
+inputs:
+  high_income: 2000000
+  low_income: 168000
+  art56_min: 225000
+  top_rate: 32
+  top_parcela: 141540
+  personal_ded: 1800
+steps:
+  - high_excess: max(0, high_income - art56_min)
+  - high_colecta: pct(high_excess, top_rate) - top_parcela
+  - high_irps: max(0, high_colecta - personal_ded)
+  - low_excess: max(0, low_income - art56_min)
+expected:
+  high_excess: 1775000
+  high_colecta: 426460
+  high_irps: 424660
+  low_excess: 0
+```
 
-1. Residence turns on primary residence, professional activity in Mozambique unless shown to be secondary, centre of economic interests or the specified crew rule. Check the family and official posting provisions and notify the tax authority of residence. [Law 11/2025, amended art 21](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
-2. Second-category taxpayers previously in the simplified bookkeeping or assessment regimes move to organised accounting. The separate ISPC continues under Law 9/2025. [Law 11/2025, art 4 and Law 9/2025](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
-3. Law 11/2025 removes the employment-only annual filing exemption from 1 January 2026. The exemption for taxpayers with only art 57 final-rate income remains. Effective 11 January 2027, the regulation sets June filing for first-category-only income, May where second-category income is included, and April for other ordinary cases. Article 4(1) of Decree 73/2026 defers first-category-only filing until the relevant form is approved. Confirm form approval, the payment date and operational transition for the 2026 return with AT. [Law 11/2025, art 3](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf) · [Decree 73/2026, arts 4(1) and 6 and arts 9–10 and 24 of the republished regulation](https://mooremz.co.mz/wp-content/uploads/2026/11/Regulamento-do-IRPS-Moore_2026.pdf)
-4. Digital services / e-money agent commissions: 10% final (liberatory) withholding on income from digital services and electronic-money agent commissions (including by non-residents); broadened taxable base for digital services performed/used in Mozambique.
-5. Capital gains: new autonomous regime (Art. 54-A) taxed on the 10%–32% scale.
-6. Second-category taxpayers: must keep organized accounting.
+## Section 11 -- Law No. 11/2025 & Law No. 9/2025 (In Force 1 January 2026)
 
-Sources: DLA Piper Africa / SAL & Caldeira — https://www.dlapiperafrica.com/en/mozambique/insights/2026/Changes-to-the-Personal-Income-Tax-Code ; EY — https://www.ey.com/pt_mz/technical/tax-alerts/alteracoes-do-codigo-do-irps-em-mocambique ; Law text — https://www.lexlink.eu/conteudo/geral/mocambique/4123555/lei-no-112025/147/por-tema
+`Law 11/2025` (IRPS) and `Law 9/2025` (ISPC) took effect on **1 January 2026**; `Decree 73/2026` (new RCIRPS) enters into force on **11 January 2027**.
 
-## Section 12 -- Open Items (figures NOT confirmed from authoritative fetched sources)
-
-[RESEARCH GAP — reviewer to confirm] each of the following before publishing a number:
-
-1. Check ISPC eligibility and obligations against Law 9/2025 for income from 1 January 2026, and the applicable regulations. Legacy limits and examples in this guide remain dated. [Law 9/2025](https://miramar.co.mz/wp-content/uploads/2026/01/Tax_Update_Key_Amendments_to_Mozambican_Tax_Legislation_1767376440.pdf)
-2. AT official IRPS rate/process pages could not be fetched directly (certificate error); bracket data corroborated by the secondary summary — confirm against AT when accessible.
-3. Exact IRPS penalty/interest rates (juros de mora %, fixed fines under RGIT) — not obtained; verify before publishing numbers.
-4. INSS payment deadline conflict — INSS site says by the 10th of the following month; the secondary summary says by the 15th. Resolve against INSS legislation.
-5. Whether the MZN 1,800 personal deduction / dependent deductions survive Law 11/2025 — not confirmed for 2026.
-6. Municipal personal tax (Imposto Pessoal Autárquico) — varies by municipality (Maputo ~MZN 510 for 2024 per the secondary summary); confirm current-year value.
+1. **Residence (`Law 11/2025 Art. 21`)** — Turns on primary residence, professional activity in Mozambique unless shown to be secondary, centre of economic interests, or Mozambican crew rule, plus mandatory communication of residence (`Art. 21(4)`).
+2. **2nd-category organised accounting (`Law 11/2025 Arts. 3, 4, 72`)** — Simplified IRPS regimes (`Arts. 30(1)(b)–(c), 33, 73, 74`) are repealed; affected taxpayers move to organised accounting (`técnico de contas` designation deferred to May 2027 under `Decree 73/2026 Art. 4(3)`).
+3. **ISPC continues (`Law 9/2025`, `AT Comunicado N.º 9/2026`)** — MZN 4,000,000.00 ceiling; 3%/4%/5% goods, 12% general services, 15% liberal professions (5-year limit), 20% excess; `Art. 7` exemption repealed.
+4. **Employment-only annual return (`Law 11/2025 Art. 3`, `Decree 73/2026 Arts. 4(1), 10(1)(a)`)** — Waiver repealed from 1 Jan 2026; filing scheduled for June (`Art. 10(1)(a)`) but **deferred until AT approves the form** (`Art. 4(1)`).
+5. **Digital / e-money 10% final WHT (`Art. 57(3)(e)–(f)`)** — 10% final WHT on e-money agent commissions (remitted by 20th) and non-resident digital goods/services (remitted by **10th** under `Decree 73/2026 Art. 28-A`).
+6. **Autonomous capital gains (`Art. 54-A`)** — Taxed on the 10%–32% scale, filed and paid within 30 days (`Decree 73/2026 Arts. 10(1)(c), 24(3)`). Unsubstantiated/confidential expenses taxed at 35% (`Art. 54-A(2)`).
 
 ## PROHIBITIONS
 
-- NEVER apply the progressive scale without confirming residency — non-residents pay a flat 20%
-- NEVER apply personal/dependent deductions to a non-resident
-- NEVER include the meal subsidy in the INSS contribution base
-- NEVER state a total INSS rate other than 7% (3% employee + 4% employer)
-- NEVER include IRPS itself, fines, drawings, or personal expenses as deductions
-- Confirm eligibility under Law 9/2025 before applying the separate ISPC. Use Law 11/2025 for the 2026 IRPS regime transition.
-- NEVER invent juros de mora / RGIT penalty rates — they are a RESEARCH GAP
-- NEVER assume the >180-day residency test for 2026 — Law 11/2025 replaced it
-- NEVER present tax calculations as definitive — always label as estimated and pending reviewer sign-off
-- NEVER rely on the published parcela-a-abater continuity without the reviewer note in Section 1
+- NEVER omit the `CIRPS Art. 56(1)` **MZN 225,000.00** minimum non-taxable subtraction before applying `Art. 54` brackets.
+- NEVER deduct employee 3% INSS from 1st-category employment income (`CIRPS Art. 29` prohibits any deductions).
+- NEVER state that ISPC was abolished in 2026 (`Law 9/2025` continues and expands ISPC to MZN 4,000,000).
+- NEVER apply the progressive scale without confirming residency (`Law 11/2025 Art. 21`) — non-residents pay flat 20% (`Art. 57(2)`).
+- NEVER apply `Art. 60(1)` personal/dependent deductions to a non-resident.
+- NEVER include the meal subsidy in the INSS contribution base (`Decree 51/2017 Art. 11`).
+- NEVER state a total INSS rate other than 7% (3% employee + 4% employer).
+- NEVER include IRPS itself, fines, drawings, or personal expenses as 2nd-category deductions.
+- NEVER present tax calculations as definitive — always label as estimated and pending local Mozambican practitioner review.
 
 ## Disclaimer
 
