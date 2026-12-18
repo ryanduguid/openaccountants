@@ -1,12 +1,12 @@
 ---
 name: hk-corporate-income-tax
-description: "Source-cited draft: corporate income tax for Hong Kong (tax year 2025) — rates, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
+description: "Source-cited draft: corporate income tax for Hong Kong (2025/26 and 2026/27) — rates, Pillar Two HKMTT, thresholds and rules with primary-source citations. Unverified; pending local-accountant review."
 jurisdiction: HK
 category: international
-tax_year: 2025
-tax_year_notes: Year of assessment 2025/26, from 1 April 2025 to 31 March 2026.
-last_updated: 2026-12-01
-version: 1.4
+tax_year: 2026
+tax_year_notes: Years of assessment 2025/26 and 2026/27 (years ending 31 March 2026 and 31 March 2027), plus Pillar Two / HKMTT for fiscal years beginning on or after 1 January 2025.
+last_updated: 2026-12-15
+version: 1.5
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -42,11 +42,19 @@ A fictional corporation has HKD 3,000,000 in 2025/26 assessable profits eligible
 
 ## Cross-border receipts and payments
 
-Hong Kong generally imposes no withholding tax on ordinary dividends and interest paid to nonresidents. Verify the character of the payment and any recipient liability. [Invest Hong Kong, tax basics](https://www.investhk.gov.hk/en/setting-hong-kong/tax-basics/)
+Hong Kong generally imposes no withholding tax on ordinary dividends and interest paid to nonresidents. Verify the character of the payment and any recipient liability. [Inland Revenue Department, Profits Tax](https://www.ird.gov.hk/eng/tax/bus_pft.htm) · [Inland Revenue Department, Brief Guide for 2025–26](https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf)
 
 For a nonresident's covered income under sections 15(1)(a), (b), (ba) or (bb), the person paying or crediting the amount must deduct enough to meet the applicable tax. For the royalty categories in sections 15(1)(a), (b) and (ba), section 21A generally deems 30% of the amount to be assessable profits. The base is 100% if the intellectual property was previously owned by a person carrying on business in Hong Kong and the sum is paid or accrues to an associate as specified in section 21A. Confirm the category, ownership, relationship, taxpayer rate, any treaty relief and BIR54 requirements before determining the amount to deduct. [Inland Revenue Department, Profits Tax](https://www.ird.gov.hk/eng/tax/bus_pft.htm) · [Departmental Interpretation and Practice Notes 22, paras 27–37](https://www.ird.gov.hk/eng/pdf/dipn22.pdf#page=13) · [Inland Revenue Department, return forms](https://www.ird.gov.hk/eng/tax/bus_cpt.htm)
 
 Under the foreign-sourced income exemption regime, certain foreign interest, dividends, intellectual property income and equity interest disposal gains accruing from 1 January 2023 to a multinational enterprise group entity and received in Hong Kong can be chargeable. The scope of disposal gains expanded from 1 January 2024. Determine whether the taxpayer is a covered entity, when the income accrued, whether it was received in Hong Kong and whether an exception or relief applies. Check economic substance, participation, intellectual property nexus and intra-group transfer relief by income type. Complete the applicable S19 disclosure. [Inland Revenue Department, foreign-sourced income exemption](https://www.ird.gov.hk/eng/tax/bus_fsie.htm) · [Inland Revenue Department, supplementary forms](https://www.ird.gov.hk/eng/tax/bus_cpt.htm)
+
+## Pillar Two global minimum tax and recent amendments
+
+Under the Inland Revenue (Amendment) (Minimum Tax for Multinational Enterprise Groups) Ordinance 2025 (Ordinance No. 21 of 2025, enacted 6 June 2025), Part 4AA and Schedules 61–64 (plus Schedule 65 and amended section 51AAB) impose a 15% global minimum tax under the Income Inclusion Rule (IIR) and a Hong Kong minimum top-up tax (HKMTT, designed as a qualified domestic minimum top-up tax) on multinational enterprise (MNE) groups with annual consolidated revenue of at least EUR 750 million in at least 2 of the 4 immediately preceding fiscal years. Both IIR and HKMTT apply to fiscal years beginning on or after 1 January 2025 and hold OECD transitional qualified status from that date; the Undertaxed Profits Rule (UTPR) is deferred to a date to be appointed by the Secretary for Financial Services and the Treasury. A statutory definition of "Hong Kong resident entity" (incorporated or constituted in Hong Kong, or if outside Hong Kong, normally managed or controlled in Hong Kong) took retrospective effect from 1 January 2024. [Inland Revenue Department, global minimum tax and HKMTT](https://www.ird.gov.hk/eng/tax/bus_beps.htm) · [Ordinance No. 21 of 2025](https://www.ird.gov.hk/eng/pdf/iro/gazette/ord_112_21_2025.pdf)
+
+In-scope groups apply for a unique group code using paper Form IR1485. Each Hong Kong Part 4AA entity (or an annually appointed designated local entity) must file an annual top-up tax notification within 6 months after the reporting fiscal year end and file the top-up tax return (BIR82) electronically via the Pillar Two Portal (return-filing functions launched 26 October 2026) within 15 months after the reporting fiscal year end (18 months for the first transition year). Hong Kong signed the GloBE Information Return Multilateral Competent Authority Agreement (GIR MCAA) on 21 April 2026, enabling qualifying group GIR exchange under Schedule 63 section 6. Top-up tax is deemed profits tax with no provisional top-up tax charged, payment due 1 month after the later of the return filing deadline or assessment notice, and a 2-month objection period. [Inland Revenue Department, global minimum tax and HKMTT](https://www.ird.gov.hk/eng/tax/bus_beps.htm)
+
+Two further Inland Revenue Ordinance amendments were gazetted in late 2026: Ordinance No. 8 of 2026 (Crypto-Asset Reporting Framework and Amended Common Reporting Standard, gazetted 13 November 2026, adding Part 8B registration, due diligence and reporting rules) and Ordinance No. 15 of 2026 (Tax Concessions for Shipping-related Activities and Physical Commodity Trading, gazetted 4 December 2026). Confirm commencement and eligibility provisions in the gazetted texts before relying on either regime. [Inland Revenue Ordinance amendment register](https://www.ird.gov.hk/eng/ppr/iro.htm) · [Ordinance No. 8 of 2026](https://www.ird.gov.hk/eng/pdf/iro/gazette/ord_112_8_2026.pdf) · [Ordinance No. 15 of 2026](https://www.ird.gov.hk/eng/pdf/iro/gazette/ord_112_15_2026.pdf)
 
 ## File the 2025/26 return
 

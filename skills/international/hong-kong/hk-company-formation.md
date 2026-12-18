@@ -4,8 +4,8 @@ description: "Source-cited draft: company formation & entity choice for Hong Kon
 jurisdiction: HK
 category: formation
 tax_year: 2026
-last_updated: 2026-12-02
-version: 1.2
+last_updated: 2026-12-15
+version: 1.3
 review_status: pending_review
 tier: 2
 license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
@@ -13,7 +13,7 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Hong Kong company formation and first reporting
 
-Use this guide for an ordinary local private company limited by shares in 2026. Confirm the company's activity, ownership and licence requirements before choosing the entity. A company limited by guarantee, a registered non-Hong Kong company, a re-domiciled company and a recognised investment vehicle can have different requirements.
+Use this guide for an ordinary local private company limited by shares in 2026. Confirm the company's activity, ownership and licence requirements before choosing the entity. A company limited by guarantee, a registered non-Hong Kong company, a re-domiciled company under the Companies (Amendment) (No. 2) Ordinance 2025 (Ordinance No. 14 of 2025, enacted 23 May 2025, section 820C(1) registration, Form IRBR5 for business registration and Form NAR1 within 42 days after each anniversary of re-domiciliation) and a recognised investment vehicle can have different requirements. [IRD, IRO amendment register](https://www.ird.gov.hk/eng/ppr/iro.htm) · [Ordinance No. 14 of 2025](https://www.ird.gov.hk/eng/pdf/iro/gazette/ord_112_14_2025.pdf) · [IRD 2025–26 brief guide](https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf) · [Companies Registry annual return calculator](https://www.cr.gov.hk/en/compliance/annual-return/calculator.htm)
 
 ## Incorporation
 
@@ -21,6 +21,7 @@ Use this guide for an ordinary local private company limited by shares in 2026. 
 - **Directors.** Appoint at least 1 natural-person director. A director need not be a Hong Kong resident under the ordinary Companies Ordinance rules. Confirm the appointee's consent and eligibility. [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm).
 - **Company secretary and office.** Appoint a company secretary and maintain a Hong Kong registered office. An individual secretary must ordinarily reside in Hong Kong. A corporate secretary needs a registered or principal office in Hong Kong. A sole director cannot also serve as secretary. A private company also cannot appoint a corporate secretary if the same person is sole director of both companies. [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm).
 - **One-stop application.** Submit Form NNC1, the articles of association, notice IRBR1 and both sets of prescribed fees to the Companies Registry. Use the same submission channel for the company and business registration documents. Keep the Certificate of Incorporation and the Business Registration Certificate. [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm) and [Inland Revenue Department one-stop FAQ](https://www.ird.gov.hk/eng/faq/osbrq.htm).
+- **Unique Business Identifier (UBI).** Following Phase 1 (Limited Partnership Funds from 1 November 2021) and Phase 2 (Companies Ordinance Cap. 622 companies and other Registry-administered entities from 27 December 2023), the 8-digit Business Registration Number (BRN) serves as the UBI and, for entities incorporated or registered on or after 27 December 2023, as the number on the Certificate of Incorporation. Entities registered before 27 December 2023 without a BRN (such as companies exempt under Cap. 310) receive an alphabetic-prefixed dummy BRN (e.g., `C`-prefixed for local companies) solely as a UBI without creating Business Register records. [IRD, Unique Business Identifier](https://www.ird.gov.hk/eng/tax/bre_ubi.htm) and [Companies Registry UBI flyer](https://www.cr.gov.hk/en/publications/docs/UBI_Flyer-e.pdf).
 - **Companies Registry fee.** From 1 October 2020, the ordinary incorporation application fee for a local company with share capital is HK$1,545 for electronic filing and HK$1,720 for hard copy. Apply the separate business registration fee and levy below. [Companies Registry External Circular 4/2020](https://www.cr.gov.hk/en/publications/docs/ec4-2020-e.pdf#page=4) and [Companies Registry incorporation FAQ](https://www.cr.gov.hk/en/faq/local-company/incorporation.htm).
 - **Business registration fee and levy.** For the applicable period 1 April 2026 to 31 March 2027, the ordinary 1-year certificate costs HK$2,350, comprising a HK$2,200 fee and HK$150 levy. The 3-year certificate costs HK$6,170, comprising a HK$5,720 fee and HK$450 levy. Use the date of the incorporation submission for the first certificate's fee. The certificate starts on incorporation. For renewal, use the commencement date of the renewal certificate. [Inland Revenue Department Business Registration Fee and Levy Table, p. 1](https://www.ird.gov.hk/eng/pdf/brfee_table.pdf#page=1).
 - **Business commencement.** A local company incorporated via the one-stop service must separately notify the Business Registration Office within 1 month after it commences business. Keep the actual activity, commencement date, address and notification evidence. [Inland Revenue Department one-stop FAQ](https://www.ird.gov.hk/eng/faq/osbrq.htm).
