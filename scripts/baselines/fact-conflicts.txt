@@ -82,7 +82,6 @@ skills/international/luxembourg::occupational health
 skills/international/luxembourg::pension
 skills/international/montenegro::labour fund
 skills/international/montenegro::pension disability insurance
-skills/international/mozambique::inss total
 skills/international/netherlands::above eur
 skills/international/nicaragua::enfermedad y maternidad
 skills/international/nigeria::finance act

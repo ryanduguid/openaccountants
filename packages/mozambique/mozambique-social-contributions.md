@@ -1,10 +1,10 @@
 ---
 name: mozambique-social-contributions
-description: Use this skill whenever asked about Mozambique social security contributions (INSS), payroll, or personal income tax (IRPS) for employees, employers, or self-employed individuals. Trigger on phrases like "how much INSS do I pay", "Mozambique social security", "INSS employer rate", "INSS employee 3%", "Segurança Social", "Instituto Nacional de Segurança Social", "Mozambique payroll tax", "IRPS calculation", "Mozambique income tax brackets", "PAYE Mozambique", "salário mínimo", "Mozambican minimum wage", or any question about Mozambique payroll or social-contribution obligations. Also trigger when classifying bank statement transactions that relate to INSS debits, IRPS/PAYE remittances, or salary payments from Mozambican banks (BCI, Millennium BIM, Standard Bank Moçambique, Absa Moçambique). This skill covers the 4% employer / 3% employee INSS rates, contribution base, registration and payment deadlines, IRPS resident brackets and PAYE, non-resident flat withholding, minimum wages by sector, bank statement classification patterns, and edge cases. ALWAYS read this skill before touching any Mozambique payroll or social-contribution work.
-version: 0.4
+description: Use this skill whenever asked about Mozambique social security contributions (INSS), payroll, or personal income tax (IRPS) for employees, employers, or self-employed individuals in 2026. Trigger on phrases like "how much INSS do I pay", "Mozambique social security", "INSS employer rate", "INSS employee 3%", "Segurança Social", "Instituto Nacional de Segurança Social", "Mozambique payroll tax", "IRPS calculation", "Mozambique income tax brackets", "PAYE Mozambique", "salário mínimo", "Mozambican minimum wage", or any question about Mozambique payroll or social-contribution obligations. Also trigger when classifying bank statement transactions that relate to INSS debits, IRPS/PAYE remittances, or salary payments from Mozambican banks (BCI, Millennium BIM, Standard Bank Moçambique, Absa Moçambique). This skill covers Decree 51/2017 INSS rates (4% employer / 3% employee), contribution base, registration, payment window (20th–10th), statutory penalties (Arts. 90, 94, 98), IRPS resident brackets with the Art. 56 MZN 225,000 minimum, Art. 29 no-INSS-deduction rule, and 2026 sectoral minimum wages. ALWAYS read this skill before touching any Mozambique payroll or social-contribution work.
+version: 0.5
 jurisdiction: MZ
-tax_year: 2025
-last_updated: 2026-11-10
+tax_year: 2026
+last_updated: 2026-12-15
 review_status: pending_review
 depends_on:
   - social-contributions-workflow-base
@@ -15,9 +15,9 @@ license: AGPL-3.0-or-later (code) / OpenAccountants Guide License v1.0 (content)
 
 # Mozambique Social Security (INSS) & Payroll Tax
 
-## Mozambique Social Security (INSS) & Payroll Tax Skill v0.4
+> **Tier 2 (primary-source verified) — pending local Mozambican practitioner sign-off.** Verified against [Decree 51/2017 (INSS Mandatory Social Security Regulation)](https://fracessoriasa.co.mz/wp-content/uploads/2021/05/41-Decreto-51-2017-Aprova-o-regulamento-de-seguranca-social-obrigatoria.pdf), [Wayback INSS Taxa Contributiva](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/taxa-contributiva-contribuinte/), [Wayback INSS Dúvidas](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/duvidas/), [Wayback INSS Salários Mínimos](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/salarios-minimos-em-vigor/), [Law 19/2017 (CIRPS)](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf), [BR I Série n.º 248, Supl. n.º 1 (Laws 9–12/2025)](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FLEI%2FBR_248_I_SERIE_SUPLEMENTO_2025.pdf), [AT CIRPS 100 Questões](https://media.base44.com/files/public/6a10556912996cfabed12a84/d933269e8_CdigodoImpostoSobreoRendimentodePessoasSingularesCIRPS1.pdf), [Decree 73/2026 (RCIRPS)](https://mooremz.co.mz/wp-content/uploads/2026/11/Regulamento-do-IRPS-Moore_2026.pdf), [RGIT Decree 46/2002](https://www.at.gov.mz/api/webdav?path=%2FLEGISLA%C3%87%C3%83O%2FLEGISLA%C3%87%C3%83O%20FISCAL%2FDECRETO%2FDecreto%2046%202002%20de%2026%20Dezembro%20codigo%20RGIT.pdf) and [Decree 63/2009 (Municipal Tax Code)](https://fracessoriasa.co.mz/wp-content/uploads/2021/03/19-Decreto-63-2009-Codigo-Tributario-Autartico.pdf).
 
-Mozambique **does** levy a personal income tax (IRPS), so this skill covers both the **INSS social contribution** (the primary subject) and the **IRPS payroll/PAYE reality** an employer must withhold. It is **not** a no-PIT jurisdiction.
+Mozambique **does** levy a personal income tax (IRPS) alongside mandatory social security (INSS). Under `CIRPS Art. 29`, employee 3% INSS is **not deductible** from 1st-category employment income for IRPS.
 
 ## Section 1 -- Quick reference
 
@@ -26,485 +26,382 @@ Mozambique **does** levy a personal income tax (IRPS), so this skill covers both
 | Field | Value |
 | --- | --- |
 | Country | Mozambique (Republic of Mozambique) |
-| Currency | Mozambican Metical (MZN / MT) -- this skill uses MZN only |
-| Tax year | Calendar year (1 Jan -- 31 Dec) |
-| Social security authority | Instituto Nacional de Segurança Social (INSS) |
-| Tax authority | Autoridade Tributária de Moçambique (AT) |
-| INSS employer rate | **4%** of monthly remuneration (secondary summary; mozambiqueexpert) |
-| INSS employee rate | **3%** of monthly remuneration (secondary summary; mozambiqueexpert) |
-| INSS total rate | **7%** (secondary summary; mozambiqueexpert) |
-| INSS contribution floor | None found in authoritative sources [RESEARCH GAP -- reviewer to confirm] |
-| INSS contribution ceiling | None found in authoritative sources [RESEARCH GAP -- reviewer to confirm] |
-| INSS payment window | 20th of current month -- 10th of following month, via INSS e-platform (mozambiqueexpert) |
-| IRPS resident regime | Progressive 10%--32% on annual taxable income (secondary summary) |
-| IRPS PAYE remittance | By the 20th of the following month (secondary summary) |
-| Non-resident IRPS | Flat 20% definitive withholding on Mozambique-source income (secondary summary) |
-| Validated by | Pending -- requires sign-off by a Mozambican licensed tax professional |
-| Validation date | Pending |
+| Currency | Mozambican Metical (MZN / MT) — this skill uses MZN only |
+| Tax year | Calendar year (1 Jan – 31 Dec) |
+| Social security authority | Instituto Nacional de Segurança Social (INSS) — [Wayback INSS](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/duvidas/) |
+| Tax authority | Autoridade Tributária de Moçambique (AT) — [at.gov.mz](https://www.at.gov.mz/) |
+| INSS employer rate | **4%** of monthly contribution base (`Decree 51/2017`; INSS *Taxa Contributiva*) |
+| INSS employee rate | **3%** of monthly contribution base (`Decree 51/2017`; INSS *Taxa Contributiva*) |
+| INSS total rate | **7%** combined (`Decree 51/2017`; INSS *Taxa Contributiva*) |
+| INSS contribution floor / ceiling | No statutory salary cap or floor in `Decree 51/2017` (subject to sectoral minimum-wage law) |
+| INSS payment window | **20th of reference month to 10th of following month** via SISSMO (`Decree 51/2017 Arts. 12(2), 14(3)`) |
+| IRPS resident regime | Progressive 10%–32% on annual taxable income above `MZN 225,000.00` (`CIRPS Arts. 54, 56`) |
+| IRPS PAYE remittance | By the **20th** of the following month (`Decree 73/2026 Art. 25(3)`) |
+| Non-resident IRPS | Flat **20%** definitive withholding on Mozambique-source income (`CIRPS Art. 57(2)`) |
+| Validated by | Pending — requires sign-off by a Mozambican licensed tax professional |
 
-**INSS contribution overview**
+**INSS contribution overview**  _([Decree 51/2017](https://fracessoriasa.co.mz/wp-content/uploads/2021/05/41-Decreto-51-2017-Aprova-o-regulamento-de-seguranca-social-obrigatoria.pdf); [Wayback INSS Taxa](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/taxa-contributiva-contribuinte/))_
 
 | Party | Rate | Mechanism |
 | --- | --- | --- |
-| Employee | 3% | Withheld by employer from gross remuneration (secondary summary) |
-| Employer | 4% | Paid by employer on top of remuneration (secondary summary) |
-| **Total remitted** | **7%** | Employer remits combined 3% + 4% to INSS (secondary summary; mozambiqueexpert) |
+| Employee | 3% | Withheld by employer from remuneration (`Decree 51/2017`); NOT IRPS-deductible (`CIRPS Art. 29`) |
+| Employer | 4% | Paid by employer on top of remuneration |
+| **Total remitted** | **7%** | Employer remits combined 3% + 4% via SISSMO (20th–10th window) |
 
-*Arithmetic check: 3% (employee) + 4% (employer) = 7% (total). ✓*
+*Arithmetic check: 3% (employee) + 4% (employer) = 7% (total).*
 
 **Conservative defaults**
 
 | Ambiguity | Default |
 | --- | --- |
-| Unknown whether worker is employee vs self-employed | Assume employee; INSS 7% (4%+3%) applies |
-| Unknown which pay items are in the contribution base | Include only basic wage + regular consistent items; EXCLUDE meal subsidy, one-off bonuses, reimbursements (secondary summary) |
-| Unknown residency for IRPS | Ask -- do not assume; resident = worldwide progressive, non-resident = flat 20% (secondary summary) |
-| Unknown whether foreign employee has home-country scheme | Apply INSS; exemption is by request only (secondary summary) |
-| Unknown contribution floor/ceiling | Apply rate to full remuneration base; no statutory cap found [RESEARCH GAP] |
-| Unknown sector for minimum-wage check | STOP -- minimum wage is sector-specific (DLA Piper) |
+| Unknown whether worker is employee vs self-employed | Assume employee (*trabalhador por conta de outrem*); INSS 7% (4% + 3%) applies (`Decree 51/2017 Art. 3`) |
+| Unknown which pay items are in contribution base | Include basic wage + regular items (`Art. 11(1)`); exclude meal subsidy & irregular reimbursements |
+| Unknown residency for IRPS | Ask — confirm under `Law 11/2025 Art. 21` before computing |
+| Unknown whether foreign worker has home-country scheme | Apply INSS unless consular/certified proof under `Decree 51/2017 Art. 4` is approved |
+| Unknown sector for minimum-wage check | STOP — minimum wage is sector-specific (`Diplomas 34–41/2026`) |
 
 ## Section 2 -- Required inputs and refusal catalogue
 
 ### Required inputs
 
-**Minimum viable** -- monthly gross remuneration and a breakdown of pay components (so the contribution base can be isolated), plus worker status (employee vs self-employed).
+**Minimum viable** — monthly gross remuneration and a breakdown of pay components (to isolate the `Art. 11(1)` contribution base), plus worker status (employee vs self-employed).
 
-**Recommended** -- residency status for IRPS, sector (for minimum-wage validation), and whether the worker is a foreign employee with a comparable home-country scheme.
+**Recommended** — residency status under `Law 11/2025 Art. 21`, sector (for minimum-wage validation), number of dependents (`0–4+`), and whether the worker is a foreign employee with consular-certified home-country coverage.
 
-**Ideal** -- INSS registration confirmation, prior payroll runs, and the AT NUIT (Número Único de Identificação Tributária) for the employer.
+**Ideal** — INSS registration confirmation, prior SISSMO declarations, and employer NUIT.
 
 ### Refusal catalogue
 
-- **R-MZ-INSS-1 -- Contribution base unclear** — "The INSS base includes basic wages, seniority/management bonuses, regular productivity/attendance premiums, night-work pay and consistent allowances/commissions, but EXCLUDES meal subsidies, irregular one-off bonuses and expense reimbursements. Cannot compute INSS without an itemised pay breakdown." (Trigger: pay components not itemised.)  _(secondary summary; mozambiqueexpert)_
-- **R-MZ-INSS-2 -- INSS arrears / penalties** — "Late INSS contributions attract monthly late-payment interest plus administrative fines; the exact percentages are not stated in authoritative sources [RESEARCH GAP -- reviewer to confirm]. Do not quantify arrears without an INSS statement. Escalate to a Mozambican licensed professional." (Trigger: client has unpaid INSS contributions.)  _([RESEARCH GAP -- reviewer to confirm])_
-- **R-MZ-INSS-3 -- Foreign-employee exemption** — "Foreign employees may request exemption only where they contribute to a comparable scheme in their home country. This is by application, not automatic. Escalate to confirm before excluding INSS." (Trigger: foreign employee claims INSS exemption.)  _(secondary summary)_
-- **R-MZ-IRPS-1 -- New IRPS residency / Law 11/2025 effects** — "Law No. 11/2025 (effective 29 Dec 2025) redefined residency (removed the 180-day test), introduced a 10% final withholding on digital-service income and e-money agent commissions, and added an autonomous capital-gains regime (Art. 54-A). These require case-specific analysis. Escalate to a Mozambican licensed professional." (Trigger: client circumstances touch residency, digital-service income, electronic-money agent commissions, or capital gains.)  _(DLA Piper)_
-- **R-MZ-IRPS-2 -- Exact penalty quantification** — "Exact statutory IRPS penalty figures in MZN were not located from the authority; secondary estimates cite roughly USD 100--USD 33,000 plus interest [RESEARCH GAP -- reviewer to confirm]. Do not state a definitive figure. Escalate." (Trigger: client asks for the exact MZN penalty for late filing/payment.)  _([RESEARCH GAP -- reviewer to confirm])_
+- **R-MZ-INSS-1 -- Contribution base unclear** — *"Under Decree 51/2017 Art. 11(1), the INSS base includes salary, seniority bonuses, management bonuses, regular productivity/attendance premiums, substitution pay, night-work pay and regular commissions/allowances, and excludes meal subsidies and irregular reimbursements. Provide an itemised pay breakdown."*
+- **R-MZ-INSS-2 -- INSS arrears / penalties** — *"Late INSS contributions accrue 2% per month or fraction thereof (`Decree 51/2017 Art. 98(1)`), plus administrative fines of 1–5 / 1–3 / 1–2 sector minimum salaries per affected worker (`Art. 94`), and retaining employee 3% INSS is punishable as criminal abuso de confiança (`Art. 90`). Escalate with the SISSMO statement before settling arrears."*
+- **R-MZ-INSS-3 -- Foreign-employee exemption** — *"Foreign employees are exempt only with consular-authenticated or official home-country social-security proof (`Decree 51/2017 Art. 4`). Apply INSS until approved."*
+- **R-MZ-IRPS-1 -- Law 11/2025 residency, digital WHT & capital gains** — *"Law 11/2025 (effective 1 Jan 2026) replaced the 180-day residency test (`Art. 21`), added 10% final WHT on digital goods/services and e-money commissions (`Art. 57(3)(e)–(f)`), and created autonomous capital gains (`Art. 54-A`). Escalate complex cases to a Mozambican practitioner."*
+- **R-MZ-IRPS-2 -- Tax penalty quantification** — *"Under `RGIT Decree 46/2002`, late/missing returns carry MZN 3,000–65,000 (`Art. 25`, doubled for companies under `Art. 13(4)`), unremitted withholding carries 1×–2× unpaid tax (`Art. 24`), and compensatory interest shifts from `12-month MAIBOR + 2 p.p.` to `taxa de juro directora + 2 p.p.` under `Decree 73/2026 Art. 20(6)`. Confirm post-2006 RGIT consolidation before quantifying formal assessments."*
 
 ## Section 3 -- Payment pattern library
 
-Deterministic pre-classifier for Mozambican bank statement transactions. Match by case-insensitive substring on the counterparty/reference. INSS and IRPS payments always EXCLUDE from any VAT return or revenue/expense classification -- they are statutory payroll obligations, not business supplies. (Portuguese is the official language; references appear in Portuguese.)
-
 ### 3.1 INSS social-security debits
 
-**INSS social-security debit patterns**
+| Pattern | Treatment | Notes |
+| --- | --- | --- |
+| INSS, I.N.S.S. | EXCLUDE — INSS contribution | Monthly 7% (4% employer + 3% employee) remittance |
+| SEGURANCA SOCIAL, SEGURANÇA SOCIAL | EXCLUDE — INSS contribution | Portuguese-language reference |
+| INST NACIONAL SEGURANCA SOCIAL | EXCLUDE — INSS contribution | Full authority name |
+| CONTRIBUICAO INSS, CONTRIBUIÇÃO INSS | EXCLUDE — INSS contribution | Explicit contribution reference |
+
+### 3.2 IRPS / PAYE tax remittances (NOT INSS)
 
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| INSS, I.N.S.S. | EXCLUDE -- INSS contribution | Monthly 7% (4% employer + 3% employee) remittance |
-| SEGURANCA SOCIAL, SEGURANÇA SOCIAL | EXCLUDE -- INSS contribution | Portuguese-language reference |
-| INST NACIONAL SEGURANCA SOCIAL | EXCLUDE -- INSS contribution | Full authority name |
-| CONTRIBUICAO INSS, CONTRIBUIÇÃO INSS | EXCLUDE -- INSS contribution | Explicit contribution reference |
-
-### 3.2 IRPS / PAYE tax remittances (NOT INSS -- do not confuse)
-
-**IRPS/PAYE tax remittance patterns**
-
-| Pattern | Treatment | Notes |
-| --- | --- | --- |
-| IRPS | EXCLUDE -- income tax (PAYE), not INSS | Withheld employee income tax remitted to AT |
-| AUTORIDADE TRIBUTARIA, AT MOCAMBIQUE | EXCLUDE -- tax payment | AT remittance, not social security |
-| EDECLARACAO, eDeclaração | EXCLUDE -- tax filing/payment | AT income-tax platform |
-| IRPC | EXCLUDE -- corporate income tax | Company-level, not payroll INSS |
-| IVA, VAT | EXCLUDE -- value added tax (16%) | Not INSS |
+| IRPS | EXCLUDE — income tax (PAYE), not INSS | Remitted to AT by 20th (`Modelo 19`) |
+| AUTORIDADE TRIBUTARIA, AT MOCAMBIQUE | EXCLUDE — tax payment | AT remittance |
+| EDECLARACAO, eDeclaração | EXCLUDE — tax filing/payment | AT portal |
+| IRPC, IVA, ISPC | EXCLUDE — corporate/VAT/ISPC tax | Not INSS |
 
 ### 3.3 Salary and payroll (exclude from INSS classification)
 
-**Salary and payroll patterns**
-
 | Pattern | Treatment | Notes |
 | --- | --- | --- |
-| SALARIO, SALÁRIO, ORDENADO (outgoing) | EXCLUDE -- payroll expense | Gross wage payment, not the INSS remittance |
-| VENCIMENTO, PAGAMENTO SALARIAL (outgoing) | EXCLUDE -- payroll expense | Same |
-| SALARIO, ORDENADO (incoming) | EXCLUDE -- employment income received | Not an INSS payment |
+| SALARIO, SALÁRIO, ORDENADO (outgoing) | EXCLUDE — payroll expense | Net wage payment |
+| VENCIMENTO, PAGAMENTO SALARIAL (outgoing) | EXCLUDE — payroll expense | Same |
+| SALARIO, ORDENADO (incoming) | EXCLUDE — employment income received | Not an INSS payment |
 
 ### 3.4 Mozambican banks -- typical debit descriptions
 
-**Mozambican banks typical debit descriptions**
-
 | Bank | Typical description | Treatment |
 | --- | --- | --- |
-| BCI (Banco Comercial e de Investimentos) | "INSS" or "SEGURANCA SOCIAL" | EXCLUDE -- INSS |
-| Millennium BIM | "INSS CONTRIB" or "SEGURANÇA SOCIAL" | EXCLUDE -- INSS |
-| Standard Bank Moçambique | "INSS" or "INST NAC SEG SOCIAL" | EXCLUDE -- INSS |
-| Absa Moçambique | "INSS" or "CONTRIBUICAO SOCIAL" | EXCLUDE -- INSS |
+| BCI | "INSS" or "SEGURANCA SOCIAL" | EXCLUDE — INSS |
+| Millennium BIM | "INSS CONTRIB" or "SEGURANÇA SOCIAL" | EXCLUDE — INSS |
+| Standard Bank Moçambique | "INSS" or "INST NAC SEG SOCIAL" | EXCLUDE — INSS |
+| Absa Moçambique | "INSS" or "CONTRIBUICAO SOCIAL" | EXCLUDE — INSS |
 
 ## Section 4 -- Worked examples
 
-All examples use a hypothetical Maputo employer. INSS figures are recomputed to the cent. Contribution base = pensionable remuneration after excluding meal subsidy, one-off bonuses and reimbursements (secondary summary).
-
 ### Example 1 -- Standard monthly INSS remittance (Millennium BIM)
 
-**Input line:**
-`10.02.2025 ; INSS CONTRIB ; DEBITO ; REF JANEIRO 2025 ; -2,100.00 ; MZN`
+**Input line:** `10.02.2026 ; INSS CONTRIB ; DEBITO ; REF JANEIRO 2026 ; -2,100.00 ; MZN`
 
-**Reasoning:**
-Matches "INSS CONTRIB" (pattern 3.4, Millennium BIM). Single employee, contribution base MZN 30,000.00. Total INSS = 7% x 30,000.00 = **2,100.00** (employer 4% = 1,200.00; employee 3% = 900.00). Paid within the 20th-of-month to 10th-of-following-month window. EXCLUDE from VAT.
+**Reasoning:** Contribution base `30,000.00 MZN`. Total INSS = `7% × 30,000.00 = 2,100.00 MZN` (employer `4% = 1,200.00` + employee `3% = 900.00`). Paid within the 20th-to-10th window (`Decree 51/2017 Arts. 12(2), 14(3)`).
 
-*Check: 30,000.00 x 0.07 = 2,100.00; 1,200.00 + 900.00 = 2,100.00. ✓*
+### Example 2 -- INSS with excluded meal subsidy (BCI)
 
-**Classification:** EXCLUDE -- INSS contribution.
+**Input line:** `08.03.2026 ; SEGURANCA SOCIAL ; DEBITO ; FEV 2026 ; -1,400.00 ; MZN`
 
-### Example 2 -- INSS where meal subsidy must be excluded (BCI)
-
-**Input line:**
-`08.03.2025 ; SEGURANCA SOCIAL ; DEBITO ; FEV 2025 ; -1,400.00 ; MZN`
-
-**Reasoning:**
-Employee gross pay MZN 25,000.00 but includes a MZN 5,000.00 meal subsidy, which is EXCLUDED from the base (secondary summary). Contribution base = 25,000.00 - 5,000.00 = 20,000.00. Total INSS = 7% x 20,000.00 = **1,400.00** (employer 800.00; employee 600.00).
-
-*Check: 20,000.00 x 0.07 = 1,400.00; 800.00 + 600.00 = 1,400.00. ✓*
-
-**Classification:** EXCLUDE -- INSS contribution. Confirm meal subsidy was correctly excluded from base.
+**Reasoning:** Gross pay `25,000.00 MZN` includes `5,000.00 MZN` meal subsidy (excluded from INSS base). Contribution base = `25,000.00 − 5,000.00 = 20,000.00 MZN`. Total INSS = `7% × 20,000.00 = 1,400.00 MZN` (employer `800.00`; employee `600.00`).
 
 ### Example 3 -- IRPS/PAYE remittance (NOT INSS)
 
-**Input line:**
-`18.02.2025 ; AUTORIDADE TRIBUTARIA ; DEBITO ; IRPS JANEIRO ; -3,200.00 ; MZN`
+**Input line:** `18.02.2026 ; AUTORIDADE TRIBUTARIA ; DEBITO ; IRPS JANEIRO ; -3,200.00 ; MZN`
 
-**Reasoning:**
-Matches "AUTORIDADE TRIBUTARIA" + "IRPS" (pattern 3.2). This is withheld employee income tax remitted to the AT (due by the 20th of the following month, the secondary summary), NOT a social-security contribution. Do not classify as INSS.
-
-**Classification:** EXCLUDE -- income tax (IRPS/PAYE). NOT INSS.
+**Reasoning:** Withheld employee IRPS (`Modelo 19`, due 20th), NOT INSS.
 
 ### Example 4 -- Salary outgoing (payroll, not INSS)
 
-**Input line:**
-`25.02.2025 ; SALARIO JOAO MUCAVELE ; DEBITO ; VENCIMENTO FEV ; -28,100.00 ; MZN`
+**Input line:** `25.02.2026 ; SALARIO JOAO MUCAVELE ; DEBITO ; VENCIMENTO FEV ; -28,100.00 ; MZN`
+
+**Reasoning:** Net salary disbursement, not INSS remittance.
+
+### Example 5 -- Combined IRPS and INSS for a mid-income employee (`300,000.00 MZN/year`)
+
+**Input data:** Resident employee, 0 dependents, gross salary `25,000.00 MZN/month` (`300,000.00 MZN/year`), full `25,000.00` in INSS base.
 
 **Reasoning:**
-Matches "SALARIO" / "VENCIMENTO" (pattern 3.3). This is the net wage paid to the employee, not the INSS remittance. The employee's 3% INSS and IRPS were already withheld; the employer's 4% INSS is remitted separately (see Example 1/2).
-
-**Classification:** EXCLUDE -- payroll expense. NOT the INSS remittance.
-
-### Example 5 -- Combined IRPS calculation for a mid-income employee
-
-**Input data:** Resident employee, annual taxable income MZN 300,000.00. (IRPS bracket 168,000--504,000: 20%, parcela a abater MZN 10,500 -- the secondary summary.)
-
-**Reasoning:**
-Annual IRPS = 300,000.00 x 20% - 10,500.00 = 60,000.00 - 10,500.00 = **49,500.00**.
-
-*Check: 300,000.00 x 0.20 = 60,000.00; 60,000.00 - 10,500.00 = 49,500.00. ✓*
-
-INSS on this salary (assuming the full MZN 300,000.00 / 12 = 25,000.00/month is pensionable base): employee 3% = 750.00/month = 9,000.00/year; employer 4% = 1,000.00/month = 12,000.00/year. The employee 3% is deductible from gross income for IRPS (secondary summary) -- reviewer to apply before final taxable base.
-
-**Classification:** IRPS payable MZN 49,500.00 before the employee-INSS deduction adjustment. EXCLUDE all related remittances from VAT.
+- **INSS:** Employee `3% × 25,000.00 = 750.00/month` (`9,000.00/year`); employer `4% × 25,000.00 = 1,000.00/month` (`12,000.00/year`). Combined `7% = 1,750.00/month`. Employee INSS is **NOT deductible** from IRPS (`CIRPS Art. 29`).
+- **Annual IRPS (`Arts. 54, 56, 60`):** Subtract `225,000.00` (`Art. 56(1)`): excess = `300,000.00 − 225,000.00 = 75,000.00 MZN` (`42,000–168,000` 15% bracket, parcela `2,100.00`). `Colecta` = `75,000.00 × 15% − 2,100.00 = 9,150.00 MZN`. Less `Art. 60(1)(a)` personal deduction `1,800.00` → **`7,350.00 MZN/year`**.
+- **Monthly PAYE (`Art. 65-A`):** `200.00 + 0.15 × (25,000.00 − 22,250.00) = 612.50 MZN/month` (`612.50 × 12 = 7,350.00 MZN/year`).
 
 ### Example 6 -- Non-resident flat withholding
 
-**Input data:** Non-resident contractor, Mozambique-source fee MZN 100,000.00.
+**Input data:** Non-resident contractor, Mozambique-source fee `100,000.00 MZN`.
 
-**Reasoning:**
-Non-residents face a flat **20% definitive withholding** on Mozambique-source income (secondary summary). IRPS withheld = 100,000.00 x 20% = **20,000.00**. No progressive brackets, no annual return aggregation.
-
-*Check: 100,000.00 x 0.20 = 20,000.00. ✓*
-
-**Classification:** EXCLUDE from VAT. Definitive 20% withholding, not progressive IRPS.
+**Reasoning:** Flat **20%** definitive withholding (`CIRPS Art. 57(2)`) = `100,000.00 × 20% = 20,000.00 MZN`.
 
 ### Example 7 -- Minimum-wage validation (sector check)
 
-**Input data:** Construction-sector employee, basic wage MZN 8,000.00/month.
+**Input data:** Construction-sector employee, basic wage `8,000.00 MZN/month` in May 2026.
 
-**Reasoning:**
-2025 construction minimum wage (Decree 92/2025) = **8,400.00/month** (DLA Piper; 8,652.00 from 1 April 2026). The proposed MZN 8,000.00 is **below** the sector minimum. STOP -- flag for reviewer; the wage must be raised to at least 8,400.00 before INSS is computed on it.
-
-*Check: 8,000.00 < 8,400.00. ✓ (below minimum)*
-
-**Classification:** Payroll non-compliant -- minimum wage breach. Escalate.
+**Reasoning:** Construction minimum wage from 1 April 2026 (`Diploma Ministerial 2026`) = **8,652.00 MZN/month** (was `8,400.00` under `Diploma 92/2025` to 31 March 2026). `8,000.00 < 8,652.00` → non-compliant; raise wage before computing INSS.
 
 ## Section 5 -- Tier 1 rules
 
-Apply exactly as written when pay data is clear and inputs are complete.
+### Rule 1 -- INSS formula (`Decree 51/2017`; INSS *Taxa Contributiva*)
 
-### Rule 1 -- INSS formula
+- **INSS formula** — `INSS_employee = contribution_base × 3%`; `INSS_employer = contribution_base × 4%`; `INSS_total = contribution_base × 7%` (employer withholds 3% and remits 7%).
 
-- **INSS formula** — INSS_employee = contribution_base x 3% INSS_employer = contribution_base x 4% INSS_total    = contribution_base x 7% (Employer withholds the 3% and remits the combined 7%.)  _(secondary summary; mozambiqueexpert)_
+### Rule 2 -- Contribution base (`Decree 51/2017 Art. 11(1)`)
 
-### Rule 2 -- Contribution base
+- **Contribution base composition** — Include: basic salary, seniority bonuses, management bonus (*gratificação de gerência*), regular productivity/attendance premiums, substitution pay, night-work pay, and regular commissions/allowances. Exclude: meal subsidies and irregular one-off reimbursements. **13th-month discrepancy:** INSS [Dúvidas Q7](https://web.archive.org/web/20260721172040/https://www.inss.gov.mz/duvidas/) includes the 13th month in the month received, whereas `RSM 2025` cites INSS Note `246/INSS/GAB-DG/432/2024` as excluding holiday pay and irregular payments (confirm Note `246/2024` locally).
 
-- **Contribution base composition** — Include: basic wages, seniority bonuses, management bonuses, regular productivity/attendance premiums, night-work pay, consistent allowances/commissions. EXCLUDE: meal subsidies, irregular/one-time bonuses, expense reimbursements.  _(secondary summary; mozambiqueexpert)_
+### Rule 3 -- No statutory floor/ceiling (`Decree 51/2017`)
 
-### Rule 3 -- No statutory floor/ceiling found
+- **No statutory floor/ceiling** — `Decree 51/2017` establishes no contribution cap or floor (subject to sectoral minimum wages).
 
-- **No statutory floor/ceiling** — No statutory minimum or maximum INSS contribution base was found in authoritative sources [RESEARCH GAP -- reviewer to confirm]. Apply the 7% to the full qualifying base unless a reviewer confirms a cap.  _([RESEARCH GAP -- reviewer to confirm])_
+### Rule 4 -- Employee 3% INSS is NOT IRPS-deductible (`CIRPS Art. 29`)
 
-### Rule 4 -- Employee 3% is IRPS-deductible
+- **No INSS deduction from IRPS** — Under `CIRPS Art. 29` ([Law 19/2017](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf)), no deductions are made from 1st-category employment income; `Art. 65-A` applies directly to gross monthly salary.
 
-- **Employee 3% IRPS deduction** — The employee's 3% INSS is deductible from gross income for IRPS purposes. Apply before computing progressive IRPS.  _(secondary summary)_
+### Rule 5 -- IRPS resident progressive schedule (`CIRPS Arts. 54, 56, 60`)
 
-### Rule 5 -- IRPS resident progressive schedule
+Subtract `MZN 225,000.00` (`Art. 56(1)`) before applying `Art. 54` brackets, then subtract `Art. 60(1)` (`1,800.00` personal + `600 / 900 / 1,200 / 1,800` dependent):
 
-**IRPS resident progressive schedule**  _(the secondary summary; brackets confirmed unchanged by Law No. 11/2025, DLA Piper)_
+**IRPS resident progressive schedule (excess above MZN 225,000.00)**  _([Law 19/2017](https://ocam.org.mz/wp-content/uploads/2024/06/Lei-n-19_2017-de-28-de-Dezembro-IRPS-2-1.pdf); [AT 100 Questões](https://media.base44.com/files/public/6a10556912996cfabed12a84/d933269e8_CdigodoImpostoSobreoRendimentodePessoasSingularesCIRPS1.pdf))_
 
-| Annual taxable income (MZN) | Rate | Parcela a abater (MZN) |
-| --- | --- | --- |
-| 0 -- 42,000 | 10% | 0 |
-| 42,000 -- 168,000 | 15% | 2,100 |
-| 168,000 -- 504,000 | 20% | 10,500 |
-| 504,000 -- 1,512,000 | 25% | 35,700 |
+| Excess taxable income above MZN 225,000 (MZN) | Rate | Parcela a abater (MZN) |
+| --- | --- | ---: |
+| 0 – 42,000 | 10% | 0 |
+| 42,000 – 168,000 | 15% | 2,100 |
+| 168,000 – 504,000 | 20% | 10,500 |
+| 504,000 – 1,512,000 | 25% | 35,700 |
 | Over 1,512,000 | 32% | 141,540 |
 
-- **IRPS formula** — IRPS = income x marginal rate - parcela a abater. Monthly PAYE runs 0%--32%.  _(secondary summary; DLA Piper)_
+### Rule 6 -- Non-resident flat withholding (`CIRPS Art. 57(2)`)
 
-*Continuity note.* The first three bands tie out exactly under the subtract method — at 42,000, 10% x 42,000 = 15% x 42,000 - 2,100 = **4,200**; at 168,000, 15% x 168,000 - 2,100 = 20% x 168,000 - 10,500 = **23,100**. With the 25% parcela at 35,700 the last two bands tie out as well: at 504,000 both formulas give 90,300 and at 1,512,000 both give 342,300. The secondary summary prints 37,500, a digit transposition; OCAM's IRPS manual applies 35,700 (see mozambique-income-tax.md).
+- **Non-resident flat withholding** — Flat **20%** definitive withholding on Mozambique-source income (`10%` on digital goods/services and e-money commissions under `Law 11/2025 Art. 57(3)(e)–(f)`).
 
-### Rule 6 -- Non-resident flat withholding
+### Rule 7 -- Foreign-employee INSS exemption (`Decree 51/2017 Art. 4`)
 
-- **Non-resident flat withholding** — Non-residents: flat 20% definitive withholding on Mozambique-source income. No aggregation, no annual return for that income.  _(secondary summary)_
+- **Foreign-employee exemption** — Only with consular-authenticated or competent-authority proof of coverage under a foreign social security system (`Art. 4(1)–(2)`).
 
-### Rule 7 -- Foreign-employee INSS exemption is by request only
+### Rule 8 -- INSS payment window (`Decree 51/2017 Arts. 12(2)–(3), 14(3)`)
 
-- **Foreign-employee exemption** — Foreign employees may request exemption only if they contribute to a comparable home-country scheme. Not automatic -- apply INSS unless a reviewer confirms exemption.  _(secondary summary)_
+> A declaração de remunerações referida no número anterior deve ser entregue do dia 20 do mês de referência, até ao dia 10 do mês seguinte. (`Decree 51/2017 Art. 12(2)`, [Decree 51/2017](https://fracessoriasa.co.mz/wp-content/uploads/2021/05/41-Decreto-51-2017-Aprova-o-regulamento-de-seguranca-social-obrigatoria.pdf))
 
-### Rule 8 -- INSS payment window
+Extended to next business day if the 10th falls on a weekend/holiday (`Art. 12(3)`).
 
-- **INSS payment window** — Contributions are payable between the 20th of the current month and the 10th of the following month, via the electronic INSS platform. Treat the 10th of the following month as the deadline.  _(mozambiqueexpert)_
+### Rule 9 -- IRPS / PAYE remittance and filing (`Decree 51/2018` & `Decree 73/2026`)
 
-### Rule 9 -- IRPS / PAYE remittance and filing
+- **IRPS/PAYE remittance and filing** — Employer PAYE (`M/19`) and general WHT due by the **20th** of the following month (`Decree 73/2026 Arts. 25(3), 28(6)`); digital WHT due by the **10th** (`Art. 28-A`). Annual Modelo 10 for 2025 (`Decree 51/2018`): employment-only exempt (`former Art. 52(2)(b)`), others **30 April** (`Art. 10`); payment **31 May** (`a`), **30 June** (`b`), **31 August** (`c`). For 2026+ (`Law 11/2025` & `Decree 73/2026` eff. 11 Jan 2027): **June** (1st-cat only, **deferred until form approved** per `Art. 4(1)`), **May** (incl. 2nd-cat), **April** (others), with `Art. 24(1)` setting **May** payment for both `(a)` and `(b)`.
 
-- **IRPS/PAYE remittance and filing** — Employer PAYE remittance by the 20th of the following month. Annual return filed January--April following the tax year; from 1 Jan 2026, resident individuals with only employment income must file an annual return (previously exempt if fully withheld). Final tax payment: end of May (employment income) / end of June (other income).  _(secondary summary)_
+### Rule 10 -- Registration deadlines (`Decree 51/2017 Arts. 7, 9, 10`)
 
-### Rule 10 -- Registration deadlines (INSS)
+- **INSS registration deadlines** — Employers register within **15 days** of starting operations (`Art. 7(1)`); employees within **30 days** of contract start (`Art. 9(2)`); changes/terminations notified within **30 days** (`Art. 10(1)`).
 
-- **INSS registration deadlines** — Employers register with INSS within 15 days of business commencement; employees registered within 30 days of contract start; status changes notified within 30 days.  _(mozambiqueexpert)_
+### Rule 11 -- Municipal personal tax (`Decree 63/2009 Arts. 8, 14`)
 
-### Rule 11 -- Municipal/local tax
-
-- **Municipal/local tax** — Local tax may apply, e.g. Maputo residents owe MZN 510/year (2024 rate), typically withheld by employer. Confirm the current-year figure with the municipality [RESEARCH GAP -- 2025/2026 rate to confirm].  _(secondary summary)_
+- **Municipal personal tax (*Imposto Pessoal Autárquico*)** — Annual flat municipal tax withheld from 1st-category pay (`Art. 14(2)`), fixed at **1%–4%** (`Level A = 4%`) of the highest sectoral minimum wage in force on **30 June of the prior year** (`Art. 8`: `4% × 19,043.61 = 761.74 MZN` for 2026 Level A; confirm current municipal notice locally).
 
 ## Section 6 -- Tier 2 catalogue
 
-Flag these for reviewer confirmation when data is ambiguous.
-
-### T2-1 -- Pay-component classification ambiguity
-
-- **T2-1** — Trigger: A pay item (e.g. a commission or allowance) may or may not be "regular/consistent" enough to enter the INSS base. Issue: Only regular, consistent allowances/commissions are in-base; irregular ones are out. The boundary is judgemental. Action: Flag for reviewer with the payment history.  _(secondary summary)_
-
-### T2-2 -- Foreign employee with home-country scheme
-
-- **T2-2** — Trigger: Foreign employee asserts a comparable home-country contribution. Issue: Exemption is by application only and depends on the comparability of the foreign scheme. Action: Flag for reviewer; do not exclude INSS without confirmation.  _(secondary summary)_
-
-### T2-3 -- Law 11/2025 residency reclassification
-
-- **T2-3** — Trigger: Worker's residency status is unclear post-29 Dec 2025. Issue: Law 11/2025 removed the 180-day test and broadened residency to main residence, professional activity, centre of economic interests, Mozambican vessel/aircraft crew, and nationals on foreign assignment not fully taxed abroad. Action: Flag for reviewer to determine resident vs non-resident treatment.  _(DLA Piper)_
-
-### T2-4 -- Digital-service / e-money agent income
-
-- **T2-4** — Trigger: Worker earns digital-service income or electronic-money agent commissions. Issue: From Law 11/2025, these are subject to a final 10% withholding -- different from standard PAYE. Action: Flag for reviewer.  _(DLA Piper)_
-
-### T2-5 -- Capital gains (autonomous regime)
-
-- **T2-5** — Trigger: Individual realises capital gains. Issue: Law 11/2025 added an autonomous capital-gains regime (Art. 54-A) using the same 10%--32% schedule; such income is no longer aggregated. Action: Flag for reviewer; do not aggregate into employment IRPS.  _(DLA Piper)_
-
-### T2-6 -- INSS arrears / penalties
-
-- **T2-6** — Trigger: Unpaid INSS from prior periods. Issue: Monthly late-payment interest and administrative fines apply; exact rates not stated in authoritative sources [RESEARCH GAP]. Action: Do not quantify without an INSS statement. Escalate.  _([RESEARCH GAP])_
-
-### T2-7 -- Minimum-wage breach
-
-- **T2-7** — Trigger: Basic wage appears below the sector minimum for the pay period (Section 10 table, 2025 and 2026 columns). Issue: Minimum wages are sector-specific (Decrees 87/2025--94/2025 to 31 March 2026; the revision approved on 28 April 2026 applies from 1 April 2026). Action: Flag for reviewer; payroll must comply before INSS computation.  _(DLA Piper)_
+- **T2-1 -- Pay-component classification ambiguity** — Confirm whether variable commissions/bonuses are regular (`Art. 11(1)`) and reconcile 13th-month INSS (`Dúvidas Q7` vs Note `246/2024`).
+- **T2-2 -- Foreign employee home-country scheme** — Obtain consular/certified proof under `Decree 51/2017 Art. 4(2)` before omitting INSS.
+- **T2-3 -- Law 11/2025 residency reclassification** — Apply `Art. 21` criteria (180-day test repealed 1 Jan 2026).
+- **T2-4 -- Digital / e-money 10% WHT** — `Law 11/2025 Art. 57(3)(e)–(f)` (10th-day remittance for `Art. 28-A` digital WHT).
+- **T2-5 -- Capital gains (`Art. 54-A`)** — Autonomous 10%–32% regime, 30-day filing and payment (`Decree 73/2026 Arts. 10(1)(c), 24(3)`).
+- **T2-6 -- INSS & RGIT penalties** — Quantify arrears only with official SISSMO / AT notices (`Decree 51/2017 Arts. 90, 94, 98`; `RGIT Decree 46/2002`).
+- **T2-7 -- Minimum-wage breach** — Validate wage against 2026 sectoral minimums (`Diplomas 34–41/2026`, eff. 1 Apr 2026).
 
 ## Section 7 -- Excel working paper template
 
+```
 MOZAMBIQUE PAYROLL / INSS COMPUTATION -- WORKING PAPER
 Client: [name]               NUIT: [____]
-Tax Year: [year]             Prepared: [date]
+Tax Year: 2026               Prepared: [date]
 
 INPUT DATA
   Worker status:                 [Employee / Self-employed]
-  Residency (IRPS):              [Resident / Non-resident]
+  Residency (IRPS, Law 11/2025): [Resident / Non-resident]
   Sector (minimum-wage check):   [____]
   Gross monthly remuneration:    MZN [____]
-  Meal subsidy (EXCLUDED):       MZN [____]
-  One-off bonuses (EXCLUDED):    MZN [____]
-  Reimbursements (EXCLUDED):     MZN [____]
+  Meal subsidy (EXCLUDED INSS):  MZN [____]
   INSS contribution base:        MZN [____]
 
-INSS COMPUTATION (monthly)
+INSS COMPUTATION (monthly, window 20th-10th)
   Employee 3%:                   MZN [____]
   Employer 4%:                   MZN [____]
   Total 7% remitted:             MZN [____]
-  Payment due (10th of next mo): [____]
 
-IRPS COMPUTATION (annual, residents)
-  Annual taxable income:         MZN [____]
-  Less employee INSS deduction:  MZN [____]
-  Adjusted taxable income:       MZN [____]
-  Marginal rate:                 [10/15/20/25/32]%
-  Parcela a abater:              MZN [____]
-  IRPS = income x rate - parcela:MZN [____]
-  (Non-resident: 20% flat)       MZN [____]
-
-REVIEWER FLAGS
-  [List any Tier 2 flags here]
-
-RESEARCH GAPS APPLIED
-  [List any [RESEARCH GAP] items relied upon]
+IRPS COMPUTATION (annual reconciliation, NO INSS deduction per Art. 29)
+  Annual gross taxable income:   MZN [____]
+  Less Art. 56 minimum (225,000):MZN 225,000.00
+  Excess taxable income:         MZN [____]
+  Colecta (excess x rate - parc):MZN [____]
+  Less Art. 60 deductions:       MZN [____]
+  Annual IRPS payable:           MZN [____]
+  (Or monthly PAYE Art. 65-A / Non-resident 20% flat)
+```
 
 ## Section 8 -- Bank statement reading guide
 
-### How INSS and tax debits appear on Mozambican statements
-
-**BCI (Banco Comercial e de Investimentos):**
-- Description: "INSS" or "SEGURANCA SOCIAL"
-- Timing: monthly, in the 20th-to-10th window (deadline 10th of following month)
-- Amount: 7% of the monthly contribution base
-
-**Millennium BIM:**
-- Description: "INSS CONTRIB" or "SEGURANÇA SOCIAL"
-- Timing: same monthly cycle
-
-**Standard Bank Moçambique / Absa Moçambique:**
-- Description: "INSS" / "INST NAC SEG SOCIAL" / "CONTRIBUICAO SOCIAL"
-- Timing: same monthly cycle
-
-**Key identification tips:**
-1. INSS debits are outgoing (DEBITO), monthly, and equal 7% of the contribution base.
-2. Do NOT confuse with AT/IRPS debits (income tax, due 20th of following month) or IRPC (corporate) or IVA (16% VAT).
-3. Salary debits ("SALARIO", "VENCIMENTO", "ORDENADO") are net wages, not the INSS remittance.
-4. References are typically in Portuguese.
-5. The INSS figure should reconcile to 0.07 x base; the employee share alone is 0.03 x base.
+- **BCI / Millennium BIM / Standard Bank / Absa** — INSS debits appear as `"INSS"`, `"SEGURANCA SOCIAL"`, `"INSS CONTRIB"`, or `"INST NAC SEG SOCIAL"` (monthly, 20th–10th window, `7%` of contribution base). Do NOT confuse with AT/IRPS (`20th`), IRPC, or IVA.
 
 ## Section 9 -- Onboarding fallback
 
-If the client provides only a bank statement and no other information:
-
-1. **Scan for INSS debits** -- identify outgoing payments matching Section 3.1/3.4 patterns.
-2. **Reverse-engineer the base** -- INSS / 0.07 = contribution base (e.g. 2,100.00 / 0.07 = 30,000.00).
-3. **Separate tax from social security** -- AT/IRPS debits are income tax, not INSS; IRPC/IVA are company-level.
-4. **Flag for reviewer:** "INSS and IRPS figures derived from bank statement amounts only. Contribution base composition, residency, and sector minimum wage have not been independently verified. Reviewer must confirm before filing."
+1. Scan for INSS debits (`7%` of contribution base).
+2. Reverse-engineer base (`INSS / 0.07`).
+3. Separate AT/IRPS, IRPC, and IVA debits.
+4. Flag unverified contribution base, residency (`Art. 21`), and sector minimum wage (`Diplomas 34–41/2026`).
 
 ## Section 10 -- Reference material
 
-### INSS quick computation (illustrative)
-
-**INSS quick computation table**  _(Rates: the secondary summary; mozambiqueexpert)_
+### INSS quick computation (`Decree 51/2017`; INSS *Taxa Contributiva*)
 
 | Contribution base (MZN/mo) | Employee 3% | Employer 4% | Total 7% |
-| --- | --- | --- | --- |
+| --- | ---: | ---: | ---: |
 | 10,000.00 | 300.00 | 400.00 | 700.00 |
 | 20,000.00 | 600.00 | 800.00 | 1,400.00 |
 | 30,000.00 | 900.00 | 1,200.00 | 2,100.00 |
 | 50,000.00 | 1,500.00 | 2,000.00 | 3,500.00 |
 
-*Check each row: 3% + 4% = 7%; e.g. 900.00 + 1,200.00 = 2,100.00. ✓ (Rates: the secondary summary; mozambiqueexpert)*
+### IRPS worked tax (`CIRPS Arts. 54, 56, 60`, 0 dependents)
 
-### IRPS resident brackets 2025/2026 (secondary summary; DLA Piper)
+| Annual income (MZN) | Excess over 225,000 | Colecta (`Art. 54`) | Annual IRPS (0 dep, less 1,800) |
+| --- | ---: | ---: | ---: |
+| 168,000.00 | 0.00 | 0.00 | 0.00 |
+| 267,000.00 | 42,000.00 | `42,000 × 10% = 4,200.00` | 2,400.00 |
+| 300,000.00 | 75,000.00 | `75,000 × 15% − 2,100 = 9,150.00` | 7,350.00 |
+| 600,000.00 | 375,000.00 | `375,000 × 20% − 10,500 = 64,500.00` | 62,700.00 |
+| 900,000.00 | 675,000.00 | `675,000 × 25% − 35,700 = 133,050.00` | 131,250.00 |
+| 2,000,000.00 | 1,775,000.00 | `1,775,000 × 32% − 141,540 = 426,460.00` | 424,660.00 |
 
-**IRPS resident brackets 2025/2026**  _(secondary summary; DLA Piper)_
+### Minimum wages by sector (2025 from 1 July 2025; 2026 from 1 April 2026)
 
-| Annual taxable income (MZN) | Rate | Parcela a abater (MZN) |
-| --- | --- | --- |
-| 0 -- 42,000 | 10% | 0 |
-| 42,000 -- 168,000 | 15% | 2,100 |
-| 168,000 -- 504,000 | 20% | 10,500 |
-| 504,000 -- 1,512,000 | 25% | 35,700 |
-| Over 1,512,000 | 32% | 141,540 |
+| Sector | 2025 (MZN/month) | 2026 (MZN/month, from 1 Apr 2026) | 2025 / 2026 diploma |
+| --- | ---: | ---: | --- |
+| Agriculture, Livestock, Hunting & Forestry | 6,688.00 | 7,072.00 | `87/2025` / `2026 MW` |
+| Industrial/Semi-industrial Fishing | 6,726.88 | 7,063.22 | `88/2025` / `2026 MW` |
+| Kapenta Fishing | 4,991.09 | 4,991.09 | `88/2025` (unchanged) |
+| Mining Extraction (Large) | 15,176.66 | 16,239.06 | `89/2025` / `2026 MW` |
+| Quarries/Sand (Medium) | 8,008.00 | 8,488.48 | `89/2025` / `2026 MW` |
+| Salt Mining (Micro/Small) | 6,538.44 | 6,824.17 | `89/2025` / `2026 MW` |
+| Manufacturing (excl. Bakery/Cashew) | 10,147.50 | 10,622.50 | `90/2025` / `2026 MW` |
+| Bakery | 7,200.00 | 7,500.00 | `90/2025` / `2026 MW` |
+| Cashew | 6,653.21 | 7,000.00 | `90/2025` / `2026 MW` |
+| Electricity/Gas/Water (Large) | 12,275.00 | 12,775.00 | `91/2025` / `2026 MW` |
+| Electricity/Gas/Water (SME) | 9,960.62 | 10,366.00 | `91/2025` / `2026 MW` |
+| Construction | 8,400.00 | 8,652.00 | `92/2025` / `2026 MW` |
+| Non-financial Services | 10,310.00 | 10,845.00 | `93/2025` / `2026 MW` |
+| Hotel/Tourism | 9,700.00 | 10,600.00 | `93/2025` / `2026 MW` |
+| Private Security | 8,465.00 | 8,690.00 | `93/2025` / `40/2026` |
+| Fuel Retail | 9,739.00 | 10,079.00 | `93/2025` / `39/2026` |
+| Banks/Insurance | 19,043.61 | 20,361.43 | `94/2025` / `41/2026` |
+| Microfinance/Microinsurance | 16,764.47 | 17,924.17 | `94/2025` / `41/2026` |
 
-- **Non-resident flat withholding** — Non-residents: flat 20% definitive withholding on Mozambique-source income.  _(secondary summary)_
+### Corporate & other taxes (2026 context)
 
-### IRPS worked tax (parcela a abater method)
-
-**IRPS worked tax table**
-
-| Annual income (MZN) | Computation | IRPS (MZN) |
-| --- | --- | --- |
-| 42,000.00 | 42,000 x 15% - 2,100 | 4,200.00 |
-| 168,000.00 | 168,000 x 20% - 10,500 | 23,100.00 |
-| 300,000.00 | 300,000 x 20% - 10,500 | 49,500.00 |
-| 504,000.00 | 504,000 x 25% - 35,700 | 90,300.00 |
-| 2,000,000.00 | 2,000,000 x 32% - 141,540 | 498,460.00 |
-
-*Checks: 42,000 x 0.15 = 6,300; 6,300 - 2,100 = 4,200.00 ✓ | 168,000 x 0.20 = 33,600; - 10,500 = 23,100.00 ✓ | 300,000 x 0.20 = 60,000; - 10,500 = 49,500.00 ✓ | 504,000 x 0.25 = 126,000; - 35,700 = 90,300.00 ✓ | 2,000,000 x 0.32 = 640,000; - 141,540 = 498,460.00 ✓*
-
-### Minimum wages by sector (2025 from 1 July 2025, DLA Piper; 2026 from 1 April 2026, AIM report via Club of Mozambique)
-
-**Minimum wages 2025 and 2026 by sector**  _(DLA Piper; AIM report via Club of Mozambique, 29 April 2026: https://clubofmozambique.com/news/mozambique-minimum-wages-rise-between-3-and-9-8-across-sectors/)_
-
-| Sector | 2025 (MZN/month) | 2026 (MZN/month, from 1 Apr 2026) | 2025 decree |
-| --- | --- | --- | --- |
-| Agriculture, Livestock, Hunting & Forestry | 6,688.00 | 7,072.00 | 87/2025 |
-| Industrial/Semi-industrial Fishing | 6,726.88 | 7,063.22 | 88/2025 |
-| Kapenta Fishing | 4,991.09 | 4,991.09 (unchanged; no consensus) | 88/2025 |
-| Mining Extraction | 15,176.66 | 16,239.06 | 89/2025 |
-| Quarries/Sand (Medium) | 8,008.00 | 8,488.48 | 89/2025 |
-| Salt Mining (Micro/Small) | 6,538.44 | 6,824.17 | 89/2025 |
-| Manufacturing (excl. Bakery/Cashew) | 10,147.50 | 10,622.50 | 90/2025 |
-| Bakery | 7,200.00 | 7,500.00 | 90/2025 |
-| Cashew | 6,653.21 | 7,000.00 | 90/2025 |
-| Electricity/Gas/Water (Large) | 12,275.00 | 12,775.00 | 91/2025 |
-| Electricity/Gas/Water (SME) | 9,960.62 | 10,366.00 | 91/2025 |
-| Construction | 8,400.00 | 8,652.00 | 92/2025 |
-| Non-financial Services | 10,310.00 | 10,845.00 | 93/2025 |
-| Hotel/Tourism | 9,700.00 | 10,600.00 | 93/2025 |
-| Private Security | 8,465.00 | [RESEARCH GAP -- AIM reports one 2026 figure, 10,079.00, for private security and fuel retail together] | 93/2025 |
-| Fuel Retail | 9,739.00 | 10,079.00 | 93/2025 |
-| Banks/Insurance | 19,043.61 | 20,361.43 | 94/2025 |
-| Microfinance/Microinsurance | 16,764.47 | 17,924.57 | 94/2025 |
-
-The 2026 revision was approved by the Council of Ministers on 28 April 2026 with retroactive effect from 1 April 2026, raising sector minimums by 3% to 9.8%; no consensus was reached for public administration or kapenta fishing, which stay at their earlier levels (AIM report via Club of Mozambique, 29 April 2026). The 2026 ministerial diplomas in the Boletim da República have not been sourced, so cite the 2025 decrees only for pay periods to 31 March 2026.
-
-### Corporate & other taxes (context, the secondary summary)
-
-**Corporate & other taxes**  _(secondary summary)_
-
-| Tax | Rate |
+| Tax | Rate / Rule |
 | --- | --- |
-| IRPC (corporate income tax) | 32% standard |
-| Non-resident WHT (no PE) | 20% generally; 10% for certain income incl. digital goods/services |
-| Autonomous tax on confidential/undocumented expenses | 35% |
-| VAT (IVA) | 16% standard |
-| Property transfer (SISA) | 2% (10% for privileged-tax-regime beneficiaries) |
-| Inheritance & gifts | 2%--10% |
-| Stamp duty | 0.03%--50%, or fixed MZN 0.50--5,000 |
-| Net wealth tax | None |
+| IRPC (corporate income tax) | 32% standard (`CIRPC Art. 61`); 90-day construction/service PE (`Law 12/2025 Art. 3`) |
+| ISPC (`Law 9/2025`, eff. 1 Jan 2026) | Optional up to MZN 4,000,000/yr: 3%/4%/5% goods, 12% general services, 15% liberal professions (5-yr limit), 20% excess |
+| Non-resident WHT (no PE) | 20% generally; 10% digital goods/services (`Law 11/2025` / `Law 12/2025`) |
+| VAT (IVA) | 16% standard; 5% reduced (`Art. 17-A`, input VAT non-deductible `Art. 19(2)`); monthly filing (`Law 10/2025`) |
 
-### Forms & platforms (secondary summary)
+### Penalties (`Decree 51/2017 Arts. 90, 94, 98` & `RGIT Decree 46/2002`)
 
-- **eDeclaração** (https://edeclaracao.at.gov.mz/) -- income-tax and payment returns.
-- **Contribuinte Portal** (https://portaldocontribuinte.at.gov.mz/) -- VAT.
-- **Form 6** -- declaration of commencement of activity.
-- **NUIT** -- Single Tax ID required post-incorporation.
-- INSS electronic platform -- contribution payments.
-
-### Penalties
-
-**Penalties**
-
-| Item | Position |
-| --- | --- |
-| INSS late payment | Monthly interest + administrative fines; exact % not stated [RESEARCH GAP -- reviewer to confirm] (mozambiqueexpert) |
-| IRPS late filing/payment | Secondary estimate ~USD 100 -- USD 33,000 plus interest; exact MZN figures not located [RESEARCH GAP] (secondary summary) |
+| Item | Position | Source |
+| --- | --- | --- |
+| INSS late-payment interest | **2% per month or fraction thereof** | `Decree 51/2017 Art. 98(1)` |
+| INSS fines | **1–5** / **1–3** / **1–2** sector minimum salaries × affected workers | `Decree 51/2017 Art. 94` |
+| INSS employee deduction retention | Criminal *abuso de confiança* | `Decree 51/2017 Art. 90` |
+| IRPS late/missing return | **MZN 3,000.00 – MZN 65,000.00** (doubled for legal persons `Art. 13(4)`) | `RGIT Decree 46/2002 Art. 25` |
+| IRPS unremitted withholding | **1× to 2×** unpaid tax; compensatory interest `taxa de juro directora + 2 p.p.` (`Decree 73/2026 Art. 20(6)`) | `RGIT Art. 24`; `Decree 73/2026` |
 
 ### Test suite
 
-**Test 1:** Contribution base MZN 30,000.00. -> Employee 900.00, Employer 1,200.00, Total 2,100.00. *(30,000 x 0.03 = 900; x 0.04 = 1,200; x 0.07 = 2,100 ✓)*
+- **Test 1:** Contribution base `30,000.00 MZN` → Employee `900.00`, Employer `1,200.00`, Total `2,100.00`.
+- **Test 2:** Gross `25,000.00` incl. `5,000.00` meal subsidy → Base `20,000.00`; Total INSS `1,400.00`.
+- **Test 3:** Resident annual employment income `300,000.00`, 0 dep → Excess `75,000.00` → Colecta `9,150.00` − `1,800.00` = **`7,350.00`** (`612.50/mo` PAYE).
+- **Test 4:** Resident annual `504,000.00`, 0 dep → Excess `279,000.00` → Colecta `45,300.00` − `1,800.00` = **`43,500.00`**.
+- **Test 5:** Resident annual `2,000,000.00`, 0 dep → Excess `1,775,000.00` → Colecta `426,460.00` − `1,800.00` = **`424,660.00`**.
+- **Test 6:** Non-resident Mozambique-source fee `100,000.00` → 20% flat = `20,000.00`.
+- **Test 7:** Construction basic wage `8,000.00` in May 2026 → Below `8,652.00` minimum. STOP — minimum-wage breach.
+- **Test 8:** Foreign employee claims exemption, no consular/certified proof → Apply INSS 7% (`Decree 51/2017 Art. 4`).
 
-**Test 2:** Gross 25,000.00 incl. 5,000.00 meal subsidy. -> Base 20,000.00; Total INSS 1,400.00. *(20,000 x 0.07 = 1,400 ✓)*
+```oa-check
+name: MZ INSS contribution split with meal subsidy exclusion
+inputs:
+  gross_pay: 25000
+  meal_subsidy: 5000
+  ee_rate: 3
+  er_rate: 4
+steps:
+  - inss_base: gross_pay - meal_subsidy
+  - inss_ee: pct(inss_base, ee_rate)
+  - inss_er: pct(inss_base, er_rate)
+  - inss_total: inss_ee + inss_er
+expected:
+  inss_base: 20000
+  inss_ee: 600
+  inss_er: 800
+  inss_total: 1400
+```
 
-**Test 3:** Resident annual taxable income 300,000.00. -> IRPS 49,500.00. *(300,000 x 0.20 - 10,500 = 49,500 ✓)*
-
-**Test 4:** Resident annual taxable income 504,000.00. -> IRPS 90,300.00. *(504,000 x 0.25 - 35,700 = 90,300 ✓)*
-
-**Test 5:** Resident annual taxable income 2,000,000.00. -> IRPS 498,460.00. *(2,000,000 x 0.32 - 141,540 = 498,460 ✓)*
-
-**Test 6:** Non-resident Mozambique-source fee 100,000.00. -> 20% flat = 20,000.00. *(100,000 x 0.20 = 20,000 ✓)*
-
-**Test 7:** Construction basic wage 8,000.00. -> Below 2025 minimum 8,400.00 (Decree 92/2025). STOP -- minimum-wage breach.
-
-**Test 8:** Foreign employee claims exemption, no confirmed home scheme. -> Apply INSS 7%; exemption is by request only (secondary summary).
+```oa-check
+name: MZ annual IRPS with Art 56 floor at 300,000 and 504,000 MZN (0 dependents)
+inputs:
+  inc_300: 300000
+  inc_504: 504000
+  art56_min: 225000
+  rate_15: 15
+  parc_15: 2100
+  rate_20: 20
+  parc_20: 10500
+  personal_ded: 1800
+steps:
+  - exc_300: inc_300 - art56_min
+  - col_300: pct(exc_300, rate_15) - parc_15
+  - irps_300: col_300 - personal_ded
+  - exc_504: inc_504 - art56_min
+  - col_504: pct(exc_504, rate_20) - parc_20
+  - irps_504: col_504 - personal_ded
+expected:
+  exc_300: 75000
+  col_300: 9150
+  irps_300: 7350
+  exc_504: 279000
+  col_504: 45300
+  irps_504: 43500
+```
 
 ### Prohibitions
 
-- NEVER compute INSS without an itemised pay breakdown -- the base excludes meal subsidies, one-off bonuses and reimbursements.
-- NEVER assume an INSS floor or ceiling exists -- none was found in authoritative sources [RESEARCH GAP].
-- NEVER treat an AT/IRPS debit as INSS, or vice versa -- they are separate obligations with different deadlines.
-- NEVER apply progressive IRPS brackets to a non-resident -- they face a flat 20% definitive withholding.
-- NEVER exclude INSS for a foreign employee without confirmed home-country-scheme exemption.
-- NEVER compute payroll on a wage below the sector minimum -- validate against the 2025 decree table first.
-- NEVER quantify INSS or IRPS penalties from this skill -- exact figures are unconfirmed [RESEARCH GAP]; escalate.
-- NEVER ignore Law 11/2025 residency, digital-income, e-money or capital-gains changes -- flag to reviewer.
-- NEVER present figures as definitive -- label as estimated and direct the client to their INSS statement and the AT.
+- NEVER compute INSS without an itemised pay breakdown — exclude meal subsidies and irregular reimbursements (`Decree 51/2017 Art. 11`).
+- NEVER deduct employee 3% INSS from 1st-category employment income for IRPS (`CIRPS Art. 29`).
+- NEVER omit the `CIRPS Art. 56(1)` **MZN 225,000.00** floor in annual IRPS calculations.
+- NEVER treat an AT/IRPS debit (`20th`) as INSS (`20th–10th`), or vice versa.
+- NEVER apply progressive IRPS brackets to a non-resident (`Art. 57(2)` 20% flat).
+- NEVER exclude INSS for a foreign employee without consular/certified proof (`Decree 51/2017 Art. 4`).
+- NEVER compute payroll on a wage below the 2026 sector minimum (`Diplomas 34–41/2026`).
+- NEVER present figures as definitive pending local Mozambican practitioner review.
 
 ## Disclaimer
 
