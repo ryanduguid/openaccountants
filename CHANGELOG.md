@@ -111,6 +111,7 @@ The roadmap work that followed the September 2026 evaluation of this fork (pull 
 
 ### Fixed
 
+- The workflow lint in `tests/test_workflow_permissions.py` now checks `run:` steps as well as `script:` bodies for values interpolated from an event, an input or an earlier step. No current workflow fails it.
 - Text that starts with `=` stays text in both verification workbooks (`scripts/build-verification-workbook.py` and `tools/workbooks/generate_workbook.py`). It was saved as a live formula, which would run when the reviewing accountant opened the file.
 - `scripts/read-tax-pdf.py` no longer hangs on a page with an unfinished text array. Matching time doubled with each string in the array, so 60 empty strings were enough. Text from complete arrays is unchanged, and the reader now has tests.
 - Fix the band-continuity, derived-column and total-row advisories to scan their checkout from any working directory, preserving relative reports and explicit directory arguments.
