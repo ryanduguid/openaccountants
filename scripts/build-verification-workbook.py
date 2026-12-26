@@ -35,6 +35,12 @@ import urllib.parse
 import urllib.request
 from datetime import date
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+from oa_tools.workbook import keep_text  # noqa: E402
+
 
 # ---------------------------------------------------------------------------
 # Args + env
@@ -314,6 +320,7 @@ def main(argv=None):
     for s in skills:
         build_skill_sheet(wb, s)
 
+    keep_text(wb)
     wb.save(args.output)
     print(f"\nWrote {args.output} ({os.path.getsize(args.output) / 1024:.1f} KB)")
 

@@ -29,6 +29,10 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.utils import get_column_letter
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+
+from oa_tools.workbook import keep_text  # noqa: E402
+
 # Flag dropdown — NO "Correct": blank = correct by default.
 FLAG_OPTIONS = ["Wrong", "Outdated", "Missing detail", "Unsure"]
 HEADERS = [
@@ -203,6 +207,7 @@ def main():
     data = json.loads(data_path.read_text())
     wb = build(data)
     out = out_dir / ("%s_Tax_Skills_Verification.xlsx" % data["jurisdiction_code"])
+    keep_text(wb)
     wb.save(out)
     n_rows = sum(len(sec["rows"]) for s in data["skills"] for sec in s["sections"])
     print("Wrote %s — %d skill tabs, %d pre-filled line items" % (out, len(data["skills"]), n_rows))
