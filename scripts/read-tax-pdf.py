@@ -219,12 +219,15 @@ if boxes:
               file=sys.stderr)
 
 N = r'[-+]?[\d.]+'
+# The lookahead and \12 take a [...] TJ array in one pass and never retry it.
+# Each string in it can match two ways, so retrying an unfinished array took
+# exponential time. (Python 3.11 spells this *+; 3.10 is still supported.)
 TOK = re.compile((
     r'/([\w.]+)\s+' + N + r'\s+Tf'
     r'|(' + N + r')\s+(' + N + r')\s+(Td|TD)'
     r'|(' + N + r')\s+(' + N + r')\s+(' + N + r')\s+(' + N + r')\s+(' + N + r')\s+(' + N + r')\s+Tm'
     r'|(' + N + r')\s+TL|\bT\*|\bBT\b'
-    r'|\[((?:\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f]*>|[^\[\]])*)\]\s*TJ'
+    r'|\[(?=((?:\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f]*>|[^\[\]])*))\12\]\s*TJ'
     r'|(<[0-9A-Fa-f]*>|\((?:\\.|[^\\()])*\))\s*(?:Tj|\')').encode(), re.S)
 
 def unesc(b):
