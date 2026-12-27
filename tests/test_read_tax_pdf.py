@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import subprocess
+import subprocess  # nosec B404 - executes only the interpreter and the script below.
 import sys
 import tempfile
 import unittest
@@ -20,7 +20,8 @@ def read(content: str) -> str:
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "page.pdf"
         path.write_bytes(pdf)
-        done = subprocess.run(
+        # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+        done = subprocess.run(  # nosec B603 - fixture path, no external input.
             [sys.executable, str(SCRIPT), str(path)],
             capture_output=True, text=True, encoding="utf-8", timeout=10, check=True,
         )
